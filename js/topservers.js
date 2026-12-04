@@ -2,7 +2,9 @@
    Server list from TopEaglerServers (https://topeaglerservers.com).
    The site has no public API and doesn't send CORS headers, so a browser page on another
    site can't read it directly. This file:
-     1. tries a direct fetch (works if the site ever allows it),
+     0. first reads data/servers.json, a copy that the GitHub Action in
+        .github/workflows/servers.yml refreshes every 30 minutes (scripts/fetch-servers.mjs),
+     1. then tries a direct fetch (works if the site ever allows it),
      2. then tries the public CORS proxies in PROXIES, in order,
      3. reads the server cards out of the returned HTML,
      4. and if all of that fails, shows the SNAPSHOT below so the page is never empty.
@@ -45,14 +47,15 @@ function imgSrc(img){
   if (/\/_next\/image/.test(s)){ try { s = new URL(s, SITE).searchParams.get("url") || s; } catch (e) {} }
   return abs(s);
 }
-const SERVER_HREF = /\/server\/([0-9a-z]{6,})(?:\/|$|\?)/i;
+const SERVER_HREF = /\/server\/([0-9a-f]{6,12})(?:\/|$|\?)/i;
 const idOf = a => (a.getAttribute("href") || "").match(SERVER_HREF)?.[1];
 
 /* Reads the server cards from one page of the site's HTML. It doesn't depend on the site's class names:
    for each /server/<id>/ link it climbs to the biggest element that holds links to only that server,
    which is the card, then reads the parts it can recognise. */
 function parse(html){
-  const doc = new DOMParser().parseFromString(html, "text/html");
+  /* React puts empty comments between pieces of text ("wss://<!-- -->host"); drop them so the pieces join up */
+  const doc = new DOMParser().parseFromString(String(html).replace(/<!--\s*-->/g, ""), "text/html");
   doc.querySelectorAll("script,style,noscript,svg").forEach(n => n.remove());
   const links = [...doc.querySelectorAll("a[href]")].filter(idOf);
   const seen = new Set(), out = [];
@@ -64,10 +67,12 @@ function parse(html){
       if (ids.size > 1) break;
       card = card.parentElement;
     }
-    /* join the text pieces with spaces (textContent runs neighbouring elements together) */
-    const leaves = [], walk = doc.createTreeWalker(card, NodeFilter.SHOW_TEXT);
-    while (walk.nextNode()){ const t = clean(walk.currentNode.nodeValue); if (t) leaves.push(t); }
+    /* the text of each innermost element, joined with spaces (textContent runs neighbouring elements together) */
+    const leaves = [...card.querySelectorAll("*")].filter(n => !n.children.length).map(n => clean(n.textContent)).filter(Boolean);
     const text = leaves.join(" ");
+    const rank = +((leaves.find(t => /^#\s*\d+$/.test(t)) || "").replace(/\D/g, "")) || null;
+    const si = leaves.findIndex(t => /^(online|offline)$/i.test(t));
+    const after = si >= 0 && /^\d[\d,]*$/.test(leaves[si + 1] || "") ? leaves[si + 1] : null;
     const address = (text.match(/wss?:\/\/[A-Za-z0-9.\-:_\/]+[A-Za-z0-9\/]/) ||
       [...card.querySelectorAll("[data-ip],[data-address],[data-clipboard-text],input[value]")].map(n => n.getAttribute("data-ip") || n.getAttribute("data-address") || n.getAttribute("data-clipboard-text") || n.value).filter(v => /^wss?:\/\//.test(v || "")))[0] || "";
     const imgs = [...card.querySelectorAll("img")];
@@ -76,12 +81,15 @@ function parse(html){
     const slugName = decodeURIComponent((a.getAttribute("href").split("/")[3] || "").replace(/-/g, " "));
     const head = card.querySelector("h1,h2,h3,h4,h5");
     const name = clean(head && head.textContent) || links.filter(l => idOf(l) === id).map(l => clean(l.textContent)).filter(t => t && t.length < 40)[0] || slugName || "Server";
-    const pm = text.match(/(\d[\d,]*)\s*(?:\/\s*\d[\d,]*\s*)?(?:players?|online)\b/i) || text.match(/(?:players?|online)\s*:?\s*(\d[\d,]*)/i);
-    const offline = /\boffline\b/i.test(text);
+    const pm = after ? [after, after] : text.match(/(\d[\d,]*)\s*(?:\/\s*\d[\d,]*\s*)?(?:players?|online)\b/i) || text.match(/(?:players?|online)\s*:?\s*(\d[\d,]*)/i);
+    const offline = si >= 0 ? /offline/i.test(leaves[si]) : /\boffline\b/i.test(text);
     const tags = [...new Set(leaves.map(t => TAGSET.get(t.toLowerCase())).filter(Boolean))];
     const desc = leaves.filter(t => t.length > 25 && !/wss?:\/\//.test(t) && t !== name).sort((x, y) => y.length - x.length)[0] || "";
-    out.push({id, name, address, players: pm ? +pm[1].replace(/,/g, "") : null, online: !offline, tags, icon, banner, desc, url: abs(a.getAttribute("href"))});
+    out.push({rank, id, name, address, players: pm ? +pm[1].replace(/,/g, "") : null, online: !offline, tags, icon, banner, desc, url: abs(a.getAttribute("href"))});
   }
+  /* the ranked list has #1, #2... on each card; other boxes on the page (new servers etc.) don't */
+  const ranked = out.filter(s => s.rank);
+  if (ranked.length) out.splice(0, out.length, ...ranked.sort((x, y) => x.rank - y.rank));
   const pages = +(clean(doc.body && doc.body.textContent).match(/page\s+\d+\s+of\s+(\d+)/i) || [])[1] || null;
   return {servers: out, pages};
 }
@@ -103,7 +111,23 @@ async function get(url){
   throw last || new Error("couldn't reach the site");
 }
 
-async function load(page = 1){
+/* data/servers.json, made by the GitHub Action. Loaded once per page view. */
+const PER = 10;
+let saved;
+function savedList(fresh){
+  if (!saved || fresh) saved = fetch("data/servers.json", {cache: "no-store"})
+    .then(r => r.ok ? r.json() : null)
+    .then(j => j && Array.isArray(j.servers) && j.servers.length ? j : null)
+    .catch(() => null);
+  return saved;
+}
+
+async function load(page = 1, fresh = false){
+  const j = await savedList(fresh);
+  if (j){
+    const servers = j.servers.slice((page - 1) * PER, page * PER);
+    if (servers.length) return {servers, pages: Math.ceil(j.servers.length / PER), live: true, via: "data", at: Date.parse(j.updated) || Date.now()};
+  }
   const key = "tes.page." + page;
   try { const c = JSON.parse(sessionStorage.getItem(key) || "null"); if (c && Date.now() - c.at < TTL) return {...c, cached: true}; } catch (e) {}
   try {

@@ -403,3 +403,4 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
 .schip.soff{background:#e5484d26;border-color:#e5484d55;color:#ff9a9d}
 .slink{display:flex;align-items:center;justify-content:center}
 .sdetail .sacts .sdet:only-child{grid-column:1/-1}
+.spage .sinfo p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
