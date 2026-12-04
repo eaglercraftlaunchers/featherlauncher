@@ -68,7 +68,7 @@ function renderCards(){
   $("#gcards").innerHTML = vs.length ? vs.map(v => `
     <div class="gcard${v === sel ? " on" : ""}">
       <button class="gart" type="button" data-sel="${esc(v.id)}" aria-pressed="${v === sel}" aria-label="Select ${esc(v.name)}">${v.image ? `<img src="${esc(v.image)}" alt="">` : `<canvas data-art="${esc(v.id)}"></canvas><span class="glabel">${esc(short(v))}</span>`}${v.tag ? `<span class="gtag">${esc(v.tag)}</span>` : ""}</button>
-      <div class="gfoot"><span>${esc(short(v))}</span>${vers(v).length > 1 ? `<label class="gver"><span class="sr">${esc(v.name)} version</span><select data-ver="${esc(v.id)}">${vers(v).map(x => `<option value="${esc(x)}"${x === verOf(v) ? " selected" : ""}>${esc(x)}${soon(v, x) ? " (soon)" : ""}</option>`).join("")}</select></label>` : ""}<a class="gplay" href="${esc(playHref(v, build(v)))}" target="_blank" rel="noopener" data-go="${esc(v.id)}" aria-label="Play ${esc(v.name)}"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></a></div>
+      <div class="gfoot"><span>${esc(short(v))}</span><a class="gplay" href="${esc(playHref(v, build(v)))}" target="_blank" rel="noopener" data-go="${esc(v.id)}" aria-label="Play ${esc(v.name)}"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></a></div>
     </div>`).join("") : emptyNote();
   requestAnimationFrame(() => $$("#gcards [data-art]").forEach(c => paint(c, byId(c.dataset.art).scene, 5)));
 }
@@ -98,7 +98,6 @@ $("#q").addEventListener("input", renderCards);
 $("#ed").addEventListener("change", () => { store.set("eag.edition", $("#ed").value); renderCards(); });
 $("#sort").addEventListener("change", () => { store.set("eag.sort", $("#sort").value); renderCards(); });
 $("#ver").addEventListener("change", e => { setVer(sel, e.target.value); renderCards(); renderPanel(); });
-document.addEventListener("change", e => { const s = e.target.closest("select[data-ver]"); if (!s) return; const v = byId(s.dataset.ver); setVer(v, s.value); if (v !== sel) select(v.id); else { renderCards(); renderPanel(); } });
 $("#rt").addEventListener("change", e => { state.pref = e.target.value; store.set("eag.build", state.pref); renderCards(); renderPanel(); });
 document.addEventListener("click", e => {
   const t = e.target.closest("button,a"); if (!t) return;
