@@ -141,5 +141,11 @@ async function load(page = 1, fresh = false){
   }
 }
 
-window.TES = {SITE, load, parse, SNAPSHOT};
+/* the whole saved list (all pages) from data/servers.json, or null if it isn't there */
+async function all(fresh = false){
+  const j = await savedList(fresh);
+  return j ? {servers: j.servers, at: Date.parse(j.updated) || Date.now()} : null;
+}
+
+window.TES = {SITE, load, all, parse, SNAPSHOT};
 }

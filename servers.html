@@ -18,7 +18,7 @@
         <button class="sdet" type="button" id="refresh">Refresh</button>
       </div>
       <div class="vtools">
-        <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search servers</span><input id="q" type="search" placeholder="Search servers..." autocomplete="off"></label>
+        <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search servers</span><input id="q" type="search" placeholder="Search all servers..." autocomplete="off"></label>
         <label class="vsort"><span class="sr">Filter by tag</span><select id="tag"><option value="">All tags</option></select></label>
         <label class="vsort"><span class="slab">Join with</span><select id="ver"></select></label>
       </div>
@@ -39,6 +39,9 @@
 {
 const {$, $$, esc, list, byId, state, store, build, renderUser, toast} = window.L;
 let servers = [], page = 0, pages = null, busy = false;
+/* full = every saved server (all pages). When it's there, search, tags and pages all work on the whole list. */
+let full = null;
+const PER = 10;
 
 /* which launcher version Join uses; remembered between visits */
 $("#ver").innerHTML = list.map(v => `<option value="${esc(v.id)}">${esc(v.name)}</option>`).join("");
@@ -74,7 +77,7 @@ function render(){
 }
 
 function fillTags(){
-  const cur = $("#tag").value, all = [...new Set(servers.flatMap(s => s.tags))].sort();
+  const cur = $("#tag").value, all = [...new Set((full || servers).flatMap(s => s.tags))].sort();
   $("#tag").innerHTML = `<option value="">All tags</option>` + all.map(t => `<option${t === cur ? " selected" : ""}>${esc(t)}</option>`).join("");
 }
 
@@ -84,6 +87,13 @@ async function go(n, reset){
   $("#snote").textContent = "Loading servers from TopEaglerServers...";
   $("#prev").disabled = $("#next").disabled = true;
   try {
+    const a = await TES.all(reset);
+    if (a && a.servers.length){
+      full = a.servers;
+      $("#snote").textContent = `From TopEaglerServers, updated ${ago(a.at)}. The list refreshes about every 30 minutes.`;
+      busy = false; fillTags(); view(n); return;
+    }
+    full = null;
     const r = await TES.load(n, reset);
     servers = r.servers; page = n; pages = r.pages || null;
     $("#snote").textContent = r.via === "data"
@@ -102,10 +112,20 @@ function pager(){
   $("#prev").disabled = page <= 1;
   $("#next").disabled = !pages || page >= pages;
 }
-function turn(n){ go(n).then(() => $(".spage .hsechead").scrollIntoView({behavior: "smooth", block: "start"})); }
+/* show page n of the whole list after search and tag filtering */
+function view(n){
+  const q = $("#q").value.trim().toLowerCase(), tag = $("#tag").value;
+  const hits = full.filter(s => (!q || (s.name + " " + s.desc + " " + s.address + " " + s.tags.join(" ")).toLowerCase().includes(q)) && (!tag || s.tags.includes(tag)));
+  pages = Math.max(1, Math.ceil(hits.length / PER)); page = Math.min(Math.max(1, n), pages);
+  servers = hits.slice((page - 1) * PER, page * PER);
+  render(); pager();
+  if ((q || tag) && !hits.length) $("#sgrid").innerHTML = `<p class="snote">No servers match that.</p>`;
+}
+function turn(n){ (full ? Promise.resolve(view(n)) : go(n)).then(() => $(".spage .hsechead").scrollIntoView({behavior: "smooth", block: "start"})); }
 
-$("#q").addEventListener("input", render);
-$("#tag").addEventListener("change", render);
+const refilter = () => full ? view(1) : render();
+$("#q").addEventListener("input", refilter);
+$("#tag").addEventListener("change", refilter);
 $("#prev").addEventListener("click", () => turn(page - 1));
 $("#next").addEventListener("click", () => turn(page + 1));
 $("#refresh").addEventListener("click", () => go(page || 1, true));
