@@ -73,7 +73,7 @@ window.VERSIONS = [
    desc:"The official modpack from eaglercraft.com, with a big collection of mods ready to play.",
    scene:{sky:"#6a5acd",sky2:"#24184f",grass:"#4fae6a",dirt:"#7a4a2e",stone:"#6f6a80",leaf:"#2d7a3a",sun:"#ffd36b",seed:81},
    builds:[{label:"",play:"https://eaglercraft.com/play?version=modpack-ultimate-wasm",local:"",dl:""}]},
-  {id:"resent", image:"", pop:13, title:"RESENT", name:"Resent Client", group:"modded", edition:"modded", tag:"PvP",
+  {id:"resent", image:"images/resent.png", pop:13, title:"RESENT", name:"Resent Client", group:"modded", edition:"modded", tag:"PvP",
    desc:"A popular 1.8.8 PvP client with keystrokes, a movable HUD and built-in PvP mods.",
    scene:{sky:"#ff6b6b",sky2:"#5a1030",grass:"#5aa83a",dirt:"#7a3d24",stone:"#6e5a5a",leaf:"#33802a",sun:"#ffe0e0",seed:82},
    builds:[{label:"",play:"",local:"",dl:""}]},
