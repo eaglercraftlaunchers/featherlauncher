@@ -45,6 +45,19 @@ if (!hit){
   if (b.local){
     wrap.innerHTML = `<iframe src="${esc(src)}" title="${esc(v.name)}" allow="fullscreen; pointer-lock; autoplay; gamepad" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`;
     $("#gNew").href = src;
+    /* Keep keyboard focus in the game. The game blocks the browser's normal "click to focus",
+       so a click on it could leave keys going to this page while the mouse still worked. */
+    const frame = wrap.querySelector("iframe");
+    const focusGame = () => { try { frame.contentWindow.focus(); } catch (e) { frame.focus(); } };
+    frame.addEventListener("load", () => {
+      focusGame();
+      try { frame.contentWindow.addEventListener("pointerdown", focusGame, true); frame.contentWindow.addEventListener("mousedown", focusGame, true); } catch (e) {}
+    });
+    wrap.addEventListener("pointerdown", focusGame);
+    /* Keys pressed while this page has focus (e.g. after clicking a button above) go back to the game */
+    addEventListener("keydown", e => { if (document.activeElement !== frame && !e.target.closest?.("input,textarea,select")) focusGame(); });
+    addEventListener("focus", () => setTimeout(focusGame, 0));
+    document.addEventListener("fullscreenchange", () => setTimeout(focusGame, 0));
   } else {
     wrap.innerHTML = `<div class="panel" style="margin:20px"><h2>Not installed here yet</h2><p>This build's game files haven't been added to the launcher, so it plays on eaglercraft.com for now.</p><p style="margin-top:14px"><a class="btn play sm" href="${esc(b.play)}" target="_blank" rel="noopener">${ICON.play}Play on eaglercraft.com</a></p></div>`;
     $("#gNew").href = b.play;
