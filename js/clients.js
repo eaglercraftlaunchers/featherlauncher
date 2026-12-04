@@ -57,5 +57,9 @@ window.VERSIONS = [
   {id:"indev", image:"images/indev.png", pop:9, title:"INDEV", name:"Eaglercraft Indev", group:"vanilla",
    desc:"One of the earliest builds of Minecraft, from the very beginning. Small worlds and pure early-days building.",
    scene:{sky:"#a9c8ff",sky2:"#6a8fd8",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:60},
-   builds:[{label:"",play:"https://eaglercraft.com/play?version=indev",local:"clients/indev/index.html",dl:""}]}
+   builds:[{label:"",play:"https://eaglercraft.com/play?version=indev",local:"clients/indev/index.html",dl:""}]},
+  {id:"bedrock", image:"images/bedrock.png", pop:10, title:"BEDROCK", name:"Eaglercraft Bedrock", group:"vanilla", edition:"bedrock",
+   desc:"The Bedrock-style version on eaglercraft.com, playable right in your browser.",
+   scene:{sky:"#b48cf0",sky2:"#4a3a9c",grass:"#4fae6a",dirt:"#9a5a3a",stone:"#7d7d85",leaf:"#2f8a4a",sun:"#ffe08a",seed:70},
+   builds:[{label:"",play:"https://eaglercraft.com/play?version=bedrock",local:"",dl:""}]}
 ];
