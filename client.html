@@ -39,9 +39,9 @@ function render(){
   $("#cDesc").textContent = v.desc;
   $("#cBuilds").innerHTML = `<h2>${v.builds.length > 1 ? "Builds" : "Play"}</h2>` + v.builds.map(b => `
     <div class="brow">
-      <div class="bn">${b.label ? esc(b.label) + " build" : "Standard build"}<small>${b.label === "WASM" ? "Faster on recent Chrome, Edge and Firefox" : b.label === "JS" ? "Works on more browsers and older devices" : "Runs in any modern browser"}</small></div>
-      <a class="btn play sm" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-launch="${esc(b.label)}">${ICON.play}Play</a>
-      ${b.local || !b.play ? "" : `<button class="btn ghost sm" type="button" data-here="${esc(b.label)}">Play here</button>`}
+      <div class="bn">${b.ver ? esc(b.ver) + " " : ""}${b.label ? esc(b.label) + " build" : b.ver ? "build" : "Standard build"}<small>${b.label === "WASM" ? "Faster on recent Chrome, Edge and Firefox" : b.label === "JS" ? "Works on more browsers and older devices" : "Runs in any modern browser"}</small></div>
+      <a class="btn play sm" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-launch="${v.builds.indexOf(b)}">${ICON.play}Play</a>
+      ${b.local || !b.play ? "" : `<button class="btn ghost sm" type="button" data-here="${v.builds.indexOf(b)}">Play here</button>`}
       ${b.dl ? `<a class="btn ghost sm" href="${esc(b.dl)}" target="_blank" rel="noopener">Offline zip</a>` : '<span class="missing">No offline zip</span>'}
       ${b.play ? `<button class="btn ghost sm" type="button" data-copy="${esc(b.play)}">Copy link</button>` : ""}
     </div>`).join("");
@@ -57,7 +57,7 @@ let v = render();
 addEventListener("hashchange", () => { v = render(); });
 document.addEventListener("click", e => {
   const t = e.target.closest("button,a"); if (!t) return;
-  const pickB = l => v.builds.find(b => b.label === l);
+  const pickB = i => v.builds[+i];
   if (t.dataset.launch !== undefined) launch(v, pickB(t.dataset.launch), e);
   if (t.dataset.here !== undefined) launch(v, pickB(t.dataset.here), e, true);
   if (t.id === "setHome"){ state.home = v; store.set("eag.ver", v.id); toast(`${v.name} is now on Home`); render(); }

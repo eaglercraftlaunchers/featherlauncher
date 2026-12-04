@@ -17,8 +17,16 @@ const state = {
   last: store.get("eag.last") || "",
   busy: false
 };
-const build = v => v.builds.find(b => b.label === state.pref) || v.builds[0];
-const buildSlug = (v, b) => slug(v.id + (b.label ? "-" + b.label : "")).toLowerCase();
+/* game versions: a client whose builds have a "ver" (e.g. Astra 1.8.8 and 1.12.2) gets a version
+   dropdown on its card. The pick is remembered per client. */
+const vers = v => [...new Set(v.builds.map(b => b.ver).filter(Boolean))];
+const pickedVer = {}; try { Object.assign(pickedVer, JSON.parse(store.get("eag.vers") || "{}")); } catch (e) {}
+const verOf = v => { const vs = vers(v); return vs.includes(pickedVer[v.id]) ? pickedVer[v.id] : vs[0]; };
+const setVer = (v, ver) => { pickedVer[v.id] = ver; store.set("eag.vers", JSON.stringify(pickedVer)); };
+const buildsOf = v => { const ver = verOf(v); return ver ? v.builds.filter(b => b.ver === ver) : v.builds; };
+const build = v => { const bs = buildsOf(v); return bs.find(b => b.label === state.pref) || bs[0]; };
+const bName = b => [b.ver, b.label].filter(Boolean).join(" ");
+const buildSlug = (v, b) => slug(v.id + (b.ver ? "-" + b.ver : "") + (b.label ? "-" + b.label : "")).toLowerCase();
 const findBuild = s => { for (const v of list) for (const b of v.builds) if (buildSlug(v, b) === s) return {v, b}; return null; };
 /* where Play goes: the local copy inside this site if there is one, else eaglercraft.com */
 /* hosted builds, and clients whose files aren't added yet (no play link), open play.html */
@@ -135,7 +143,7 @@ function setStatus(v, b){
   if (state.busy) return;
   $("#stTitle").textContent = `Ready: ${v.name}`;
   const src = b && b.local ? "Runs in this launcher" : b && !b.play ? "Coming soon" : "eaglercraft.com";
-  $("#stSub").textContent = b && b.label ? `${b.label} build · ${src}` : src;
+  $("#stSub").textContent = b && bName(b) ? `${bName(b)} build · ${src}` : src;
 }
 
 /* ---------- launching ---------- */
@@ -145,12 +153,12 @@ function launch(v, b, e, forcePage){
   if (b.local || !b.play){ if (e) e.preventDefault(); state.last = v.id; store.set("eag.last", v.id); location.href = playHref(v, b); return; }
   state.last = v.id; store.set("eag.last", v.id); renderUser();
   state.busy = true; $("#status").classList.add("busy");
-  $("#stTitle").textContent = `Launching ${v.name}`; $("#stSub").textContent = b.label ? `${b.label} build` : "opening eaglercraft.com";
+  $("#stTitle").textContent = `Launching ${v.name}`; $("#stSub").textContent = bName(b) ? `${bName(b)} build` : "opening eaglercraft.com";
   clearTimeout(launch.t); launch.t = setTimeout(() => { state.busy = false; $("#status").classList.remove("busy"); setStatus(v, b); }, 2500);
   if (state.mode === "page" || forcePage){
     if (e) e.preventDefault();
     lastFocus = document.activeElement;
-    $("#pTitle").textContent = v.name + (b.label ? " · " + b.label : "");
+    $("#pTitle").textContent = v.name + (bName(b) ? " · " + bName(b) : "");
     $("#pNew").href = b.play; $("#pFrame").src = b.play;
     $("#player").classList.add("open"); $("#pClose").focus();
   }
@@ -191,6 +199,6 @@ document.addEventListener("click", e => {
 addEventListener("pageshow", () => document.body.classList.remove("leaving"));
 (window.requestIdleCallback || setTimeout)(() => list.forEach(v => { if (v.image) new Image().src = v.image; }));
 
-window.L = {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
+window.L = {$, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
 renderUser(); setBg(state.home.scene); setStatus(state.home, build(state.home));
 }

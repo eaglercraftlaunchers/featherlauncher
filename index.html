@@ -56,7 +56,7 @@ function card(v, cls){
 function render(){
   const home = state.home, b = build(home);
   $("#playNow").href = playHref(home, b);
-  $("#playNote").textContent = `Plays ${home.name}${b.label ? " (" + b.label + ")" : ""}. Pick a different one in All versions.`;
+  $("#playNote").textContent = `Plays ${home.name}${L.bName(b) ? " (" + L.bName(b) + ")" : ""}. Pick a different one in All versions.`;
   // three tilted cards: the home version in front, two popular ones behind
   const pick = ["1.8.8", "1.12.2"].map(id => list.find(v => v.id === id)).filter(v => v && v !== home);
   const others = [...pick, ...byPop.filter(v => v !== home && !pick.includes(v))].slice(0, 2);

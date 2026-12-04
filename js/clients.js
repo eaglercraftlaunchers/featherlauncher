@@ -13,6 +13,8 @@
    scene    background art colours: sky, sky2, grass, dirt, stone, leaf, sun, plus a seed number
    Leave play "" for a client whose game files aren't added yet: its Play button shows "Coming soon".
    builds   one entry per build: label ("WASM", "JS", or "" if only one), play URL, offline zip URL or "",
+            ver: optional game version ("1.8.8", "1.12.2"). A client with builds for more than one ver gets a
+            version dropdown on its card.
             local: path to the game's HTML inside this site (e.g. "clients/1.8.8-wasm/index.html").
             When local is set, Play opens play.html and runs the game inside the launcher.
             When it is "", Play goes to the play URL on eaglercraft.com.
@@ -78,9 +80,10 @@ window.VERSIONS = [
    scene:{sky:"#ff6b6b",sky2:"#5a1030",grass:"#5aa83a",dirt:"#7a3d24",stone:"#6e5a5a",leaf:"#33802a",sun:"#ffe0e0",seed:82},
    builds:[{label:"",play:"",local:"",dl:""}]},
   {id:"astra", image:"images/astra.png", pop:14, title:"ASTRA", name:"Astra Client", group:"modded", edition:"modded",
-   desc:"A 1.8.8 client with a polished menu, cosmetics and PvP mods. Comes in WASM and JS builds.",
+   desc:"A client with a polished menu, cosmetics and PvP mods, for 1.8.8 and 1.12.2.",
    scene:{sky:"#5fb4ff",sky2:"#1d2f6e",grass:"#56b04a",dirt:"#7f5236",stone:"#7c8394",leaf:"#2f7d3a",sun:"#e8f4ff",seed:83},
-   builds:[{label:"WASM",play:"",local:"",dl:""},{label:"JS",play:"",local:"",dl:""}]},
+   builds:[{ver:"1.8.8",label:"WASM",play:"",local:"",dl:""},{ver:"1.8.8",label:"JS",play:"",local:"",dl:""},
+           {ver:"1.12.2",label:"",play:"",local:"",dl:""}]},
   {id:"shadow", image:"", pop:15, title:"SHADOW", name:"Shadow Client", group:"modded", edition:"modded",
    desc:"A lightweight 1.8.8 client with a minimal look, built to run well on low-end devices.",
    scene:{sky:"#4a4a5e",sky2:"#121218",grass:"#3f7f34",dirt:"#5e3f2a",stone:"#5c5c66",leaf:"#24572a",sun:"#c8c8ff",seed:84},
