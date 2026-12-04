@@ -82,7 +82,7 @@ window.VERSIONS = [
   {id:"astra", image:"images/astra.png", pop:14, title:"ASTRA", name:"Astra Client", group:"modded", edition:"modded",
    desc:"A client with a polished menu, cosmetics and PvP mods, for 1.8.8 and 1.12.2.",
    scene:{sky:"#5fb4ff",sky2:"#1d2f6e",grass:"#56b04a",dirt:"#7f5236",stone:"#7c8394",leaf:"#2f7d3a",sun:"#e8f4ff",seed:83},
-   builds:[{ver:"1.8.8",label:"WASM",play:"",local:"",dl:""},{ver:"1.8.8",label:"JS",play:"",local:"",dl:""},
+   builds:[{ver:"1.8.8",label:"WASM",play:"",local:"clients/astra-1.8.8-wasm/index.html",dl:""},{ver:"1.8.8",label:"JS",play:"",local:"",dl:""},
            {ver:"1.12.2",label:"",play:"",local:"",dl:""}]},
   {id:"shadow", image:"", pop:15, title:"SHADOW", name:"Shadow Client", group:"modded", edition:"modded",
    desc:"A lightweight 1.8.8 client with a minimal look, built to run well on low-end devices.",

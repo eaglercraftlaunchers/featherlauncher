@@ -24,7 +24,8 @@ const pickedVer = {}; try { Object.assign(pickedVer, JSON.parse(store.get("eag.v
 const verOf = v => { const vs = vers(v); return vs.includes(pickedVer[v.id]) ? pickedVer[v.id] : vs[0]; };
 const setVer = (v, ver) => { pickedVer[v.id] = ver; store.set("eag.vers", JSON.stringify(pickedVer)); };
 const buildsOf = v => { const ver = verOf(v); return ver ? v.builds.filter(b => b.ver === ver) : v.builds; };
-const build = v => { const bs = buildsOf(v); return bs.find(b => b.label === state.pref) || bs[0]; };
+/* the preferred runtime (WASM/JS), but a build that can actually be played wins over one that's "coming soon" */
+const build = v => { const bs = buildsOf(v), ok = bs.filter(b => b.local || b.play); return ok.find(b => b.label === state.pref) || ok[0] || bs.find(b => b.label === state.pref) || bs[0]; };
 const bName = b => [b.ver, b.label].filter(Boolean).join(" ");
 const buildSlug = (v, b) => slug(v.id + (b.ver ? "-" + b.ver : "") + (b.label ? "-" + b.label : "")).toLowerCase();
 const findBuild = s => { for (const v of list) for (const b of v.builds) if (buildSlug(v, b) === s) return {v, b}; return null; };
