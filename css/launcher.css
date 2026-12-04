@@ -443,3 +443,4 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
 .jver.on{border-color:#6fbf4a}
 .spage button.sjoin{border:0;cursor:pointer;width:100%;font-family:inherit}.spage button.sjoin{font:700 15px Silkscreen,monospace}
 .jaddr code{background:none;color:var(--ink);padding:0}
+.jver .jok{color:#9be07a}

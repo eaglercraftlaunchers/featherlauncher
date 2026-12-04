@@ -57,17 +57,26 @@ const PER = 10;
    copied as well, in case a server needs it typed in. */
 const {playHref} = window.L;
 const hosted = v => v.builds.some(b => b.local);
-const joinOrder = () => [...list.filter(hosted), ...list.filter(v => !hosted(v))];
+/* only versions that can join today's Eaglercraft servers; 1.5.2, the Betas, Alpha and Indev can't */
+const MULTIPLAYER = ["26.3", "26.2", "1.12.2", "1.8.8"];
+/* versions a server names in its own description (e.g. "1.8.8 to 26.2", "1.12", "26.x") */
+const NAMED = {"26.3": /\b26\.(3|x)\b/i, "26.2": /\b26\.(2|x)\b/i, "1.12.2": /\b1\.12\b/, "1.8.8": /\b1\.8\b/};
+const named = (sv, v) => NAMED[v.id] ? NAMED[v.id].test(sv.desc + " " + sv.name) : false;
+const joinOrder = sv => {
+  const vs = list.filter(v => MULTIPLAYER.includes(v.id));
+  const rank = v => (named(sv, v) ? 0 : 2) + (hosted(v) ? 0 : 1);
+  return vs.map((v, i) => [v, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0]);
+};
 const joinURL = (b, addr) => b.play + (b.play.includes("?") ? "&" : "?") + "joinServer=" + encodeURIComponent(addr);
 let joining = null;
 function openJoin(sv){
   joining = sv;
   const last = store.get("eag.joinver");
   $("#jTitle").textContent = sv.name; $("#jAddr").textContent = sv.address;
-  $("#jList").innerHTML = joinOrder().map(v => {
+  $("#jList").innerHTML = joinOrder(sv).map(v => {
     const b = v.builds.find(x => x.local) || build(v);
     return `<button type="button" class="jver${v.id === last ? " on" : ""}" data-jv="${esc(v.id)}">
-      <b>${esc(v.name)}</b><small>${b.local ? "Plays in this launcher" : "Plays on eaglercraft.com"}</small></button>`;
+      <b>${esc(v.name)}</b><small>${b.local ? "Plays in this launcher" : "Plays on eaglercraft.com"}${named(sv, v) ? ` · <span class="jok">Listed by ${esc(sv.name)}</span>` : ""}</small></button>`;
   }).join("");
   const d = $("#jdlg"); d.showModal ? d.showModal() : d.setAttribute("open", "");
   ($(".jver.on") || $(".jver")).focus();
