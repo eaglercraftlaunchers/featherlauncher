@@ -1309,6 +1309,9 @@ Z12aSGrXHoYwXux247w3UelvBftWMZo0Wlbr3iVBUh8E3CfkL+41ZHFc3Qbaqn8YqSFHaWIH21A2KQEL
 			// -1 means adaptive. Java also honors an embedder-supplied positive override.
 			meshWorkerCount: chooseMeshWorkerCount()
 		};
+		// Feather Launcher: ?joinServer=wss://... in the address joins that server when the game starts.
+		/*feather-join*/ (function () { try { var j = new URLSearchParams(location.search).get("joinServer"); if (j && /^wss?:\/\//i.test(j)) window.eaglercraftXOpts.joinServer = j; } catch (e) {} })();
+
 
 		// Java updates the early boot UI and harness log.
 		window.__eaglerBoot = function (pct, text) {
