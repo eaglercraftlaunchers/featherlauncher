@@ -79,11 +79,13 @@ async function next(reset){
   if (reset){ servers = []; page = 0; pages = null; try { Object.keys(sessionStorage).filter(k => k.startsWith("tes.")).forEach(k => sessionStorage.removeItem(k)); } catch (e) {} $("#snote").textContent = "Loading servers from TopEaglerServers..."; render(); }
   $("#more").textContent = "Loading..."; $("#more").disabled = true;
   try {
-    const r = await TES.load(page + 1);
+    const r = await TES.load(page + 1, reset);
     const have = new Set(servers.map(s => s.id));
     servers.push(...r.servers.filter(s => !have.has(s.id)));
     page++; pages = r.pages || pages;
-    $("#snote").textContent = r.live
+    $("#snote").textContent = r.via === "data"
+      ? `From TopEaglerServers, updated ${ago(r.at)}. The list refreshes about every 30 minutes.`
+      : r.live
       ? `Live from TopEaglerServers${r.via && r.via !== "direct" ? " (through " + r.via + ")" : ""}, updated ${ago(r.at)}.${pages ? ` Page ${page} of ${pages}.` : ""}`
       : `Couldn't reach TopEaglerServers right now, so this is a saved copy from ${new Date(r.at).toLocaleDateString()}. Player counts may be out of date. Press Refresh to try again.`;
     $("#more").hidden = !r.live || (pages && page >= pages);

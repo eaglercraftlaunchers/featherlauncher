@@ -2,7 +2,9 @@
    Server list from TopEaglerServers (https://topeaglerservers.com).
    The site has no public API and doesn't send CORS headers, so a browser page on another
    site can't read it directly. This file:
-     1. tries a direct fetch (works if the site ever allows it),
+     0. first reads data/servers.json, a copy that the GitHub Action in
+        .github/workflows/servers.yml refreshes every 30 minutes (scripts/fetch-servers.mjs),
+     1. then tries a direct fetch (works if the site ever allows it),
      2. then tries the public CORS proxies in PROXIES, in order,
      3. reads the server cards out of the returned HTML,
      4. and if all of that fails, shows the SNAPSHOT below so the page is never empty.
@@ -65,7 +67,7 @@ function parse(html){
       card = card.parentElement;
     }
     /* join the text pieces with spaces (textContent runs neighbouring elements together) */
-    const leaves = [], walk = doc.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+    const leaves = [], walk = doc.createTreeWalker(card, 4 /* text nodes */);
     while (walk.nextNode()){ const t = clean(walk.currentNode.nodeValue); if (t) leaves.push(t); }
     const text = leaves.join(" ");
     const address = (text.match(/wss?:\/\/[A-Za-z0-9.\-:_\/]+[A-Za-z0-9\/]/) ||
@@ -103,7 +105,23 @@ async function get(url){
   throw last || new Error("couldn't reach the site");
 }
 
-async function load(page = 1){
+/* data/servers.json, made by the GitHub Action. Loaded once per page view. */
+const PER = 10;
+let saved;
+function savedList(fresh){
+  if (!saved || fresh) saved = fetch("data/servers.json", {cache: "no-store"})
+    .then(r => r.ok ? r.json() : null)
+    .then(j => j && Array.isArray(j.servers) && j.servers.length ? j : null)
+    .catch(() => null);
+  return saved;
+}
+
+async function load(page = 1, fresh = false){
+  const j = await savedList(fresh);
+  if (j){
+    const servers = j.servers.slice((page - 1) * PER, page * PER);
+    if (servers.length) return {servers, pages: Math.ceil(j.servers.length / PER), live: true, via: "data", at: Date.parse(j.updated) || Date.now()};
+  }
   const key = "tes.page." + page;
   try { const c = JSON.parse(sessionStorage.getItem(key) || "null"); if (c && Date.now() - c.at < TTL) return {...c, cached: true}; } catch (e) {}
   try {
