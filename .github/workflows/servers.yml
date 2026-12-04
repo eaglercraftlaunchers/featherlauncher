@@ -23,7 +23,6 @@ jobs:
           node-version: 20
       - run: npm install --no-save --no-package-lock linkedom@0.18
       - run: node scripts/fetch-servers.mjs
-      - run: curl -sL -A "Mozilla/5.0 (X11; Linux x86_64) Chrome/131.0" https://topeaglerservers.com/ -o data/debug-page1.html && curl -sL -A "Mozilla/5.0 (X11; Linux x86_64) Chrome/131.0" https://topeaglerservers.com/server/071ed973/BagelSMP -o data/debug-server.html && git add -f data/debug-page1.html data/debug-server.html
       - name: Commit if the list changed
         run: |
           git add data/servers.json
