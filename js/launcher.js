@@ -41,12 +41,11 @@ app.insertAdjacentHTML("afterbegin", `
   <div class="bg" aria-hidden="true"><canvas id="bgA"></canvas><canvas id="bgB" style="opacity:0"></canvas></div>
   <nav class="rail" aria-label="Launcher">
     <a href="index.html" aria-label="Eaglercraft Launcher home"><svg class="logo" viewBox="0 0 46 46"><path d="M23 3 41 13 23 23 5 13Z" fill="#b4a0ff"/><path d="M5 13 23 23V43L5 33Z" fill="#7b5cf0"/><path d="M41 13 23 23V43L41 33Z" fill="#5a3fc4"/><path d="M10 20.5 18 25M10 26 16 29.4M10 31.5 18 36" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></a>
-    <div class="rgroup"><a class="ibtn" href="settings.html#profile" aria-label="Profile">${ICON.user}</a></div>
+    <div class="rgroup"><a class="ibtn" href="settings.html#profile" aria-label="Profile and settings"${cur("settings")}>${ICON.user}</a></div>
     <div class="rgroup navg">
       <a class="ibtn" href="index.html" aria-label="Home"${cur("home")}>${ICON.home}</a>
       <a class="ibtn" href="versions.html" aria-label="All versions"${cur("versions") || cur("client")}>${ICON.grid}</a>
       <a class="ibtn" href="servers.html" aria-label="Servers"${cur("servers")}>${ICON.server}</a>
-      <a class="ibtn" href="settings.html" aria-label="Settings"${cur("settings")}>${ICON.gear}</a>
     </div>
     <div class="rgroup bottom"><a class="ibtn" href="about.html" aria-label="About and help"${cur("about")}>${ICON.info}</a></div>
   </nav>`);
