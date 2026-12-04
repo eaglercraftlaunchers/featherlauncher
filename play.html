@@ -58,6 +58,9 @@ if (!hit){
     addEventListener("keydown", e => { if (document.activeElement !== frame && !e.target.closest?.("input,textarea,select")) focusGame(); });
     addEventListener("focus", () => setTimeout(focusGame, 0));
     document.addEventListener("fullscreenchange", () => setTimeout(focusGame, 0));
+  } else if (!b.play){
+    wrap.innerHTML = `<div class="panel" style="margin:20px"><h2>Coming soon</h2><p>${esc(v.name)}'s game files haven't been added to the launcher yet. Check back soon.</p><p style="margin-top:14px"><a class="btn ghost sm" href="versions.html">Pick another version</a></p></div>`;
+    $("#gNew").hidden = true; $("#gFull").hidden = true;
   } else {
     wrap.innerHTML = `<div class="panel" style="margin:20px"><h2>Not installed here yet</h2><p>This build's game files haven't been added to the launcher, so it plays on eaglercraft.com for now.</p><p style="margin-top:14px"><a class="btn play sm" href="${esc(b.play)}" target="_blank" rel="noopener">${ICON.play}Play on eaglercraft.com</a></p></div>`;
     $("#gNew").href = b.play;

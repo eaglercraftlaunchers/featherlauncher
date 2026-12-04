@@ -11,13 +11,15 @@
    tag      optional badge on the Versions page
    desc     one or two sentences
    scene    background art colours: sky, sky2, grass, dirt, stone, leaf, sun, plus a seed number
+   Leave play "" for a client whose game files aren't added yet: its Play button shows "Coming soon".
    builds   one entry per build: label ("WASM", "JS", or "" if only one), play URL, offline zip URL or "",
             local: path to the game's HTML inside this site (e.g. "clients/1.8.8-wasm/index.html").
             When local is set, Play opens play.html and runs the game inside the launcher.
             When it is "", Play goes to the play URL on eaglercraft.com.
    ============================================================ */
 window.GROUPS = [
-  {id:"vanilla", title:"Vanilla clients", blurb:"Every vanilla client from eaglercraft.com."}
+  {id:"vanilla", title:"Vanilla clients", blurb:"Every vanilla client from eaglercraft.com."},
+  {id:"modded", title:"Modded clients", blurb:"PvP and modded Eaglercraft clients made by the community."}
 ];
 window.VERSIONS = [
   {id:"26.3", image:"images/26-3.png", pop:3, title:"26.3", name:"Eaglercraft 26.3", group:"vanilla", tag:"Newest",
@@ -61,5 +63,34 @@ window.VERSIONS = [
   {id:"bedrock", image:"images/bedrock.png", pop:10, title:"BEDROCK", name:"Eaglercraft Bedrock", group:"vanilla", edition:"bedrock",
    desc:"The Bedrock-style version on eaglercraft.com, playable right in your browser.",
    scene:{sky:"#b48cf0",sky2:"#4a3a9c",grass:"#4fae6a",dirt:"#9a5a3a",stone:"#7d7d85",leaf:"#2f8a4a",sun:"#ffe08a",seed:70},
-   builds:[{label:"",play:"https://eaglercraft.com/play?version=bedrock",local:"",dl:""}]}
+   builds:[{label:"",play:"https://eaglercraft.com/play?version=bedrock",local:"",dl:""}]},
+  /* ---------- Modded clients (edition "modded"). Fill in local once their game files are in clients/ ---------- */
+  {id:"modpack", image:"", pop:11, title:"MODPACK", name:"Eaglercraft Modded", group:"modded", edition:"modded", tag:"Official",
+   desc:"The official modpack from eaglercraft.com, with a big collection of mods ready to play.",
+   scene:{sky:"#6a5acd",sky2:"#24184f",grass:"#4fae6a",dirt:"#7a4a2e",stone:"#6f6a80",leaf:"#2d7a3a",sun:"#ffd36b",seed:81},
+   builds:[{label:"",play:"https://eaglercraft.com/play?version=modpack-ultimate-wasm",local:"",dl:""}]},
+  {id:"resent", image:"", pop:12, title:"RESENT", name:"Resent Client", group:"modded", edition:"modded", tag:"PvP",
+   desc:"A popular 1.8.8 PvP client with keystrokes, a movable HUD and built-in PvP mods.",
+   scene:{sky:"#ff6b6b",sky2:"#5a1030",grass:"#5aa83a",dirt:"#7a3d24",stone:"#6e5a5a",leaf:"#33802a",sun:"#ffe0e0",seed:82},
+   builds:[{label:"",play:"",local:"",dl:""}]},
+  {id:"astra", image:"", pop:13, title:"ASTRA", name:"Astra Client", group:"modded", edition:"modded",
+   desc:"A 1.8.8 client with a polished menu, cosmetics and PvP mods. Comes in WASM and JS builds.",
+   scene:{sky:"#5fb4ff",sky2:"#1d2f6e",grass:"#56b04a",dirt:"#7f5236",stone:"#7c8394",leaf:"#2f7d3a",sun:"#e8f4ff",seed:83},
+   builds:[{label:"WASM",play:"",local:"",dl:""},{label:"JS",play:"",local:"",dl:""}]},
+  {id:"shadow", image:"", pop:14, title:"SHADOW", name:"Shadow Client", group:"modded", edition:"modded",
+   desc:"A lightweight 1.8.8 client with a minimal look, built to run well on low-end devices.",
+   scene:{sky:"#4a4a5e",sky2:"#121218",grass:"#3f7f34",dirt:"#5e3f2a",stone:"#5c5c66",leaf:"#24572a",sun:"#c8c8ff",seed:84},
+   builds:[{label:"",play:"",local:"",dl:""}]},
+  {id:"precision", image:"", pop:15, title:"PRECISION", name:"Precision Client", group:"modded", edition:"modded",
+   desc:"A PvP client built on Eaglercraft 1.5.2, with extra HUD mods and settings.",
+   scene:{sky:"#4fd1c5",sky2:"#145a5a",grass:"#5fb33c",dirt:"#8a5a34",stone:"#7b8a8a",leaf:"#2f7d2a",sun:"#f0fff8",seed:85},
+   builds:[{label:"",play:"",local:"",dl:""}]},
+  {id:"eaglerforge", image:"", pop:16, title:"EAGLERFORGE", name:"EaglerForge", group:"modded", edition:"modded",
+   desc:"EaglercraftX 1.8.8 with a mod loader, so you can add JavaScript mods in the browser.",
+   scene:{sky:"#f0a35d",sky2:"#5b2e1a",grass:"#6dab45",dirt:"#86573a",stone:"#857870",leaf:"#3d7a2e",sun:"#fff0c0",seed:86},
+   builds:[{label:"",play:"",local:"",dl:""}]},
+  {id:"tuff", image:"", pop:17, title:"TUFF", name:"Tuff Client", group:"modded", edition:"modded",
+   desc:"A 1.12.2-based Eaglercraft client from the TuffNET community.",
+   scene:{sky:"#9ad36a",sky2:"#2e5a1e",grass:"#5aa83a",dirt:"#8a5a34",stone:"#8a8f98",leaf:"#33802a",sun:"#ffffe0",seed:87},
+   builds:[{label:"",play:"",local:"",dl:""}]}
 ];

@@ -41,9 +41,9 @@ function render(){
     <div class="brow">
       <div class="bn">${b.label ? esc(b.label) + " build" : "Standard build"}<small>${b.label === "WASM" ? "Faster on recent Chrome, Edge and Firefox" : b.label === "JS" ? "Works on more browsers and older devices" : "Runs in any modern browser"}</small></div>
       <a class="btn play sm" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-launch="${esc(b.label)}">${ICON.play}Play</a>
-      ${b.local ? "" : `<button class="btn ghost sm" type="button" data-here="${esc(b.label)}">Play here</button>`}
+      ${b.local || !b.play ? "" : `<button class="btn ghost sm" type="button" data-here="${esc(b.label)}">Play here</button>`}
       ${b.dl ? `<a class="btn ghost sm" href="${esc(b.dl)}" target="_blank" rel="noopener">Offline zip</a>` : '<span class="missing">No offline zip</span>'}
-      <button class="btn ghost sm" type="button" data-copy="${esc(b.play)}">Copy link</button>
+      ${b.play ? `<button class="btn ghost sm" type="button" data-copy="${esc(b.play)}">Copy link</button>` : ""}
     </div>`).join("");
   const isHome = state.home === v;
   $("#setHomeTxt").textContent = isHome ? "Shown on Home" : "Show on Home";

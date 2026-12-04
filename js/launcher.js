@@ -21,7 +21,8 @@ const build = v => v.builds.find(b => b.label === state.pref) || v.builds[0];
 const buildSlug = (v, b) => slug(v.id + (b.label ? "-" + b.label : "")).toLowerCase();
 const findBuild = s => { for (const v of list) for (const b of v.builds) if (buildSlug(v, b) === s) return {v, b}; return null; };
 /* where Play goes: the local copy inside this site if there is one, else eaglercraft.com */
-const playHref = (v, b) => b.local ? "play.html#" + buildSlug(v, b) : b.play;
+/* hosted builds, and clients whose files aren't added yet (no play link), open play.html */
+const playHref = (v, b) => b.local || !b.play ? "play.html#" + buildSlug(v, b) : b.play;
 const page = document.body.dataset.page;
 
 /* ---------- shell markup ---------- */
@@ -51,7 +52,7 @@ app.insertAdjacentHTML("afterbegin", `
   </nav>`);
 $(".main").insertAdjacentHTML("afterbegin", `
   <header class="top">
-    <div class="pill"><img class="pillicon" src="images/pill-icon.png" alt=""><div><small>Vanilla clients</small><b>${list.reduce((n, v) => n + v.builds.length, 0)} builds, ${list.length} versions</b></div></div>
+    <div class="pill"><img class="pillicon" src="images/pill-icon.png" alt=""><div><small>Eaglercraft clients</small><b>${list.reduce((n, v) => n + v.builds.length, 0)} builds, ${list.length} versions</b></div></div>
     <div class="pill status" id="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8"/><path d="M12 12v7m-3-3 3 3 3-3"/></svg><div><b id="stTitle">Ready</b><small id="stSub">eaglercraft.com</small></div><span class="spin"></span></div>
     <a class="user" href="settings.html#profile" aria-label="Edit profile"><span><b id="uName"></b><small id="uSub"></small></span><span class="avatar"><canvas id="ava" width="8" height="8"></canvas><img id="avaImg" alt="" hidden></span></a>
   </header>`);
@@ -133,7 +134,7 @@ function renderUser(){
 function setStatus(v, b){
   if (state.busy) return;
   $("#stTitle").textContent = `Ready: ${v.name}`;
-  const src = b && b.local ? "Runs in this launcher" : "eaglercraft.com";
+  const src = b && b.local ? "Runs in this launcher" : b && !b.play ? "Coming soon" : "eaglercraft.com";
   $("#stSub").textContent = b && b.label ? `${b.label} build · ${src}` : src;
 }
 
@@ -141,7 +142,7 @@ function setStatus(v, b){
 function toast(m){const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 1800);}
 let lastFocus = null;
 function launch(v, b, e, forcePage){
-  if (b.local){ if (e) e.preventDefault(); state.last = v.id; store.set("eag.last", v.id); location.href = playHref(v, b); return; }
+  if (b.local || !b.play){ if (e) e.preventDefault(); state.last = v.id; store.set("eag.last", v.id); location.href = playHref(v, b); return; }
   state.last = v.id; store.set("eag.last", v.id); renderUser();
   state.busy = true; $("#status").classList.add("busy");
   $("#stTitle").textContent = `Launching ${v.name}`; $("#stSub").textContent = b.label ? `${b.label} build` : "opening eaglercraft.com";
