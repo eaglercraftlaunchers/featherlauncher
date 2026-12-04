@@ -21,7 +21,7 @@ window.VERSIONS = [
   {id:"26.3", image:"images/26-3.png", pop:3, title:"26.3", name:"Eaglercraft 26.3", group:"vanilla", tag:"Newest",
    desc:"The latest update on eaglercraft.com, with the newest blocks, mobs and features, right in your browser.",
    scene:{sky:"#e8743b",sky2:"#5a1e1e",grass:"#7a9a3a",dirt:"#7a3d24",stone:"#6e5a58",leaf:"#4a6b22",sun:"#ffcf6b",seed:9},
-   builds:[{label:"",play:"https://eaglercraft.com/play?version=26.3",local:"",dl:""}]},
+   builds:[{label:"",play:"https://eaglercraft.com/play?version=26.3",local:"clients/26.3/index.html",dl:""}]},
   {id:"26.2", image:"images/26-2.png", pop:2, title:"26.2", name:"Eaglercraft 26.2", group:"vanilla",
    desc:"The previous big update on eaglercraft.com, with the latest blocks, mobs and features, right in your browser.",
    scene:{sky:"#f08a5d",sky2:"#5b3a8c",grass:"#6dbb45",dirt:"#86573a",stone:"#7a7684",leaf:"#3d8a2e",sun:"#ffd98a",seed:7},

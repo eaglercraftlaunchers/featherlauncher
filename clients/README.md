@@ -4,6 +4,7 @@ Put each client in its own folder, then point that build's `local` field in `js/
 
 | Build | Suggested folder | `local` value |
 |---|---|---|
+| 26.3 | `clients/26.3/` | `clients/26.3/index.html` (added) |
 | 26.2 | `clients/26.2/` | `clients/26.2/index.html` |
 | 1.12.2 WASM | `clients/1.12.2-wasm/` | `clients/1.12.2-wasm/index.html` |
 | 1.12.2 JS | `clients/1.12.2-js/` | `clients/1.12.2-js/index.html` |

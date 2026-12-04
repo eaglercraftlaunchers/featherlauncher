@@ -133,7 +133,8 @@ function renderUser(){
 function setStatus(v, b){
   if (state.busy) return;
   $("#stTitle").textContent = `Ready: ${v.name}`;
-  $("#stSub").textContent = b && b.label ? `${b.label} build · eaglercraft.com` : "eaglercraft.com";
+  const src = b && b.local ? "Runs in this launcher" : "eaglercraft.com";
+  $("#stSub").textContent = b && b.label ? `${b.label} build · ${src}` : src;
 }
 
 /* ---------- launching ---------- */
