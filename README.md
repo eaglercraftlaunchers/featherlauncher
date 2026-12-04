@@ -1,0 +1,2 @@
+# featherlauncher
+A Eaglercraft launcher
