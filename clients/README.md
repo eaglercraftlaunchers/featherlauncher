@@ -13,6 +13,7 @@ Put each client in its own folder, then point that build's `local` field in `js/
 | 1.5.2 | `clients/1.5.2/` | `clients/1.5.2/index.html` (added) |
 | Beta 1.7.3 | `clients/b1.7.3/` | `clients/b1.7.3/index.html` (added) |
 | Beta 1.3 | `clients/b1.3/` | `clients/b1.3/index.html` (added) |
+| Indev | `clients/indev/` | `clients/indev/index.html` (added) |
 
 Once `local` is set, every Play button for that build opens `play.html` and runs the game inside the launcher.
 Builds with an empty `local` keep linking to eaglercraft.com.
