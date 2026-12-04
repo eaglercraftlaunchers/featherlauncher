@@ -69,7 +69,7 @@ window.VERSIONS = [
    desc:"A modded Eaglercraft client that brings Minecraft 26.2 to your browser, with mods built in.",
    scene:{sky:"#4aa8ff",sky2:"#0f3a7a",grass:"#4fb34a",dirt:"#7f5236",stone:"#7a8494",leaf:"#2b7d3a",sun:"#fff7c8",seed:88},
    builds:[{label:"",play:"https://chromiumclient.com/",local:"clients/chromium/index.html",dl:""}]},
-  {id:"modpack", image:"images/modpack.png", pop:12, title:"MODPACK", name:"Eaglercraft Modded", group:"modded", edition:"modded", tag:"Official",
+  {id:"modpack", image:"images/modpack.png", pop:12, title:"MODPACKS", name:"Eaglercraft Modpacks", group:"modded", edition:"modded", tag:"Official",
    desc:"The official modpack from eaglercraft.com, with a big collection of mods ready to play.",
    scene:{sky:"#6a5acd",sky2:"#24184f",grass:"#4fae6a",dirt:"#7a4a2e",stone:"#6f6a80",leaf:"#2d7a3a",sun:"#ffd36b",seed:81},
    builds:[{label:"",play:"https://eaglercraft.com/play?version=modpack-ultimate-wasm",local:"",dl:""}]},
