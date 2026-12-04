@@ -29,7 +29,7 @@ window.VERSIONS = [
   {id:"1.12.2", image:"images/1-12-2.png", pop:4, title:"1.12.2", name:"Eaglercraft 1.12.2", group:"vanilla",
    desc:"The World of Color update. Concrete, glazed terracotta, parrots and the recipe book.",
    scene:{sky:"#7cc4f0",sky2:"#3f6fb5",grass:"#5fb33c",dirt:"#8a5a34",stone:"#8a8f98",leaf:"#2f7d2a",sun:"#fff6c8",seed:12},
-   builds:[{label:"WASM",play:"https://eaglercraft.com/play?version=1.12.2-wasm",local:"",dl:"https://cdn.eaglercraft.net/objects/dl/1.12.2/eaglercraft1-12-wasm-62da5f39.zip"},
+   builds:[{label:"WASM",play:"https://eaglercraft.com/play?version=1.12.2-wasm",local:"clients/1.12.2-wasm/index.html",dl:"https://cdn.eaglercraft.net/objects/dl/1.12.2/eaglercraft1-12-wasm-62da5f39.zip"},
            {label:"JS",play:"https://eaglercraft.com/play?version=1.12.2",local:"",dl:"https://cdn.eaglercraft.net/objects/dl/1.12.2/eaglercraft1-12-62da5f39.zip"}]},
   {id:"1.8.8", image:"images/1-8-8.png", pop:1, title:"1.8.8", name:"EaglercraftX 1.8.8", group:"vanilla", tag:"Popular",
    desc:"The favourite for servers and PvP. Classic combat, singleplayer worlds and playing with friends.",
