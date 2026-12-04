@@ -89,7 +89,7 @@ window.VERSIONS = [
    desc:"A PvP client built on Eaglercraft 1.5.2, with extra HUD mods and settings.",
    scene:{sky:"#4fd1c5",sky2:"#145a5a",grass:"#5fb33c",dirt:"#8a5a34",stone:"#7b8a8a",leaf:"#2f7d2a",sun:"#f0fff8",seed:85},
    builds:[{label:"",play:"",local:"",dl:""}]},
-  {id:"eaglerforge", image:"", pop:17, title:"EAGLERFORGE", name:"EaglerForge", group:"modded", edition:"modded",
+  {id:"eaglerforge", image:"images/eaglerforge.png", pop:17, title:"EAGLERFORGE", name:"EaglerForge", group:"modded", edition:"modded",
    desc:"EaglercraftX 1.8.8 with a mod loader, so you can add JavaScript mods in the browser.",
    scene:{sky:"#f0a35d",sky2:"#5b2e1a",grass:"#6dab45",dirt:"#86573a",stone:"#857870",leaf:"#3d7a2e",sun:"#fff0c0",seed:86},
    builds:[{label:"",play:"",local:"",dl:""}]},
