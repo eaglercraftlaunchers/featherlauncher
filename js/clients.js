@@ -25,7 +25,7 @@ window.VERSIONS = [
   {id:"26.2", image:"images/26-2.png", pop:2, title:"26.2", name:"Eaglercraft 26.2", group:"vanilla",
    desc:"The previous big update on eaglercraft.com, with the latest blocks, mobs and features, right in your browser.",
    scene:{sky:"#f08a5d",sky2:"#5b3a8c",grass:"#6dbb45",dirt:"#86573a",stone:"#7a7684",leaf:"#3d8a2e",sun:"#ffd98a",seed:7},
-   builds:[{label:"",play:"https://eaglercraft.com/play?version=26.2",local:"",dl:"https://cdn.eaglercraft.net/objects/dl/26.2/eaglercraft-26.2-fe8f1237-d6714264.zip"}]},
+   builds:[{label:"",play:"https://eaglercraft.com/play?version=26.2",local:"clients/26.2/index.html",dl:"https://cdn.eaglercraft.net/objects/dl/26.2/eaglercraft-26.2-fe8f1237-d6714264.zip"}]},
   {id:"1.12.2", image:"images/1-12-2.png", pop:4, title:"1.12.2", name:"Eaglercraft 1.12.2", group:"vanilla",
    desc:"The World of Color update. Concrete, glazed terracotta, parrots and the recipe book.",
    scene:{sky:"#7cc4f0",sky2:"#3f6fb5",grass:"#5fb33c",dirt:"#8a5a34",stone:"#8a8f98",leaf:"#2f7d2a",sun:"#fff6c8",seed:12},
