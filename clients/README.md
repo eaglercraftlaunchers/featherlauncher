@@ -19,3 +19,13 @@ Once `local` is set, every Play button for that build opens `play.html` and runs
 Builds with an empty `local` keep linking to eaglercraft.com.
 
 Auto-join: after adding a version here, run `python3 scripts/add-join-support.py` once. It lets the Servers page's Join button connect the game to the chosen server automatically.
+
+## Clients bigger than 100 MB
+
+GitHub won't store a file over 100 MB. For a bigger game page, run
+
+    python3 scripts/split-big-client.py path/to/Big-Client.html clients/<folder>/
+
+It splits the page into 45 MB parts in `clients/<folder>/parts/` and writes a small page with the same
+name that downloads the parts, joins them in the browser and opens the game. Chromium Client
+(`clients/chromium/`) is hosted this way: `index.html` is its own launcher, and its two engine pages are split.
