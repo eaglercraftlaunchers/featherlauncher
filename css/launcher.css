@@ -423,3 +423,23 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
 .spager .sdet{border:1px solid #ffffff22}
 .spager button:disabled{opacity:.4;cursor:not-allowed}
 .spager #pgInfo{color:var(--mute);font-weight:600;min-width:100px;text-align:center}
+/* Servers page: "which version?" join window */
+.jdlg{border:1px solid #ffffff1f;border-radius:20px;padding:0;background:#17131ef5;color:var(--ink);width:min(440px,calc(100vw - 32px));max-height:min(620px,calc(100vh - 40px));box-shadow:0 30px 80px #000a}
+.jdlg::backdrop{background:#0a0810b3;backdrop-filter:blur(4px)}
+.jdlg form{display:grid;gap:14px;padding:20px 22px 22px}
+.jhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.jhead small{color:var(--mute);font-size:13px}
+.jhead h3{margin:2px 0 0;font:700 18px/1.2 Silkscreen,monospace}
+.jx{width:36px;height:36px;border-radius:50%;border:1px solid #ffffff22;background:#ffffff0a;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.jaddr{display:flex;gap:10px;align-items:center;background:#ffffff0a;border:1px solid #ffffff14;border-radius:12px;padding:8px 8px 8px 14px}
+.jaddr code{flex:1;min-width:0;overflow-wrap:anywhere;font-size:14px}
+.jaddr .sdet{min-height:34px;padding:0 14px;font-size:13px}
+.jq{margin:0;color:var(--mute);font-size:14px}
+.jlist{display:grid;gap:8px;overflow:auto;max-height:340px;padding-right:2px}
+.jver{display:grid;gap:2px;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid #ffffff14;background:#ffffff08;color:var(--ink);cursor:pointer}
+.jver b{font-size:15px}
+.jver small{color:var(--mute);font-size:12.5px}
+.jver:hover,.jver:focus-visible{background:#4c8b2b33;border-color:#4c8b2b88;outline:0}
+.jver.on{border-color:#6fbf4a}
+.spage button.sjoin{border:0;cursor:pointer;width:100%;font-family:inherit}.spage button.sjoin{font:700 15px Silkscreen,monospace}
+.jaddr code{background:none;color:var(--ink);padding:0}

@@ -20,10 +20,17 @@
       <div class="vtools">
         <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search servers</span><input id="q" type="search" placeholder="Search all servers..." autocomplete="off"></label>
         <label class="vsort"><span class="sr">Filter by tag</span><select id="tag"><option value="">All tags</option></select></label>
-        <label class="vsort"><span class="slab">Join with</span><select id="ver"></select></label>
       </div>
       <p class="snote" id="snote" role="status">Loading servers from TopEaglerServers...</p>
       <div class="sgrid" id="sgrid"></div>
+      <dialog class="jdlg" id="jdlg" aria-labelledby="jTitle">
+        <form method="dialog">
+          <div class="jhead"><div><small>Join server</small><h3 id="jTitle"></h3></div><button class="jx" value="cancel" aria-label="Close">&times;</button></div>
+          <div class="jaddr"><code id="jAddr"></code><button class="sdet" type="button" id="jCopy">Copy</button></div>
+          <p class="jq">Which version do you want to join with?</p>
+          <div class="jlist" id="jList"></div>
+        </form>
+      </dialog>
       <nav class="spager" id="pager" aria-label="Server list pages" hidden>
         <button class="sdet" type="button" id="prev">&larr; Previous page</button>
         <span id="pgInfo"></span>
@@ -44,10 +51,38 @@ let full = null;
 const PER = 10;
 
 /* which launcher version Join uses; remembered between visits */
-$("#ver").innerHTML = list.map(v => `<option value="${esc(v.id)}">${esc(v.name)}</option>`).join("");
-$("#ver").value = byId(store.get("eag.joinver")) ? store.get("eag.joinver") : (byId("1.8.8") || state.home).id;
-$("#ver").addEventListener("change", () => { store.set("eag.joinver", $("#ver").value); render(); });
-const joinURL = addr => { const b = build(byId($("#ver").value) || list[0]); return b.play + (b.play.includes("?") ? "&" : "?") + "joinServer=" + encodeURIComponent(addr); };
+/* Join opens a small window asking which version to join with. Versions hosted in this launcher come first.
+   eaglercraft.com builds get ?joinServer=; the launcher's own copies don't read it, so the address is
+   always copied too and the player can paste it in Multiplayer > Direct Connect. */
+const {playHref} = window.L;
+const hosted = v => v.builds.some(b => b.local);
+const joinOrder = () => [...list.filter(hosted), ...list.filter(v => !hosted(v))];
+const joinURL = (b, addr) => b.play + (b.play.includes("?") ? "&" : "?") + "joinServer=" + encodeURIComponent(addr);
+let joining = null;
+function openJoin(sv){
+  joining = sv;
+  const last = store.get("eag.joinver");
+  $("#jTitle").textContent = sv.name; $("#jAddr").textContent = sv.address;
+  $("#jList").innerHTML = joinOrder().map(v => {
+    const b = v.builds.find(x => x.local) || build(v);
+    return `<button type="button" class="jver${v.id === last ? " on" : ""}" data-jv="${esc(v.id)}">
+      <b>${esc(v.name)}</b><small>${b.local ? "Plays in this launcher" : "Plays on eaglercraft.com"}</small></button>`;
+  }).join("");
+  const d = $("#jdlg"); d.showModal ? d.showModal() : d.setAttribute("open", "");
+  ($(".jver.on") || $(".jver")).focus();
+}
+function joinWith(v){
+  const sv = joining, b = v.builds.find(x => x.local) || build(v);
+  store.set("eag.joinver", v.id); state.last = v.id; store.set("eag.last", v.id); renderUser();
+  $("#jdlg").close ? $("#jdlg").close() : $("#jdlg").removeAttribute("open");
+  /* copy the address too, in case the game doesn't pick up joinServer */
+  const copied = navigator.clipboard ? navigator.clipboard.writeText(sv.address).then(() => true, () => false) : Promise.resolve(false);
+  window.open(b.local ? playHref(v, b) : joinURL(b, sv.address), "_blank", "noopener");
+  copied.then(ok => toast(ok ? "Address copied. If the game doesn't join by itself, open Multiplayer > Direct Connect and paste it." : "If the game doesn't join by itself, open Multiplayer > Direct Connect and enter " + sv.address));
+}
+$("#jCopy").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText(joining.address).then(() => toast("Address copied"), () => toast(joining.address)));
+$("#jList").addEventListener("click", e => { const t = e.target.closest("[data-jv]"); if (t) joinWith(byId(t.dataset.jv)); });
+$("#jdlg").addEventListener("click", e => { if (e.target === $("#jdlg")) $("#jdlg").close(); });
 
 const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : new Date(t).toLocaleDateString(); };
 const COLORS = ["#e9b35f","#3fb6c9","#7b5cf0","#e5484d","#6fbf4a","#f08a5c","#d36bd8"];
@@ -64,12 +99,11 @@ function render(){
       <div class="shead"><span class="srank">#${s.rank || (page - 1) * 10 + i + 1}</span><span class="sicon">${ico}</span>
         <div class="sinfo"><h3>${esc(s.name)}</h3>${s.desc ? `<p>${esc(s.desc)}</p>` : ""}
           <div class="schips">${count}${s.tags.slice(0, 2).map(t => `<span class="schip">${esc(t)}</span>`).join("")}</div></div></div>
-      <div class="sacts">${s.address ? `<a class="sjoin" href="${esc(joinURL(s.address))}" target="_blank" rel="noopener" data-join><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1 11 6 2 11z"/></svg>JOIN</a>` : `<span class="sjoin off" title="No address listed">JOIN</span>`}
+      <div class="sacts">${s.address ? `<button class="sjoin" type="button" data-join="${i}"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1 11 6 2 11z"/></svg>JOIN</button>` : `<span class="sjoin off" title="No address listed">JOIN</span>`}
         <button class="sdet" type="button" data-det="${i}" aria-expanded="false">Details</button></div>
       <div class="sdetail" id="sd${i}" hidden>
         <div><small>Address</small>${s.address ? `<code>${esc(s.address)}</code>` : "Not listed"}</div>
         ${s.tags.length ? `<div><small>Tags</small>${esc(s.tags.join(", "))}</div>` : ""}
-        <div><small>Joins with</small>${esc((byId($("#ver").value) || list[0]).name)}</div>
         <div class="sacts">${s.address ? `<button class="sdet" type="button" data-copy="${esc(s.address)}">Copy address</button>` : ""}<a class="sdet slink" href="${esc(s.url)}" target="_blank" rel="noopener">Vote / page</a></div>
       </div>
     </article>`;
@@ -133,7 +167,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest("button,a"); if (!t) return;
   if (t.dataset.det){ const d = $("#sd" + t.dataset.det); d.hidden = !d.hidden; t.setAttribute("aria-expanded", !d.hidden); }
   if (t.dataset.copy){ navigator.clipboard && navigator.clipboard.writeText(t.dataset.copy).then(() => toast("Address copied"), () => toast(t.dataset.copy)); }
-  if (t.hasAttribute("data-join")){ const v = byId($("#ver").value); if (v){ state.last = v.id; store.set("eag.last", v.id); renderUser(); } }
+  if (t.dataset.join) openJoin(servers[+t.dataset.join]);
 });
 go(1);
 }
