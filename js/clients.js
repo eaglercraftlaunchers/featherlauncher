@@ -4,6 +4,8 @@
    title    big title shown on Home and the client page
    name     full client name
    group    "vanilla" now; later clients can use e.g. "pvp" or "modded"
+   edition  which list it shows in, picked from the dropdown next to the search bar on the
+            Versions page: "java" (the default when left out), "bedrock" or "modded"
    image    card picture (portrait, about 3:4). Swap the file in images/ or point this at your own .png/.jpg/.svg
    pop      popularity rank for the "Popular" sort (1 = most popular)
    tag      optional badge on the Versions page

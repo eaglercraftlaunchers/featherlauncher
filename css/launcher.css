@@ -144,6 +144,11 @@ code{background:#0f0c15;border:1px solid var(--line);border-radius:6px;padding:1
 .vsearch svg,.vsort svg{width:20px;height:20px;flex:none}
 .vsearch input,.vsort select{background:none;border:0;outline:0;color:var(--ink);font-size:16px;min-height:48px;width:100%}
 .vsort select{appearance:none;padding-right:8px;cursor:pointer}
+.vedition{flex:none}
+.vedition::after{content:"\25BE";font-size:14px;color:#b9b9bf;pointer-events:none}
+.vedition select{width:auto;font-weight:600}
+.vempty{grid-column:1/-1;background:#1f1f22e6;border-radius:18px;padding:28px 26px;color:#b9b9bf;max-width:560px}
+.vempty strong{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
 .vsort select option,.dselect select option{background:#1b1b1e}
 .vsort:focus-within,.vsearch:focus-within{outline:3px solid #6fbf4a;outline-offset:2px}
 .gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr));gap:18px 16px}
