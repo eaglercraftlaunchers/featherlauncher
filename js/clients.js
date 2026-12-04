@@ -77,7 +77,7 @@ window.VERSIONS = [
    desc:"A popular 1.8.8 PvP client with keystrokes, a movable HUD and built-in PvP mods.",
    scene:{sky:"#ff6b6b",sky2:"#5a1030",grass:"#5aa83a",dirt:"#7a3d24",stone:"#6e5a5a",leaf:"#33802a",sun:"#ffe0e0",seed:82},
    builds:[{label:"",play:"",local:"",dl:""}]},
-  {id:"astra", image:"", pop:14, title:"ASTRA", name:"Astra Client", group:"modded", edition:"modded",
+  {id:"astra", image:"images/astra.png", pop:14, title:"ASTRA", name:"Astra Client", group:"modded", edition:"modded",
    desc:"A 1.8.8 client with a polished menu, cosmetics and PvP mods. Comes in WASM and JS builds.",
    scene:{sky:"#5fb4ff",sky2:"#1d2f6e",grass:"#56b04a",dirt:"#7f5236",stone:"#7c8394",leaf:"#2f7d3a",sun:"#e8f4ff",seed:83},
    builds:[{label:"WASM",play:"",local:"",dl:""},{label:"JS",play:"",local:"",dl:""}]},
