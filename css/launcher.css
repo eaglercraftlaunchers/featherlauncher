@@ -418,3 +418,8 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
 .spage .sdetail{grid-column:1/-1;grid-row:auto;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px}
 .spage .sdetail .sacts{grid-column:1/-1;max-width:460px}
 @media (max-width:700px){.spage .sgrid .scard{grid-template-columns:minmax(0,1fr);padding:16px}.spage .srank{display:none}}
+.spager{display:flex;align-items:center;justify-content:center;gap:18px;padding:26px 0 34px;flex-wrap:wrap}
+.spager button{min-height:44px;padding:0 22px;border:0;cursor:pointer}
+.spager .sdet{border:1px solid #ffffff22}
+.spager button:disabled{opacity:.4;cursor:not-allowed}
+.spager #pgInfo{color:var(--mute);font-weight:600;min-width:100px;text-align:center}

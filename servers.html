@@ -24,7 +24,11 @@
       </div>
       <p class="snote" id="snote" role="status">Loading servers from TopEaglerServers...</p>
       <div class="sgrid" id="sgrid"></div>
-      <div class="smore"><button class="sdet" type="button" id="more" hidden>Load more</button></div>
+      <nav class="spager" id="pager" aria-label="Server list pages" hidden>
+        <button class="sdet" type="button" id="prev">&larr; Previous page</button>
+        <span id="pgInfo"></span>
+        <button class="sjoin" type="button" id="next">Next page &rarr;</button>
+      </nav>
     </section>
   </div>
 </div>
@@ -54,7 +58,7 @@ function render(){
                        : `<span style="background:${COLORS[i % COLORS.length]}">${esc(s.name.charAt(0))}</span>`;
     const count = s.online === false ? `<span class="schip soff">Offline</span>` : s.players != null ? `<span class="schip" data-count>${s.players.toLocaleString()} online</span>` : "";
     return `<article class="scard">
-      <div class="shead"><span class="srank">#${s.rank || i + 1}</span><span class="sicon">${ico}</span>
+      <div class="shead"><span class="srank">#${s.rank || (page - 1) * 10 + i + 1}</span><span class="sicon">${ico}</span>
         <div class="sinfo"><h3>${esc(s.name)}</h3>${s.desc ? `<p>${esc(s.desc)}</p>` : ""}
           <div class="schips">${count}${s.tags.slice(0, 2).map(t => `<span class="schip">${esc(t)}</span>`).join("")}</div></div></div>
       <div class="sacts">${s.address ? `<a class="sjoin" href="${esc(joinURL(s.address))}" target="_blank" rel="noopener" data-join><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1 11 6 2 11z"/></svg>JOIN</a>` : `<span class="sjoin off" title="No address listed">JOIN</span>`}
@@ -74,39 +78,44 @@ function fillTags(){
   $("#tag").innerHTML = `<option value="">All tags</option>` + all.map(t => `<option${t === cur ? " selected" : ""}>${esc(t)}</option>`).join("");
 }
 
-async function next(reset){
+async function go(n, reset){
   if (busy) return; busy = true;
-  if (reset){ servers = []; page = 0; pages = null; try { Object.keys(sessionStorage).filter(k => k.startsWith("tes.")).forEach(k => sessionStorage.removeItem(k)); } catch (e) {} $("#snote").textContent = "Loading servers from TopEaglerServers..."; render(); }
-  $("#more").textContent = "Loading..."; $("#more").disabled = true;
+  if (reset){ try { Object.keys(sessionStorage).filter(k => k.startsWith("tes.")).forEach(k => sessionStorage.removeItem(k)); } catch (e) {} }
+  $("#snote").textContent = "Loading servers from TopEaglerServers...";
+  $("#prev").disabled = $("#next").disabled = true;
   try {
-    const r = await TES.load(page + 1, reset);
-    const have = new Set(servers.map(s => s.id));
-    servers.push(...r.servers.filter(s => !have.has(s.id)));
-    page++; pages = r.pages || pages;
+    const r = await TES.load(n, reset);
+    servers = r.servers; page = n; pages = r.pages || null;
     $("#snote").textContent = r.via === "data"
       ? `From TopEaglerServers, updated ${ago(r.at)}. The list refreshes about every 30 minutes.`
       : r.live
-      ? `Live from TopEaglerServers${r.via && r.via !== "direct" ? " (through " + r.via + ")" : ""}, updated ${ago(r.at)}.${pages ? ` Page ${page} of ${pages}.` : ""}`
+      ? `Live from TopEaglerServers${r.via && r.via !== "direct" ? " (through " + r.via + ")" : ""}, updated ${ago(r.at)}.`
       : `Couldn't reach TopEaglerServers right now, so this is a saved copy from ${new Date(r.at).toLocaleDateString()}. Player counts may be out of date. Press Refresh to try again.`;
-    $("#more").hidden = !r.live || (pages && page >= pages);
   } catch (e) {
-    toast("Couldn't load more servers. Try again in a moment.");
+    toast("Couldn't load that page. Try again in a moment.");
   }
-  $("#more").textContent = "Load more"; $("#more").disabled = false;
-  fillTags(); render(); busy = false;
+  busy = false; fillTags(); render(); pager();
 }
+function pager(){
+  $("#pager").hidden = !pages || pages < 2;
+  $("#pgInfo").textContent = `Page ${page} of ${pages || 1}`;
+  $("#prev").disabled = page <= 1;
+  $("#next").disabled = !pages || page >= pages;
+}
+function turn(n){ go(n).then(() => $(".spage .hsechead").scrollIntoView({behavior: "smooth", block: "start"})); }
 
 $("#q").addEventListener("input", render);
 $("#tag").addEventListener("change", render);
-$("#more").addEventListener("click", () => next());
-$("#refresh").addEventListener("click", () => next(true));
+$("#prev").addEventListener("click", () => turn(page - 1));
+$("#next").addEventListener("click", () => turn(page + 1));
+$("#refresh").addEventListener("click", () => go(page || 1, true));
 document.addEventListener("click", e => {
   const t = e.target.closest("button,a"); if (!t) return;
   if (t.dataset.det){ const d = $("#sd" + t.dataset.det); d.hidden = !d.hidden; t.setAttribute("aria-expanded", !d.hidden); }
   if (t.dataset.copy){ navigator.clipboard && navigator.clipboard.writeText(t.dataset.copy).then(() => toast("Address copied"), () => toast(t.dataset.copy)); }
   if (t.hasAttribute("data-join")){ const v = byId($("#ver").value); if (v){ state.last = v.id; store.set("eag.last", v.id); renderUser(); } }
 });
-next();
+go(1);
 }
 </script>
 </body>
