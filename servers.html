@@ -52,8 +52,9 @@ const PER = 10;
 
 /* which launcher version Join uses; remembered between visits */
 /* Join opens a small window asking which version to join with. Versions hosted in this launcher come first.
-   eaglercraft.com builds get ?joinServer=; the launcher's own copies don't read it, so the address is
-   always copied too and the player can paste it in Multiplayer > Direct Connect. */
+   Both kinds join by themselves: eaglercraft.com builds get ?joinServer=, and the launcher's own copies get
+   play.html?join=..., which play.html hands to the game (see scripts/add-join-support.py). The address is
+   copied as well, in case a server needs it typed in. */
 const {playHref} = window.L;
 const hosted = v => v.builds.some(b => b.local);
 const joinOrder = () => [...list.filter(hosted), ...list.filter(v => !hosted(v))];
@@ -77,8 +78,8 @@ function joinWith(v){
   $("#jdlg").close ? $("#jdlg").close() : $("#jdlg").removeAttribute("open");
   /* copy the address too, in case the game doesn't pick up joinServer */
   const copied = navigator.clipboard ? navigator.clipboard.writeText(sv.address).then(() => true, () => false) : Promise.resolve(false);
-  window.open(b.local ? playHref(v, b) : joinURL(b, sv.address), "_blank", "noopener");
-  copied.then(ok => toast(ok ? "Address copied. If the game doesn't join by itself, open Multiplayer > Direct Connect and paste it." : "If the game doesn't join by itself, open Multiplayer > Direct Connect and enter " + sv.address));
+  window.open(b.local ? "play.html?join=" + encodeURIComponent(sv.address) + "#" + playHref(v, b).split("#")[1] : joinURL(b, sv.address), "_blank", "noopener");
+  copied.then(ok => toast(`Joining ${sv.name}...` + (ok ? " (address copied too)" : "")));
 }
 $("#jCopy").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText(joining.address).then(() => toast("Address copied"), () => toast(joining.address)));
 $("#jList").addEventListener("click", e => { const t = e.target.closest("[data-jv]"); if (t) joinWith(byId(t.dataset.jv)); });

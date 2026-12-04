@@ -39,9 +39,12 @@ if (!hit){
   document.title = `${v.name} · Eaglercraft Launcher`;
   $("#gTitle").textContent = v.name + (b.label ? " · " + b.label : "");
   setBg(v.scene, true); setStatus(v, b);
+  /* play.html?join=wss://...#version passes the server on to the game, which connects when it starts */
+  const join = new URLSearchParams(location.search).get("join");
+  const src = b.local && join && /^wss?:\/\//i.test(join) ? b.local + "?joinServer=" + encodeURIComponent(join) : b.local;
   if (b.local){
-    wrap.innerHTML = `<iframe src="${esc(b.local)}" title="${esc(v.name)}" allow="fullscreen; pointer-lock; autoplay; gamepad" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`;
-    $("#gNew").href = b.local;
+    wrap.innerHTML = `<iframe src="${esc(src)}" title="${esc(v.name)}" allow="fullscreen; pointer-lock; autoplay; gamepad" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`;
+    $("#gNew").href = src;
   } else {
     wrap.innerHTML = `<div class="panel" style="margin:20px"><h2>Not installed here yet</h2><p>This build's game files haven't been added to the launcher, so it plays on eaglercraft.com for now.</p><p style="margin-top:14px"><a class="btn play sm" href="${esc(b.play)}" target="_blank" rel="noopener">${ICON.play}Play on eaglercraft.com</a></p></div>`;
     $("#gNew").href = b.play;
