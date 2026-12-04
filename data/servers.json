@@ -1,6 +1,6 @@
 {
  "source": "https://topeaglerservers.com",
- "updated": "2026-12-04T06:55:38.470Z",
+ "updated": "2026-12-04T07:16:16.693Z",
  "sitePages": 198,
  "servers": [
   {
@@ -8,7 +8,7 @@
    "id": "071ed973",
    "name": "BagelSMP",
    "address": "wss://top.bagelsmp.com",
-   "players": 815,
+   "players": 821,
    "online": true,
    "tags": [
     "Economy",
@@ -24,7 +24,7 @@
    "id": "5d4c13a4",
    "name": "KrypticMC",
    "address": "wss://krypticmc.net",
-   "players": 39,
+   "players": 38,
    "online": true,
    "tags": [
     "PvP",
@@ -43,7 +43,7 @@
    "id": "20be26e6",
    "name": "Voidsent MC",
    "address": "wss://mc.voidsent.net",
-   "players": 89,
+   "players": 81,
    "online": true,
    "tags": [
     "PvP",
@@ -79,7 +79,7 @@
    "id": "33c4d166",
    "name": "StrengthNetwork",
    "address": "wss://strengthnetwork.org",
-   "players": 15,
+   "players": 17,
    "online": true,
    "tags": [
     "PvP",
@@ -96,7 +96,7 @@
    "id": "3f68e5e6",
    "name": "Vanilla Network",
    "address": "wss://vanillamc.org",
-   "players": 34,
+   "players": 31,
    "online": true,
    "tags": [
     "PvP",
@@ -114,7 +114,7 @@
    "id": "ac4764ef",
    "name": "GG SMP",
    "address": "wss://ggsmp.net",
-   "players": 21,
+   "players": 27,
    "online": true,
    "tags": [
     "Economy",
@@ -130,7 +130,7 @@
    "id": "45b6e976",
    "name": "SkeletonMC",
    "address": "wss://eagler.skeletonmc.com",
-   "players": 16,
+   "players": 20,
    "online": true,
    "tags": [
     "PvP",
@@ -163,7 +163,7 @@
    "id": "c4b2092c",
    "name": "CarrotCraft Network",
    "address": "wss://eagler.carrot-craft.org",
-   "players": 48,
+   "players": 49,
    "online": true,
    "tags": [
     "PvP",
@@ -180,8 +180,8 @@
    "id": "cab81a20",
    "name": "HeartSMP Lifesteal and Creative",
    "address": "wss://play.heartsmp.net",
-   "players": 0,
-   "online": false,
+   "players": 31,
+   "online": true,
    "tags": [
     "PvP",
     "Economy",
@@ -199,7 +199,7 @@
    "id": "7521666e",
    "name": "FYRE NETWORK",
    "address": "wss://eagler.imcalledfyre.com",
-   "players": 8,
+   "players": 10,
    "online": true,
    "tags": [
     "PvP",
@@ -236,7 +236,7 @@
    "id": "2fd704c0",
    "name": "nicholasgpSMP",
    "address": "wss://nicholasgp.eagler.host",
-   "players": 8,
+   "players": 7,
    "online": true,
    "tags": [
     "PvP",
@@ -255,7 +255,7 @@
    "id": "dc8b073e",
    "name": "WanderwoodSMP",
    "address": "wss://wanderwoodsmp.com",
-   "players": 26,
+   "players": 27,
    "online": true,
    "tags": [
     "PvP",
@@ -274,7 +274,7 @@
    "id": "43daefdc",
    "name": "BagelandBaguette",
    "address": "wss://mc.bagelandbaguette.online",
-   "players": 7,
+   "players": 11,
    "online": true,
    "tags": [
     "PvP",
@@ -292,7 +292,7 @@
    "id": "2e268d01",
    "name": "ShadowflareSMP IS BACK",
    "address": "wss://shadowflare.pages.dev",
-   "players": 9,
+   "players": 6,
    "online": true,
    "tags": [
     "PvP",
@@ -310,7 +310,7 @@
    "id": "d219b234",
    "name": "xenaMC",
    "address": "wss://xena.wtf",
-   "players": 12,
+   "players": 11,
    "online": true,
    "tags": [
     "PvP",
@@ -328,7 +328,7 @@
    "id": "d0cad180",
    "name": "FKAS Survival",
    "address": "wss://fkas.online",
-   "players": 17,
+   "players": 22,
    "online": true,
    "tags": [
     "PvP",
@@ -366,7 +366,7 @@
    "id": "9e8a7eb8",
    "name": "nulls World",
    "address": "wss://nullsworld.net",
-   "players": 11,
+   "players": 16,
    "online": true,
    "tags": [
     "PvP",
@@ -385,7 +385,7 @@
    "id": "d2ebae26",
    "name": "Pixel Craft",
    "address": "wss://pcsmp.net",
-   "players": 30,
+   "players": 25,
    "online": true,
    "tags": [
     "PvP",
@@ -421,7 +421,7 @@
    "id": "db5d25c8",
    "name": "ArchMC",
    "address": "wss://arch.mc",
-   "players": 420,
+   "players": 529,
    "online": true,
    "tags": [
     "PvP",
@@ -440,7 +440,7 @@
    "id": "abae2143",
    "name": "Chrom MC",
    "address": "wss://justafish.eagler.host",
-   "players": 0,
+   "players": 1,
    "online": true,
    "tags": [
     "PvP",
@@ -457,7 +457,7 @@
    "id": "7a005893",
    "name": "SME MC",
    "address": "wss://play.sme-mc.us",
-   "players": 23,
+   "players": 30,
    "online": true,
    "tags": [
     "PvP",
@@ -531,7 +531,7 @@
    "id": "bdcadc88",
    "name": "Radiant Network",
    "address": "wss://mc.radiantnet.club",
-   "players": 56,
+   "players": 64,
    "online": true,
    "tags": [
     "PvP",
@@ -754,7 +754,7 @@
    "id": "c30d30e7",
    "name": "UnseenSMP",
    "address": "wss://unseensmp.com",
-   "players": 113,
+   "players": 70,
    "online": true,
    "tags": [
     "PvP",
@@ -789,7 +789,7 @@
    "id": "5929b85f",
    "name": "BoltPVP",
    "address": "wss://Boltpvp.therealsteve3.com",
-   "players": 1,
+   "players": 2,
    "online": true,
    "tags": [
     "PvP",
@@ -1127,7 +1127,7 @@
    "id": "c5da0fd1",
    "name": "Clever-Teaching",
    "address": "wss://clever-teaching.com",
-   "players": 26,
+   "players": 35,
    "online": true,
    "tags": [
     "PvP",
@@ -1145,7 +1145,7 @@
    "id": "b7cc441e",
    "name": "Zentic",
    "address": "wss://zentic.cc",
-   "players": 49,
+   "players": 43,
    "online": true,
    "tags": [
     "PvP",
@@ -1178,7 +1178,7 @@
    "id": "a178e234",
    "name": "Lamp Network",
    "address": "wss://mc.lamplifesteal.xyz",
-   "players": 44,
+   "players": 38,
    "online": true,
    "tags": [
     "PvP",
@@ -1283,7 +1283,7 @@
    "id": "680918ac",
    "name": "TuffNET",
    "address": "wss://tuff.ws",
-   "players": 51,
+   "players": 46,
    "online": true,
    "tags": [
     "Economy",
@@ -1346,7 +1346,7 @@
    "id": "fdc4268e",
    "name": "ChaoticSmps",
    "address": "wss://chaoticsmps.eagler.host",
-   "players": 1,
+   "players": 0,
    "online": true,
    "tags": [
     "Economy",
@@ -1513,7 +1513,7 @@
    "id": "b82c7508",
    "name": "FreshYogurt",
    "address": "wss://Eaglermc3.freshyogurt.org",
-   "players": 5,
+   "players": 4,
    "online": true,
    "tags": [
     "PvP",
@@ -1579,7 +1579,7 @@
    "id": "9ea809b1",
    "name": "Neutine Network US",
    "address": "wss://us.neutine.net",
-   "players": 1,
+   "players": 0,
    "online": true,
    "tags": [
     "PvP",
