@@ -10,10 +10,12 @@ Run it after adding a new version to clients/ (it skips files it has already cha
 import pathlib, sys
 
 MARK = b"/*feather-join*/"
-SNIPPET = (b'\n\t\t// Feather Launcher: ?joinServer=wss://... in the address joins that server when the game starts.\n'
-           b'\t\t' + MARK + b' (function () { try { var j = new URLSearchParams(location.search).get("joinServer");'
-           b' if (j && /^wss?:\\/\\//i.test(j)) window.eaglercraftXOpts.joinServer = j; } catch (e) {} })();\n')
-START = b"window.eaglercraftXOpts = {"
+def snippet(opts):
+    return (b'\n\t\t// Feather Launcher: ?joinServer=wss://... in the address joins that server when the game starts.\n'
+            b'\t\t' + MARK + b' (function () { try { var j = new URLSearchParams(location.search).get("joinServer");'
+            b' if (j && /^wss?:\\/\\//i.test(j)) window.' + opts + b'.joinServer = j; } catch (e) {} })();\n')
+# EaglercraftX (1.8.8 and newer) uses eaglercraftXOpts; Eaglercraft 1.5.2 uses eaglercraftOpts
+OPTS = [b"eaglercraftXOpts", b"eaglercraftOpts"]
 
 root = pathlib.Path(__file__).resolve().parent.parent / "clients"
 for page in sorted(root.glob("*/index.html")):
@@ -21,7 +23,8 @@ for page in sorted(root.glob("*/index.html")):
     if MARK in data:
         print(f"{page.parent.name}: already done")
         continue
-    i = data.find(START)
+    opts = next((o for o in OPTS if b"window." + o + b" = {" in data), None)
+    i = data.find(b"window." + opts + b" = {") if opts else -1
     if i < 0:
         print(f"{page.parent.name}: no eaglercraftXOpts found, skipped", file=sys.stderr)
         continue
@@ -30,5 +33,5 @@ for page in sorted(root.glob("*/index.html")):
         print(f"{page.parent.name}: couldn't find the end of eaglercraftXOpts, skipped", file=sys.stderr)
         continue
     end += 2
-    page.write_bytes(data[:end] + SNIPPET + data[end:])
+    page.write_bytes(data[:end] + snippet(opts) + data[end:])
     print(f"{page.parent.name}: added")
