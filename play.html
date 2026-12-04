@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play · Eaglercraft Launcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/launcher.css">
+</head>
+<body data-page="play">
+<div class="app">
+  <div class="main">
+    <section class="page" style="max-width:none;display:flex;flex-direction:column;gap:12px;padding-top:20px;min-height:0">
+      <div class="acts">
+        <a class="back" href="versions.html" style="margin:0"><i></i>ALL VERSIONS</a>
+        <strong id="gTitle" style="font-weight:800;font-size:22px;margin-right:auto"></strong>
+        <button class="btn ghost sm" type="button" id="gFull">Fullscreen</button>
+        <a class="btn ghost sm" id="gNew" target="_blank" rel="noopener">Open on its own</a>
+      </div>
+      <div id="gWrap" style="position:relative;flex:1;min-height:60vh;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#000"></div>
+    </section>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/launcher.js"></script>
+<script>
+{
+const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
+const hit = findBuild(location.hash.slice(1));
+const wrap = $("#gWrap");
+if (!hit){
+  $("#gTitle").textContent = "Version not found";
+  wrap.innerHTML = '<div class="panel" style="margin:20px">That version isn\'t in the launcher. <a href="versions.html" style="text-decoration:underline">Pick one from the list</a>.</div>';
+  $("#gFull").hidden = true; $("#gNew").hidden = true;
+} else {
+  const {v, b} = hit;
+  document.title = `${v.name} · Eaglercraft Launcher`;
+  $("#gTitle").textContent = v.name + (b.label ? " · " + b.label : "");
+  setBg(v.scene, true); setStatus(v, b);
+  if (b.local){
+    wrap.innerHTML = `<iframe src="${esc(b.local)}" title="${esc(v.name)}" allow="fullscreen; pointer-lock; autoplay; gamepad" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`;
+    $("#gNew").href = b.local;
+  } else {
+    wrap.innerHTML = `<div class="panel" style="margin:20px"><h2>Not installed here yet</h2><p>This build's game files haven't been added to the launcher, so it plays on eaglercraft.com for now.</p><p style="margin-top:14px"><a class="btn play sm" href="${esc(b.play)}" target="_blank" rel="noopener">${ICON.play}Play on eaglercraft.com</a></p></div>`;
+    $("#gNew").href = b.play;
+  }
+  $("#gFull").addEventListener("click", () => { const f = wrap.querySelector("iframe") || wrap; (f.requestFullscreen ? f.requestFullscreen() : Promise.reject()).catch(() => toast("Fullscreen isn't available here")); });
+}
+addEventListener("hashchange", () => location.reload());
+}
+</script>
+</body>
+</html>

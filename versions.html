@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versions · Eaglercraft Launcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/launcher.css">
+</head>
+<body data-page="versions" data-bg="images/home-bg.png">
+<div class="app">
+  <div class="main">
+    <section class="page vpage">
+      <div class="vgrid">
+        <div class="vlist">
+          <div class="vtools">
+            <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search versions</span><input id="q" type="search" placeholder="Search versions..." autocomplete="off"></label>
+            <label class="vsort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"/></svg><span class="sr">Sort</span><select id="sort"><option value="pop">Popular</option><option value="new">Newest</option><option value="old">Oldest</option></select></label>
+          </div>
+          <div class="gcards" id="gcards"></div>
+        </div>
+        <aside class="dpanel" id="dpanel" aria-live="polite">
+          <div class="dart"><canvas id="dArt"></canvas><img id="dImg" alt=""><span class="dtag" id="dTag"></span></div>
+          <div class="dhead"><img class="dicon" src="images/version-icon.png" alt=""><h1 id="dTitle"></h1></div>
+          <p class="ddesc" id="dDesc"></p>
+          <hr>
+          <div class="drow" id="rtRow"><label for="rt">Runtime</label><div class="dselect"><span class="rtbadge" id="rtBadge"></span><select id="rt"></select></div></div>
+          <div class="drow inline"><span id="inPageLab">Open inside launcher</span><button class="tog" id="inPage" type="button" role="switch" aria-checked="false" aria-labelledby="inPageLab"><span></span></button></div>
+          <div class="dacts">
+            <a class="launch" id="launch" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1 11 6 2 11z"/></svg>LAUNCH GAME</a>
+            <a class="gear" id="details" aria-label="Details and offline downloads"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L2 13.7v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg></a>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/launcher.js"></script>
+<script>
+{
+const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
+let sel = state.home;
+const order = new Map(list.map((v, i) => [v, i]));
+function sorted(){
+  const q = $("#q").value.trim().toLowerCase(), s = $("#sort").value;
+  const out = list.filter(v => !q || (v.title + " " + v.name + " " + v.desc).toLowerCase().includes(q));
+  const f = {pop:(a,b) => (a.pop || 99) - (b.pop || 99), new:(a,b) => order.get(a) - order.get(b), old:(a,b) => order.get(b) - order.get(a)}[s] || ((a,b) => (a.pop || 99) - (b.pop || 99));
+  return out.sort(f);
+}
+const short = v => v.title.replace(/^BETA/, "Beta");
+function renderCards(){
+  const vs = sorted();
+  $("#gcards").innerHTML = vs.length ? vs.map(v => `
+    <div class="gcard${v === sel ? " on" : ""}">
+      <button class="gart" type="button" data-sel="${esc(v.id)}" aria-pressed="${v === sel}" aria-label="Select ${esc(v.name)}">${v.image ? `<img src="${esc(v.image)}" alt="">` : `<canvas data-art="${esc(v.id)}"></canvas><span class="glabel">${esc(short(v))}</span>`}${v.tag ? `<span class="gtag">${esc(v.tag)}</span>` : ""}</button>
+      <div class="gfoot"><span>${esc(short(v))}</span><a class="gplay" href="${esc(playHref(v, build(v)))}" target="_blank" rel="noopener" data-go="${esc(v.id)}" aria-label="Play ${esc(v.name)}"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></a></div>
+    </div>`).join("") : '<p class="lead">No versions match that search.</p>';
+  requestAnimationFrame(() => $$("#gcards [data-art]").forEach(c => paint(c, byId(c.dataset.art).scene, 5)));
+}
+function renderPanel(fade){
+  const v = sel, b = build(v);
+  $("#dTitle").textContent = v.name;
+  $("#dDesc").textContent = v.desc;
+  $("#dTag").textContent = v.tag || ""; $("#dTag").hidden = !v.tag;
+  const one = v.builds.length < 2;
+  $("#rt").disabled = one;
+  $("#rt").innerHTML = one ? '<option>Standard (only build)</option>' : v.builds.map(x => `<option value="${esc(x.label)}"${x === b ? " selected" : ""}>${x.label === "WASM" ? "WebAssembly (fastest)" : "JavaScript (most compatible)"}</option>`).join("");
+  $("#rtBadge").hidden = one;
+  $("#rtBadge").textContent = b.label === "WASM" ? "WA" : "JS";
+  $("#rtBadge").className = "rtbadge " + (b.label === "WASM" ? "wa" : "js");
+  $("#inPage").setAttribute("aria-checked", state.mode === "page");
+  $("#launch").href = playHref(v, b);
+  $("#details").href = "client.html#" + slug(v.id);
+  $("#dImg").hidden = !v.image; $("#dArt").hidden = !!v.image;
+  if (v.image) $("#dImg").src = v.image; else paint($("#dArt"), v.scene, 6);
+  setStatus(v, b);
+  if (fade) setBg(v.scene, true);
+}
+function select(id){ sel = byId(id); state.home = sel; store.set("eag.ver", sel.id); renderCards(); renderPanel(true); }
+$("#q").addEventListener("input", renderCards);
+$("#sort").addEventListener("change", () => { store.set("eag.sort", $("#sort").value); renderCards(); });
+$("#rt").addEventListener("change", e => { state.pref = e.target.value; store.set("eag.build", state.pref); renderCards(); renderPanel(); });
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,a"); if (!t) return;
+  if (t.dataset.sel) select(t.dataset.sel);
+  if (t.dataset.go){ const v = byId(t.dataset.go); if (v !== sel) select(v.id); launch(v, build(v), e); }
+  if (t.id === "launch") launch(sel, build(sel), e);
+  if (t.id === "inPage"){ state.mode = state.mode === "page" ? "tab" : "page"; store.set("eag.mode", state.mode); renderPanel(); }
+});
+const sv = store.get("eag.sort"); if (sv && sv !== "az") $("#sort").value = sv;
+renderCards(); renderPanel();
+}
+</script>
+</body>
+</html>

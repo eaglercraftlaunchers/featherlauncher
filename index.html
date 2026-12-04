@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eaglercraft Launcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/launcher.css">
+</head>
+<body data-page="home" data-bg="images/home-bg.png">
+<div class="app">
+  <div class="main">
+    <section class="hhero">
+      <div class="hcopy">
+        <h1 class="hh">EVERY EAGLERCRAFT VERSION IN ONE LAUNCHER</h1>
+        <p class="hp">Pick any version from the newest update back to Indev and start playing straight from your browser. No downloads, no installs, and it runs on Chromebooks, phones and pretty much anything with a browser.</p>
+        <div class="hacts">
+          <a class="hplay" id="playNow" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1 11 6 2 11z"/></svg>PLAY NOW</a>
+          <a class="hlink" href="versions.html">All versions →</a>
+        </div>
+        <p class="hnote" id="playNote"></p>
+      </div>
+      <div class="hstack" id="hstack" aria-label="Featured versions"></div>
+    </section>
+
+    <section class="hstats" aria-label="Launcher stats">
+      <div class="stat"><span class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></span><div><b id="sVersions"></b><small>Versions available</small></div></div>
+      <div class="stat"><span class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></span><div><b id="sBuilds"></b><small>Builds to choose from</small></div></div>
+      <div class="stat"><span class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b id="sLast"></b><small>Last played</small></div></div>
+    </section>
+
+    <section class="hsec">
+      <div class="hsechead"><div><h2>POPULAR SERVERS</h2><p>The busiest servers right now, ranked by players.</p></div></div>
+      <div class="sgrid" id="sgrid"></div>
+    </section>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/servers.js"></script>
+<script src="js/launcher.js"></script>
+<script>
+{
+const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
+const byPop = list.slice().sort((a, b) => (a.pop || 99) - (b.pop || 99));
+const nice = v => v.title.replace(/^BETA/, "Beta").replace(/^ALPHA/, "Alpha").replace(/^INDEV$/, "Indev");
+function card(v, cls){
+  const b = build(v);
+  return `<div class="${cls}">
+    <a class="hart" href="client.html#${slug(v.id)}" aria-label="${esc(v.name)} details">${v.image ? `<img src="${esc(v.image)}" alt="">` : `<canvas data-art="${esc(v.id)}"></canvas>`}</a>
+    <span class="hver">${esc(nice(v))}</span>
+    <a class="hpbtn" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-go="${esc(v.id)}" aria-label="Play ${esc(v.name)}"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></a>
+  </div>`;
+}
+function render(){
+  const home = state.home, b = build(home);
+  $("#playNow").href = playHref(home, b);
+  $("#playNote").textContent = `Plays ${home.name}${b.label ? " (" + b.label + ")" : ""}. Pick a different one in All versions.`;
+  // three tilted cards: the home version in front, two popular ones behind
+  const pick = ["1.8.8", "1.12.2"].map(id => list.find(v => v.id === id)).filter(v => v && v !== home);
+  const others = [...pick, ...byPop.filter(v => v !== home && !pick.includes(v))].slice(0, 2);
+  $("#hstack").innerHTML = card(others[0], "hc hc-back") + card(home, "hc hc-front") + card(others[1], "hc hc-right");
+  $("#sVersions").textContent = list.length;
+  $("#sBuilds").textContent = list.reduce((n, v) => n + v.builds.length, 0);
+  const lv = byId(state.last);
+  $("#sLast").textContent = lv ? nice(lv) : "Nothing yet";
+  requestAnimationFrame(() => $$("[data-art]").forEach(c => paint(c, byId(c.dataset.art).scene, 5)));
+  setStatus(home, b);
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("a"); if (!t) return;
+  if (t.id === "playNow") launch(state.home, build(state.home), e);
+  if (t.dataset.go){ const v = byId(t.dataset.go); launch(v, build(v), e); setTimeout(render, 50); }
+});
+render();
+/* ---------- popular servers ---------- */
+const SERVERS = window.SERVERS || [];
+const joinURL = sv => { const v = byId(sv.version) || list[0]; return build(v).play + (build(v).play.includes("?") ? "&" : "?") + "joinServer=" + encodeURIComponent(sv.address); };
+function renderServers(){
+  $("#sgrid").innerHTML = SERVERS.map((sv, i) => {
+    const v = byId(sv.version);
+    const ico = sv.icon ? `<img src="${esc(sv.icon)}" alt="">` : `<span style="background:${esc(sv.color || "#4c8b2b")}">${esc(sv.name.charAt(0))}</span>`;
+    return `<article class="scard">
+      <div class="shead"><span class="srank">#${i + 1}</span><span class="sicon">${ico}</span>
+        <div class="sinfo"><h3>${esc(sv.name)}</h3><p>${esc(sv.desc)}</p>
+          <div class="schips"><span class="schip" data-count="${i}" hidden></span><span class="schip">${esc(sv.versions || (v ? v.title.replace(/^BETA/, "Beta") : sv.version))}</span></div></div></div>
+      <div class="sacts">${sv.address ? `<a class="sjoin" href="${esc(joinURL(sv))}" target="_blank" rel="noopener" data-join="${i}"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1 11 6 2 11z"/></svg>JOIN</a>` : `<span class="sjoin off" title="Server address not added yet">JOIN</span>`}
+        <button class="sdet" type="button" data-det="${i}" aria-expanded="false">Details</button></div>
+      <div class="sdetail" id="sd${i}" hidden><div><small>Address</small>${sv.address ? `<code>${esc(sv.address)}</code>` : "Not added yet"}</div><div><small>Versions</small>${esc(sv.versions || (v ? v.name : sv.version))}</div><div><small>Joins with</small>${esc(v ? v.name : sv.version)}</div>${sv.address ? `<button class="sdet" type="button" data-copy="${esc(sv.address)}">Copy address</button>` : ""}</div>
+    </article>`;
+  }).join("");
+  SERVERS.forEach((sv, i) => sv.address && queryServer(sv.address).then(r => {
+    const el = $(`[data-count="${i}"]`); if (!el || !r) return;
+    el.textContent = `${r.online}/${r.max} online`; el.hidden = false;
+  }));
+}
+/* Eaglercraft servers answer "Accept: MOTD" over their WebSocket with a small status message.
+   This only works where the page is allowed to open WebSockets to other sites (not in the preview). */
+function queryServer(addr){
+  return new Promise(res => {
+    let ws, done = false;
+    const end = r => { if (done) return; done = true; try { ws && ws.close(); } catch (e) {} res(r); };
+    try { ws = new WebSocket(addr); } catch (e) { return end(null); }
+    const t = setTimeout(() => end(null), 6000);
+    ws.onopen = () => { try { ws.send("Accept: MOTD"); } catch (e) { end(null); } };
+    ws.onmessage = m => {
+      clearTimeout(t);
+      try { const j = JSON.parse(m.data), d = j.data || j; const on = +d.online, mx = +d.max;
+        end(Number.isFinite(on) && Number.isFinite(mx) ? {online: on, max: mx} : null); } catch (e) { end(null); }
+    };
+    ws.onerror = () => { clearTimeout(t); end(null); };
+  });
+}
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,a"); if (!t) return;
+  if (t.dataset.det){ const d = $("#sd" + t.dataset.det); d.hidden = !d.hidden; t.setAttribute("aria-expanded", !d.hidden); }
+  if (t.dataset.join){ const sv = SERVERS[+t.dataset.join], v = byId(sv.version); if (v){ state.last = v.id; store.set("eag.last", v.id); renderUser(); } }
+});
+renderServers();
+
+}
+/* line the Popular servers heading up with the hero text (the hero group is centred, so its left edge moves with the window size) */
+function alignHead(){
+  const t = document.querySelector(".hhero > :first-child"), h = document.querySelector(".hsechead");
+  if (!t || !h) return;
+  h.style.paddingLeft = "0px";
+  const d = Math.round(t.getBoundingClientRect().left - h.getBoundingClientRect().left);
+  h.style.paddingLeft = Math.max(0, d) + "px";
+}
+alignHead(); addEventListener("resize", alignHead); document.fonts && document.fonts.ready.then(alignHead);
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Servers · Eaglercraft Launcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/launcher.css">
+</head>
+<body data-page="servers" data-bg="images/home-bg.png">
+<div class="app">
+  <div class="main">
+    <section class="page vpage spage">
+      <div class="hsechead">
+        <div><h2>SERVERS</h2><p>Top Eaglercraft servers, ranked by <a href="https://topeaglerservers.com" target="_blank" rel="noopener">TopEaglerServers</a>.</p></div>
+        <button class="sdet" type="button" id="refresh">Refresh</button>
+      </div>
+      <div class="vtools">
+        <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search servers</span><input id="q" type="search" placeholder="Search servers..." autocomplete="off"></label>
+        <label class="vsort"><span class="sr">Filter by tag</span><select id="tag"><option value="">All tags</option></select></label>
+        <label class="vsort"><span class="slab">Join with</span><select id="ver"></select></label>
+      </div>
+      <p class="snote" id="snote" role="status">Loading servers from TopEaglerServers...</p>
+      <div class="sgrid" id="sgrid"></div>
+      <div class="smore"><button class="sdet" type="button" id="more" hidden>Load more</button></div>
+    </section>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/launcher.js"></script>
+<script src="js/topservers.js"></script>
+<script>
+{
+const {$, $$, esc, list, byId, state, store, build, renderUser, toast} = window.L;
+let servers = [], page = 0, pages = null, busy = false;
+
+/* which launcher version Join uses; remembered between visits */
+$("#ver").innerHTML = list.map(v => `<option value="${esc(v.id)}">${esc(v.name)}</option>`).join("");
+$("#ver").value = byId(store.get("eag.joinver")) ? store.get("eag.joinver") : (byId("1.8.8") || state.home).id;
+$("#ver").addEventListener("change", () => { store.set("eag.joinver", $("#ver").value); render(); });
+const joinURL = addr => { const b = build(byId($("#ver").value) || list[0]); return b.play + (b.play.includes("?") ? "&" : "?") + "joinServer=" + encodeURIComponent(addr); };
+
+const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : new Date(t).toLocaleDateString(); };
+const COLORS = ["#e9b35f","#3fb6c9","#7b5cf0","#e5484d","#6fbf4a","#f08a5c","#d36bd8"];
+
+function render(){
+  const q = $("#q").value.trim().toLowerCase(), tag = $("#tag").value;
+  const shown = servers.filter(s => (!q || (s.name + " " + s.desc + " " + s.address + " " + s.tags.join(" ")).toLowerCase().includes(q)) && (!tag || s.tags.includes(tag)));
+  $("#sgrid").innerHTML = shown.length ? shown.map(s => {
+    const i = servers.indexOf(s);
+    const ico = s.icon ? `<img src="${esc(s.icon)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:${esc(JSON.stringify(s.name.charAt(0)))},style:'background:${COLORS[i % COLORS.length]}'}))">`
+                       : `<span style="background:${COLORS[i % COLORS.length]}">${esc(s.name.charAt(0))}</span>`;
+    const count = s.online === false ? `<span class="schip soff">Offline</span>` : s.players != null ? `<span class="schip" data-count>${s.players.toLocaleString()} online</span>` : "";
+    return `<article class="scard">
+      <div class="shead"><span class="srank">#${i + 1}</span><span class="sicon">${ico}</span>
+        <div class="sinfo"><h3>${esc(s.name)}</h3>${s.desc ? `<p>${esc(s.desc)}</p>` : ""}
+          <div class="schips">${count}${s.tags.slice(0, 3).map(t => `<span class="schip">${esc(t)}</span>`).join("")}</div></div></div>
+      <div class="sacts">${s.address ? `<a class="sjoin" href="${esc(joinURL(s.address))}" target="_blank" rel="noopener" data-join><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1 11 6 2 11z"/></svg>JOIN</a>` : `<span class="sjoin off" title="No address listed">JOIN</span>`}
+        <button class="sdet" type="button" data-det="${i}" aria-expanded="false">Details</button></div>
+      <div class="sdetail" id="sd${i}" hidden>
+        <div><small>Address</small>${s.address ? `<code>${esc(s.address)}</code>` : "Not listed"}</div>
+        ${s.tags.length ? `<div><small>Tags</small>${esc(s.tags.join(", "))}</div>` : ""}
+        <div><small>Joins with</small>${esc((byId($("#ver").value) || list[0]).name)}</div>
+        <div class="sacts">${s.address ? `<button class="sdet" type="button" data-copy="${esc(s.address)}">Copy address</button>` : ""}<a class="sdet slink" href="${esc(s.url)}" target="_blank" rel="noopener">Vote / page</a></div>
+      </div>
+    </article>`;
+  }).join("") : `<p class="snote">No servers match that.</p>`;
+}
+
+function fillTags(){
+  const cur = $("#tag").value, all = [...new Set(servers.flatMap(s => s.tags))].sort();
+  $("#tag").innerHTML = `<option value="">All tags</option>` + all.map(t => `<option${t === cur ? " selected" : ""}>${esc(t)}</option>`).join("");
+}
+
+async function next(reset){
+  if (busy) return; busy = true;
+  if (reset){ servers = []; page = 0; pages = null; try { Object.keys(sessionStorage).filter(k => k.startsWith("tes.")).forEach(k => sessionStorage.removeItem(k)); } catch (e) {} $("#snote").textContent = "Loading servers from TopEaglerServers..."; render(); }
+  $("#more").textContent = "Loading..."; $("#more").disabled = true;
+  try {
+    const r = await TES.load(page + 1);
+    const have = new Set(servers.map(s => s.id));
+    servers.push(...r.servers.filter(s => !have.has(s.id)));
+    page++; pages = r.pages || pages;
+    $("#snote").textContent = r.live
+      ? `Live from TopEaglerServers${r.via && r.via !== "direct" ? " (through " + r.via + ")" : ""}, updated ${ago(r.at)}.${pages ? ` Page ${page} of ${pages}.` : ""}`
+      : `Couldn't reach TopEaglerServers right now, so this is a saved copy from ${new Date(r.at).toLocaleDateString()}. Player counts may be out of date. Press Refresh to try again.`;
+    $("#more").hidden = !r.live || (pages && page >= pages);
+  } catch (e) {
+    toast("Couldn't load more servers. Try again in a moment.");
+  }
+  $("#more").textContent = "Load more"; $("#more").disabled = false;
+  fillTags(); render(); busy = false;
+}
+
+$("#q").addEventListener("input", render);
+$("#tag").addEventListener("change", render);
+$("#more").addEventListener("click", () => next());
+$("#refresh").addEventListener("click", () => next(true));
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,a"); if (!t) return;
+  if (t.dataset.det){ const d = $("#sd" + t.dataset.det); d.hidden = !d.hidden; t.setAttribute("aria-expanded", !d.hidden); }
+  if (t.dataset.copy){ navigator.clipboard && navigator.clipboard.writeText(t.dataset.copy).then(() => toast("Address copied"), () => toast(t.dataset.copy)); }
+  if (t.hasAttribute("data-join")){ const v = byId($("#ver").value); if (v){ state.last = v.id; store.set("eag.last", v.id); renderUser(); } }
+});
+next();
+}
+</script>
+</body>
+</html>

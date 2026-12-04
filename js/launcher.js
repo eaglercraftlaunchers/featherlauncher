@@ -1,0 +1,195 @@
+/* Shared launcher shell: sidebar, top bar, background art, player, settings storage.
+   Every page loads clients.js then this file, and sets <body data-page="...">. */
+{
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = id => String(id).replace(/[^A-Za-z0-9]+/g, "-");
+const list = window.VERSIONS;
+const byId = id => list.find(v => v.id === id);
+const bySlug = s => list.find(v => slug(v.id) === s);
+const state = {
+  home: byId(store.get("eag.ver")) || list[0],
+  pref: store.get("eag.build") === "JS" ? "JS" : "WASM",
+  mode: store.get("eag.mode") === "page" ? "page" : "tab",
+  name: store.get("eag.name") || "Player",
+  last: store.get("eag.last") || "",
+  busy: false
+};
+const build = v => v.builds.find(b => b.label === state.pref) || v.builds[0];
+const buildSlug = (v, b) => slug(v.id + (b.label ? "-" + b.label : "")).toLowerCase();
+const findBuild = s => { for (const v of list) for (const b of v.builds) if (buildSlug(v, b) === s) return {v, b}; return null; };
+/* where Play goes: the local copy inside this site if there is one, else eaglercraft.com */
+const playHref = (v, b) => b.local ? "play.html#" + buildSlug(v, b) : b.play;
+const page = document.body.dataset.page;
+
+/* ---------- shell markup ---------- */
+const ICON = {
+  user:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6z"/></svg>',
+  home:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 3 10v10h6v-6h6v6h6V10z"/></svg>',
+  grid:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="2.5"/><rect x="13" y="3" width="8" height="8" rx="2.5"/><rect x="3" y="13" width="8" height="8" rx="2.5"/><rect x="13" y="13" width="8" height="8" rx="2.5"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L2 13.7v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg>',
+  info:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m-1 8h2v8h-2zm0-4h2v2h-2z"/></svg>',
+  play:'<span class="dot"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></span>',
+  server:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m0 10h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1m3-7.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m0 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3"/></svg>',
+  dl:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>'
+};
+const cur = p => page === p ? ' aria-current="page"' : "";
+const app = $(".app");
+app.insertAdjacentHTML("afterbegin", `
+  <div class="bg" aria-hidden="true"><canvas id="bgA"></canvas><canvas id="bgB" style="opacity:0"></canvas></div>
+  <nav class="rail" aria-label="Launcher">
+    <a href="index.html" aria-label="Eaglercraft Launcher home"><svg class="logo" viewBox="0 0 46 46"><path d="M23 3 41 13 23 23 5 13Z" fill="#b4a0ff"/><path d="M5 13 23 23V43L5 33Z" fill="#7b5cf0"/><path d="M41 13 23 23V43L41 33Z" fill="#5a3fc4"/><path d="M10 20.5 18 25M10 26 16 29.4M10 31.5 18 36" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></a>
+    <div class="rgroup"><a class="ibtn" href="settings.html#profile" aria-label="Profile">${ICON.user}</a></div>
+    <div class="rgroup navg">
+      <a class="ibtn" href="index.html" aria-label="Home"${cur("home")}>${ICON.home}</a>
+      <a class="ibtn" href="versions.html" aria-label="All versions"${cur("versions") || cur("client")}>${ICON.grid}</a>
+      <a class="ibtn" href="servers.html" aria-label="Servers"${cur("servers")}>${ICON.server}</a>
+      <a class="ibtn" href="settings.html" aria-label="Settings"${cur("settings")}>${ICON.gear}</a>
+    </div>
+    <div class="rgroup bottom"><a class="ibtn" href="about.html" aria-label="About and help"${cur("about")}>${ICON.info}</a></div>
+  </nav>`);
+$(".main").insertAdjacentHTML("afterbegin", `
+  <header class="top">
+    <div class="pill"><img class="pillicon" src="images/pill-icon.png" alt=""><div><small>Vanilla clients</small><b>${list.reduce((n, v) => n + v.builds.length, 0)} builds, ${list.length} versions</b></div></div>
+    <div class="pill status" id="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8"/><path d="M12 12v7m-3-3 3 3 3-3"/></svg><div><b id="stTitle">Ready</b><small id="stSub">eaglercraft.com</small></div><span class="spin"></span></div>
+    <a class="user" href="settings.html#profile" aria-label="Edit profile"><span><b id="uName"></b><small id="uSub"></small></span><span class="avatar"><canvas id="ava" width="8" height="8"></canvas><img id="avaImg" alt="" hidden></span></a>
+  </header>`);
+document.body.insertAdjacentHTML("beforeend", `
+  <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pTitle">
+    <div class="bar"><strong id="pTitle"></strong><a class="btn play" id="pNew" target="_blank" rel="noopener">Open in new tab</a><button class="btn ghost" type="button" id="pFull">Fullscreen</button><button class="btn ghost" type="button" id="pClose">Close</button></div>
+    <p class="note">If the game stays blank, the site doesn't allow being shown here. Use Open in new tab.</p>
+    <iframe id="pFrame" title="Eaglercraft game" allow="fullscreen; pointer-lock; autoplay; gamepad" allowfullscreen></iframe>
+  </div>
+  <div class="toast" id="toast" role="status"></div>`);
+
+/* ---------- pixel landscape art ---------- */
+function rng(seed){let s = seed * 9301 + 49297; return () => (s = (s * 9301 + 49297) % 233280) / 233280;}
+function shade(hex, f){const n = parseInt(hex.slice(1),16); return `rgb(${[n>>16,(n>>8)&255,n&255].map(x => Math.max(0,Math.min(255,Math.round(x*f))))})`;}
+function paint(cv, sc, px){
+  const W = cv.clientWidth || 300, H = cv.clientHeight || 200, P = px || Math.max(10, Math.round(W / 64));
+  cv.width = Math.ceil(W / P); cv.height = Math.ceil(H / P);
+  const g = cv.getContext("2d"), w = cv.width, h = cv.height, r = rng(sc.seed);
+  const sky = g.createLinearGradient(0,0,0,h); sky.addColorStop(0, sc.sky2); sky.addColorStop(.7, sc.sky);
+  g.fillStyle = sky; g.fillRect(0,0,w,h);
+  g.fillStyle = sc.sun; g.fillRect(Math.round(w*.72), Math.round(h*.12), 4, 4);
+  for (let i = 0; i < 5; i++){ g.fillStyle = "rgba(255,255,255,.55)"; const cx = Math.floor(r()*w), cy = Math.floor(r()*h*.3)+2; g.fillRect(cx,cy,6+Math.floor(r()*6),2); g.fillRect(cx+2,cy-1,4,1); }
+  const layer = (base, amp, col, f) => { let y = base;
+    for (let x = 0; x < w; x++){ if (r() < .3) y += Math.round((r()-.5)*amp*2); y = Math.max(h*.35, Math.min(h-2, y)); g.fillStyle = shade(col, f); g.fillRect(x, Math.round(y), 1, h); } };
+  layer(h*.55, 1.5, sc.stone, .75);
+  layer(h*.62, 1.2, sc.leaf, .7);
+  let y = Math.round(h*.7); const tops = [];
+  for (let x = 0; x < w; x++){
+    if (r() < .25) y += r() < .5 ? -1 : 1; y = Math.max(Math.round(h*.6), Math.min(h-4, y)); tops.push(y);
+    g.fillStyle = sc.grass; g.fillRect(x, y, 1, 1);
+    g.fillStyle = sc.dirt; g.fillRect(x, y+1, 1, 3);
+    g.fillStyle = sc.stone; g.fillRect(x, y+4, 1, h);
+    if (r() < .08){ g.fillStyle = shade(sc.stone,.75); g.fillRect(x, y+5+Math.floor(r()*6), 1, 1); }
+  }
+  for (let t = 0; t < 6; t++){
+    const x = Math.floor(r()*(w-6))+2, ty = tops[x];
+    g.fillStyle = shade(sc.dirt, .8); g.fillRect(x, ty-4, 1, 4);
+    g.fillStyle = sc.leaf; g.fillRect(x-2, ty-7, 5, 3); g.fillRect(x-1, ty-8, 3, 1);
+  }
+}
+let front = $("#bgA"), back = $("#bgB"), bgScene = state.home.scene;
+/* a page can set <body data-bg="images/..."> to use a fixed picture instead of the pixel art */
+const bgImage = document.body.dataset.bg;
+if (bgImage) $(".bg").classList.add("has-img");  /* the picture itself is set in launcher.css (.bg.has-img::before) */
+function setBg(sc, fade){
+  bgScene = sc;
+  if (!fade){ paint(front, sc); return; }
+  paint(back, sc); back.style.opacity = 1; front.style.opacity = 0; [front, back] = [back, front];
+}
+const bgObserver = new ResizeObserver(() => paint(front, bgScene));
+bgObserver.observe($(".bg"));
+
+/* ---------- profile ---------- */
+function drawAvatar(){
+  const pic = store.get("eag.avatar");   /* uploaded profile picture (a small data URL), set on the Settings page */
+  $("#avaImg").hidden = !pic; $("#ava").hidden = !!pic;
+  if (pic){ $("#avaImg").src = pic; return; }
+  const g = $("#ava").getContext("2d");
+  /* default head: an original blocky face in the classic default-skin colours (brown hair, tan skin, blue eyes), same for everyone */
+  const skin = "#b8835e", hair = "#3a2713", eye = "#4656b0";
+  const C = {H: hair, h: shade(hair, 1.35), s: skin, S: shade(skin, .82), l: shade(skin, 1.08), n: shade(skin, .7),
+             w: "#f4f4f4", e: eye, m: "#7a3b2e", M: "#5a2a20"};
+  const map = ["HhHHHhHH",
+               "HHHhHHHH",
+               "HsllllsH",
+               "Hsssssss",
+               "swesSews",
+               "sssnnsss",
+               "SsmMMmsS",
+               "SSSssSSS"];
+  map.forEach((row, y) => [...row].forEach((k, x) => { g.fillStyle = C[k]; g.fillRect(x, y, 1, 1); }));
+}
+function renderUser(){
+  $("#uName").textContent = state.name;
+  const lv = byId(state.last);
+  $("#uSub").textContent = lv ? `Last played ${lv.name.replace(/^Eaglercraft(X)? /, "")}` : "No games yet";
+  drawAvatar();
+}
+function setStatus(v, b){
+  if (state.busy) return;
+  $("#stTitle").textContent = `Ready: ${v.name}`;
+  $("#stSub").textContent = b && b.label ? `${b.label} build · eaglercraft.com` : "eaglercraft.com";
+}
+
+/* ---------- launching ---------- */
+function toast(m){const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("show"), 1800);}
+let lastFocus = null;
+function launch(v, b, e, forcePage){
+  if (b.local){ if (e) e.preventDefault(); state.last = v.id; store.set("eag.last", v.id); location.href = playHref(v, b); return; }
+  state.last = v.id; store.set("eag.last", v.id); renderUser();
+  state.busy = true; $("#status").classList.add("busy");
+  $("#stTitle").textContent = `Launching ${v.name}`; $("#stSub").textContent = b.label ? `${b.label} build` : "opening eaglercraft.com";
+  clearTimeout(launch.t); launch.t = setTimeout(() => { state.busy = false; $("#status").classList.remove("busy"); setStatus(v, b); }, 2500);
+  if (state.mode === "page" || forcePage){
+    if (e) e.preventDefault();
+    lastFocus = document.activeElement;
+    $("#pTitle").textContent = v.name + (b.label ? " · " + b.label : "");
+    $("#pNew").href = b.play; $("#pFrame").src = b.play;
+    $("#player").classList.add("open"); $("#pClose").focus();
+  }
+}
+function closePlayer(){
+  $("#player").classList.remove("open"); $("#pFrame").src = "about:blank";
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  if (lastFocus) lastFocus.focus();
+}
+function copy(u){ Promise.resolve().then(() => navigator.clipboard.writeText(u)).then(() => toast("Link copied"), () => toast(u)); }
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,a"); if (!t) return;
+  if (t.id === "pClose") closePlayer();
+  if (t.id === "pFull"){ const f = $("#pFrame"); (f.requestFullscreen ? f.requestFullscreen() : Promise.reject()).catch(() => toast("Fullscreen isn't available here")); }
+  if (t.dataset.copy) copy(t.dataset.copy);
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#player").classList.contains("open")) closePlayer(); });
+
+
+/* ---------- smooth page changes ----------
+   Browsers with cross-page view transitions (recent Chrome/Edge) use the CSS in launcher.css.
+   Others get a quick fade-out here before the next page fades in. Pages are prefetched on hover. */
+const hasVT = false;  /* the artifact preview blocks browser view transitions, so always use our own fade */
+const internal = a => a && a.href && !a.target && a.origin === location.origin && /\.html$/.test(a.pathname) && a.pathname !== location.pathname;
+const fetched = new Set();
+document.addEventListener("pointerover", e => {
+  const a = e.target.closest("a"); if (!internal(a) || fetched.has(a.pathname)) return;
+  fetched.add(a.pathname);
+  const l = document.createElement("link"); l.rel = "prefetch"; l.href = a.pathname.split("/").pop(); document.head.appendChild(l);
+});
+document.addEventListener("click", e => {
+  const a = e.target.closest("a");
+  if (hasVT || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !internal(a)) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  e.preventDefault(); document.body.classList.add("leaving");
+  setTimeout(() => { location.href = a.href; }, 200);
+});
+addEventListener("pageshow", () => document.body.classList.remove("leaving"));
+(window.requestIdleCallback || setTimeout)(() => list.forEach(v => { if (v.image) new Image().src = v.image; }));
+
+window.L = {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
+renderUser(); setBg(state.home.scene); setStatus(state.home, build(state.home));
+}

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Client · Eaglercraft Launcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/launcher.css">
+</head>
+<body data-page="client">
+<div class="app">
+  <div class="main">
+    <section class="page" id="client" aria-live="polite">
+      <div class="crumbs"><a class="back" href="versions.html" style="margin:0"><i></i>ALL VERSIONS</a></div>
+      <h1 class="title" id="cTitle"></h1>
+      <p class="subname" id="cName"></p>
+      <p class="desc" id="cDesc"></p>
+      <div class="panel" id="cBuilds"></div>
+      <div class="acts" style="margin-top:18px">
+        <button class="btn ghost sm" type="button" id="setHome"><span class="dot">★</span><span id="setHomeTxt">Show on Home</span></button>
+        <a class="btn ghost sm" id="prevV">‹ Previous</a>
+        <a class="btn ghost sm" id="nextV">Next ›</a>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/launcher.js"></script>
+<script>
+{
+const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
+function render(){
+  const v = bySlug(location.hash.slice(1)) || state.home, i = list.indexOf(v);
+  document.title = `${v.name} · Eaglercraft Launcher`;
+  $("#cTitle").textContent = v.title;
+  $("#cName").textContent = v.name;
+  $("#cDesc").textContent = v.desc;
+  $("#cBuilds").innerHTML = `<h2>${v.builds.length > 1 ? "Builds" : "Play"}</h2>` + v.builds.map(b => `
+    <div class="brow">
+      <div class="bn">${b.label ? esc(b.label) + " build" : "Standard build"}<small>${b.label === "WASM" ? "Faster on recent Chrome, Edge and Firefox" : b.label === "JS" ? "Works on more browsers and older devices" : "Runs in any modern browser"}</small></div>
+      <a class="btn play sm" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-launch="${esc(b.label)}">${ICON.play}Play</a>
+      ${b.local ? "" : `<button class="btn ghost sm" type="button" data-here="${esc(b.label)}">Play here</button>`}
+      ${b.dl ? `<a class="btn ghost sm" href="${esc(b.dl)}" target="_blank" rel="noopener">Offline zip</a>` : '<span class="missing">No offline zip</span>'}
+      <button class="btn ghost sm" type="button" data-copy="${esc(b.play)}">Copy link</button>
+    </div>`).join("");
+  const isHome = state.home === v;
+  $("#setHomeTxt").textContent = isHome ? "Shown on Home" : "Show on Home";
+  $("#setHome").disabled = isHome;
+  $("#prevV").href = "#" + slug(list[(i - 1 + list.length) % list.length].id);
+  $("#nextV").href = "#" + slug(list[(i + 1) % list.length].id);
+  setBg(v.scene, true); setStatus(v, build(v));
+  return v;
+}
+let v = render();
+addEventListener("hashchange", () => { v = render(); });
+document.addEventListener("click", e => {
+  const t = e.target.closest("button,a"); if (!t) return;
+  const pickB = l => v.builds.find(b => b.label === l);
+  if (t.dataset.launch !== undefined) launch(v, pickB(t.dataset.launch), e);
+  if (t.dataset.here !== undefined) launch(v, pickB(t.dataset.here), e, true);
+  if (t.id === "setHome"){ state.home = v; store.set("eag.ver", v.id); toast(`${v.name} is now on Home`); render(); }
+});
+}
+</script>
+</body>
+</html>

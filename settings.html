@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Eaglercraft Launcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/launcher.css">
+</head>
+<body data-page="settings">
+<div class="app">
+  <div class="main">
+    <section class="page">
+      <h1 class="h">Settings</h1>
+      <p class="lead">Saved in this browser only.</p>
+      <div class="panel" id="profile">
+        <div class="field"><span class="lab">Profile picture</span>
+          <div class="pfp"><span class="pfpPrev" id="pfpPrev"></span>
+            <label class="btn ghost sm" for="pfpIn">Upload picture</label><input id="pfpIn" type="file" accept="image/*" class="sr">
+            <button class="btn ghost sm" type="button" id="pfpDel">Remove</button></div>
+          <p>PNG, JPG or GIF. It's cropped to a square and saved in this browser only.</p></div>
+        <div class="field"><label for="nameIn">Player name</label><input id="nameIn" maxlength="16" autocomplete="off" spellcheck="false"><p>Shown in the launcher. Set your in-game name inside the game itself.</p></div>
+      </div>
+      <div class="panel">
+        <div class="field" style="margin-bottom:0"><span class="lab">Play opens</span><div class="seg" id="segMode"><button type="button" data-mode="tab">New tab</button><button type="button" data-mode="page">Inside launcher</button></div><p>Inside launcher only works when this site is hosted on your own domain, and only if eaglercraft.com allows it.</p></div>
+      </div>
+      <div class="panel">
+        <div class="field" style="margin-bottom:0"><span class="lab">Home version</span><div class="seg" id="segHome"></div><p>The version shown big on the Home page.</p></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/launcher.js"></script>
+<script>
+{
+const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
+function render(){
+  $$("#segMode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === state.mode));
+  $("#segHome").innerHTML = list.map(v => `<button type="button" data-home="${esc(v.id)}" aria-pressed="${v === state.home}">${esc(v.title)}</button>`).join("");
+}
+$("#nameIn").value = state.name;
+$("#nameIn").addEventListener("input", e => { state.name = e.target.value.trim() || "Player"; store.set("eag.name", state.name); renderUser(); });
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.mode){ state.mode = t.dataset.mode; store.set("eag.mode", state.mode); toast("Saved"); }
+  if (t.dataset.home){ state.home = byId(t.dataset.home); store.set("eag.ver", state.home.id); setBg(state.home.scene, true); setStatus(state.home, build(state.home)); toast("Saved"); }
+  render();
+});
+function renderPfp(){
+  const pic = store.get("eag.avatar");
+  $("#pfpPrev").innerHTML = pic ? `<img src="${pic.replace(/"/g, "")}" alt="Your profile picture">` : "";
+  if (!pic){ const c = $("#ava").cloneNode(); c.removeAttribute("id"); c.getContext("2d").drawImage($("#ava"), 0, 0); $("#pfpPrev").appendChild(c); }
+  $("#pfpDel").hidden = !pic;
+}
+$("#pfpIn").addEventListener("change", e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  if (!f.type.startsWith("image/")) { toast("Please pick an image file"); return; }
+  const url = URL.createObjectURL(f), im = new Image();
+  im.onload = () => {
+    const S = 160, c = document.createElement("canvas"); c.width = c.height = S;
+    const side = Math.min(im.width, im.height);
+    c.getContext("2d").drawImage(im, (im.width - side) / 2, (im.height - side) / 2, side, side, 0, 0, S, S);
+    URL.revokeObjectURL(url);
+    try { localStorage.setItem("eag.avatar", c.toDataURL("image/jpeg", .85)); toast("Profile picture saved"); }
+    catch (err) { toast("Couldn't save the picture in this browser"); }
+    renderUser(); renderPfp();
+  };
+  im.onerror = () => { URL.revokeObjectURL(url); toast("That image couldn't be opened"); };
+  im.src = url;
+});
+$("#pfpDel").addEventListener("click", () => { try { localStorage.removeItem("eag.avatar"); } catch (e) {} renderUser(); renderPfp(); toast("Profile picture removed"); });
+renderPfp();
+if (location.hash === "#profile") $("#nameIn").focus();
+render();
+}
+</script>
+</body>
+</html>

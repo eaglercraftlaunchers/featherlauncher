@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Eaglercraft Launcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/launcher.css">
+</head>
+<body data-page="about">
+<div class="app">
+  <div class="main">
+    <section class="page">
+      <h1 class="h">About and help</h1>
+      <p class="lead">This launcher gathers the Eaglercraft clients in one place. Every game runs from eaglercraft.com; nothing is copied or rehosted here.</p>
+      <div class="panels">
+        <div class="panel"><h2>WASM or JS?</h2><p>WASM builds run faster on recent Chrome, Edge and Firefox. If one shows a blank screen or won't start, try the JS build of the same version, which works on more browsers.</p></div>
+        <div class="panel"><h2>Playing offline</h2><p>Versions with an Offline zip have an official download. Unzip it and open the HTML file inside to play without the internet.</p></div>
+        <div class="panel"><h2>Your worlds</h2><p>Singleplayer worlds are saved by the browser for eaglercraft.com. Clearing site data for that site deletes them, so back up worlds from the game menu first.</p></div>
+        <div class="panel"><h2>Playing inside the launcher</h2><p>Turn it on in Settings. It only works when this site is on your own domain, and only if eaglercraft.com allows being shown inside another page.</p></div>
+      </div>
+      <div class="panel" style="margin-top:4px"><h2>Clients in this launcher</h2><p id="clist"></p></div>
+      <p class="lead" style="font-size:14px;margin-top:18px">Eaglercraft Launcher is a fan-made page. Not affiliated with Mojang or Microsoft.</p>
+    </section>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/launcher.js"></script>
+<script>
+{
+const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
+$("#clist").innerHTML = list.map(v => `<a href="client.html#${slug(v.id)}" style="text-decoration:underline">${esc(v.name)}</a>${v.builds.length > 1 ? " (" + v.builds.map(b => esc(b.label)).join(" and ") + ")" : ""}`).join(", ") + ".";
+}
+</script>
+</body>
+</html>
