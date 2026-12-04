@@ -20,6 +20,9 @@
             container: "game_frame",
             worldsDB: "worlds"
         };
+		// Feather Launcher: ?joinServer=wss://... in the address joins that server when the game starts.
+		/*feather-join*/ (function () { try { var j = new URLSearchParams(location.search).get("joinServer"); if (j && /^wss?:\/\//i.test(j)) window.eaglercraftXOpts.joinServer = j; } catch (e) {} })();
+
 
         // %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
     </script>
