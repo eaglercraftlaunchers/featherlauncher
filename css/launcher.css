@@ -403,4 +403,18 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
 .schip.soff{background:#e5484d26;border-color:#e5484d55;color:#ff9a9d}
 .slink{display:flex;align-items:center;justify-content:center}
 .sdetail .sacts .sdet:only-child{grid-column:1/-1}
-.spage .sinfo p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* Servers page: roomy one-per-row list instead of the dense Home grid */
+.spage .sgrid{display:flex;flex-direction:column;gap:14px;max-width:1000px;margin:0 auto}
+.spage .sgrid .scard{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 230px;grid-template-rows:auto;align-items:center;gap:14px 28px;padding:20px 24px;border-radius:20px}
+.spage .shead{gap:16px;align-items:center}
+.spage .srank{min-width:34px;height:34px;font-size:13px;margin-top:0}
+.spage .sicon{width:56px;height:56px;border-radius:14px}
+.spage .sicon span{font-size:24px}
+.spage .sinfo h3{font-size:16px}
+.spage .sinfo p{font-size:14px;line-height:1.5;margin:6px 0 10px;color:#bdb6cc;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.spage .schip{font-size:12px;padding:3px 10px}
+.spage .sacts{gap:10px}
+.spage .sjoin,.spage .sdet{min-height:42px}
+.spage .sdetail{grid-column:1/-1;grid-row:auto;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px 24px}
+.spage .sdetail .sacts{grid-column:1/-1;max-width:460px}
+@media (max-width:700px){.spage .sgrid .scard{grid-template-columns:minmax(0,1fr);padding:16px}.spage .srank{display:none}}
