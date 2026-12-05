@@ -480,3 +480,12 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
 .hlist li small{font-size:12px;color:#9a9aa3;font-weight:500}
 .hlist .hgroup{padding:10px 14px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8d8d96}
 .hlist .hnone{padding:12px 14px;color:#9a9aa3}
+
+/* ---------- Google account (Settings) ---------- */
+.acctRow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.acctRow .pfpPrev{width:56px;height:56px}
+.acctRow .pfpPrev:empty{background:#2a2238 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a99cc4'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 20c0-4 3.6-6 8-6s8 2 8 6z'/%3E%3C/svg%3E") center/60% no-repeat}
+.acctTxt{flex:1;min-width:180px}
+.acctTxt b{display:block;font-size:18px;font-weight:700}
+.acctTxt small{color:var(--mute);font-size:14px}
+.btn .g{width:20px;height:20px;background:#fff;border-radius:50%;padding:2px;box-sizing:content-box}
