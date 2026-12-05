@@ -1,2 +1,2 @@
 # featherlauncher
-A Eaglercraft launcher
+featherlauncher, an Eaglercraft launcher
