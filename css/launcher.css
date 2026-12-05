@@ -151,7 +151,7 @@ code{background:#0f0c15;border:1px solid var(--line);border-radius:6px;padding:1
 .vempty strong{display:block;color:var(--ink);font-size:20px;margin-bottom:6px}
 .vsort select option,.dselect select option,.dselect select optgroup{background:#1b1b1e}
 .vsort:focus-within,.vsearch:focus-within{outline:3px solid #6fbf4a;outline-offset:2px}
-.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,168px),1fr));gap:18px 16px}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,196px),1fr));gap:18px 16px}
 .gcard{border-radius:20px;padding:6px 6px 8px;transition:background .15s}
 .gcard:hover{background:#ffffff0d}
 .gart{position:relative;display:block;width:100%;aspect-ratio:3/4;border-radius:16px;overflow:hidden;border:3px solid #ffffff14;padding:0;background:#222;cursor:pointer}
@@ -160,8 +160,9 @@ code{background:#0f0c15;border:1px solid var(--line);border-radius:6px;padding:1
 .gart::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0006,transparent 38%)}
 .glabel{position:absolute;left:0;right:0;top:12px;z-index:1;text-align:center;font:700 clamp(15px,1.6vw,20px)/1.1 Silkscreen,monospace;color:#fff;text-shadow:0 2px 0 #0009,0 0 12px #0008;padding:0 8px}
 .gtag{position:absolute;left:10px;bottom:10px;z-index:1;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:#4c8b2b;color:#fff}
-.gfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 4px 0 8px;font-size:clamp(17px,1.6vw,21px);font-weight:500}
-.gplay{width:46px;height:46px;border-radius:50%;background:#4c8b2b;display:grid;place-items:center;flex:none;box-shadow:inset 0 -3px 0 #2f5d17}
+.gfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 4px 0 8px;font-size:clamp(17px,1.5vw,20px);font-weight:500}
+.gfoot>span{white-space:nowrap}
+.gplay{width:40px;height:40px;border-radius:50%;background:#4c8b2b;display:grid;place-items:center;flex:none;box-shadow:inset 0 -3px 0 #2f5d17}
 .gplay:hover{background:#5aa035}
 .gplay svg{width:16px;height:16px;margin-left:2px}
 .dpanel{position:sticky;top:0;background:#1f1f22f0;border:1px solid #ffffff14;border-radius:26px;padding:16px 16px 20px;display:grid;gap:14px}
