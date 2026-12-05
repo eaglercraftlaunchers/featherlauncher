@@ -106,8 +106,8 @@ window.VERSIONS = [
    scene:{sky:"#7d32e5",sky2:"#12062a",grass:"#4f9a3a",dirt:"#7a4a30",stone:"#6e6670",leaf:"#2c6d27",sun:"#e6d6ff",seed:89},
    builds:[{ver:"1.12.2",label:"WASM",play:"",local:"clients/pixel-1.12.2-wasm/index.html",dl:""}]},
   {id:"eb", image:"", pop:21, title:"EB", name:"EB Client", group:"modded", edition:"modded",
-   desc:"An Eaglercraft client for Minecraft 1.14.4 and 1.8.8, plus the original (OG) EB Client.",
+   desc:"An Eaglercraft client for Minecraft 1.14.4 and 1.8.8.",
    scene:{sky:"#5fb4ff",sky2:"#123a66",grass:"#4fa83a",dirt:"#7a4a30",stone:"#7a7f88",leaf:"#2c6d27",sun:"#fff4c8",seed:90},
    /* more EB versions: add another {ver:"x.y.z", ...} build here and the card gets a version picker */
-   builds:[{ver:"1.14.4",label:"WASM",play:"",local:"clients/eb-1.14.4-wasm/index.html",dl:""},{ver:"1.8.8",label:"WASM",play:"",local:"clients/eb-1.8.8-wasm/index.html",dl:""},{ver:"OG",label:"WASM",play:"",local:"clients/eb-og-wasm/index.html",dl:""}]}
+   builds:[{ver:"1.14.4",label:"WASM",play:"",local:"clients/eb-1.14.4-wasm/index.html",dl:""},{ver:"1.8.8",label:"WASM",play:"",local:"clients/eb-1.8.8-wasm/index.html",dl:""}]}
 ];
