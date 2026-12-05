@@ -64,7 +64,7 @@ $(".main").insertAdjacentHTML("afterbegin", `
   <header class="top">
     <div class="pill"><img class="pillicon" src="images/pill-icon.png" alt=""><div><small>Eaglercraft clients</small><b>${list.reduce((n, v) => n + v.builds.length, 0)} builds, ${list.length} versions</b></div></div>
     <div class="pill status" id="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8"/><path d="M12 12v7m-3-3 3 3 3-3"/></svg><div><b id="stTitle">Ready</b><small id="stSub">eaglercraft.com</small></div><span class="spin"></span></div>
-    <a class="user" href="settings.html#profile" aria-label="Edit profile"><span><b id="uName"></b><small id="uSub"></small></span><span class="avatar"><canvas id="ava" width="8" height="8"></canvas><img id="avaImg" alt="" hidden></span></a>
+    <a class="user" href="settings.html#profile" aria-label="Edit profile"><span><b id="uName"></b><small id="uSub"></small></span><span class="avatar"><canvas id="ava" width="8" height="8"></canvas><img id="avaImg" alt="" referrerpolicy="no-referrer" hidden></span></a>
   </header>`);
 document.body.insertAdjacentHTML("beforeend", `
   <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pTitle">
@@ -117,7 +117,8 @@ bgObserver.observe($(".bg"));
 
 /* ---------- profile ---------- */
 function drawAvatar(){
-  const pic = store.get("eag.avatar");   /* uploaded profile picture (a small data URL), set on the Settings page */
+  /* uploaded profile picture (a small data URL, set on the Settings page), else the Google picture when signed in */
+  const acct = window.EAG_ACCOUNT, pic = store.get("eag.avatar") || (acct && acct.user && acct.user.photo);
   $("#avaImg").hidden = !pic; $("#ava").hidden = !!pic;
   if (pic){ $("#avaImg").src = pic; return; }
   const g = $("#ava").getContext("2d");
@@ -203,4 +204,6 @@ addEventListener("pageshow", () => document.body.classList.remove("leaving"));
 
 window.L = {$, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
 renderUser(); setBg(state.home.scene); setStatus(state.home, build(state.home));
+/* Google sign-in + settings sync (does nothing until js/account-config.js is filled in) */
+{ const sc = document.createElement("script"); sc.type = "module"; sc.src = "js/account.js"; document.head.appendChild(sc); }
 }
