@@ -16,7 +16,8 @@ Put each client in its own folder, then point that build's `local` field in `js/
 | Indev | `clients/indev/` | `clients/indev/index.html` (added) |
 | Astra Client 1.8.8 WASM | `clients/astra-1.8.8-wasm/` | `clients/astra-1.8.8-wasm/index.html` (added) |
 | EaglerForge 1.8.8 JS | `clients/eaglerforge/` | `clients/eaglerforge/index.html` (added) |
-| Shadow Client 1.8.8 WASM | `clients/shadow-1.8.8-wasm/` | `clients/shadow-1.8.8-wasm/index.html` (added) |
+| Shadow Client 1.8.8 JS | `clients/shadow-1.8.8-js/` | `clients/shadow-1.8.8-js/index.html` (added) |
+| Shadow Network 1.12.2 WASM | `clients/shadow-network-1.12.2-wasm/` | `clients/shadow-network-1.12.2-wasm/index.html` (added) |
 | Tuff Client 1.12.2 WASM | `clients/tuff-1.12.2-wasm/` | `clients/tuff-1.12.2-wasm/index.html` (added) |
 | Tuff Client 1.12.2 Beta WASM | `clients/tuff-beta-1.12.2-wasm/` | `clients/tuff-beta-1.12.2-wasm/index.html` (added) |
 | Reflex Client 1.8.8 WASM | `clients/reflex-1.8.8-wasm/` | `clients/reflex-1.8.8-wasm/index.html` (added) |
