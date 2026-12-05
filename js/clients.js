@@ -100,5 +100,9 @@ window.VERSIONS = [
   {id:"reflex", image:"", pop:19, title:"Reflex", name:"Reflex Client", group:"modded", edition:"modded",
    desc:"An EaglercraftX 1.8.8 PvP client.",
    scene:{sky:"#ff6b6b",sky2:"#3a0d14",grass:"#4f9a3a",dirt:"#7a4a30",stone:"#6e6670",leaf:"#2c6d27",sun:"#ffe0d0",seed:88},
-   builds:[{ver:"1.8.8",label:"WASM",play:"",local:"clients/reflex-1.8.8-wasm/index.html",dl:""}]}
+   builds:[{ver:"1.8.8",label:"WASM",play:"",local:"clients/reflex-1.8.8-wasm/index.html",dl:""}]},
+  {id:"pixel", image:"images/pixel.svg", banner:"images/pixel-banner.svg", pop:20, title:"Pixel", name:"Pixel Client", group:"modded", edition:"modded",
+   desc:"An Eaglercraft 1.12.2 client.",
+   scene:{sky:"#7d32e5",sky2:"#12062a",grass:"#4f9a3a",dirt:"#7a4a30",stone:"#6e6670",leaf:"#2c6d27",sun:"#e6d6ff",seed:89},
+   builds:[{ver:"1.12.2",label:"WASM",play:"",local:"clients/pixel-1.12.2-wasm/index.html",dl:""}]}
 ];
