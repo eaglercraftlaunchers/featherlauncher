@@ -463,7 +463,7 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
 .hf-ring{position:absolute;inset:14%;border-radius:50%;border:2px solid #ffffff14;animation:hfSpin 40s linear infinite}
 .hf-ring.r2{inset:2%;border-style:dashed;border-color:#ffffff0f;animation-duration:70s;animation-direction:reverse}
 .hf-p{position:absolute;left:var(--x);top:var(--y);width:8px;height:8px;background:#e6ddff;box-shadow:0 0 10px #b4a0ff;opacity:0;animation:hfSpark 6.5s ease-in-out infinite;animation-delay:var(--d)}
-@keyframes hfFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(3deg)}}
+@keyframes hfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 @keyframes hfGlow{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
 @keyframes hfSpin{to{transform:rotate(360deg)}}
 @keyframes hfSpark{0%,100%{opacity:0;transform:translateY(6px) scale(.6)}40%,60%{opacity:.9;transform:translateY(-8px) scale(1)}}
