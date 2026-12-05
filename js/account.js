@@ -18,6 +18,8 @@ else start().catch(e => { console.warn("[account]", e); acct.ready = true; acct.
 async function start() {
   const [{initializeApp}, A, F] = await Promise.all(["app", "auth", "firestore"].map(m => import(SDK + "firebase-" + m + ".js")));
   const app = initializeApp(cfg), auth = A.getAuth(app), db = F.getFirestore(app);
+  /* Google Analytics (page views), only if the config has a measurementId */
+  if (cfg.measurementId) import(SDK + "firebase-analytics.js").then(G => G.getAnalytics(app)).catch(e => console.warn("[account] analytics", e));
   const docRef = uid => F.doc(db, "users", uid);
 
   /* every settings write in this tab marks the device as having changes to upload */
