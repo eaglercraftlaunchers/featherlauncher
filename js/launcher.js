@@ -59,7 +59,7 @@ app.insertAdjacentHTML("afterbegin", `
       <a class="ibtn" href="versions.html" aria-label="All versions"${cur("versions") || cur("client")}>${ICON.grid}</a>
       <a class="ibtn" href="servers.html" aria-label="Servers"${cur("servers")}>${ICON.server}</a>
     </div>
-    <div class="rgroup bottom"><button class="ibtn" type="button" id="railOut" aria-label="Sign out" title="Sign out" hidden>${ICON.out}</button><a class="ibtn" href="about.html" aria-label="About and help"${cur("about")}>${ICON.info}</a></div>
+    <div class="rgroup bottom"><button class="ibtn danger" type="button" id="railOut" aria-label="Sign out" title="Sign out" hidden>${ICON.out}</button><a class="ibtn" href="about.html" aria-label="About and help"${cur("about")}>${ICON.info}</a></div>
   </nav>`);
 $(".main").insertAdjacentHTML("afterbegin", `
   <header class="top">
@@ -209,5 +209,5 @@ window.L = {$, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, f
 renderUser(); setBg(state.home.scene); setStatus(state.home, build(state.home));
 $("#railOut").addEventListener("click", () => window.EAG_ACCOUNT && window.EAG_ACCOUNT.signOut());
 /* Google sign-in + settings sync (does nothing until js/account-config.js is filled in) */
-{ const sc = document.createElement("script"); sc.type = "module"; sc.src = "js/account.js?v=12"; document.head.appendChild(sc); }
+{ const sc = document.createElement("script"); sc.type = "module"; sc.src = "js/account.js?v=13"; document.head.appendChild(sc); }
 }

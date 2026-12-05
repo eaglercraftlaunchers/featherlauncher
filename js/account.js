@@ -2,7 +2,7 @@
    Signed out, nothing changes: settings stay in this browser's localStorage.
    Signed in, every "eag.*" setting is copied to the account (one Firestore document per person,
    users/<uid>) and copied back on any other device where the same Google account signs in. */
-import cfg from "./account-config.js?v=12";
+import cfg from "./account-config.js?v=13";
 
 const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
 const PREFIX = "eag.";                     /* only launcher settings are synced */
@@ -140,7 +140,7 @@ async function start() {
         <div class="cbox">
           <h2 id="cfT">Sign out?</h2>
           <p id="cfD">Are you sure you want to sign out? Your profile picture, name and settings are saved to your account and will come back when you sign in again.</p>
-          <div class="cbtns"><button class="btn ghost sm" type="button" data-c="no">Cancel</button><button class="btn play sm" type="button" data-c="yes">Sign out</button></div>
+          <div class="cbtns"><button class="btn ghost sm" type="button" data-c="no">Cancel</button><button class="btn danger sm" type="button" data-c="yes">Sign out</button></div>
         </div>
       </div>`);
     const box = document.querySelector(".confirm"), prev = document.activeElement;
