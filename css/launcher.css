@@ -469,3 +469,14 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
 @keyframes hfSpark{0%,100%{opacity:0;transform:translateY(6px) scale(.6)}40%,60%{opacity:.9;transform:translateY(-8px) scale(1)}}
 @media (max-width:860px){.hfeather{width:clamp(200px,62vw,320px)}}
 @media (prefers-reduced-motion:reduce){.hf-img,.hfeather::before,.hf-ring,.hf-p{animation:none}.hf-p{opacity:.6}}
+
+/* Settings: searchable Home version picker */
+.hpick{position:relative;max-width:520px}
+.hpick .vsearch input{min-height:48px}
+.hlist{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:20;margin:0;padding:6px;list-style:none;max-height:300px;overflow:auto;background:#1b1b1e;border:1px solid #ffffff22;border-radius:16px;box-shadow:0 18px 40px #000a}
+.hlist li[role=option]{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:500}
+.hlist li[role=option]:hover,.hlist li[aria-selected=true]{background:#ffffff14}
+.hlist li.cur{color:#9fe07a}
+.hlist li small{font-size:12px;color:#9a9aa3;font-weight:500}
+.hlist .hgroup{padding:10px 14px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8d8d96}
+.hlist .hnone{padding:12px 14px;color:#9a9aa3}

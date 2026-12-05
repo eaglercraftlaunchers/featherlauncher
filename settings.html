@@ -29,7 +29,12 @@
         <div class="field" style="margin-bottom:0"><span class="lab">Play opens</span><div class="seg" id="segMode"><button type="button" data-mode="tab">New tab</button><button type="button" data-mode="page">Inside launcher</button></div><p>Inside launcher only works when this site is hosted on your own domain, and only if eaglercraft.com allows it.</p></div>
       </div>
       <div class="panel">
-        <div class="field" style="margin-bottom:0"><label class="lab" for="homeSel">Home version</label><div class="dselect"><select id="homeSel"></select></div><p>What Play Now on the Home page launches.</p></div>
+        <div class="field" style="margin-bottom:0"><label class="lab" for="homeQ">Home version</label>
+          <div class="hpick">
+            <div class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="homeQ" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="homeList" autocomplete="off" spellcheck="false" placeholder="Search versions..."></div>
+            <ul class="hlist" id="homeList" role="listbox" aria-label="Versions" hidden></ul>
+          </div>
+          <p>What Play Now on the Home page launches. Type to search, then pick one.</p></div>
       </div>
     </section>
   </div>
@@ -41,13 +46,44 @@
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
 function render(){
   $$("#segMode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === state.mode));
-  const eds = [["java", "Java"], ["bedrock", "Bedrock"], ["modded", "Modded"]];
-  $("#homeSel").innerHTML = eds.map(([id, name]) => {
-    const vs = list.filter(v => (v.edition || "java") === id);
-    return vs.length ? `<optgroup label="${name}">${vs.map(v => `<option value="${esc(v.id)}"${v === state.home ? " selected" : ""}>${esc(v.name)}</option>`).join("")}</optgroup>` : "";
-  }).join("");
+
 }
-$("#homeSel").addEventListener("change", e => { state.home = byId(e.target.value); store.set("eag.home", state.home.id); setBg(state.home.scene, true); setStatus(state.home, build(state.home)); toast("Saved"); });
+/* Home version: a search box. Type to filter, arrow keys + Enter or a click to pick, Esc to cancel. */
+{
+  const q = $("#homeQ"), ul = $("#homeList");
+  const ED = {java: "Java", bedrock: "Bedrock", modded: "Modded"};
+  let shown = [], active = -1;
+  const show = () => { q.value = state.home.name; };
+  function draw(){
+    const t = q.value.trim().toLowerCase(), typed = t && t !== state.home.name.toLowerCase();
+    shown = list.filter(v => !typed || (v.name + " " + v.title + " " + (ED[v.edition || "java"])).toLowerCase().includes(t));
+    let last = "";
+    ul.innerHTML = shown.length ? shown.map((v, i) => {
+      const g = ED[v.edition || "java"], head = g !== last ? `<li class="hgroup" role="presentation">${g}</li>` : ""; last = g;
+      return head + `<li role="option" id="hopt${i}" data-i="${i}" aria-selected="${i === active}"${v === state.home ? ' class="cur"' : ""}>${esc(v.name)}${v === state.home ? '<small>Current</small>' : ""}</li>`;
+    }).join("") : '<li class="hnone" role="presentation">No versions match that search.</li>';
+    q.setAttribute("aria-activedescendant", active >= 0 ? "hopt" + active : "");
+    const a = ul.querySelector('[aria-selected="true"]'); if (a) a.scrollIntoView({block: "nearest"});
+  }
+  function open(){ ul.hidden = false; q.setAttribute("aria-expanded", "true"); draw(); }
+  function close(){ ul.hidden = true; q.setAttribute("aria-expanded", "false"); active = -1; show(); }
+  function pick(v){
+    state.home = v; store.set("eag.home", v.id); setBg(v.scene, true); setStatus(v, build(v)); toast("Saved");
+    close(); q.blur();
+  }
+  q.addEventListener("focus", () => { setTimeout(() => q.select()); active = shown.indexOf(state.home); open(); });
+  q.addEventListener("input", () => { active = 0; open(); });
+  q.addEventListener("click", () => { if (ul.hidden){ setTimeout(() => q.select()); active = shown.indexOf(state.home); open(); } });
+  q.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); if (ul.hidden) open(); const n = shown.length; if (!n) return; active = ((active < 0 ? (e.key === "ArrowDown" ? -1 : 0) : active) + (e.key === "ArrowDown" ? 1 : -1) + n) % n; draw(); }
+    else if (e.key === "Enter"){ e.preventDefault(); if (shown[active]) pick(shown[active]); }
+    else if (e.key === "Escape"){ close(); q.select(); }
+  });
+  ul.addEventListener("mousedown", e => e.preventDefault()); /* keep focus in the box while clicking a choice */
+  ul.addEventListener("click", e => { const li = e.target.closest("[data-i]"); if (li) pick(shown[+li.dataset.i]); });
+  q.addEventListener("blur", () => close());
+  show();
+}
 $("#nameIn").value = state.name;
 $("#nameIn").addEventListener("input", e => { state.name = e.target.value.trim() || "Player"; store.set("eag.name", state.name); renderUser(); });
 document.addEventListener("click", e => {
