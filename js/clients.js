@@ -96,5 +96,9 @@ window.VERSIONS = [
   {id:"tuff", image:"images/tuff.png", banner:"images/tuff-banner.png", pop:18, title:"Tuff", name:"Tuff Client", group:"modded", edition:"modded",
    desc:"A 1.12.2-based Eaglercraft client from the TuffNET community.",
    scene:{sky:"#9ad36a",sky2:"#2e5a1e",grass:"#5aa83a",dirt:"#8a5a34",stone:"#8a8f98",leaf:"#33802a",sun:"#ffffe0",seed:87},
-   builds:[{ver:"1.12.2",label:"WASM",play:"",local:"clients/tuff-1.12.2-wasm/index.html",dl:""},{ver:"1.12.2 Beta",label:"WASM",play:"",local:"clients/tuff-beta-1.12.2-wasm/index.html",dl:""}]}
+   builds:[{ver:"1.12.2",label:"WASM",play:"",local:"clients/tuff-1.12.2-wasm/index.html",dl:""},{ver:"1.12.2 Beta",label:"WASM",play:"",local:"clients/tuff-beta-1.12.2-wasm/index.html",dl:""}]},
+  {id:"reflex", image:"", pop:19, title:"Reflex", name:"Reflex Client", group:"modded", edition:"modded",
+   desc:"An EaglercraftX 1.8.8 PvP client.",
+   scene:{sky:"#ff6b6b",sky2:"#3a0d14",grass:"#4f9a3a",dirt:"#7a4a30",stone:"#6e6670",leaf:"#2c6d27",sun:"#ffe0d0",seed:88},
+   builds:[{ver:"1.8.8",label:"WASM",play:"",local:"clients/reflex-1.8.8-wasm/index.html",dl:""}]}
 ];
