@@ -89,7 +89,15 @@ function renderPanel(fade){
   $("#launch").href = playHref(v, b);
   $("#details").href = "client.html#" + slug(v.id);
   $("#dImg").hidden = !v.image; $("#dArt").hidden = !!v.image;
-  if (v.image){ $("#dImg").src = v.banner || v.image; $("#dImg").classList.toggle("banner", !!v.banner); } else paint($("#dArt"), v.scene, 6);
+  if (v.image){
+    const img = $("#dImg"), src = v.banner || v.image;
+    img.classList.toggle("banner", !!v.banner);
+    if (img.getAttribute("src") !== src){
+      /* hide the old picture straight away, and show the new one as soon as it's ready (they're preloaded below) */
+      img.style.opacity = "0"; img.onload = () => { img.style.opacity = ""; }; img.src = src;
+      if (img.complete) img.style.opacity = "";
+    }
+  } else paint($("#dArt"), v.scene, 6);
   setStatus(v, b);
   if (fade) setBg(v.scene, true);
 }
@@ -109,6 +117,9 @@ document.addEventListener("click", e => {
 const ev = store.get("eag.edition"); if (ED_NAME[ev]) $("#ed").value = ev;
 const sv = store.get("eag.sort"); if (sv && sv !== "az") $("#sort").value = sv;
 renderCards(); renderPanel();
+/* preload every info-card picture so switching cards shows the new one instantly */
+const preload = () => list.forEach(v => { const u = v.banner || v.image; if (u){ const i = new Image(); i.src = u; } });
+if (document.readyState === "complete") preload(); else addEventListener("load", preload);
 }
 </script>
 </body>
