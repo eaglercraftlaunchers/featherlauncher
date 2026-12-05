@@ -33,5 +33,7 @@ GitHub won't store a file over 100 MB. For a bigger game page, run
     python3 scripts/split-big-client.py path/to/Big-Client.html clients/<folder>/
 
 It splits the page into 45 MB parts in `clients/<folder>/parts/` and writes a small page with the same
-name that downloads the parts, joins them in the browser and opens the game. Chromium Client
-(`clients/chromium/`) is hosted this way: `index.html` is its own launcher, and its two engine pages are split.
+name that downloads the parts, joins them in the browser and opens the game.
+
+Keep the whole site under 1 GB (the GitHub Pages limit). Chromium Client (about 480 MB) is not hosted
+for that reason; its card opens chromiumclient.com instead.
