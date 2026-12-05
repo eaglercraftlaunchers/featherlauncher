@@ -15,6 +15,10 @@ Put each client in its own folder, then point that build's `local` field in `js/
 | Beta 1.3 | `clients/b1.3/` | `clients/b1.3/index.html` (added) |
 | Indev | `clients/indev/` | `clients/indev/index.html` (added) |
 | Astra Client 1.8.8 WASM | `clients/astra-1.8.8-wasm/` | `clients/astra-1.8.8-wasm/index.html` (added) |
+| EaglerForge 1.8.8 JS | `clients/eaglerforge/` | `clients/eaglerforge/index.html` (added) |
+| Shadow Client 1.8.8 WASM | `clients/shadow-1.8.8-wasm/` | `clients/shadow-1.8.8-wasm/index.html` (added) |
+| Tuff Client 1.12.2 WASM | `clients/tuff-1.12.2-wasm/` | `clients/tuff-1.12.2-wasm/index.html` (added) |
+| Tuff Client 1.12.2 Beta WASM | `clients/tuff-beta-1.12.2-wasm/` | `clients/tuff-beta-1.12.2-wasm/index.html` (added) |
 
 Once `local` is set, every Play button for that build opens `play.html` and runs the game inside the launcher.
 Builds with an empty `local` keep linking to eaglercraft.com.
