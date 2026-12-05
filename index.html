@@ -24,7 +24,11 @@
         </div>
         <p class="hnote" id="playNote"></p>
       </div>
-      <div class="hstack" id="hstack" aria-label="Featured versions"></div>
+      <div class="hfeather" aria-hidden="true">
+        <span class="hf-ring"></span><span class="hf-ring r2"></span>
+        <i class="hf-p" style="--x:18%;--y:30%;--d:0s"></i><i class="hf-p" style="--x:80%;--y:22%;--d:1.4s"></i><i class="hf-p" style="--x:72%;--y:78%;--d:2.6s"></i><i class="hf-p" style="--x:26%;--y:74%;--d:3.8s"></i><i class="hf-p" style="--x:50%;--y:12%;--d:5s"></i>
+        <img class="hf-img" src="images/feather-hero.png" alt="">
+      </div>
     </section>
 
     <section class="hstats" aria-label="Launcher stats">
@@ -61,13 +65,6 @@ function render(){
   const home = state.home, b = build(home);
   $("#playNow").href = playHref(home, b);
   $("#playNote").textContent = `Plays ${home.name}${L.bName(b) ? " (" + L.bName(b) + ")" : ""}. Pick a different one in All versions.`;
-  // three tilted cards: the home version in front, two popular ones behind. Only Java versions go here;
-  // when a Bedrock or modded client is picked, the newest Java version takes the front card.
-  const java = v => (v.edition || "java") === "java";
-  const front = java(home) ? home : list.find(java);
-  const pick = ["1.8.8", "1.12.2"].map(id => list.find(v => v.id === id)).filter(v => v && v !== front);
-  const others = [...pick, ...byPop.filter(v => java(v) && v !== front && !pick.includes(v))].slice(0, 2);
-  $("#hstack").innerHTML = card(others[0], "hc hc-back") + card(front, "hc hc-front") + card(others[1], "hc hc-right");
   $("#sVersions").textContent = list.length;
   $("#sBuilds").textContent = list.reduce((n, v) => n + v.builds.length, 0);
   const lv = byId(state.last);
