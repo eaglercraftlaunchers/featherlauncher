@@ -134,14 +134,21 @@ async function go(n, reset){
     const a = await TES.all(reset);
     if (a && a.servers.length){
       full = a.servers;
-      $("#snote").textContent = `From TopEaglerServers, updated ${ago(a.at)}. The list refreshes about every 30 minutes.`;
-      busy = false; fillTags(); view(n); return;
+      const old = Date.now() - a.at > 10 * 60000;
+      $("#snote").textContent = `From TopEaglerServers, updated ${ago(a.at)}.` + (old || reset ? " Getting the latest numbers..." : "");
+      busy = false; fillTags(); view(n);
+      /* the saved copy can be hours old (GitHub runs the update when it has time), so swap in a live one */
+      if (old || reset) TES.live(reset).then(l => {
+        if (l){ full = l.servers; fillTags(); view(page); }
+        $("#snote").textContent = l ? `Live from TopEaglerServers, updated ${ago(l.at)}.` : `From TopEaglerServers, updated ${ago(a.at)}. Couldn't get newer numbers right now; press Refresh to try again.`;
+      });
+      return;
     }
     full = null;
     const r = await TES.load(n, reset);
     servers = r.servers; page = n; pages = r.pages || null;
     $("#snote").textContent = r.via === "data"
-      ? `From TopEaglerServers, updated ${ago(r.at)}. The list refreshes about every 30 minutes.`
+      ? `From TopEaglerServers, updated ${ago(r.at)}.`
       : r.live
       ? `Live from TopEaglerServers${r.via && r.via !== "direct" ? " (through " + r.via + ")" : ""}, updated ${ago(r.at)}.`
       : `Couldn't reach TopEaglerServers right now, so this is a saved copy from ${new Date(r.at).toLocaleDateString()}. Player counts may be out of date. Press Refresh to try again.`;

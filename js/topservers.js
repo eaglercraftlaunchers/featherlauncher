@@ -2,8 +2,9 @@
    Server list from TopEaglerServers (https://topeaglerservers.com).
    The site has no public API and doesn't send CORS headers, so a browser page on another
    site can't read it directly. This file:
-     0. first reads data/servers.json, a copy that the GitHub Action in
-        .github/workflows/servers.yml refreshes every 30 minutes (scripts/fetch-servers.mjs),
+     0. first shows data/servers.json, a saved copy that the GitHub Action in .github/workflows/servers.yml
+        updates (GitHub runs it every few hours, not every 30 minutes as asked), then swaps in a live copy
+        fetched through our own proxy, api/tes.js on Vercel, when the saved one is older than 10 minutes,
      1. then tries a direct fetch (works if the site ever allows it),
      2. then tries the public CORS proxies in PROXIES, in order,
      3. reads the server cards out of the returned HTML,
@@ -14,7 +15,11 @@
 const SITE = "https://topeaglerservers.com";
 /* Free public proxies. They can be slow, rate limited or go offline; add or reorder freely.
    Each entry turns a URL into the proxied URL. If you host your own proxy, put it first. */
+/* Our own proxy: api/tes.js, a Vercel function in this repo. Same-site on Vercel, cross-site (with CORS) elsewhere. */
+const OWN = /vercel\.app$/.test(location.hostname) ? "/api/tes" : "https://featherlauncher.vercel.app/api/tes";
+const ownURL = u => { const m = u.match(/\/page\/(\d+)/); return OWN + "?page=" + (m ? m[1] : 1); };
 const PROXIES = [
+  ownURL,
   u => "https://corsproxy.io/?url=" + encodeURIComponent(u),
   u => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
   u => "https://api.codetabs.com/v1/proxy/?quest=" + encodeURIComponent(u)
@@ -147,5 +152,24 @@ async function all(fresh = false){
   return j ? {servers: j.servers, at: Date.parse(j.updated) || Date.now()} : null;
 }
 
-window.TES = {SITE, load, all, parse, SNAPSHOT};
+/* the same 10 pages fetched right now through our own proxy; null if that fails. Kept for 5 minutes. */
+async function live(fresh = false){
+  try { const c = JSON.parse(sessionStorage.getItem("tes.live") || "null"); if (!fresh && c && Date.now() - c.at < TTL) return c; } catch (e) {}
+  try {
+    const pages = await Promise.all(Array.from({length: 10}, async (_, i) => {
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+      try { const r = await fetch(OWN + "?page=" + (i + 1), {signal: ctl.signal}); return r.ok ? parse(await r.text()).servers : []; }
+      catch (e) { return []; } finally { clearTimeout(t); }
+    }));
+    if (!pages[0].length) return null;
+    const seen = new Set(), servers = [];
+    for (const s of pages.flat()) if (!seen.has(s.id)){ seen.add(s.id); servers.push(s); }
+    servers.sort((a, b) => (a.rank || 1e9) - (b.rank || 1e9));
+    const val = {servers, at: Date.now(), live: true};
+    try { sessionStorage.setItem("tes.live", JSON.stringify(val)); } catch (e) {}
+    return val;
+  } catch (e) { return null; }
+}
+
+window.TES = {SITE, load, all, live, parse, SNAPSHOT};
 }
