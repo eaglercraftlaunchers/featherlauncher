@@ -6,6 +6,7 @@
    group    "vanilla" now; later clients can use e.g. "pvp" or "modded"
    edition  which list it shows in, picked from the dropdown next to the search bar on the
             Versions page: "java" (the default when left out), "bedrock" or "modded"
+   banner   optional wide picture for the side panel on the Versions page (16:9); without one, image is cropped to fit
    image    card picture (portrait, about 3:4). Swap the file in images/ or point this at your own .png/.jpg/.svg
    pop      popularity rank for the "Popular" sort (1 = most popular)
    tag      optional badge on the Versions page
@@ -67,7 +68,7 @@ window.VERSIONS = [
    scene:{sky:"#b48cf0",sky2:"#4a3a9c",grass:"#4fae6a",dirt:"#9a5a3a",stone:"#7d7d85",leaf:"#2f8a4a",sun:"#ffe08a",seed:70},
    builds:[{label:"",play:"https://eaglercraft.com/play?version=bedrock",local:"",dl:""}]},
   /* ---------- Modded clients (edition "modded"). Fill in local once their game files are in clients/ ---------- */
-  {id:"chromium", image:"images/chromium.png", pop:11, title:"Chromium", name:"Chromium Client", group:"modded", edition:"modded", tag:"New",
+  {id:"chromium", image:"images/chromium.png", banner:"images/chromium-banner.png", pop:11, title:"Chromium", name:"Chromium Client", group:"modded", edition:"modded", tag:"New",
    desc:"A modded Eaglercraft client that brings Minecraft 26.2 to your browser, with mods built in.",
    scene:{sky:"#4aa8ff",sky2:"#0f3a7a",grass:"#4fb34a",dirt:"#7f5236",stone:"#7a8494",leaf:"#2b7d3a",sun:"#fff7c8",seed:88},
    builds:[{label:"",play:"https://chromiumclient.com/",local:"clients/chromium/index.html",dl:""}]},
@@ -75,11 +76,11 @@ window.VERSIONS = [
    desc:"The official modpack from eaglercraft.com, with a big collection of mods ready to play.",
    scene:{sky:"#6a5acd",sky2:"#24184f",grass:"#4fae6a",dirt:"#7a4a2e",stone:"#6f6a80",leaf:"#2d7a3a",sun:"#ffd36b",seed:81},
    builds:[{label:"",play:"https://eaglercraft.com/play?version=modpack-ultimate-wasm",local:"",dl:""}]},
-  {id:"resent", image:"images/resent.png", pop:13, title:"Resent", name:"Resent Client", group:"modded", edition:"modded", tag:"PvP",
+  {id:"resent", image:"images/resent.png", banner:"images/resent-banner.png", pop:13, title:"Resent", name:"Resent Client", group:"modded", edition:"modded", tag:"PvP",
    desc:"A popular 1.8.8 PvP client with keystrokes, a movable HUD and built-in PvP mods.",
    scene:{sky:"#ff6b6b",sky2:"#5a1030",grass:"#5aa83a",dirt:"#7a3d24",stone:"#6e5a5a",leaf:"#33802a",sun:"#ffe0e0",seed:82},
    builds:[{label:"",play:"",local:"",dl:""}]},
-  {id:"astra", image:"images/astra.png", pop:14, title:"Astra", name:"Astra Client", group:"modded", edition:"modded",
+  {id:"astra", image:"images/astra.png", banner:"images/astra-banner.png", pop:14, title:"Astra", name:"Astra Client", group:"modded", edition:"modded",
    desc:"A client with a polished menu, cosmetics and PvP mods, for 1.8.8 and 1.12.2.",
    scene:{sky:"#5fb4ff",sky2:"#1d2f6e",grass:"#56b04a",dirt:"#7f5236",stone:"#7c8394",leaf:"#2f7d3a",sun:"#e8f4ff",seed:83},
    builds:[{ver:"1.8.8",label:"WASM",play:"",local:"clients/astra-1.8.8-wasm/index.html",dl:""},{ver:"1.8.8",label:"JS",play:"",local:"",dl:""},
@@ -92,7 +93,7 @@ window.VERSIONS = [
    desc:"A PvP client built on Eaglercraft 1.5.2, with extra HUD mods and settings.",
    scene:{sky:"#4fd1c5",sky2:"#145a5a",grass:"#5fb33c",dirt:"#8a5a34",stone:"#7b8a8a",leaf:"#2f7d2a",sun:"#f0fff8",seed:85},
    builds:[{label:"",play:"",local:"",dl:""}]},
-  {id:"eaglerforge", image:"images/eaglerforge.png", pop:17, title:"Eaglerforge", name:"EaglerForge", group:"modded", edition:"modded",
+  {id:"eaglerforge", image:"images/eaglerforge.png", banner:"images/eaglerforge-banner.png", pop:17, title:"Eaglerforge", name:"EaglerForge", group:"modded", edition:"modded",
    desc:"EaglercraftX 1.8.8 with a mod loader, so you can add JavaScript mods in the browser.",
    scene:{sky:"#f0a35d",sky2:"#5b2e1a",grass:"#6dab45",dirt:"#86573a",stone:"#857870",leaf:"#3d7a2e",sun:"#fff0c0",seed:86},
    builds:[{label:"",play:"",local:"",dl:""}]},

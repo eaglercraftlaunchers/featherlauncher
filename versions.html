@@ -89,7 +89,7 @@ function renderPanel(fade){
   $("#launch").href = playHref(v, b);
   $("#details").href = "client.html#" + slug(v.id);
   $("#dImg").hidden = !v.image; $("#dArt").hidden = !!v.image;
-  if (v.image) $("#dImg").src = v.image; else paint($("#dArt"), v.scene, 6);
+  if (v.image){ $("#dImg").src = v.banner || v.image; $("#dImg").classList.toggle("banner", !!v.banner); } else paint($("#dArt"), v.scene, 6);
   setStatus(v, b);
   if (fade) setBg(v.scene, true);
 }
