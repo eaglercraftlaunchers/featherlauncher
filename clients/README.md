@@ -21,6 +21,9 @@ Put each client in its own folder, then point that build's `local` field in `js/
 | Tuff Client 1.12.2 Beta WASM | `clients/tuff-beta-1.12.2-wasm/` | `clients/tuff-beta-1.12.2-wasm/index.html` (added) |
 | Reflex Client 1.8.8 WASM | `clients/reflex-1.8.8-wasm/` | `clients/reflex-1.8.8-wasm/index.html` (added) |
 | Pixel Client 1.12.2 WASM | `clients/pixel-1.12.2-wasm/` | `clients/pixel-1.12.2-wasm/index.html` (added, no auto-join) |
+| EB Client 1.14.4 WASM | `clients/eb-1.14.4-wasm/` | `clients/eb-1.14.4-wasm/index.html` (added) |
+| EB Client 1.8.8 WASM | `clients/eb-1.8.8-wasm/` | `clients/eb-1.8.8-wasm/index.html` (added) |
+| EB Client OG WASM | `clients/eb-og-wasm/` | `clients/eb-og-wasm/index.html` (added) |
 
 Once `local` is set, every Play button for that build opens `play.html` and runs the game inside the launcher.
 Builds with an empty `local` keep linking to eaglercraft.com.
