@@ -59,10 +59,13 @@ function render(){
   const home = state.home, b = build(home);
   $("#playNow").href = playHref(home, b);
   $("#playNote").textContent = `Plays ${home.name}${L.bName(b) ? " (" + L.bName(b) + ")" : ""}. Pick a different one in All versions.`;
-  // three tilted cards: the home version in front, two popular ones behind
-  const pick = ["1.8.8", "1.12.2"].map(id => list.find(v => v.id === id)).filter(v => v && v !== home);
-  const others = [...pick, ...byPop.filter(v => v !== home && !pick.includes(v))].slice(0, 2);
-  $("#hstack").innerHTML = card(others[0], "hc hc-back") + card(home, "hc hc-front") + card(others[1], "hc hc-right");
+  // three tilted cards: the home version in front, two popular ones behind. Only Java versions go here;
+  // when a Bedrock or modded client is picked, the newest Java version takes the front card.
+  const java = v => (v.edition || "java") === "java";
+  const front = java(home) ? home : list.find(java);
+  const pick = ["1.8.8", "1.12.2"].map(id => list.find(v => v.id === id)).filter(v => v && v !== front);
+  const others = [...pick, ...byPop.filter(v => java(v) && v !== front && !pick.includes(v))].slice(0, 2);
+  $("#hstack").innerHTML = card(others[0], "hc hc-back") + card(front, "hc hc-front") + card(others[1], "hc hc-right");
   $("#sVersions").textContent = list.length;
   $("#sBuilds").textContent = list.reduce((n, v) => n + v.builds.length, 0);
   const lv = byId(state.last);
