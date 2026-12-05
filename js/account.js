@@ -2,7 +2,7 @@
    Signed out, nothing changes: settings stay in this browser's localStorage.
    Signed in, every "eag.*" setting is copied to the account (one Firestore document per person,
    users/<uid>) and copied back on any other device where the same Google account signs in. */
-import cfg from "./account-config.js?v=6";
+import cfg from "./account-config.js?v=7";
 
 const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
 const PREFIX = "eag.";                     /* only launcher settings are synced */
@@ -39,11 +39,26 @@ else start().catch(e => {
 });
 
 async function start() {
-  const [{initializeApp}, A, F] = await Promise.all(["app", "auth", "firestore"].map(m => import(SDK + "firebase-" + m + ".js")));
-  const app = initializeApp(cfg), auth = A.getAuth(app), db = F.getFirestore(app);
+  const [{initializeApp}, A] = await Promise.all(["app", "auth"].map(m => import(SDK + "firebase-" + m + ".js")));
+  const app = initializeApp(cfg), auth = A.getAuth(app);
   /* Google Analytics (page views), only if the config has a measurementId */
   if (cfg.measurementId) import(SDK + "firebase-analytics.js").then(G => G.getAnalytics(app)).catch(e => console.warn("[account] analytics", e));
-  const docRef = uid => F.doc(db, "users", uid);
+  /* Firestore through its plain web address (REST) instead of the Firestore library: it's smaller and
+     ad blockers / privacy extensions don't block it (some block the library's live connection). */
+  const DOC = uid => `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/(default)/documents/users/${uid}`;
+  async function api(method, uid, body) {
+    const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
+    try {
+      const r = await fetch(DOC(uid), {method, signal: ctl.signal, headers: {"Authorization": "Bearer " + await auth.currentUser.getIdToken(), "Content-Type": "application/json"}, body: body && JSON.stringify(body)});
+      if (r.status === 404) return null;
+      if (!r.ok) throw Object.assign(new Error("HTTP " + r.status), {code: r.status === 403 ? "permission-denied" : "http-" + r.status});
+      return r.json();
+    } catch (e) { if (e.name === "AbortError") throw Object.assign(new Error("timed out"), {code: "timeout"}); throw e; }
+    finally { clearTimeout(t); }
+  }
+  const getCloud = async uid => { const d = await api("GET", uid); if (!d || !d.fields) return null;
+    return {settings: d.fields.settings ? d.fields.settings.stringValue : "{}", updated: +(d.fields.updated && (d.fields.updated.integerValue || d.fields.updated.doubleValue) || 0)}; };
+  const putCloud = (uid, settings, updated) => api("PATCH", uid, {fields: {settings: {stringValue: settings}, updated: {integerValue: String(updated)}}});
 
   /* every settings write in this tab marks the device as having changes to upload */
   const mine = k => typeof k === "string" && k.startsWith(PREFIX);
@@ -57,7 +72,7 @@ async function start() {
     if (!acct.user) return;
     const stamp = Date.now();
     try {
-      await F.setDoc(docRef(acct.user.uid), {settings: JSON.stringify(local()), updated: stamp});
+      await putCloud(acct.user.uid, JSON.stringify(local()), stamp);
       raw.set.call(ls, STAMP, String(stamp)); raw.del.call(ls, DIRTY);
     } catch (e) { console.warn("[account] upload failed", e); }
   }
@@ -69,8 +84,7 @@ async function start() {
     return diff;
   }
   async function sync(user, justSignedIn) {
-    const snap = await F.getDoc(docRef(user.uid));
-    const cloud = snap.exists() ? snap.data() : null;
+    const cloud = await getCloud(user.uid);
     const otherAccount = ls.getItem(UID) !== user.uid;
     raw.set.call(ls, UID, user.uid);
     if (!cloud) return push();                                   /* first sign-in ever: this device's settings become the account's */
@@ -79,7 +93,7 @@ async function start() {
     if (justSignedIn || otherAccount || +cloud.updated > +(ls.getItem(STAMP) || 0)) {
       let s = {}; try { s = JSON.parse(cloud.settings || "{}"); } catch (e) {}
       raw.set.call(ls, STAMP, String(cloud.updated || 0)); raw.del.call(ls, DIRTY);
-      if (apply(s)) { location.reload(); return "reload"; }   /* reload so every page picks up the account's settings */
+      if (apply(s)) { try { if (acct.result) sessionStorage.setItem("eagsync.result", JSON.stringify(acct.result)); } catch (e) {} location.reload(); return "reload"; }   /* reload so every page picks up the account's settings */
     }
   }
 
@@ -121,18 +135,19 @@ async function start() {
     if (back && !user) result(false, "You came back from Google but weren't signed in. Your browser may be blocking cookies for this site. Allow them or try signing in from incognito.");
     back = false;
     acct.user = user ? {uid: user.uid, name: user.displayName || "", email: user.email || "", photo: user.photoURL || ""} : null;
-    if (user) {
-      try {
-        if (fresh) result(true, `Signed in as ${user.displayName || user.email}. Your settings now sync.`);
-        if (await sync(user, fresh) === "reload") return;
-      } catch (e) {
-        console.warn("[account] sync failed", e);
-        result(false, "Signed in, but your settings couldn't sync: " + (e.code === "permission-denied" ? "the database rules are blocking it." : (e.code || e.message)));
-      }
-    }
+    /* show the signed-in state straight away; settings sync after */
+    if (user && fresh) result(true, `Signed in as ${user.displayName || user.email}. Your settings now sync.`);
     acct.ready = true;
     showResult();
     if (L) L.renderUser();
     emit();
+    if (user) {
+      try { await sync(user, fresh); }
+      catch (e) {
+        console.warn("[account] sync failed", e);
+        result(false, "You're signed in, but your settings couldn't sync: " + (e.code === "permission-denied" ? "the database rules are blocking it." : e.code === "timeout" ? "it took too long. An extension may be blocking it." : (e.code || e.message)));
+        showResult(); emit();
+      }
+    }
   });
 }
