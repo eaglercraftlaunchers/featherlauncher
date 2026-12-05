@@ -2,7 +2,7 @@
    Signed out, nothing changes: settings stay in this browser's localStorage.
    Signed in, every "eag.*" setting is copied to the account (one Firestore document per person,
    users/<uid>) and copied back on any other device where the same Google account signs in. */
-import cfg from "./account-config.js";
+import cfg from "./account-config.js?v=3";
 
 const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
 const PREFIX = "eag.";                     /* only launcher settings are synced */
@@ -67,7 +67,10 @@ async function start() {
     catch (e) {
       signingIn = false;
       if (e.code === "auth/popup-blocked") { await A.signInWithRedirect(auth, new A.GoogleAuthProvider()); return; }
-      if (e.code !== "auth/popup-closed-by-user" && e.code !== "auth/cancelled-popup-request") L && L.toast("Sign-in didn't work: " + (e.code || e.message));
+      if (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request") return;
+      console.warn("[account] sign-in failed", e);
+      acct.error = e.code || e.message; emit();
+      L && L.toast("Sign-in didn't work: " + (e.code || e.message));
     }
   };
   acct.signOut = async () => { clearTimeout(timer); if (ls.getItem(DIRTY)) await push(); await A.signOut(auth); L && L.toast("Signed out. Settings stay on this device."); };
