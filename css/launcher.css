@@ -494,3 +494,8 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
 .acctMsg.bad{background:#a02a2a40;border:1px solid #e0606080;color:#ffd0d0!important}
 .acctMsg.wait{background:#7b5cf026;border:1px solid #7b5cf080;color:#e4dcff!important}
 .acctAlt{margin-top:10px}
+.confirm{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:#0008;backdrop-filter:blur(4px);padding:20px}
+.confirm .cbox{background:#17121f;border:1px solid var(--line);border-radius:20px;padding:24px;max-width:400px;width:100%;box-shadow:0 20px 60px #000a}
+.confirm h2{margin:0 0 8px;font-size:22px;font-weight:800}
+.confirm p{margin:0 0 20px;color:#d4cee0}
+.confirm .cbtns{display:flex;gap:10px;justify-content:flex-end}

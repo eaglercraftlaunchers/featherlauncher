@@ -2,7 +2,7 @@
    Signed out, nothing changes: settings stay in this browser's localStorage.
    Signed in, every "eag.*" setting is copied to the account (one Firestore document per person,
    users/<uid>) and copied back on any other device where the same Google account signs in. */
-import cfg from "./account-config.js?v=9";
+import cfg from "./account-config.js?v=10";
 
 const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
 const PREFIX = "eag.";                     /* only launcher settings are synced */
@@ -130,7 +130,25 @@ async function start() {
       } else failed(e);
     } finally { clearTimeout(slow); }
   };
-  acct.signOut = async () => { clearTimeout(timer); if (ls.getItem(DIRTY)) await push(); await A.signOut(auth); result(true, "Signed out. Your settings stay on this device."); showResult(); emit(); };
+  /* asks first, in a small popup in the launcher's style */
+  acct.signOut = () => new Promise(done => {
+    document.querySelector(".confirm")?.remove();
+    document.body.insertAdjacentHTML("beforeend", `
+      <div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="cfT" aria-describedby="cfD">
+        <div class="cbox">
+          <h2 id="cfT">Sign out?</h2>
+          <p id="cfD">Are you sure you want to sign out? Your settings stay on this device, but changes won't sync until you sign in again.</p>
+          <div class="cbtns"><button class="btn ghost sm" type="button" data-c="no">Cancel</button><button class="btn play sm" type="button" data-c="yes">Sign out</button></div>
+        </div>
+      </div>`);
+    const box = document.querySelector(".confirm"), prev = document.activeElement;
+    const close = yes => { box.remove(); document.removeEventListener("keydown", key); if (prev && prev.focus) prev.focus(); done(yes ? acct.signOutNow() : undefined); };
+    const key = e => { if (e.key === "Escape") close(false); };
+    document.addEventListener("keydown", key);
+    box.addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) close(b.dataset.c === "yes"); else if (e.target === box) close(false); });
+    box.querySelector('[data-c="no"]').focus();
+  });
+  acct.signOutNow = async () => { clearTimeout(timer); if (ls.getItem(DIRTY)) await push(); await A.signOut(auth); result(true, "Signed out. Your settings stay on this device."); showResult(); emit(); };
 
   let back = false; try { back = sessionStorage.getItem("eagsync.redirect") === "1"; sessionStorage.removeItem("eagsync.redirect"); } catch (e) {}
   if (back) A.getRedirectResult(auth).catch(e => { console.warn("[account] redirect result", e); failed(e); });
