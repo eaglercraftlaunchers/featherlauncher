@@ -109,5 +109,9 @@ window.VERSIONS = [
    desc:"An Eaglercraft client for Minecraft 1.14.4 and 1.8.8.",
    scene:{sky:"#5fb4ff",sky2:"#123a66",grass:"#4fa83a",dirt:"#7a4a30",stone:"#7a7f88",leaf:"#2c6d27",sun:"#fff4c8",seed:90},
    /* more EB versions: add another {ver:"x.y.z", ...} build here and the card gets a version picker */
-   builds:[{ver:"1.14.4",label:"WASM",play:"",local:"clients/eb-1.14.4-wasm/index.html",dl:""},{ver:"1.8.8",label:"WASM",play:"",local:"clients/eb-1.8.8-wasm/index.html",dl:""}]}
+   builds:[{ver:"1.14.4",label:"WASM",play:"",local:"clients/eb-1.14.4-wasm/index.html",dl:""},{ver:"1.8.8",label:"WASM",play:"",local:"clients/eb-1.8.8-wasm/index.html",dl:""}]},
+  {id:"modern", image:"", pop:22, title:"Modern", name:"Modern Client", group:"modded", edition:"modded",
+   desc:"An Eaglercraft 1.12.2 client. Needs a recent Chrome or Edge.",
+   scene:{sky:"#6ad1e3",sky2:"#0f4a5a",grass:"#52a83a",dirt:"#7a4a30",stone:"#7a8088",leaf:"#2c6d27",sun:"#f4fff8",seed:91},
+   builds:[{ver:"1.12.2",label:"WASM",play:"",local:"clients/modern-1.12.2-wasm/index.html",dl:""}]}
 ];
