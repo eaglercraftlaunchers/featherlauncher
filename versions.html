@@ -114,7 +114,7 @@ document.addEventListener("click", e => {
   if (t.dataset.sel) select(t.dataset.sel);
   if (t.dataset.go){ const v = byId(t.dataset.go); if (v !== sel) select(v.id); launch(v, build(v), e); }
   if (t.id === "launch") launch(sel, build(sel), e);
-  if (t.id === "inPage"){ state.mode = state.mode === "page" ? "tab" : "page"; store.set("eag.mode", state.mode); renderPanel(); }
+  if (t.id === "inPage"){ state.mode = state.mode === "page" ? "tab" : "page"; store.set("eag.mode", state.mode); renderCards(); renderPanel(); toast(state.mode === "page" ? "Games open inside the launcher" : "Games open in a new tab"); }
 });
 const ev = store.get("eag.edition"); if (ED_NAME[ev]) $("#ed").value = ev;
 const sv = store.get("eag.sort"); if (sv && sv !== "az") $("#sort").value = sv;

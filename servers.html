@@ -57,7 +57,7 @@ const PER = 10;
    Both kinds join by themselves: eaglercraft.com builds get ?joinServer=, and the launcher's own copies get
    play.html?join=..., which play.html hands to the game (see scripts/add-join-support.py). The address is
    copied as well, in case a server needs it typed in. */
-const {playHref} = window.L;
+const {playHref, buildSlug} = window.L;
 const hosted = v => v.builds.some(b => b.local);
 /* only versions that can join today's Eaglercraft servers; 1.5.2, the Betas, Alpha and Indev can't */
 const MULTIPLAYER = ["26.3", "26.2", "1.12.2", "1.8.8"];
@@ -78,7 +78,7 @@ function openJoin(sv){
   $("#jList").innerHTML = joinOrder(sv).map(v => {
     const b = v.builds.find(x => x.local) || build(v);
     return `<button type="button" class="jver${v.id === last ? " on" : ""}" data-jv="${esc(v.id)}">
-      <b>${esc(v.name)}</b><small>${b.local ? "Plays in this launcher" : "Plays on eaglercraft.com"}${named(sv, v) ? ` · <span class="jok">Listed by ${esc(sv.name)}</span>` : ""}</small></button>`;
+      <b>${esc(v.name)}</b><small>${b.local ? "Hosted on FeatherLauncher" : "Plays on eaglercraft.com"}${named(sv, v) ? ` · <span class="jok">Listed by ${esc(sv.name)}</span>` : ""}</small></button>`;
   }).join("");
   const d = $("#jdlg"); d.showModal ? d.showModal() : d.setAttribute("open", "");
   ($(".jver.on") || $(".jver")).focus();
@@ -89,7 +89,9 @@ function joinWith(v){
   $("#jdlg").close ? $("#jdlg").close() : $("#jdlg").removeAttribute("open");
   /* copy the address too, in case the game doesn't pick up joinServer */
   const copied = navigator.clipboard ? navigator.clipboard.writeText(sv.address).then(() => true, () => false) : Promise.resolve(false);
-  window.open(b.local ? "play.html?join=" + encodeURIComponent(sv.address) + "#" + playHref(v, b).split("#")[1] : joinURL(b, sv.address), "_blank", "noopener");
+  /* hosted games open inside the launcher only when "Open inside launcher" is on; otherwise on their own in a new tab */
+  if (b.local && state.mode === "page") location.href = "play.html?join=" + encodeURIComponent(sv.address) + "#" + buildSlug(v, b);
+  else window.open(b.local ? b.local + "?joinServer=" + encodeURIComponent(sv.address) : joinURL(b, sv.address), "_blank", "noopener");
   copied.then(ok => toast(`Joining ${sv.name}...` + (ok ? " (address copied too)" : "")));
 }
 $("#jCopy").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText(joining.address).then(() => toast("Address copied"), () => toast(joining.address)));

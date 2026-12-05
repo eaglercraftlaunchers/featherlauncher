@@ -36,9 +36,6 @@
         <div class="field"><label for="nameIn">Player name</label><input id="nameIn" maxlength="16" autocomplete="off" spellcheck="false"><p>Shown in the launcher. Set your in-game name inside the game itself.</p></div>
       </div>
       <div class="panel">
-        <div class="field" style="margin-bottom:0"><span class="lab">Play opens</span><div class="seg" id="segMode"><button type="button" data-mode="tab">New tab</button><button type="button" data-mode="page">Inside launcher</button></div><p>Inside launcher only works when this site is hosted on your own domain, and only if eaglercraft.com allows it.</p></div>
-      </div>
-      <div class="panel">
         <div class="field" style="margin-bottom:0"><label class="lab" for="homeQ">Home version</label>
           <div class="hpick">
             <div class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="homeQ" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="homeList" autocomplete="off" spellcheck="false" placeholder="Search versions..."></div>
@@ -55,7 +52,6 @@
 {
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
 function render(){
-  $$("#segMode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === state.mode));
 
 }
 /* Home version: a search box. Type to filter, arrow keys + Enter or a click to pick, Esc to cancel. */
@@ -98,7 +94,6 @@ $("#nameIn").value = state.name;
 $("#nameIn").addEventListener("input", e => { state.name = e.target.value.trim() || "Player"; store.set("eag.name", state.name); renderUser(); });
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
-  if (t.dataset.mode){ state.mode = t.dataset.mode; store.set("eag.mode", state.mode); toast("Saved"); }
   render();
 });
 function renderPfp(){
