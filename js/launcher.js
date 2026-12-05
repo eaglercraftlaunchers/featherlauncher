@@ -209,5 +209,5 @@ window.L = {$, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, f
 renderUser(); setBg(state.home.scene); setStatus(state.home, build(state.home));
 $("#railOut").addEventListener("click", () => window.EAG_ACCOUNT && window.EAG_ACCOUNT.signOut());
 /* Google sign-in + settings sync (does nothing until js/account-config.js is filled in) */
-{ const sc = document.createElement("script"); sc.type = "module"; sc.src = "js/account.js?v=8"; document.head.appendChild(sc); }
+{ const sc = document.createElement("script"); sc.type = "module"; sc.src = "js/account.js?v=9"; document.head.appendChild(sc); }
 }
