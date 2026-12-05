@@ -2,7 +2,7 @@
    Signed out, nothing changes: settings stay in this browser's localStorage.
    Signed in, every "eag.*" setting is copied to the account (one Firestore document per person,
    users/<uid>) and copied back on any other device where the same Google account signs in. */
-import cfg from "./account-config.js?v=7";
+import cfg from "./account-config.js?v=8";
 
 const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
 const PREFIX = "eag.";                     /* only launcher settings are synced */
@@ -40,7 +40,11 @@ else start().catch(e => {
 
 async function start() {
   const [{initializeApp}, A] = await Promise.all(["app", "auth"].map(m => import(SDK + "firebase-" + m + ".js")));
-  const app = initializeApp(cfg), auth = A.getAuth(app);
+  /* On sites listed in sameSiteAuth (Vercel), Google sign-in goes through this site's own /__/auth/
+     (vercel.json passes it on to Firebase), so it still works when the browser blocks third-party cookies. */
+  const conf = Object.assign({}, cfg);
+  if ((cfg.sameSiteAuth || []).includes(location.hostname)) conf.authDomain = location.host;
+  const app = initializeApp(conf), auth = A.getAuth(app);
   /* Google Analytics (page views), only if the config has a measurementId */
   if (cfg.measurementId) import(SDK + "firebase-analytics.js").then(G => G.getAnalytics(app)).catch(e => console.warn("[account] analytics", e));
   /* Firestore through its plain web address (REST) instead of the Firestore library: it's smaller and
@@ -132,7 +136,7 @@ async function start() {
   if (back) A.getRedirectResult(auth).catch(e => { console.warn("[account] redirect result", e); failed(e); });
   A.onAuthStateChanged(auth, async user => {
     const fresh = signingIn || (back && !!user); signingIn = false;
-    if (back && !user) result(false, "You came back from Google but weren't signed in. Your browser may be blocking cookies for this site. Allow them or try signing in from incognito.");
+    if (back && !user) result(false, "You came back from Google but weren't signed in. Your browser is blocking the cookies sign-in needs." + (location.hostname.endsWith("github.io") ? " Try signing in on featherlauncher.vercel.app instead." : ""));
     back = false;
     acct.user = user ? {uid: user.uid, name: user.displayName || "", email: user.email || "", photo: user.photoURL || ""} : null;
     /* show the signed-in state straight away; settings sync after */
