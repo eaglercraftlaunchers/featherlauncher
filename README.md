@@ -20,30 +20,13 @@
 
 ![Servers](screenshots/servers.png)
 
-## How it's built
+## What's on the site
 
-FeatherLauncher is a plain static website (HTML, CSS and JavaScript), with no build step.
-
-| Path | What's there |
-| --- | --- |
-| `index.html`, `versions.html`, `client.html`, `servers.html`, `settings.html`, `about.html`, `play.html` | The pages |
-| `js/clients.js` | The list of versions, clients and builds |
-| `js/launcher.js` | Shared sidebar, top bar, background and settings |
-| `js/account.js`, `js/account-config.js` | Google sign-in, settings sync and page view counting (Firebase) |
-| `clients/` | The game files the launcher hosts itself |
-| `api/tes.js` | Vercel function that fetches the live server rankings |
-| `data/servers.json` | Backup server list, refreshed by a GitHub Action |
-
-To run it locally, serve the folder with any static server (for example `npx serve .`) and open it in your browser.
-
-## Google sign-in setup
-
-Sign-in uses Firebase, which is free for this. The steps are below. The Sign in button stays hidden until `js/account-config.js` is filled in.
-
-1. Go to <https://console.firebase.google.com> and create a project. Keep Google Analytics on if you want page view counts.
-2. Add a web app (the **</>** icon) and copy its `firebaseConfig` values into `js/account-config.js`.
-3. Go to **Authentication → Sign-in method** and turn on **Google**. Under **Settings → Authorized domains**, add `eaglercraftlaunchers.github.io` and `featherlauncher.vercel.app`.
-4. Go to **Firestore Database** and create a database in production mode. Then paste `firestore.rules` into its **Rules** tab and click **Publish**.
+- **Home.** A big Play Now button that launches your favorite version, plus your stats and the busiest servers right now.
+- **Versions.** Every version and client as a card. Search them, filter by Java, Bedrock or Modded, sort them, and pick WASM or JS before you launch.
+- **Servers.** Top Eaglercraft servers ranked live by players. Hit Join and pick which version to join with.
+- **Settings.** Sign in with Google, set your player name and profile picture, pick your Home version, and choose whether games open in a new tab or inside the launcher.
+- **About.** Help with blank screens, offline downloads, and where your singleplayer worlds are saved.
 
 ---
 
