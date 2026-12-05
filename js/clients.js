@@ -97,7 +97,7 @@ window.VERSIONS = [
    desc:"EaglercraftX 1.8.8 with a mod loader, so you can add JavaScript mods in the browser.",
    scene:{sky:"#f0a35d",sky2:"#5b2e1a",grass:"#6dab45",dirt:"#86573a",stone:"#857870",leaf:"#3d7a2e",sun:"#fff0c0",seed:86},
    builds:[{label:"",play:"",local:"",dl:""}]},
-  {id:"tuff", image:"", pop:18, title:"Tuff", name:"Tuff Client", group:"modded", edition:"modded",
+  {id:"tuff", image:"images/tuff.png", banner:"images/tuff-banner.png", pop:18, title:"Tuff", name:"Tuff Client", group:"modded", edition:"modded",
    desc:"A 1.12.2-based Eaglercraft client from the TuffNET community.",
    scene:{sky:"#9ad36a",sky2:"#2e5a1e",grass:"#5aa83a",dirt:"#8a5a34",stone:"#8a8f98",leaf:"#33802a",sun:"#ffffe0",seed:87},
    builds:[{label:"",play:"",local:"",dl:""}]}
