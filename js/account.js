@@ -2,7 +2,7 @@
    Signed out, nothing changes: settings stay in this browser's localStorage.
    Signed in, every "eag.*" setting is copied to the account (one Firestore document per person,
    users/<uid>) and copied back on any other device where the same Google account signs in. */
-import cfg from "./account-config.js?v=11";
+import cfg from "./account-config.js?v=12";
 
 const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
 const PREFIX = "eag.";                     /* only launcher settings are synced */
@@ -139,7 +139,7 @@ async function start() {
       <div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="cfT" aria-describedby="cfD">
         <div class="cbox">
           <h2 id="cfT">Sign out?</h2>
-          <p id="cfD">Are you sure you want to sign out? Your settings stay on this device, but changes won't sync until you sign in again.</p>
+          <p id="cfD">Are you sure you want to sign out? Your profile picture, name and settings are saved to your account and will come back when you sign in again.</p>
           <div class="cbtns"><button class="btn ghost sm" type="button" data-c="no">Cancel</button><button class="btn play sm" type="button" data-c="yes">Sign out</button></div>
         </div>
       </div>`);
@@ -150,7 +150,17 @@ async function start() {
     box.addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) close(b.dataset.c === "yes"); else if (e.target === box) close(false); });
     box.querySelector('[data-c="no"]').focus();
   });
-  acct.signOutNow = async () => { clearTimeout(timer); if (ls.getItem(DIRTY)) await push(); await A.signOut(auth); result(true, "Signed out. Your settings stay on this device."); showResult(); emit(); };
+  /* signing out saves any last changes to the account, then clears this browser back to the defaults
+     (default picture, "Player", ...) so the next person doesn't see them. Signing in brings them back. */
+  acct.signOutNow = async () => {
+    clearTimeout(timer);
+    if (ls.getItem(DIRTY)) await push();
+    await A.signOut(auth);
+    for (const k of Object.keys(local())) raw.del.call(ls, k);
+    [DIRTY, STAMP].forEach(k => raw.del.call(ls, k));
+    result(true, "Signed out. Your profile and settings were cleared from this browser and are safe in your account.");
+    location.reload();
+  };
 
   let back = false; try { back = sessionStorage.getItem("eagsync.redirect") === "1"; sessionStorage.removeItem("eagsync.redirect"); } catch (e) {}
   if (back) A.getRedirectResult(auth).catch(e => { console.warn("[account] redirect result", e); failed(e); });
