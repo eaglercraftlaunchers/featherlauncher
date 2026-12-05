@@ -50,7 +50,7 @@ const app = $(".app");
 app.insertAdjacentHTML("afterbegin", `
   <div class="bg" aria-hidden="true"><canvas id="bgA"></canvas><canvas id="bgB" style="opacity:0"></canvas></div>
   <nav class="rail" aria-label="Launcher">
-    <a href="index.html" aria-label="featherlauncher home"><img class="logo" src="images/logo.png" alt="featherlauncher"></a>
+    <a href="index.html" aria-label="FeatherLauncher home"><img class="logo" src="images/logo.png" alt="FeatherLauncher"></a>
     <div class="rgroup"><a class="ibtn" href="settings.html#profile" aria-label="Profile and settings"${cur("settings")}>${ICON.user}</a></div>
     <div class="rgroup navg">
       <a class="ibtn" href="index.html" aria-label="Home"${cur("home")}>${ICON.home}</a>

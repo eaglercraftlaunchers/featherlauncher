@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Play · featherlauncher</title>
+<title>Play · FeatherLauncher</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800;900&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@ if (!hit){
   $("#gFull").hidden = true; $("#gNew").hidden = true;
 } else {
   const {v, b} = hit;
-  document.title = `${v.name} · featherlauncher`;
+  document.title = `${v.name} · FeatherLauncher`;
   $("#gTitle").textContent = v.name + (L.bName(b) ? " · " + L.bName(b) : "");
   setBg(v.scene, true); setStatus(v, b);
   /* play.html?join=wss://...#version passes the server on to the game, which connects when it starts */

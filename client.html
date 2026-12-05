@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Client · featherlauncher</title>
+<title>Client · FeatherLauncher</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800;900&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
 function render(){
   const v = bySlug(location.hash.slice(1)) || state.home, i = list.indexOf(v);
-  document.title = `${v.name} · featherlauncher`;
+  document.title = `${v.name} · FeatherLauncher`;
   $("#cTitle").textContent = v.title;
   $("#cName").textContent = v.name;
   $("#cDesc").textContent = v.desc;
