@@ -67,7 +67,7 @@ window.VERSIONS = [
    scene:{sky:"#b48cf0",sky2:"#4a3a9c",grass:"#4fae6a",dirt:"#9a5a3a",stone:"#7d7d85",leaf:"#2f8a4a",sun:"#ffe08a",seed:70},
    builds:[{label:"",play:"https://eaglercraft.com/play?version=bedrock",local:"",dl:""}]},
   /* ---------- Modded clients (edition "modded"). Fill in local once their game files are in clients/ ---------- */
-  {id:"chromium", image:"", pop:11, title:"Chromium", name:"Chromium Client", group:"modded", edition:"modded", tag:"New",
+  {id:"chromium", image:"images/chromium.png", pop:11, title:"Chromium", name:"Chromium Client", group:"modded", edition:"modded", tag:"New",
    desc:"A modded Eaglercraft client that brings Minecraft 26.2 to your browser, with mods built in.",
    scene:{sky:"#4aa8ff",sky2:"#0f3a7a",grass:"#4fb34a",dirt:"#7f5236",stone:"#7a8494",leaf:"#2b7d3a",sun:"#fff7c8",seed:88},
    builds:[{label:"",play:"https://chromiumclient.com/",local:"clients/chromium/index.html",dl:""}]},
