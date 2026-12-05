@@ -2,7 +2,7 @@
    Signed out, nothing changes: settings stay in this browser's localStorage.
    Signed in, every "eag.*" setting is copied to the account (one Firestore document per person,
    users/<uid>) and copied back on any other device where the same Google account signs in. */
-import cfg from "./account-config.js?v=10";
+import cfg from "./account-config.js?v=11";
 
 const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
 const PREFIX = "eag.";                     /* only launcher settings are synced */
@@ -102,13 +102,15 @@ async function start() {
   }
 
   let signingIn = false;
+  /* always show Google's account picker, so a different account can be chosen after signing out */
+  const provider = () => { const p = new A.GoogleAuthProvider(); p.setCustomParameters({prompt: "select_account"}); return p; };
   const failed = e => { result(false, "Sign-in failed: " + (WHY[e.code] || (e.code || e.message || "unknown error"))); showResult(); emit(); };
   const info = text => { acct.result = {ok: null, text}; emit(); };
   /* plan B: go to Google's page in this tab and come back (works when pop-ups are blocked or closed by an extension) */
   acct.signInRedirect = async () => {
     info("Taking you to Google to sign in...");
     try { sessionStorage.setItem("eagsync.redirect", "1"); } catch (e) {}
-    try { await A.signInWithRedirect(auth, new A.GoogleAuthProvider()); } catch (e) { console.warn("[account] redirect failed", e); failed(e); }
+    try { await A.signInWithRedirect(auth, provider()); } catch (e) { console.warn("[account] redirect failed", e); failed(e); }
   };
   acct.signIn = async () => {
     if (signingIn) return;
@@ -116,7 +118,7 @@ async function start() {
     const t0 = Date.now();
     info("Opening the Google sign-in window... If nothing shows up, check for a blocked pop-up icon in the address bar.");
     const slow = setTimeout(() => { if (signingIn) info("Still waiting for the Google window. If you can't see it, use \"Try another way\" below."); acct.offerRedirect = true; emit(); }, 8000);
-    try { await A.signInWithPopup(auth, new A.GoogleAuthProvider()); }
+    try { await A.signInWithPopup(auth, provider()); }
     catch (e) {
       signingIn = false;
       console.warn("[account] sign-in popup", e.code, e);
