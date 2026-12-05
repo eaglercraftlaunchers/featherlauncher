@@ -1,2 +1,33 @@
-# featherlauncher
-FeatherLauncher, an Eaglercraft launcher
+# FeatherLauncher
+
+**Every Eaglercraft version in one launcher.** Pick any version, from the newest update back to Indev, and play it straight in your browser. No downloads, no installs. It works on Chromebooks, laptops, computers anything that has a browser.
+
+**Play now:** [eaglercraftlaunchers.github.io/featherlauncher](https://eaglercraftlaunchers.github.io/featherlauncher) · [featherlauncher.vercel.app](https://featherlauncher.vercel.app)
+
+![FeatherLauncher home page](screenshots/home.png)
+
+## Features
+
+- **18 versions, 22 builds.** Includes Eaglercraft 26.3, 26.2, EaglercraftX 1.8.8, 1.12.2, 1.5.2, Beta 1.7.3, Beta 1.3, Alpha 1.2.6, Indev, Bedrock and modpacks.
+- **Clients** like Astra, Chromium, Resent, Tuff, Shadow, Precision and EaglerForge.
+- **Runs inside the launcher.** Most versions are hosted right here. The rest open on eaglercraft.com or on the client's own site.
+- **WASM or JS.** WASM is faster on recent Chrome, Edge and Firefox. JS works on more browsers.
+- **Servers page.** Shows the top Eaglercraft servers, ranked live by player count, with a one-click Join that asks which version to join with.
+- **Google sign-in.** Sign in and your settings (player name, profile picture, Home version and more) follow you to every device where you sign in.
+- **Your profile.** Set a player name and a profile picture, and pick which version Play Now launches.
+
+![All versions](screenshots/versions.png)
+
+![Servers](screenshots/servers.png)
+
+## What's on the site
+
+- **Home.** A big Play Now button that launches your favorite version, plus your stats and the busiest servers right now.
+- **Versions.** Every version and client as a card. Search them, filter by Java, Bedrock or Modded, sort them, and pick WASM or JS before you launch.
+- **Servers.** Top Eaglercraft servers ranked live by players. Hit Join and pick which version to join with.
+- **Settings.** Sign in with Google, set your player name and profile picture, pick your Home version, and choose whether games open in a new tab or inside the launcher.
+- **About.** Help with blank screens, offline downloads, and where your singleplayer worlds are saved.
+
+---
+
+FeatherLauncher is a fan-made project. It isn't affiliated with Mojang or Microsoft.

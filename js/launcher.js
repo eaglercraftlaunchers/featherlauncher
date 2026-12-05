@@ -44,6 +44,7 @@ const ICON = {
   info:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m-1 8h2v8h-2zm0-4h2v2h-2z"/></svg>',
   play:'<span class="dot"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></span>',
   server:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m0 10h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1m3-7.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m0 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3"/></svg>',
+  out:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h8v2H5v14h8v2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m11.6 4.6L21 12l-4.4 4.4-1.4-1.4 2-2H9v-2h8.2l-2-2z"/></svg>',
   dl:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>'
 };
 const cur = p => page === p ? ' aria-current="page"' : "";
@@ -58,13 +59,13 @@ app.insertAdjacentHTML("afterbegin", `
       <a class="ibtn" href="versions.html" aria-label="All versions"${cur("versions") || cur("client")}>${ICON.grid}</a>
       <a class="ibtn" href="servers.html" aria-label="Servers"${cur("servers")}>${ICON.server}</a>
     </div>
-    <div class="rgroup bottom"><a class="ibtn" href="about.html" aria-label="About and help"${cur("about")}>${ICON.info}</a></div>
+    <div class="rgroup bottom"><button class="ibtn danger" type="button" id="railOut" aria-label="Sign out" title="Sign out" hidden>${ICON.out}</button><a class="ibtn" href="about.html" aria-label="About and help"${cur("about")}>${ICON.info}</a></div>
   </nav>`);
 $(".main").insertAdjacentHTML("afterbegin", `
   <header class="top">
     <div class="pill"><img class="pillicon" src="images/pill-icon.png" alt=""><div><small>Eaglercraft clients</small><b>${list.reduce((n, v) => n + v.builds.length, 0)} builds, ${list.length} versions</b></div></div>
     <div class="pill status" id="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8"/><path d="M12 12v7m-3-3 3 3 3-3"/></svg><div><b id="stTitle">Ready</b><small id="stSub">eaglercraft.com</small></div><span class="spin"></span></div>
-    <a class="user" href="settings.html#profile" aria-label="Edit profile"><span><b id="uName"></b><small id="uSub"></small></span><span class="avatar"><canvas id="ava" width="8" height="8"></canvas><img id="avaImg" alt="" hidden></span></a>
+    <a class="user" href="settings.html#profile" aria-label="Edit profile"><span><b id="uName"></b><small id="uSub"></small></span><span class="avatar"><canvas id="ava" width="8" height="8"></canvas><img id="avaImg" alt="" referrerpolicy="no-referrer" hidden></span></a>
   </header>`);
 document.body.insertAdjacentHTML("beforeend", `
   <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pTitle">
@@ -117,7 +118,8 @@ bgObserver.observe($(".bg"));
 
 /* ---------- profile ---------- */
 function drawAvatar(){
-  const pic = store.get("eag.avatar");   /* uploaded profile picture (a small data URL), set on the Settings page */
+  /* uploaded profile picture (a small data URL, set on the Settings page), else the Google picture when signed in */
+  const acct = window.EAG_ACCOUNT, pic = store.get("eag.avatar") || (acct && acct.user && acct.user.photo);
   $("#avaImg").hidden = !pic; $("#ava").hidden = !!pic;
   if (pic){ $("#avaImg").src = pic; return; }
   const g = $("#ava").getContext("2d");
@@ -137,6 +139,8 @@ function drawAvatar(){
 }
 function renderUser(){
   $("#uName").textContent = state.name;
+  const acct = window.EAG_ACCOUNT;
+  $("#railOut").hidden = !(acct && acct.user);   /* Sign out button in the sidebar, only while signed in */
   const lv = byId(state.last);
   $("#uSub").textContent = lv ? `Last played ${lv.name.replace(/^Eaglercraft(X)? /, "")}` : "No games yet";
   drawAvatar();
@@ -203,4 +207,7 @@ addEventListener("pageshow", () => document.body.classList.remove("leaving"));
 
 window.L = {$, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
 renderUser(); setBg(state.home.scene); setStatus(state.home, build(state.home));
+$("#railOut").addEventListener("click", () => window.EAG_ACCOUNT && window.EAG_ACCOUNT.signOut());
+/* Google sign-in + settings sync (does nothing until js/account-config.js is filled in) */
+{ const sc = document.createElement("script"); sc.type = "module"; sc.src = "js/account.js?v=13"; document.head.appendChild(sc); }
 }
