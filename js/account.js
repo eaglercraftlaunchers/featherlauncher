@@ -2,7 +2,7 @@
    Signed out, nothing changes: settings stay in this browser's localStorage.
    Signed in, every "eag.*" setting is copied to the account (one Firestore document per person,
    users/<uid>) and copied back on any other device where the same Google account signs in. */
-import cfg from "./account-config.js?v=3";
+import cfg from "./account-config.js?v=4";
 
 const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
 const PREFIX = "eag.";                     /* only launcher settings are synced */
@@ -11,9 +11,32 @@ const ls = localStorage, raw = {set: Storage.prototype.setItem, del: Storage.pro
 const L = window.L;
 const acct = window.EAG_ACCOUNT = {ready: false, user: null, enabled: !!cfg, signIn() {}, signOut() {}};
 const emit = () => document.dispatchEvent(new CustomEvent("eag-account", {detail: acct}));
+/* the result of the last sign-in try, shown as a message on screen. It's kept in sessionStorage
+   so it still shows if the page reloads to load the account's settings. */
+const WHY = {
+  "auth/popup-blocked": "your browser blocked the sign-in window. Allow pop-ups for this site and try again.",
+  "auth/network-request-failed": "couldn't reach Google. Check your internet, or turn off your ad blocker for this site.",
+  "auth/unauthorized-domain": "this website isn't allowed to use sign-in yet.",
+  "auth/internal-error": "something went wrong at Google. Try again, or turn off your ad blocker for this site.",
+  "auth/web-storage-unsupported": "your browser is blocking cookies for this site. Allow them and try again.",
+  "auth/user-disabled": "this account has been turned off."
+};
+function result(ok, text) {
+  acct.result = {ok, text};
+  try { sessionStorage.setItem("eagsync.result", JSON.stringify(acct.result)); } catch (e) {}
+}
+function showResult() {
+  let r = null; try { r = JSON.parse(sessionStorage.getItem("eagsync.result") || "null"); sessionStorage.removeItem("eagsync.result"); } catch (e) {}
+  if (!r) return;
+  acct.result = r;
+  if (L) L.toast((r.ok ? "✓ " : "✗ ") + r.text);
+}
 
 if (!cfg) { acct.ready = true; emit(); }
-else start().catch(e => { console.warn("[account]", e); acct.ready = true; acct.error = String(e && e.message || e); emit(); });
+else start().catch(e => {
+  console.warn("[account]", e); acct.ready = true; acct.error = String(e && e.message || e);
+  acct.result = {ok: false, text: "Sign-in couldn't load. If you use an ad blocker, turn it off for this site and reload."}; emit();
+});
 
 async function start() {
   const [{initializeApp}, A, F] = await Promise.all(["app", "auth", "firestore"].map(m => import(SDK + "firebase-" + m + ".js")));
@@ -69,22 +92,26 @@ async function start() {
       if (e.code === "auth/popup-blocked") { await A.signInWithRedirect(auth, new A.GoogleAuthProvider()); return; }
       if (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request") return;
       console.warn("[account] sign-in failed", e);
-      acct.error = e.code || e.message; emit();
-      L && L.toast("Sign-in didn't work: " + (e.code || e.message));
+      result(false, "Sign-in failed: " + (WHY[e.code] || (e.code || e.message || "unknown error")));
+      showResult(); emit();
     }
   };
-  acct.signOut = async () => { clearTimeout(timer); if (ls.getItem(DIRTY)) await push(); await A.signOut(auth); L && L.toast("Signed out. Settings stay on this device."); };
+  acct.signOut = async () => { clearTimeout(timer); if (ls.getItem(DIRTY)) await push(); await A.signOut(auth); result(true, "Signed out. Your settings stay on this device."); showResult(); emit(); };
 
   A.onAuthStateChanged(auth, async user => {
     const fresh = signingIn; signingIn = false;
     acct.user = user ? {uid: user.uid, name: user.displayName || "", email: user.email || "", photo: user.photoURL || ""} : null;
     if (user) {
       try {
+        if (fresh) result(true, `Signed in as ${user.displayName || user.email}. Your settings now sync.`);
         if (await sync(user, fresh) === "reload") return;
-        if (fresh && L) L.toast("Signed in. Your settings now sync.");
-      } catch (e) { console.warn("[account] sync failed", e); if (L) L.toast("Couldn't sync settings right now"); }
+      } catch (e) {
+        console.warn("[account] sync failed", e);
+        result(false, "Signed in, but your settings couldn't sync: " + (e.code === "permission-denied" ? "the database rules are blocking it." : (e.code || e.message)));
+      }
     }
     acct.ready = true;
+    showResult();
     if (L) L.renderUser();
     emit();
   });
