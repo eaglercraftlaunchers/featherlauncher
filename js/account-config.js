@@ -1,13 +1,12 @@
-/* Google sign-in settings (Firebase). Leave this as null and the Sign in button stays hidden.
-   To turn sign-in on, paste the firebaseConfig values from the Firebase console here
-   (see the "Google sign-in" part of README.md). These values are safe to put in a public site:
-   the Firestore rules decide who can read what, not this file. */
-export default null;
-/* Example:
+/* Google sign-in settings (Firebase project featherlauncher-30f99).
+   These values are safe to put in a public site: the Firestore rules (firestore.rules)
+   decide who can read what, not this file. Set this to null to hide the Sign in button. */
 export default {
-  apiKey: "AIza...",
-  authDomain: "your-project.firebaseapp.com",
-  projectId: "your-project",
-  appId: "1:1234:web:abcd"
+  apiKey: "AIzaSyADEYd26wKDZPGBy0tG_KyStpOYIokHWH8",
+  authDomain: "featherlauncher-30f99.firebaseapp.com",
+  projectId: "featherlauncher-30f99",
+  storageBucket: "featherlauncher-30f99.firebasestorage.app",
+  messagingSenderId: "514294551128",
+  appId: "1:514294551128:web:35f931fd64bcbe3684b02d",
+  measurementId: "G-H6DY4NP4L3"
 };
-*/
