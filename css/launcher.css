@@ -492,3 +492,5 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
 .acctMsg{margin:14px 0 0!important;padding:10px 14px;border-radius:12px;font-weight:600;font-size:14px}
 .acctMsg.ok{background:#2f7a2a40;border:1px solid #5fbf4a80;color:#c9f5bf!important}
 .acctMsg.bad{background:#a02a2a40;border:1px solid #e0606080;color:#ffd0d0!important}
+.acctMsg.wait{background:#7b5cf026;border:1px solid #7b5cf080;color:#e4dcff!important}
+.acctAlt{margin-top:10px}

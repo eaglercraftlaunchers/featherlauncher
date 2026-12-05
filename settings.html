@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=5">
+<link rel="stylesheet" href="css/launcher.css?v=6">
 </head>
 <body data-page="settings" data-bg="images/home-bg.png">
 <div class="app">
@@ -25,6 +25,7 @@
           <button class="btn ghost sm" type="button" id="acctOut" hidden>Sign out</button>
         </div>
         <p class="acctMsg" id="acctMsg" role="status" hidden></p>
+        <button class="btn ghost sm acctAlt" type="button" id="acctAlt" hidden>Try another way</button>
       </div>
       <div class="panel" id="profile">
         <div class="field"><span class="lab">Profile picture</span>
@@ -49,7 +50,7 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=5"></script>
+<script src="js/launcher.js?v=6"></script>
 <script>
 {
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
@@ -134,11 +135,13 @@ function renderAcct(){
   $("#acctSub").textContent = u ? `${u.email} · settings sync to this account` : a.error ? "Sign-in isn't working right now." : "Sign in with Google to keep your settings the same on every device.";
   $("#acctPic").innerHTML = u && u.photo ? `<img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">` : "";
   const r = a.result, m = $("#acctMsg");
-  m.hidden = !r; if (r){ m.textContent = (r.ok ? "✓ " : "✗ ") + r.text; m.className = "acctMsg " + (r.ok ? "ok" : "bad"); }
+  m.hidden = !r; if (r){ m.textContent = (r.ok ? "✓ " : r.ok === false ? "✗ " : "") + r.text; m.className = "acctMsg " + (r.ok ? "ok" : r.ok === false ? "bad" : "wait"); }
+  $("#acctAlt").hidden = !!u || !a.offerRedirect;
   $("#lead").textContent = u ? "Synced to your Google account." : "Saved in this browser only.";
 }
 document.addEventListener("eag-account", () => { renderAcct(); renderPfp(); $("#nameIn").value = state.name; });
 $("#acctIn").addEventListener("click", () => window.EAG_ACCOUNT.signIn());
+$("#acctAlt").addEventListener("click", () => window.EAG_ACCOUNT.signInRedirect());
 $("#acctOut").addEventListener("click", () => window.EAG_ACCOUNT.signOut());
 renderAcct();
 if (location.hash === "#profile") $("#nameIn").focus();

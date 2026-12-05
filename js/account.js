@@ -2,7 +2,7 @@
    Signed out, nothing changes: settings stay in this browser's localStorage.
    Signed in, every "eag.*" setting is copied to the account (one Firestore document per person,
    users/<uid>) and copied back on any other device where the same Google account signs in. */
-import cfg from "./account-config.js?v=5";
+import cfg from "./account-config.js?v=6";
 
 const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
 const PREFIX = "eag.";                     /* only launcher settings are synced */
@@ -84,22 +84,42 @@ async function start() {
   }
 
   let signingIn = false;
+  const failed = e => { result(false, "Sign-in failed: " + (WHY[e.code] || (e.code || e.message || "unknown error"))); showResult(); emit(); };
+  const info = text => { acct.result = {ok: null, text}; emit(); };
+  /* plan B: go to Google's page in this tab and come back (works when pop-ups are blocked or closed by an extension) */
+  acct.signInRedirect = async () => {
+    info("Taking you to Google to sign in...");
+    try { sessionStorage.setItem("eagsync.redirect", "1"); } catch (e) {}
+    try { await A.signInWithRedirect(auth, new A.GoogleAuthProvider()); } catch (e) { console.warn("[account] redirect failed", e); failed(e); }
+  };
   acct.signIn = async () => {
+    if (signingIn) return;
     signingIn = true;
+    const t0 = Date.now();
+    info("Opening the Google sign-in window... If nothing shows up, check for a blocked pop-up icon in the address bar.");
+    const slow = setTimeout(() => { if (signingIn) info("Still waiting for the Google window. If you can't see it, use \"Try another way\" below."); acct.offerRedirect = true; emit(); }, 8000);
     try { await A.signInWithPopup(auth, new A.GoogleAuthProvider()); }
     catch (e) {
       signingIn = false;
-      if (e.code === "auth/popup-blocked") { await A.signInWithRedirect(auth, new A.GoogleAuthProvider()); return; }
-      if (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request") return;
-      console.warn("[account] sign-in failed", e);
-      result(false, "Sign-in failed: " + (WHY[e.code] || (e.code || e.message || "unknown error")));
-      showResult(); emit();
-    }
+      console.warn("[account] sign-in popup", e.code, e);
+      if (e.code === "auth/popup-blocked" || e.code === "auth/operation-not-supported-in-this-environment") return acct.signInRedirect();
+      acct.offerRedirect = true;
+      if (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request" || e.code === "auth/user-cancelled") {
+        /* closed right away = something (a pop-up blocker or extension) closed it, not the player */
+        if (Date.now() - t0 < 2500) result(false, "The Google window closed by itself. A pop-up blocker or extension may be closing it. Try \"Try another way\" below.");
+        else result(false, "The Google window was closed before signing in. Click Sign in to try again.");
+        showResult(); emit();
+      } else failed(e);
+    } finally { clearTimeout(slow); }
   };
   acct.signOut = async () => { clearTimeout(timer); if (ls.getItem(DIRTY)) await push(); await A.signOut(auth); result(true, "Signed out. Your settings stay on this device."); showResult(); emit(); };
 
+  let back = false; try { back = sessionStorage.getItem("eagsync.redirect") === "1"; sessionStorage.removeItem("eagsync.redirect"); } catch (e) {}
+  if (back) A.getRedirectResult(auth).catch(e => { console.warn("[account] redirect result", e); failed(e); });
   A.onAuthStateChanged(auth, async user => {
-    const fresh = signingIn; signingIn = false;
+    const fresh = signingIn || (back && !!user); signingIn = false;
+    if (back && !user) result(false, "You came back from Google but weren't signed in. Your browser may be blocking cookies for this site. Allow them or try signing in from incognito.");
+    back = false;
     acct.user = user ? {uid: user.uid, name: user.displayName || "", email: user.email || "", photo: user.photoURL || ""} : null;
     if (user) {
       try {
