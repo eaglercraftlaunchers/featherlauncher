@@ -46,7 +46,7 @@
 <script>
 {
 const {$, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
-let sel = state.home;
+let sel = byId(store.get("eag.sel")) || state.home;
 const order = new Map(list.map((v, i) => [v, i]));
 function sorted(){
   const q = $("#q").value.trim().toLowerCase(), s = $("#sort").value;
@@ -103,7 +103,7 @@ function renderPanel(fade){
   setStatus(v, b);
   if (fade) setBg(v.scene, true);
 }
-function select(id){ sel = byId(id); state.home = sel; store.set("eag.ver", sel.id); renderCards(); renderPanel(true); }
+function select(id){ sel = byId(id); store.set("eag.sel", sel.id); renderCards(); renderPanel(true); }
 $("#q").addEventListener("input", renderCards);
 $("#ed").addEventListener("change", () => { store.set("eag.edition", $("#ed").value); renderCards(); });
 $("#sort").addEventListener("change", () => { store.set("eag.sort", $("#sort").value); renderCards(); });

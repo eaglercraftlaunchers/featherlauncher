@@ -62,7 +62,7 @@ document.addEventListener("click", e => {
   const pickB = i => v.builds[+i];
   if (t.dataset.launch !== undefined) launch(v, pickB(t.dataset.launch), e);
   if (t.dataset.here !== undefined) launch(v, pickB(t.dataset.here), e, true);
-  if (t.id === "setHome"){ state.home = v; store.set("eag.ver", v.id); toast(`${v.name} is now on Home`); render(); }
+  if (t.id === "setHome"){ state.home = v; store.set("eag.home", v.id); toast(`${v.name} is now on Home`); render(); }
 });
 }
 </script>

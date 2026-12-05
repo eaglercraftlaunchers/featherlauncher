@@ -10,7 +10,8 @@ const list = window.VERSIONS;
 const byId = id => list.find(v => v.id === id);
 const bySlug = s => list.find(v => slug(v.id) === s);
 const state = {
-  home: byId(store.get("eag.ver")) || list[0],
+  /* the Home version (what Play Now launches) only changes in Settings or with "Show on Home"; 26.3 by default */
+  home: byId(store.get("eag.home")) || list[0],
   pref: store.get("eag.build") === "JS" ? "JS" : "WASM",
   mode: store.get("eag.mode") === "page" ? "page" : "tab",
   name: store.get("eag.name") || "Player",

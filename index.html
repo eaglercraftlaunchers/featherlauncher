@@ -64,7 +64,7 @@ function card(v, cls){
 function render(){
   const home = state.home, b = build(home);
   $("#playNow").href = playHref(home, b);
-  $("#playNote").textContent = `Plays ${home.name}${L.bName(b) ? " (" + L.bName(b) + ")" : ""}. Pick a different one in All versions.`;
+  $("#playNote").textContent = `Plays ${home.name}${L.bName(b) ? " (" + L.bName(b) + ")" : ""}. Change it in Settings.`;
   $("#sVersions").textContent = list.length;
   $("#sBuilds").textContent = list.reduce((n, v) => n + v.builds.length, 0);
   const lv = byId(state.last);
