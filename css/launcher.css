@@ -573,3 +573,30 @@ html.boot .main>section,html.boot .main>footer{animation:none}
 .flinks a,.flinks button{background:none;border:0;padding:0;color:#bfb6d0;font:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:#ffffff33;text-underline-offset:3px}
 .flinks a:hover,.flinks button:hover{color:#fff;text-decoration-color:#fff}
 @media (prefers-reduced-motion:reduce){.fplay,.fplay svg,.fseg button{transition:none}.fplay:hover{transform:none}}
+/* a more compact info card */
+@media (min-width:1001px){.vgrid{grid-template-columns:minmax(0,1fr) minmax(270px,330px)}}
+.fcard{border-radius:18px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+.fcard::before{display:none}
+.fcard .dart{aspect-ratio:16/8}
+.fcard .dtag{top:10px;right:28px;padding:2px 8px;font-size:10px}
+.fcap{left:16px;right:16px;bottom:10px}
+.fkick{font-size:10.5px;gap:6px}.fkick::before{width:14px}
+.fcap h1{font-size:clamp(20px,1.8vw,25px)}
+.fbody{gap:12px;padding:4px 16px 16px}
+.fcard .ddesc{font-size:14px;line-height:1.5}
+.ffacts{border-radius:12px}
+.ffacts div{padding:7px 10px}
+.ffacts dt{font-size:10px}
+.ffacts dd{font-size:13.5px}
+.ffield{gap:6px}
+.flab{font-size:10px}
+.fseg{padding:3px;gap:3px;border-radius:10px}
+.fseg button{padding:6px 8px;font-size:13px;border-radius:8px}
+.fseg button small{font-size:10px}
+.fcard .dselect{min-height:38px;border-radius:10px}.fcard .dselect select{min-height:36px;font-size:14px}
+.fplay{gap:12px;padding:8px 14px 8px 8px;border-radius:12px}
+.fplay img{width:34px;height:34px;padding:5px;border-radius:8px}
+.fplay b{font-size:17px}
+.fplay small{font-size:12px}
+.fplay svg{width:19px;height:19px}
+.flinks{font-size:13px}
