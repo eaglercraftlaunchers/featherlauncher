@@ -68,7 +68,7 @@ window.VERSIONS = [
    scene:{sky:"#b48cf0",sky2:"#4a3a9c",grass:"#4fae6a",dirt:"#9a5a3a",stone:"#7d7d85",leaf:"#2f8a4a",sun:"#ffe08a",seed:70},
    builds:[{label:"",play:"https://eaglercraft.com/play?version=bedrock",local:"",dl:""}]},
   /* ---------- Modded clients (edition "modded"). Fill in local once their game files are in clients/ ---------- */
-  {id:"chromium", image:"images/chromium.png", banner:"images/chromium-banner.png", pop:11, title:"Chromium", name:"Chromium Client", group:"modded", edition:"modded", tag:"New",
+  {id:"chromium", image:"images/chromium.png", banner:"images/chromium-banner.png", pop:11, title:"Chromium", name:"Chromium Client", group:"modded", edition:"modded",
    desc:"A modded Eaglercraft client that brings Minecraft 26.2 to your browser, with mods built in.",
    scene:{sky:"#4aa8ff",sky2:"#0f3a7a",grass:"#4fb34a",dirt:"#7f5236",stone:"#7a8494",leaf:"#2b7d3a",sun:"#fff7c8",seed:88},
    builds:[{label:"",play:"https://chromiumclient.com/",local:"",dl:""}]},
@@ -114,7 +114,7 @@ window.VERSIONS = [
    desc:"An Eaglercraft 1.12.2 client. Needs a recent Chrome or Edge.",
    scene:{sky:"#6ad1e3",sky2:"#0f4a5a",grass:"#52a83a",dirt:"#7a4a30",stone:"#7a8088",leaf:"#2c6d27",sun:"#f4fff8",seed:91},
    builds:[{ver:"1.12.2",label:"WASM",play:"",local:"clients/modern-1.12.2-wasm/index.html",dl:""}]},
-  {id:"dylan", image:"", pop:23, title:"Dylan", name:"Dylan Client", group:"modded", edition:"modded",
+  {id:"dylan", image:"images/dylan.png", banner:"images/dylan-banner.png", pop:23, title:"Dylan", name:"Dylan Client", group:"modded", edition:"modded", tag:"New",
    desc:"DylanClient, an Eaglercraft 26.3 client from the LumiMC community.",
    scene:{sky:"#8fb8ff",sky2:"#1d2f66",grass:"#4fa83a",dirt:"#7a4a30",stone:"#7a7f88",leaf:"#2c6d27",sun:"#fff6d8",seed:92},
    builds:[{ver:"26.3",label:"WASM",play:"",local:"clients/dylan-26.3/index.html",dl:""}]}
