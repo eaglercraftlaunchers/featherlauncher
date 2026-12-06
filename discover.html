@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=32">
+<link rel="stylesheet" href="css/launcher.css?v=33">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="discover" data-bg="images/home-bg.png">
@@ -18,20 +18,21 @@
     <section class="page vpage spage mpage">
       <div class="hsechead">
         <div><h2>DISCOVER</h2><p id="dsub"></p></div>
-        <button class="sdet" type="button" id="refresh">Refresh</button>
+        <button class="sdet" type="button" id="drefresh">Refresh</button>
       </div>
-      <div class="dtabs seg" role="tablist" aria-label="Discover">
+      <div class="dtabs" role="tablist" aria-label="Discover">
         <button type="button" role="tab" id="tab-mods" data-tab="mods" aria-controls="pane-mods">Mods</button>
         <button type="button" role="tab" id="tab-packs" data-tab="texture-packs" aria-controls="pane-packs">Texture packs</button>
+        <button type="button" role="tab" id="tab-servers" data-tab="servers" aria-controls="pane-servers">Servers</button>
       </div>
       <div class="dpanel2" id="pane-mods" role="tabpanel" aria-labelledby="tab-mods">
       <div class="vtools">
-        <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search mods</span><input id="q" type="search" placeholder="Search mods by name, author..." autocomplete="off"></label>
-        <label class="vsort"><span class="sr">Sort</span><select id="sort"><option value="new">Recently updated</option><option value="name">Name A to Z</option><option value="site">Hylex's order</option></select></label>
+        <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search mods</span><input id="mq" type="search" placeholder="Search mods by name, author..." autocomplete="off"></label>
+        <label class="vsort"><span class="sr">Sort</span><select id="msort"><option value="new">Recently updated</option><option value="name">Name A to Z</option><option value="site">Hylex's order</option></select></label>
       </div>
       <p class="mcredit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><span>All of these mods are made by their authors and published on <a href="https://hylex.hbmc.net/" target="_blank" rel="noopener">hylex.hbmc.net</a> by the Hylex Clients team. FeatherLauncher only lists them: downloads go to Hylex's own links. Need help installing, or made a mod? Ask in the <a href="https://discord.gg/kzGPAuY6GQ" target="_blank" rel="noopener">Hylex Discord</a> or <a href="https://forms.gle/wnMVx46mTPR687C4A" target="_blank" rel="noopener">upload it to Hylex</a>.</span></p>
-      <p class="snote" id="snote" role="status">Loading mods from Hylex...</p>
-      <div class="mgrid" id="mgrid"></div>
+      <p class="snote" id="msnote" role="status">Loading mods from Hylex...</p>
+      <div class="mgrid" id="mmgrid"></div>
       </div>
       <div class="dpanel2" id="pane-packs" role="tabpanel" aria-labelledby="tab-packs" hidden>
       <div class="vtools">
@@ -45,11 +46,35 @@
       <div class="mgrid" id="pmgrid"></div>
       <div class="smore" id="pmore" hidden><button class="sdet" type="button" id="pmoreBtn">Load more</button></div>
       </div>
+      <div class="dpanel2" id="pane-servers" role="tabpanel" aria-labelledby="tab-servers" hidden>
+      <button type="button" id="refresh" hidden></button>
+      <div class="vtools">
+        <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search servers</span><input id="q" type="search" placeholder="Search all servers..." autocomplete="off"></label>
+        <label class="vsort"><span class="sr">Filter by tag</span><select id="tag"><option value="">All tags</option></select></label>
+      </div>
+      <p class="snote" id="snote" role="status">Loading servers from TopEaglerServers...</p>
+      <div class="sgrid" id="sgrid"></div>
+      <dialog class="jdlg" id="jdlg" aria-labelledby="jTitle">
+        <form method="dialog">
+          <div class="jhead"><div><small>Join server</small><h3 id="jTitle"></h3></div><button class="jx" value="cancel" aria-label="Close">&times;</button></div>
+          <div class="jaddr"><code id="jAddr"></code><button class="sdet" type="button" id="jCopy">Copy</button></div>
+          <p class="jq">Which client do you want to join with?</p>
+          <div class="jlist" id="jList"></div>
+        </form>
+      </dialog>
+      <nav class="spager" id="pager" aria-label="Server list pages" hidden>
+        <button class="sdet" type="button" id="prev">&larr; Previous page</button>
+        <span id="pgInfo"></span>
+        <button class="sjoin" type="button" id="next">Next page &rarr;</button>
+      </nav>
+      </div>
     </section>
   </div>
 </div>
 <script src="js/clients.js"></script>
 <script src="js/launcher.js?v=24"></script>
+<script src="js/client-sizes.js"></script>
+<script src="js/topservers.js"></script>
 <script src="js/hylex.js"></script>
 <script>
 {
@@ -59,11 +84,11 @@ const day = d => { const t = new Date(d + "T00:00:00"); return isNaN(t) ? "" : t
 const isNew = d => (Date.now() - new Date(d + "T00:00:00")) < 30 * 864e5;
 
 function render(){
-  const q = $("#q").value.trim().toLowerCase(), sort = $("#sort").value;
+  const q = $("#mq").value.trim().toLowerCase(), sort = $("#msort").value;
   let shown = mods.filter(m => !q || [m.name, m.author, m.description, m.category].join(" ").toLowerCase().includes(q));
   if (sort === "new") shown = [...shown].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
   if (sort === "name") shown = [...shown].sort((a, b) => a.name.localeCompare(b.name));
-  $("#mgrid").innerHTML = shown.map(m => `<article class="mcard">
+  $("#mmgrid").innerHTML = shown.map(m => `<article class="mcard">
     <div class="mart">${m.image ? `<img src="${esc(m.image)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:${esc(JSON.stringify(m.name.charAt(0)))}}))">` : `<span>${esc(m.name.charAt(0))}</span>`}
       ${m.date && isNew(m.date) ? `<span class="mver">NEW</span>` : ""}</div>
     <div class="mbody"><h3>${esc(m.name)}</h3>
@@ -73,34 +98,34 @@ function render(){
       <div class="sacts">${m.download ? `<a class="sjoin" href="${esc(m.download)}" target="_blank" rel="noopener noreferrer" data-name="${esc(m.name)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>GET</a>` : ""}
         <a class="sdet slink" href="${esc(HYLEX.SITE)}" target="_blank" rel="noopener">On Hylex</a></div>
     </div></article>`).join("");
-  if (!shown.length) $("#mgrid").innerHTML = mods.length ? `<p class="snote">No mods match that.</p>`
+  if (!shown.length) $("#mmgrid").innerHTML = mods.length ? `<p class="snote">No mods match that.</p>`
     : `<div class="mempty"><h3>No mods yet</h3><p>Hylex hasn't listed any mods right now. Check back soon.</p><div class="sacts"><a class="sdet" href="https://hylex.hbmc.net/" target="_blank" rel="noopener">Visit Hylex</a></div></div>`;
 }
 
 async function load(fresh){
-  $("#snote").textContent = "Loading mods from Hylex...";
+  $("#msnote").textContent = "Loading mods from Hylex...";
   try {
     const r = await fetch(HYLEX.SITE, {cache: fresh ? "reload" : "default"});
     if (!r.ok) throw new Error(r.status);
     const live = HYLEX.parse(await r.text());
     if (!live.length) throw new Error("empty");
     mods = live;
-    $("#snote").textContent = `${mods.length} mod${mods.length === 1 ? "" : "s"}, live from hylex.hbmc.net.`;
+    $("#msnote").textContent = `${mods.length} mod${mods.length === 1 ? "" : "s"}, live from hylex.hbmc.net.`;
   } catch (e) {
     try {
       const d = await (await fetch("data/hylex-mods.json", {cache: "no-cache"})).json();
       mods = d.mods || [];
-      $("#snote").textContent = `Couldn't reach Hylex right now, so this is a saved copy from ${new Date(d.updated).toLocaleDateString()}. Press Refresh to try again.`;
+      $("#msnote").textContent = `Couldn't reach Hylex right now, so this is a saved copy from ${new Date(d.updated).toLocaleDateString()}. Press Refresh to try again.`;
     } catch (e2) {
       mods = [];
-      $("#snote").textContent = "Couldn't reach Hylex right now. Press Refresh to try again.";
+      $("#msnote").textContent = "Couldn't reach Hylex right now. Press Refresh to try again.";
     }
   }
   render();
 }
-$("#q").addEventListener("input", render);
-$("#sort").addEventListener("change", render);
-$("#mgrid").addEventListener("click", e => { const a = e.target.closest("[data-name]"); if (a) toast(`Downloading ${a.dataset.name} from Hylex's link`); });
+$("#mq").addEventListener("input", render);
+$("#msort").addEventListener("change", render);
+$("#mmgrid").addEventListener("click", e => { const a = e.target.closest("[data-name]"); if (a) toast(`Downloading ${a.dataset.name} from Hylex's link`); });
 window.modsLoad = load;
 load();
 }
@@ -195,23 +220,26 @@ window.packsLoad = load;
 </script>
 <script>
 {
-/* Mods and Texture packs as two tabs. discover.html#mods and #texture-packs open a tab directly. */
+/* Mods, Texture packs and Servers as tabs. discover.html#mods, #texture-packs and #servers open a tab directly. */
 const $ = s => document.querySelector(s);
 const SUB = {mods: 'Minecraft mods ported to Eaglercraft, live from <a href="https://hylex.hbmc.net/" target="_blank" rel="noopener">Hylex</a>.',
+  servers: 'Top Eaglercraft servers, ranked by <a href="https://topeaglerservers.com" target="_blank" rel="noopener">TopEaglerServers</a>. Join opens them in any client that can join.',
   "texture-packs": 'Texture packs that work in Eaglercraft, live from <a href="https://modrinth.com/resourcepacks" target="_blank" rel="noopener">Modrinth</a>. Every pack belongs to its creator.'};
-let cur = null, packsDone = false;
+let cur = null, packsDone = false, serversDone = false;
 function show(tab){
   if (!SUB[tab]) tab = "mods";
   cur = tab;
   document.querySelectorAll("[data-tab]").forEach(b => { const on = b.dataset.tab === tab; b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
-  $("#pane-mods").hidden = tab !== "mods"; $("#pane-packs").hidden = tab !== "texture-packs";
+  $("#pane-mods").hidden = tab !== "mods"; $("#pane-packs").hidden = tab !== "texture-packs"; $("#pane-servers").hidden = tab !== "servers";
   $("#dsub").innerHTML = SUB[tab];
   if (tab === "texture-packs" && !packsDone){ packsDone = true; window.packsLoad(); }
+  /* the servers list is only fetched the first time its tab opens */
+  if (tab === "servers" && !serversDone){ serversDone = true; const s = document.createElement("script"); s.src = "js/servers-page.js"; document.body.appendChild(s); }
   if (location.hash.slice(1) !== tab) history.replaceState(null, "", "#" + tab);
 }
 document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => show(b.dataset.tab)));
 addEventListener("hashchange", () => show(location.hash.slice(1)));
-$("#refresh").addEventListener("click", () => cur === "mods" ? window.modsLoad(true) : window.packsLoad());
+$("#drefresh").addEventListener("click", () => cur === "mods" ? window.modsLoad(true) : cur === "servers" ? $("#refresh").click() : window.packsLoad());
 show(location.hash.slice(1));
 }
 </script>
