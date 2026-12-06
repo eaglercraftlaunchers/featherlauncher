@@ -9,7 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800;900&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=13">
+<link rel="stylesheet" href="css/launcher.css?v=14">
+<script>try{var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="settings" data-bg="images/home-bg.png">
 <div class="app">
@@ -43,11 +44,16 @@
           </div>
           <p>What Play Now on the Home page launches. Type to search, then pick one.</p></div>
       </div>
+      <div class="panel">
+        <div class="field" style="margin-bottom:0"><span class="lab" id="bgLab">Background</span>
+          <div class="bgpick" id="bgPick" role="group" aria-labelledby="bgLab"></div>
+          <p>The picture behind the launcher on every page.</p></div>
+      </div>
     </section>
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=13"></script>
+<script src="js/launcher.js?v=14"></script>
 <script>
 {
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
@@ -90,6 +96,17 @@ function render(){
   q.addEventListener("blur", () => close());
   show();
 }
+/* Background picker */
+function renderBgPick(){
+  const cur = store.get("eag.bg") || "classic";
+  $("#bgPick").innerHTML = window.L.BGS.map(b => `<button type="button" class="bgopt" data-bg="${esc(b.id)}" aria-pressed="${b.id === cur}"><img src="${esc(b.thumb)}" alt="" loading="lazy"><span>${esc(b.name)}</span></button>`).join("");
+}
+$("#bgPick").addEventListener("click", e => {
+  const t = e.target.closest("[data-bg]"); if (!t) return;
+  store.set("eag.bg", t.dataset.bg); window.L.applyBgPick(); renderBgPick(); toast("Background saved");
+});
+document.addEventListener("eag-account", renderBgPick);
+renderBgPick();
 $("#nameIn").value = state.name;
 $("#nameIn").addEventListener("input", e => { state.name = e.target.value.trim() || "Player"; store.set("eag.name", state.name); renderUser(); });
 document.addEventListener("click", e => {
