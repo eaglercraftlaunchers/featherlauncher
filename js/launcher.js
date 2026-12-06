@@ -48,7 +48,7 @@ const ICON = {
   play:'<span class="dot"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></span>',
   server:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m0 10h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1m3-7.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m0 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3"/></svg>',
   out:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h8v2H5v14h8v2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m11.6 4.6L21 12l-4.4 4.4-1.4-1.4 2-2H9v-2h8.2l-2-2z"/></svg>',
-  discover:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m4.2 5.8-2.3 6.1-6.1 2.3 2.3-6.1zM12 10.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg>',
+  discover:'<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21m0 2.2a8.3 8.3 0 1 0 0 16.6 8.3 8.3 0 0 0 0-16.6"/><path d="M16.6 7.4 14 14 7.4 16.6 10 10zm-2.6 2.6-2.9 1.1-1.1 2.9 2.9-1.1z"/></svg>',
   dl:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>'
 };
 const cur = p => page === p ? ' aria-current="page"' : "";
