@@ -27,7 +27,8 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=17"></script>
+<script src="js/plays.js?v=1"></script>
+<script src="js/launcher.js?v=18"></script>
 <script src="js/client-sizes.js"></script>
 <script src="js/gameload.js"></script>
 <script>
@@ -49,6 +50,7 @@ if (!hit){
   const src = b.local && join && /^wss?:\/\//i.test(join) ? b.local + "?joinServer=" + encodeURIComponent(join) : b.local;
   if (b.local){
     /* FeatherLauncher loading screen while the game downloads and starts (js/gameload.js) */
+    L_countPlay(v, b);
     const frame = L_mountGame(wrap, {name: v.name, sub: L.bName(b), src});
     $("#gNew").href = "launch.html" + (join ? "?join=" + encodeURIComponent(join) : "") + "#" + buildSlug(v, b);
     /* Keep keyboard focus in the game. The game blocks the browser's normal "click to focus",

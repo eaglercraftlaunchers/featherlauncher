@@ -17,6 +17,7 @@
 <script src="js/clients.js"></script>
 <script src="js/client-sizes.js"></script>
 <script src="js/gameload.js"></script>
+<script src="js/plays.js?v=1"></script>
 <script>
 (function () {
   const slug = id => String(id).replace(/[^A-Za-z0-9]+/g, "-");
@@ -30,6 +31,7 @@
   const join = new URLSearchParams(location.search).get("join");
   const src = join && /^wss?:\/\//i.test(join) ? b.local + "?joinServer=" + encodeURIComponent(join) : b.local;
   const wrap = document.getElementById("game");
+  L_countPlay(v, b);
   const frame = L_mountGame(wrap, {name: v.name, sub: [b.ver, b.label].filter(Boolean).join(" "), src});
   /* keep the keyboard on the game */
   const focusGame = () => { try { frame.contentWindow.focus(); } catch (e) { frame.focus(); } };
