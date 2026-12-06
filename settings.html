@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=35">
+<link rel="stylesheet" href="css/launcher.css?v=36">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="settings" data-bg="images/home-bg.png">
@@ -61,7 +61,7 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=26"></script>
+<script src="js/launcher.js?v=27"></script>
 <script>
 {
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
@@ -161,7 +161,15 @@ $("#pfpDel").addEventListener("click", () => { try { localStorage.removeItem("ea
 renderPfp();
 /* Google account: shown only once sign-in is set up (js/account-config.js) */
 function renderAcct(){
-  const a = window.EAG_ACCOUNT; if (!a || !a.enabled) return;
+  const a = window.EAG_ACCOUNT;
+  if (a && a.offline){
+    /* the offline copy: Google sign-in only works on the website */
+    $("#acct").hidden = false; $("#acctIn").hidden = true; $("#acctOut").hidden = true; $("#acctAlt").hidden = true;
+    $("#acctName").textContent = "Offline launcher";
+    $("#acctSub").textContent = "Google sign-in and settings sync work on the website. Here, settings are saved on this computer.";
+    return;
+  }
+  if (!a || !a.enabled) return;
   const u = a.user;
   $("#acct").hidden = false;
   $("#acctIn").hidden = !!u || !a.ready; $("#acctOut").hidden = !u;
