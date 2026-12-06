@@ -645,3 +645,8 @@ html.boot .main>section,html.boot .main>footer{animation:none}
 .credit a{color:#9fd77a;text-decoration:none}
 .credit a:hover{text-decoration:underline}
 .credit[hidden]{display:none}
+/* intro above an edition's cards on the Versions page (e.g. Hylex) */
+.edintro{margin:0 0 16px;padding:14px 18px;border-radius:16px;background:rgba(20,18,30,.62);border:1px solid rgba(255,255,255,.08);backdrop-filter:blur(10px)}
+.edintro p{margin:0;color:#e4deef;font-size:15px;line-height:1.5}
+.edintro .credit{margin:4px 0 0;padding:0}
+.edintro[hidden]{display:none}

@@ -5,7 +5,7 @@
    name     full client name
    group    "vanilla" now; later clients can use e.g. "pvp" or "modded"
    edition  which list it shows in, picked from the dropdown next to the search bar on the
-            Versions page: "java" (the default when left out), "bedrock" or "modded"
+            Versions page: "java" (the default when left out), "bedrock", "modded" or "hylex" (see EDITIONS below)
    banner   optional wide picture for the side panel on the Versions page (16:9); without one, image is cropped to fit
    image    card picture (portrait, about 3:4). Swap the file in images/ or point this at your own .png/.jpg/.svg
    pop      popularity rank for the "Popular" sort (1 = most popular)
@@ -24,6 +24,13 @@
 window.GROUPS = [
   {id:"vanilla", title:"Vanilla clients", blurb:"Every vanilla client from eaglercraft.com."},
   {id:"modded", title:"Modded clients", blurb:"PvP and modded Eaglercraft clients made by the community."}
+];
+/* The lists in the edition dropdown on the Versions page, in order. intro/credit/site show above that list's cards. */
+window.EDITIONS = [
+  {id:"java", name:"Java"},
+  {id:"bedrock", name:"Bedrock"},
+  {id:"modded", name:"Modded"},
+  {id:"hylex", name:"Hylex", intro:"Clients built with Minecraft mods ported to Eaglercraft, by the Hylex team. More are on the way.", credit:"Hylex Clients", site:"https://st4rf1re.space/"}
 ];
 window.VERSIONS = [
   {id:"26.3", image:"images/26-3.png", pop:3, title:"26.3", name:"Eaglercraft 26.3", group:"vanilla", tag:"Newest",
@@ -68,11 +75,22 @@ window.VERSIONS = [
    desc:"The Bedrock-style version on eaglercraft.com, playable right in your browser.",
    scene:{sky:"#b48cf0",sky2:"#4a3a9c",grass:"#4fae6a",dirt:"#9a5a3a",stone:"#7d7d85",leaf:"#2f8a4a",sun:"#ffe08a",seed:70},
    builds:[{label:"",play:"https://eaglercraft.com/play?version=bedrock",local:"",dl:""}]},
-  /* ---------- Modded clients (edition "modded"). Fill in local once their game files are in clients/ ---------- */
-  {id:"hylex", image:"images/hylex.png", banner:"images/hylex-banner.png", pop:24, title:"Hylex Clients", name:"Hylex Clients", group:"modded", edition:"modded", tag:"New",
-   desc:"Clients from Hylex: Enhanced Client (Eaglercraft 1.14.4 but better), the 1.14.4 Modpack Version 1, and the spooky Halloween FestiveCraft 1.8.8.", credit:"Hylex Clients", site:"https://st4rf1re.space/",
+  /* ---------- Hylex clients (edition "hylex"): Minecraft mods ported to Eaglercraft, from st4rf1re.space.
+     Their files are on the second site, https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/
+     Add a new release at the top of this block with edition:"hylex" and the same credit/site. ---------- */
+  {id:"enhanced", image:"images/enhanced.png", banner:"images/enhanced-banner.png", pop:1, title:"Enhanced", name:"Enhanced Client", group:"modded", edition:"hylex", tag:"New",
+   desc:"Eaglercraft 1.14.4 but better!", credit:"Hylex Clients", site:"https://st4rf1re.space/",
    scene:{sky:"#7f8cff",sky2:"#1c1f4a",grass:"#5aa84a",dirt:"#7a4a30",stone:"#767a8a",leaf:"#2d6d34",sun:"#e9ecff",seed:41},
-   builds:[{ver:"Enhanced · 1.14.4",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/enhanced-1.14.4-wasm/index.html",dl:""},{ver:"Modpack v1 · 1.14.4",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/modpack-1.14.4-wasm/index.html",dl:""},{ver:"FestiveCraft · 1.8.8",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/festivecraft-1.8.8-wasm/index.html",dl:""}]},
+   builds:[{ver:"1.14.4",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/enhanced-1.14.4-wasm/index.html",dl:""}]},
+  {id:"modpackv1", image:"images/modpackv1.png", banner:"images/modpackv1-banner.png", pop:2, title:"Modpack V1", name:"Modpack Version 1", group:"modded", edition:"hylex",
+   desc:"The Eaglercraft 1.14.4 Modpack Version 1, packed with mods ported from Minecraft.", credit:"Hylex Clients", site:"https://st4rf1re.space/",
+   scene:{sky:"#6fc0a0",sky2:"#123a3a",grass:"#5aa84a",dirt:"#7a4a30",stone:"#767a8a",leaf:"#2d6d34",sun:"#eafff4",seed:52},
+   builds:[{ver:"1.14.4",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/modpack-1.14.4-wasm/index.html",dl:""}]},
+  {id:"festivecraft", image:"images/festivecraft.png", banner:"images/festivecraft-banner.png", pop:3, title:"FestiveCraft", name:"Halloween FestiveCraft", group:"modded", edition:"hylex",
+   desc:"A spooky Halloween Eaglercraft 1.8.8 client.", credit:"Hylex Clients", site:"https://st4rf1re.space/",
+   scene:{sky:"#ff8a3a",sky2:"#2a0f20",grass:"#5a7a2a",dirt:"#5a3020",stone:"#5a5058",leaf:"#3a4a1a",sun:"#ffd36b",seed:31},
+   builds:[{ver:"1.8.8",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/festivecraft-1.8.8-wasm/index.html",dl:""}]},
+  /* ---------- Modded clients (edition "modded"). Fill in local once their game files are in clients/ ---------- */
   {id:"dylan", image:"images/dylan.png", banner:"images/dylan-banner.png", pop:23, title:"Dylan", name:"Dylan Client", group:"modded", edition:"modded", tag:"New",
    desc:"DylanClient, an Eaglercraft 26.3 client from the LumiMC community.",
    scene:{sky:"#8fb8ff",sky2:"#1d2f66",grass:"#4fa83a",dirt:"#7a4a30",stone:"#7a7f88",leaf:"#2c6d27",sun:"#fff6d8",seed:92},

@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=23">
+<link rel="stylesheet" href="css/launcher.css?v=24">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="versions" data-bg="images/home-bg.png">
@@ -19,10 +19,11 @@
       <div class="vgrid">
         <div class="vlist">
           <div class="vtools">
-            <label class="vsort vedition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg><span class="sr">Edition</span><select id="ed"><option value="java">Java</option><option value="bedrock">Bedrock</option><option value="modded">Modded</option></select></label>
+            <label class="vsort vedition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg><span class="sr">Edition</span><select id="ed"></select></label>
             <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search versions</span><input id="q" type="search" placeholder="Search versions..." autocomplete="off"></label>
             <label class="vsort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"/></svg><span class="sr">Sort</span><select id="sort"><option value="pop">Popular</option><option value="new">Newest</option><option value="old">Oldest</option></select></label>
           </div>
+          <div class="edintro" id="edIntro" hidden></div>
           <div class="gcards" id="gcards"></div>
         </div>
         <aside class="dpanel fcard va" id="dpanel" aria-live="polite">
@@ -69,7 +70,16 @@ function sorted(){
 const short = v => v.title.replace(/^BETA/, "Beta");
 /* a game version with no files and no link yet */
 const soon = (v, ver) => v.builds.filter(b => b.ver === ver).every(b => !b.local && !b.play);
-const ED_NAME = {java:"Java", bedrock:"Bedrock", modded:"Modded"};
+/* edition dropdown and names come from window.EDITIONS in js/clients.js */
+const EDS = window.EDITIONS || [{id:"java", name:"Java"}, {id:"bedrock", name:"Bedrock"}, {id:"modded", name:"Modded"}];
+const ED_NAME = Object.fromEntries(EDS.map(e => [e.id, e.name]));
+$("#ed").innerHTML = EDS.map(e => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join("");
+const creditHTML = o => `${o.credit ? "By " + esc(o.credit) : ""}${o.credit && o.site ? " · " : ""}${o.site ? `<a href="${esc(o.site)}" target="_blank" rel="noopener">${esc(o.site.replace(/^https?:\/\/|\/$/g, ""))}</a>` : ""}`;
+function renderIntro(){
+  const e = EDS.find(x => x.id === $("#ed").value), box = $("#edIntro");
+  box.hidden = !(e && e.intro);
+  box.innerHTML = e && e.intro ? `<p>${esc(e.intro)}</p>${e.credit || e.site ? `<p class="credit">${creditHTML(e)}</p>` : ""}` : "";
+}
 function emptyNote(){
   const ed = $("#ed").value;
   if (!list.some(v => (v.edition || "java") === ed))
@@ -77,6 +87,7 @@ function emptyNote(){
   return '<p class="lead">No versions match that search.</p>';
 }
 function renderCards(){
+  renderIntro();
   const vs = sorted();
   $("#gcards").innerHTML = vs.length ? vs.map(v => `
     <div class="gcard${v === sel ? " on" : ""}">
@@ -97,7 +108,7 @@ function renderPanel(fade){
   $("#rtSeg").innerHTML = one ? '<button type="button" role="radio" aria-checked="true" disabled>Standard</button>'
     : bs.map(x => `<button type="button" role="radio" data-rt="${esc(x.label)}" aria-checked="${x === b}">${x.label === "WASM" ? "WebAssembly" : "JavaScript"}<small>${x.label === "WASM" ? "fastest" : "works everywhere"}</small></button>`).join("");
   $$("#modeSeg [data-mode]").forEach(x => x.setAttribute("aria-checked", x.dataset.mode === state.mode));
-  $("#dKick").textContent = ED_NAME[v.edition || "java"] + (v.edition === "modded" ? " client" : " edition");
+  $("#dKick").textContent = ED_NAME[v.edition || "java"] + (["java", "bedrock"].includes(v.edition || "java") ? " edition" : " client");
   $("#fEd").textContent = ED_NAME[v.edition || "java"];
   $("#fBuilds").textContent = v.builds.length;
   $("#fOff").textContent = L_offline.can(b) ? "Download" : "Online only";
