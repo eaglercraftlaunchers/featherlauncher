@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discover · FeatherLauncher</title>
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="css/launcher.css?v=31">
+<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
+</head>
+<body data-page="discover" data-bg="images/home-bg.png">
+<div class="app">
+  <div class="main">
+    <section class="page vpage spage mpage">
+      <div class="hsechead">
+        <div><h2>DISCOVER</h2><p id="dsub"></p></div>
+        <button class="sdet" type="button" id="refresh">Refresh</button>
+      </div>
+      <div class="dtabs seg" role="tablist" aria-label="Discover">
+        <button type="button" role="tab" id="tab-mods" data-tab="mods" aria-controls="pane-mods">Mods</button>
+        <button type="button" role="tab" id="tab-packs" data-tab="texture-packs" aria-controls="pane-packs">Texture packs</button>
+      </div>
+      <div class="dpanel2" id="pane-mods" role="tabpanel" aria-labelledby="tab-mods">
+      <div class="vtools">
+        <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search mods</span><input id="q" type="search" placeholder="Search mods by name, author..." autocomplete="off"></label>
+        <label class="vsort"><span class="sr">Sort</span><select id="sort"><option value="new">Recently updated</option><option value="name">Name A to Z</option><option value="site">Hylex's order</option></select></label>
+      </div>
+      <p class="mcredit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><span>All of these mods are made by their authors and published on <a href="https://hylex.hbmc.net/" target="_blank" rel="noopener">hylex.hbmc.net</a> by the Hylex Clients team. FeatherLauncher only lists them: downloads go to Hylex's own links. Need help installing, or made a mod? Ask in the <a href="https://discord.gg/kzGPAuY6GQ" target="_blank" rel="noopener">Hylex Discord</a> or <a href="https://forms.gle/wnMVx46mTPR687C4A" target="_blank" rel="noopener">upload it to Hylex</a>.</span></p>
+      <p class="snote" id="snote" role="status">Loading mods from Hylex...</p>
+      <div class="mgrid" id="mgrid"></div>
+      </div>
+      <div class="dpanel2" id="pane-packs" role="tabpanel" aria-labelledby="tab-packs" hidden>
+      <div class="vtools">
+        <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search texture packs</span><input id="pq" type="search" placeholder="Search texture packs..." autocomplete="off"></label>
+        <label class="vsort"><span class="sr">Game version</span><select id="pver">
+          <option value="1.8">1.8.8 (most clients)</option><option value="1.12">1.12.2</option><option value="1.14">1.14.4</option><option value="1.6">1.6.4</option><option value="1.5">1.5.2</option></select></label>
+        <label class="vsort"><span class="sr">Sort</span><select id="psort"><option value="downloads">Most downloaded</option><option value="follows">Most followed</option><option value="updated">Recently updated</option><option value="newest">Newest</option><option value="relevance">Best match</option></select></label>
+      </div>
+      <p class="mcredit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span><b>Only packs that work in Eaglercraft are shown:</b> each one is made for the version you pick, and packs that need OptiFine, shaders, connected textures, custom models or mods are left out. Packs and downloads come straight from <a href="https://modrinth.com" target="_blank" rel="noopener">Modrinth</a>. FeatherLauncher doesn't host or change them. To use one: download the .zip, then in Eaglercraft open Options, Resource Packs, and add it.</span></p>
+      <p class="snote" id="psnote" role="status">Loading texture packs from Modrinth...</p>
+      <div class="mgrid" id="pmgrid"></div>
+      <div class="smore" id="pmore" hidden><button class="sdet" type="button" id="pmoreBtn">Load more</button></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/launcher.js?v=22"></script>
+<script src="js/hylex.js"></script>
+<script>
+{
+const {$, esc, toast} = window.L;
+let mods = [];
+const day = d => { const t = new Date(d + "T00:00:00"); return isNaN(t) ? "" : t.toLocaleDateString(undefined, {month: "short", day: "numeric", year: "numeric"}); };
+const isNew = d => (Date.now() - new Date(d + "T00:00:00")) < 30 * 864e5;
+
+function render(){
+  const q = $("#q").value.trim().toLowerCase(), sort = $("#sort").value;
+  let shown = mods.filter(m => !q || [m.name, m.author, m.description, m.category].join(" ").toLowerCase().includes(q));
+  if (sort === "new") shown = [...shown].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  if (sort === "name") shown = [...shown].sort((a, b) => a.name.localeCompare(b.name));
+  $("#mgrid").innerHTML = shown.map(m => `<article class="mcard">
+    <div class="mart">${m.image ? `<img src="${esc(m.image)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:${esc(JSON.stringify(m.name.charAt(0)))}}))">` : `<span>${esc(m.name.charAt(0))}</span>`}
+      ${m.date && isNew(m.date) ? `<span class="mver">NEW</span>` : ""}</div>
+    <div class="mbody"><h3>${esc(m.name)}</h3>
+      ${m.author ? `<div class="mby">by ${esc(m.author)} · on <a href="${esc(HYLEX.SITE)}" target="_blank" rel="noopener">Hylex</a></div>` : ""}
+      ${m.description ? `<p>${esc(m.description)}</p>` : ""}
+      <div class="schips">${m.category ? `<span class="schip" data-count>${esc(m.category)}</span>` : ""}${m.date ? `<span class="schip">Updated ${esc(day(m.date))}</span>` : ""}</div>
+      <div class="sacts">${m.download ? `<a class="sjoin" href="${esc(m.download)}" target="_blank" rel="noopener noreferrer" data-name="${esc(m.name)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>GET</a>` : ""}
+        <a class="sdet slink" href="${esc(HYLEX.SITE)}" target="_blank" rel="noopener">On Hylex</a></div>
+    </div></article>`).join("");
+  if (!shown.length) $("#mgrid").innerHTML = mods.length ? `<p class="snote">No mods match that.</p>`
+    : `<div class="mempty"><h3>No mods yet</h3><p>Hylex hasn't listed any mods right now. Check back soon.</p><div class="sacts"><a class="sdet" href="https://hylex.hbmc.net/" target="_blank" rel="noopener">Visit Hylex</a></div></div>`;
+}
+
+async function load(fresh){
+  $("#snote").textContent = "Loading mods from Hylex...";
+  try {
+    const r = await fetch(HYLEX.SITE, {cache: fresh ? "reload" : "default"});
+    if (!r.ok) throw new Error(r.status);
+    const live = HYLEX.parse(await r.text());
+    if (!live.length) throw new Error("empty");
+    mods = live;
+    $("#snote").textContent = `${mods.length} mod${mods.length === 1 ? "" : "s"}, live from hylex.hbmc.net.`;
+  } catch (e) {
+    try {
+      const d = await (await fetch("data/hylex-mods.json", {cache: "no-cache"})).json();
+      mods = d.mods || [];
+      $("#snote").textContent = `Couldn't reach Hylex right now, so this is a saved copy from ${new Date(d.updated).toLocaleDateString()}. Press Refresh to try again.`;
+    } catch (e2) {
+      mods = [];
+      $("#snote").textContent = "Couldn't reach Hylex right now. Press Refresh to try again.";
+    }
+  }
+  render();
+}
+$("#q").addEventListener("input", render);
+$("#sort").addEventListener("change", render);
+$("#mgrid").addEventListener("click", e => { const a = e.target.closest("[data-name]"); if (a) toast(`Downloading ${a.dataset.name} from Hylex's link`); });
+window.modsLoad = load;
+load();
+}
+</script>
+<script>
+{
+/* Live list from Modrinth's public API (api.modrinth.com/v2, no key needed, allows calls from any site).
+   Only resource packs that list the picked Minecraft version are shown. Download asks Modrinth for the
+   newest file made for that version and opens it; the pack page is always one click away. */
+const {$, esc, toast} = window.L;
+const API = "https://api.modrinth.com/v2";
+/* Only the Minecraft versions FeatherLauncher hosts. Each lists the Modrinth versions that share its pack format,
+   so a pack made for 1.8.9 counts for Eaglercraft 1.8.8. */
+const VERS = {"1.8": ["1.8", "1.8.8", "1.8.9"], "1.12": ["1.12", "1.12.1", "1.12.2"], "1.14": ["1.14", "1.14.1", "1.14.2", "1.14.3", "1.14.4"],
+              "1.6": ["1.6.1", "1.6.2", "1.6.4"], "1.5": ["1.5", "1.5.1", "1.5.2"]};
+/* Eaglercraft can't run these: Modrinth tags for packs that need mods or core shaders */
+const NO_CATS = ["modded", "core-shaders"];
+/* and packs whose own text says they need OptiFine, shaders, CTM/CIT/CEM, or a mod loader */
+const NEEDS = /\b(optifine|optfine|shaders?|iris|sodium|connected textures?|ctm|cit|cem|emissive|custom entity models?|fabric|forge|quilt|polytone|entity texture features|etf|emf|continuity)\b/i;
+const fits = h => !(h.categories || []).some(c => NO_CATS.includes(c)) && !NEEDS.test(h.title + " " + h.description);
+const PER = 24;
+let hits = [], offset = 0, total = 0, ticket = 0, timer;
+const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : String(n);
+const RES = /^\d+x$/;
+
+function card(h, i){
+  const res = (h.display_categories || h.categories || []).filter(c => RES.test(c)).slice(0, 1);
+  const pic = h.featured_gallery || h.gallery && h.gallery[0];
+  const art = pic ? `<div class="mart"><img src="${esc(pic)}" alt="" loading="lazy"></div>`
+            : h.icon_url ? `<div class="mart icon"><img src="${esc(h.icon_url)}" alt="" loading="lazy"></div>`
+            : `<div class="mart"><span>${esc(h.title.charAt(0))}</span></div>`;
+  return `<article class="mcard">${art}
+    <div class="mbody"><h3>${esc(h.title)}</h3>
+      <div class="mby">by <a href="https://modrinth.com/user/${encodeURIComponent(h.author)}" target="_blank" rel="noopener">${esc(h.author)}</a></div>
+      ${h.description ? `<p>${esc(h.description)}</p>` : ""}
+      <div class="schips"><span class="schip" data-count>${fmt(h.downloads)} downloads</span>${res.map(r => `<span class="schip">${esc(r)}</span>`).join("")}</div>
+      <div class="sacts"><button class="sjoin" type="button" data-dl="${i}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>GET</button></div>
+    </div></article>`;
+}
+
+async function load(more){
+  const my = ++ticket, ver = $("#pver").value, q = $("#pq").value.trim();
+  if (!more){ hits = []; offset = 0; $("#pmgrid").innerHTML = ""; $("#psnote").textContent = "Loading texture packs from Modrinth..."; }
+  const facets = [["project_type:resourcepack"]];
+  facets.push(VERS[ver].map(v => "versions:" + v));
+  const u = `${API}/search?limit=${PER}&offset=${offset}&index=${$("#psort").value}&facets=${encodeURIComponent(JSON.stringify(facets))}` + (q ? "&query=" + encodeURIComponent(q) : "");
+  $("#pmoreBtn").disabled = true;
+  try {
+    const r = await fetch(u); if (!r.ok) throw new Error(r.status);
+    const d = await r.json(); if (my !== ticket) return;
+    const start = hits.length, ok = d.hits.filter(fits);
+    hits = hits.concat(ok); total = d.total_hits; offset += d.hits.length;
+    $("#pmgrid").insertAdjacentHTML("beforeend", ok.map((h, k) => card(h, start + k)).join(""));
+    const vname = $("#pver").selectedOptions[0].text.replace(/ \(.*/, "");
+    $("#psnote").textContent = hits.length ? `Eaglercraft-ready packs for ${vname} from Modrinth${q ? ` matching "${q}"` : ""}. Showing ${hits.length}.` : offset < total ? "Looking for more packs..." : `No Eaglercraft-ready packs for ${vname}${q ? ` matching "${q}"` : ""}.`;
+    $("#pmore").hidden = offset >= total;
+    /* if a whole page got filtered out, fetch the next one so the grid isn't empty */
+    if (hits.length < 8 && offset < total && my === ticket){ $("#pmoreBtn").disabled = false; return load(true); }
+  } catch (e) {
+    if (my !== ticket) return;
+    $("#psnote").textContent = "Couldn't reach Modrinth right now. Press Refresh to try again.";
+  }
+  $("#pmoreBtn").disabled = false;
+}
+
+async function download(h, btn){
+  const ver = VERS[$("#pver").value];
+  btn.disabled = true;
+  try {
+    const r = await fetch(`${API}/project/${h.project_id}/version?game_versions=${encodeURIComponent(JSON.stringify(ver))}`);
+    const vs = r.ok ? await r.json() : [];
+    const zips = v => v.files.filter(x => /\.zip$/i.test(x.filename));
+    const v0 = vs.find(v => zips(v).length);
+    const f = v0 && (zips(v0).find(x => x.primary) || zips(v0)[0]);
+    if (!f) throw 0;
+    const a = Object.assign(document.createElement("a"), {href: f.url, download: f.filename, rel: "noopener"});
+    document.body.appendChild(a); a.click(); a.remove();
+    toast(`Downloading ${f.filename} from Modrinth`);
+  } catch (e) {
+    window.open(`https://modrinth.com/resourcepack/${h.slug}/versions`, "_blank", "noopener");
+  }
+  btn.disabled = false;
+}
+
+$("#pq").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => load(), 350); });
+$("#pver").addEventListener("change", () => load());
+$("#psort").addEventListener("change", () => load());
+$("#pmoreBtn").addEventListener("click", () => load(true));
+$("#pmgrid").addEventListener("click", e => { const b = e.target.closest("[data-dl]"); if (b) download(hits[+b.dataset.dl], b); });
+window.packsLoad = load;
+}
+</script>
+<script>
+{
+/* Mods and Texture packs as two tabs. discover.html#mods and #texture-packs open a tab directly. */
+const $ = s => document.querySelector(s);
+const SUB = {mods: 'Minecraft mods ported to Eaglercraft, live from <a href="https://hylex.hbmc.net/" target="_blank" rel="noopener">Hylex</a>.',
+  "texture-packs": 'Texture packs that work in Eaglercraft, live from <a href="https://modrinth.com/resourcepacks" target="_blank" rel="noopener">Modrinth</a>. Every pack belongs to its creator.'};
+let cur = null, packsDone = false;
+function show(tab){
+  if (!SUB[tab]) tab = "mods";
+  cur = tab;
+  document.querySelectorAll("[data-tab]").forEach(b => { const on = b.dataset.tab === tab; b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
+  $("#pane-mods").hidden = tab !== "mods"; $("#pane-packs").hidden = tab !== "texture-packs";
+  $("#dsub").innerHTML = SUB[tab];
+  if (tab === "texture-packs" && !packsDone){ packsDone = true; window.packsLoad(); }
+  if (location.hash.slice(1) !== tab) history.replaceState(null, "", "#" + tab);
+}
+document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => show(b.dataset.tab)));
+addEventListener("hashchange", () => show(location.hash.slice(1)));
+$("#refresh").addEventListener("click", () => cur === "mods" ? window.modsLoad(true) : window.packsLoad());
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>

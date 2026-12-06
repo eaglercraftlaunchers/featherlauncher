@@ -778,3 +778,7 @@ html[data-theme="oled"] .mcard,html[data-theme="oled"] .mcredit,html[data-theme=
 html[data-theme="oled"] .mart{background:#000}
 html[data-theme="oled"] .mcredit svg,html[data-theme="oled"] .mcredit a,html[data-theme="oled"] .mby a,html[data-theme="oled"] .mpage .hsechead a{color:var(--mint)}
 html[data-theme="oled"] .mbody .sjoin svg{fill:var(--mintink)}
+/* Discover page (discover.html): Mods / Texture packs tabs */
+.dtabs{max-width:420px;margin:0 auto 18px}
+.dtabs button{font:700 13px Silkscreen,monospace;letter-spacing:.03em;background:#16131cd9}
+html[data-theme="oled"] .dtabs button:not([aria-pressed=true]){background:#0b0b0b}
