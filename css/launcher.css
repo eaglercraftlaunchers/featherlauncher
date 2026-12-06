@@ -736,3 +736,11 @@ html[data-theme="oled"] .bg::after{background:linear-gradient(90deg,#000000e0 0%
 @media (prefers-reduced-motion:reduce){html[data-theme="oled"] .glitch i{animation:none!important}}
 /* Home title: the name big, the line under it smaller */
 .hh .hh-sub{display:block;margin-top:.45em;font-size:.46em;line-height:1.3;letter-spacing:.04em;color:#e9e4f3}
+
+/* Join picker: version headings */
+.jfam{margin:6px 0 -2px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:#bfe9a8}
+.jfam::before{content:"";width:18px;height:2px;background:#6fcf48;border-radius:2px}
+.jfam:first-child{margin-top:0}
+.jfam .jok{font-weight:500;color:#a9a2b8}
+.jver b em{font-style:normal;font-weight:500;color:#cfc8dc;font-size:13px}
+.jlist{max-height:min(420px,60vh)}

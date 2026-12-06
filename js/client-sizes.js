@@ -1,4 +1,4 @@
-/* Made by scripts/update-sizes.py. Sizes are for the loading screen; file lists are for zipping multi-file clients. */
+/* Made by scripts/update-sizes.py. Sizes are for the loading screen; file lists are for offline downloads; CLIENT_JOIN lists pages that can join a server. */
 window.CLIENT_SIZES = {
  "clients/1.12.2-js/index.html": 44291911,
  "clients/1.12.2-wasm/index.html": 23308600,
@@ -17,7 +17,7 @@ window.CLIENT_SIZES = {
  "clients/eb-1.8.8-wasm/index.html": 18073755,
  "clients/indev/index.html": 1145570,
  "clients/modern-1.12.2-wasm/index.html": 4532,
- "clients/pixel-1.12.2-wasm/index.html": 26494350,
+ "clients/pixel-1.12.2-wasm/index.html": 26494544,
  "clients/reflex-1.8.8-wasm/index.html": 25988000,
  "clients/resent-1.8.8-wasm/index.html": 16153391,
  "clients/shadow-1.8.8-js/index.html": 74262201,
@@ -112,3 +112,30 @@ window.CLIENT_FILES = {
   ]
  }
 };
+window.CLIENT_JOIN = [
+ "clients/1.12.2-js/index.html",
+ "clients/1.12.2-wasm/index.html",
+ "clients/1.5.2/index.html",
+ "clients/1.8.8-js/index.html",
+ "clients/1.8.8-wasm/index.html",
+ "clients/26.2/index.html",
+ "clients/26.3/index.html",
+ "clients/astra-1.8.8-wasm/index.html",
+ "clients/astra2-1.8.8-wasm/index.html",
+ "clients/dylan-26.3/index.html",
+ "clients/eaglerforge/index.html",
+ "clients/eb-1.14.4-wasm/index.html",
+ "clients/eb-1.8.8-wasm/index.html",
+ "clients/modern-1.12.2-wasm/index.html",
+ "clients/pixel-1.12.2-wasm/index.html",
+ "clients/reflex-1.8.8-wasm/index.html",
+ "clients/resent-1.8.8-wasm/index.html",
+ "clients/shadow-1.8.8-js/index.html",
+ "clients/tuff-1.12.2-wasm/index.html",
+ "clients/tuff-beta-1.12.2-wasm/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-shaders.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-vanilla.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/enhanced-1.14.4-wasm/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/festivecraft-1.8.8-wasm/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/modpack-1.14.4-wasm/index.html"
+];

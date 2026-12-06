@@ -30,7 +30,7 @@
         <form method="dialog">
           <div class="jhead"><div><small>Join server</small><h3 id="jTitle"></h3></div><button class="jx" value="cancel" aria-label="Close">&times;</button></div>
           <div class="jaddr"><code id="jAddr"></code><button class="sdet" type="button" id="jCopy">Copy</button></div>
-          <p class="jq">Which version do you want to join with?</p>
+          <p class="jq">Which client do you want to join with?</p>
           <div class="jlist" id="jList"></div>
         </form>
       </dialog>
@@ -43,6 +43,7 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
+<script src="js/client-sizes.js"></script>
 <script src="js/launcher.js?v=20"></script>
 <script src="js/topservers.js"></script>
 <script>
@@ -54,49 +55,63 @@ let full = null;
 const PER = 10;
 
 /* which launcher version Join uses; remembered between visits */
-/* Join opens a small window asking which version to join with. Versions hosted in this launcher come first.
-   Both kinds join by themselves: eaglercraft.com builds get ?joinServer=, and the launcher's own copies get
-   play.html?join=..., which play.html hands to the game (see scripts/add-join-support.py). The address is
-   copied as well, in case a server needs it typed in. */
+/* Join opens a small window asking which client to join with. The game opens through play.html?join=... or
+   launch.html?join=..., which hand the address to the game as ?joinServer= (see scripts/add-join-support.py).
+   The address is copied as well, in case a server needs it typed in. */
 const {playHref, buildSlug} = window.L;
-const hosted = v => v.builds.some(b => b.local);
-/* only versions that can join today's Eaglercraft servers; 1.5.2, the Betas, Alpha and Indev can't */
-const MULTIPLAYER = ["26.3", "26.2", "1.12.2", "1.8.8"];
-/* versions a server names in its own description (e.g. "1.8.8 to 26.2", "1.12", "26.x") */
-const NAMED = {"26.3": /\b26\.(3|x)\b/i, "26.2": /\b26\.(2|x)\b/i, "1.12.2": /\b1\.12\b/, "1.8.8": /\b1\.8\b/};
-const named = (sv, v) => NAMED[v.id] ? NAMED[v.id].test(sv.desc + " " + sv.name) : false;
-const joinOrder = sv => {
-  const vs = list.filter(v => MULTIPLAYER.includes(v.id));
-  const rank = v => (named(sv, v) ? 0 : 2) + (hosted(v) ? 0 : 1);
-  return vs.map((v, i) => [v, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0]);
-};
-const joinURL = (b, addr) => b.play + (b.play.includes("?") ? "&" : "?") + "joinServer=" + encodeURIComponent(addr);
-let joining = null;
+/* Every hosted client that can join a server is offered (its page reads ?joinServer=, see CLIENT_JOIN in
+   js/client-sizes.js), grouped by Minecraft version. Versions before 1.8 (1.5.2, Betas, Alpha, Indev) can't join
+   today's Eaglercraft servers, and Chromium's own Launcher has its own server list, so they aren't offered. */
+const JOINABLE = new Set(window.CLIENT_JOIN || []);
+const fam = ver => { const m = String(ver || "").match(/(\d+)\.(\d+)/); if (!m) return null;
+  const a = +m[1], b = +m[2]; return a === 1 ? {id: "1." + b + ".x", rank: 1000 + b, re: new RegExp("\\b1\\." + b + "\\b")} : {id: a + ".x", rank: a * 10000, re: new RegExp("\\b" + a + "\\.(" + b + "|x)\\b", "i")}; };
+const named = (sv, f) => f.re.test(sv.desc + " " + sv.name);
+function joinOptions(sv){
+  const groups = new Map();
+  list.forEach((v, order) => {
+    const seen = new Set();
+    /* one entry per client and version; the runtime picked in the launcher (WASM or JS) wins */
+    for (const b of [...v.builds].sort((x, y) => (y.label === state.pref) - (x.label === state.pref))){
+      const f = fam(b.ver || v.id);
+      if (!b.local || !JOINABLE.has(b.local) || !f || f.rank < 1008) continue;
+      const key = v.id + "|" + (b.ver || "");
+      if (seen.has(key)) continue; seen.add(key);
+      if (!groups.has(f.id)) groups.set(f.id, {f, items: []});
+      groups.get(f.id).items.push({v, b, key, order, vanilla: (v.edition || "java") === "java"});
+    }
+  });
+  const gs = [...groups.values()];
+  gs.forEach(g => { g.named = named(sv, g.f); g.items.sort((x, y) => (y.vanilla - x.vanilla) || x.order - y.order); });
+  return gs.sort((x, y) => (y.named - x.named) || y.f.rank - x.f.rank);
+}
+let joining = null, joinOpts = [];
 function openJoin(sv){
   joining = sv;
   const last = store.get("eag.joinver");
   $("#jTitle").textContent = sv.name; $("#jAddr").textContent = sv.address;
-  $("#jList").innerHTML = joinOrder(sv).map(v => {
-    const b = v.builds.find(x => x.local) || build(v);
-    return `<button type="button" class="jver${v.id === last ? " on" : ""}" data-jv="${esc(v.id)}">
-      <b>${esc(v.name)}</b><small>${b.local ? "Hosted on FeatherLauncher" : "Plays on eaglercraft.com"}${named(sv, v) ? ` · <span class="jok">Listed by ${esc(sv.name)}</span>` : ""}</small></button>`;
-  }).join("");
+  const gs = joinOptions(sv); joinOpts = gs.flatMap(g => g.items);
+  $("#jList").innerHTML = gs.map(g => `<p class="jfam">${esc(g.f.id)}${g.named ? ` <span class="jok">Listed by ${esc(sv.name)}</span>` : ""}</p>` + g.items.map(o => {
+    const label = o.b.ver && o.b.ver !== o.v.id ? o.b.ver : "";
+    return `<button type="button" class="jver${o.key === last ? " on" : ""}" data-jv="${esc(o.key)}">
+      <b>${esc(o.v.name)}${label ? ` <em>${esc(label)}</em>` : ""}</b><small>${o.vanilla ? "Vanilla" : esc((window.EDITIONS || []).find(e => e.id === o.v.edition)?.name || "Modded") + " client"} · Hosted on FeatherLauncher</small></button>`;
+  }).join("")).join("");
   const d = $("#jdlg"); d.showModal ? d.showModal() : d.setAttribute("open", "");
   ($(".jver.on") || $(".jver")).focus();
 }
-function joinWith(v){
-  const sv = joining, b = v.builds.find(x => x.local) || build(v);
-  store.set("eag.joinver", v.id); state.last = v.id; store.set("eag.last", v.id); renderUser();
+function joinWith(o){
+  const sv = joining, v = o.v, b = o.b;
+  store.set("eag.joinver", o.key); state.last = v.id; store.set("eag.last", v.id); renderUser();
   $("#jdlg").close ? $("#jdlg").close() : $("#jdlg").removeAttribute("open");
   /* copy the address too, in case the game doesn't pick up joinServer */
   const copied = navigator.clipboard ? navigator.clipboard.writeText(sv.address).then(() => true, () => false) : Promise.resolve(false);
-  /* hosted games open inside the launcher only when "Open inside launcher" is on; otherwise on their own in a new tab */
-  if (b.local && state.mode === "page") location.href = "play.html?join=" + encodeURIComponent(sv.address) + "#" + buildSlug(v, b);
-  else window.open(b.local ? "launch.html?join=" + encodeURIComponent(sv.address) + "#" + buildSlug(v, b) : joinURL(b, sv.address), "_blank", "noopener");
+  /* hosted games open inside the launcher only when "This window" is picked; otherwise on their own in a new tab */
+  const q = "?join=" + encodeURIComponent(sv.address) + "#" + buildSlug(v, b);
+  if (state.mode === "page") location.href = "play.html" + q;
+  else window.open("launch.html" + q, "_blank", "noopener");
   copied.then(ok => toast(`Joining ${sv.name}...` + (ok ? " (address copied too)" : "")));
 }
 $("#jCopy").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText(joining.address).then(() => toast("Address copied"), () => toast(joining.address)));
-$("#jList").addEventListener("click", e => { const t = e.target.closest("[data-jv]"); if (t) joinWith(byId(t.dataset.jv)); });
+$("#jList").addEventListener("click", e => { const t = e.target.closest("[data-jv]"); if (t) joinWith(joinOpts.find(o => o.key === t.dataset.jv)); });
 $("#jdlg").addEventListener("click", e => { if (e.target === $("#jdlg")) $("#jdlg").close(); });
 
 const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : new Date(t).toLocaleDateString(); };

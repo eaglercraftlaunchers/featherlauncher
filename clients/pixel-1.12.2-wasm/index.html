@@ -28,7 +28,7 @@ Optionally, you may join our Discord at https://discord.gg/8jHhmvaKtc to find mo
     const blob = new Blob([decompressed], { type: "text/javascript" });
     const dataURL = URL.createObjectURL(blob);
 
-    {let t;Object.defineProperty(window,"main",{configurable:!0,enumerable:!0,get(){return this._main},set(v){this._main=()=>{clearTimeout(t);v()};t=setTimeout(this._main,200)}})}
+    {let t;Object.defineProperty(window,"main",{configurable:!0,enumerable:!0,get(){return this._main},set(v){this._main=()=>{clearTimeout(t);/*feather-join*/ (function () { try { var j = new URLSearchParams(location.search).get("joinServer"); if (j && /^wss?:\/\//i.test(j)) window.eaglercraftXOpts.joinServer = j; } catch (e) {} })();v()};t=setTimeout(this._main,200)}})}
 
     // WASM-GC Singleplayer fix by colbster937
     Worker.prototype.postMessage = new Proxy(Worker.prototype.postMessage,{apply(a, b, c) {if(c[0]&&c[0].eaglercraftXOpts&&c[0].eaglercraftXOpts.hooks){delete c[0].eaglercraftXOpts.hooks;}return Reflect.apply(a, b, c);}});
