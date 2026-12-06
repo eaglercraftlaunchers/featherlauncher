@@ -67,8 +67,7 @@ function card(h, i){
       <div class="mby">by <a href="https://modrinth.com/user/${encodeURIComponent(h.author)}" target="_blank" rel="noopener">${esc(h.author)}</a></div>
       ${h.description ? `<p>${esc(h.description)}</p>` : ""}
       <div class="schips"><span class="schip" data-count>${fmt(h.downloads)} downloads</span>${res.map(r => `<span class="schip">${esc(r)}</span>`).join("")}</div>
-      <div class="sacts"><button class="sjoin" type="button" data-dl="${i}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>GET</button>
-        <a class="sdet slink" href="https://modrinth.com/resourcepack/${esc(h.slug)}" target="_blank" rel="noopener">Modrinth page</a></div>
+      <div class="sacts"><button class="sjoin" type="button" data-dl="${i}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>GET</button></div>
     </div></article>`;
 }
 
