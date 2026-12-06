@@ -537,6 +537,7 @@ html.boot .main>section,html.boot .main>footer{animation:none}
 .fcard .dart{border-radius:0;aspect-ratio:16/8.4}
 .fcard .dart::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#15111d 0%,#15111dcc 22%,transparent 62%);pointer-events:none}
 .fcard .dtag{left:auto;right:34px;top:12px;background:#ffffff1f;backdrop-filter:blur(8px);border:1px solid #ffffff30;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.fspace{display:none}
 .fcap{position:absolute;left:20px;right:20px;bottom:12px;z-index:1}
 .fkick{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#bfe9a8}
 .fkick::before{content:"";width:18px;height:2px;background:#6fcf48;border-radius:2px}
@@ -600,3 +601,10 @@ html.boot .main>section,html.boot .main>footer{animation:none}
 .fplay small{font-size:12px}
 .fplay svg{width:19px;height:19px}
 .flinks{font-size:13px}
+/* the info card runs down to the bottom of the window; Play and the links sit at its foot */
+@media (min-width:1001px){
+  .fcard{display:flex;flex-direction:column;min-height:calc(100dvh - 170px)}
+  .fcard .dart{aspect-ratio:16/10;flex:none}
+  .fbody{flex:1;display:flex;flex-direction:column;gap:14px}
+  .fspace{display:block;flex:1;min-height:0}
+}
