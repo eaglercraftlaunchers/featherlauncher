@@ -62,8 +62,7 @@ app.insertAdjacentHTML("afterbegin", `
     <div class="rgroup"><a class="ibtn" href="index.html" aria-label="Home"${cur("home")}>${ICON.home}</a></div>
     <div class="rgroup">
       <a class="ibtn" href="versions.html" aria-label="All versions"${cur("versions") || cur("client")}>${ICON.grid}</a>
-      <a class="ibtn" href="servers.html" aria-label="Servers"${cur("servers")}>${ICON.server}</a>
-      <a class="ibtn" href="discover.html" aria-label="Discover mods and texture packs" title="Discover"${cur("discover")}>${ICON.discover}</a>
+      <a class="ibtn" href="discover.html" aria-label="Discover mods and texture packs" title="Discover"${cur("discover") || cur("servers")}>${ICON.discover}</a>
     </div>
     </div>
     <div class="rgroup bottom"><button class="ibtn danger" type="button" id="railOut" aria-label="Sign out" title="Sign out" hidden>${ICON.out}</button><a class="ibtn" href="about.html" aria-label="About and help"${cur("about")}>${ICON.info}</a></div>

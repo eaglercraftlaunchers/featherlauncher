@@ -1,51 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Servers · FeatherLauncher</title>
-<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="icon" type="image/png" href="images/favicon.png">
-<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=34">
-<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
-</head>
-<body data-page="servers" data-bg="images/home-bg.png">
-<div class="app">
-  <div class="main">
-    <section class="page vpage spage">
-      <div class="hsechead">
-        <div><h2>SERVERS</h2><p>Top Eaglercraft servers, ranked by <a href="https://topeaglerservers.com" target="_blank" rel="noopener">TopEaglerServers</a>.</p></div>
-        <button class="sdet" type="button" id="refresh">Refresh</button>
-      </div>
-      <div class="vtools">
-        <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search servers</span><input id="q" type="search" placeholder="Search all servers..." autocomplete="off"></label>
-        <label class="vsort"><span class="sr">Filter by tag</span><select id="tag"><option value="">All tags</option></select></label>
-      </div>
-      <p class="snote" id="snote" role="status">Loading servers from TopEaglerServers...</p>
-      <div class="sgrid" id="sgrid"></div>
-      <dialog class="jdlg" id="jdlg" aria-labelledby="jTitle">
-        <form method="dialog">
-          <div class="jhead"><div><small>Join server</small><h3 id="jTitle"></h3></div><button class="jx" value="cancel" aria-label="Close">&times;</button></div>
-          <div class="jaddr"><code id="jAddr"></code><button class="sdet" type="button" id="jCopy">Copy</button></div>
-          <p class="jq">Which client do you want to join with?</p>
-          <div class="jlist" id="jList"></div>
-        </form>
-      </dialog>
-      <nav class="spager" id="pager" aria-label="Server list pages" hidden>
-        <button class="sdet" type="button" id="prev">&larr; Previous page</button>
-        <span id="pgInfo"></span>
-        <button class="sjoin" type="button" id="next">Next page &rarr;</button>
-      </nav>
-    </section>
-  </div>
-</div>
-<script src="js/clients.js"></script>
-<script src="js/client-sizes.js"></script>
-<script src="js/launcher.js?v=24"></script>
-<script src="js/topservers.js"></script>
-<script src="js/servers-page.js"></script>
-</body>
-</html>
+<html lang="en"><head><meta charset="utf-8"><title>Servers · FeatherLauncher</title>
+<meta http-equiv="refresh" content="0; url=discover.html#servers"><link rel="canonical" href="discover.html#servers">
+<script>location.replace("discover.html#servers")</script></head>
+<body><a href="discover.html#servers">Open Servers in Discover</a></body></html>
