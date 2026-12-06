@@ -50,8 +50,6 @@
     /* download the page first so the bar can show real progress; the iframe then reads it from the cache */
     (async () => {
       try {
-        /* the offline copy (file://) has the game on this computer already: browsers can't fetch file:// pages, so just open it */
-        if (location.protocol === "file:") throw 0;
         /* clients whose assets are split into parts (CLIENT_FILES[src].epw) download those too, so the game finds them cached */
         const page = opt.src.split("?")[0], extra = ((window.CLIENT_FILES || {})[page] || {}).epw || [];
         let got = 0;

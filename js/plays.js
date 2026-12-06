@@ -7,7 +7,6 @@
    tab doesn't count again. */
 (function () {
   if (window.L_countPlay) return;
-  if (location.protocol === "file:") { window.L_countPlay = function () {}; return; }  /* the offline copy doesn't count plays */
   const slug = id => String(id).replace(/[^A-Za-z0-9]+/g, "-");
   const buildSlug = (v, b) => slug(v.id + (b.ver ? "-" + b.ver : "") + (b.label ? "-" + b.label : "")).toLowerCase();
   const cfgUrl = new URL("account-config.js?v=13", document.currentScript ? document.currentScript.src : location.href).href;
