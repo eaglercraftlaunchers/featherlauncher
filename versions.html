@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Versions · FeatherLauncher</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;800;900&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=14">
-<script>try{var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
+<link rel="stylesheet" href="css/launcher.css?v=18">
+<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="versions" data-bg="images/home-bg.png">
 <div class="app">
@@ -25,17 +25,22 @@
           </div>
           <div class="gcards" id="gcards"></div>
         </div>
-        <aside class="dpanel" id="dpanel" aria-live="polite">
-          <div class="dart"><canvas id="dArt"></canvas><img id="dImg" alt=""><span class="dtag" id="dTag"></span></div>
-          <div class="dhead"><img class="dicon" src="images/version-icon.png" alt=""><h1 id="dTitle"></h1></div>
-          <p class="ddesc" id="dDesc"></p>
-          <hr>
-          <div class="drow" id="verRow" hidden><label for="ver">Version</label><div class="dselect"><select id="ver"></select></div></div>
-          <div class="drow" id="rtRow"><label for="rt">Runtime</label><div class="dselect"><span class="rtbadge" id="rtBadge"></span><select id="rt"></select></div></div>
-          <div class="drow inline"><span id="inPageLab">Open inside launcher</span><button class="tog" id="inPage" type="button" role="switch" aria-checked="false" aria-labelledby="inPageLab"><span></span></button></div>
-          <div class="dacts">
-            <a class="launch" id="launch" target="_blank" rel="noopener"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1 11 6 2 11z"/></svg>LAUNCH GAME</a>
-            <a class="gear" id="details" aria-label="Details and offline downloads"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.3 2h3.4l.5 2.6 1.9.8 2.2-1.5 2.4 2.4-1.5 2.2.8 1.9 2.6.5v3.4l-2.6.5-.8 1.9 1.5 2.2-2.4 2.4-2.2-1.5-1.9.8-.5 2.6h-3.4l-.5-2.6-1.9-.8-2.2 1.5-2.4-2.4 1.5-2.2-.8-1.9L2 13.7v-3.4l2.6-.5.8-1.9-1.5-2.2 2.4-2.4 2.2 1.5 1.9-.8zM12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"/></svg></a>
+        <aside class="dpanel fcard" id="dpanel" aria-live="polite">
+          <div class="dart"><canvas id="dArt"></canvas><img id="dImg" alt=""><span class="dtag" id="dTag"></span>
+            <div class="fcap"><span class="fkick" id="dKick"></span><h1 id="dTitle"></h1></div></div>
+          <div class="fbody">
+            <p class="ddesc" id="dDesc"></p>
+            <dl class="ffacts">
+              <div><dt>Edition</dt><dd id="fEd"></dd></div>
+              <div><dt>Builds</dt><dd id="fBuilds"></dd></div>
+              <div><dt>Offline</dt><dd id="fOff"></dd></div>
+            </dl>
+            <div class="ffield" id="verRow" hidden><label class="flab" for="ver">Game version</label><div class="dselect"><select id="ver"></select></div></div>
+            <div class="ffield"><span class="flab" id="rtLab">Runtime</span><div class="fseg" id="rtSeg" role="radiogroup" aria-labelledby="rtLab"></div></div>
+            <div class="ffield"><span class="flab" id="modeLab">Opens in</span><div class="fseg" id="modeSeg" role="radiogroup" aria-labelledby="modeLab">
+              <button type="button" role="radio" data-mode="tab">New tab</button><button type="button" role="radio" data-mode="page">This window</button></div></div>
+            <a class="fplay" id="launch" target="_blank" rel="noopener"><img src="images/logo.png" alt=""><span><b>PLAY</b><small id="fPlaySub"></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <div class="flinks"><a id="details">Details and downloads</a><button type="button" id="dCopy">Copy play link</button></div>
           </div>
         </aside>
       </div>
@@ -43,7 +48,7 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=15"></script>
+<script src="js/launcher.js?v=16"></script>
 <script>
 {
 const {$, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
@@ -83,12 +88,15 @@ function renderPanel(fade){
   const bs = buildsOf(v), one = bs.length < 2, vs = vers(v);
   $("#verRow").hidden = vs.length < 2;
   $("#ver").innerHTML = vs.map(x => `<option value="${esc(x)}"${x === verOf(v) ? " selected" : ""}>${esc(x)}${soon(v, x) ? " (coming soon)" : ""}</option>`).join("");
-  $("#rt").disabled = one;
-  $("#rt").innerHTML = one ? '<option>Standard (only build)</option>' : bs.map(x => `<option value="${esc(x.label)}"${x === b ? " selected" : ""}>${x.label === "WASM" ? "WebAssembly (fastest)" : "JavaScript (most compatible)"}</option>`).join("");
-  $("#rtBadge").hidden = one;
-  $("#rtBadge").textContent = b.label === "WASM" ? "WA" : "JS";
-  $("#rtBadge").className = "rtbadge " + (b.label === "WASM" ? "wa" : "js");
-  $("#inPage").setAttribute("aria-checked", state.mode === "page");
+  $("#rtSeg").innerHTML = one ? '<button type="button" role="radio" aria-checked="true" disabled>Standard</button>'
+    : bs.map(x => `<button type="button" role="radio" data-rt="${esc(x.label)}" aria-checked="${x === b}">${x.label === "WASM" ? "WebAssembly" : "JavaScript"}<small>${x.label === "WASM" ? "fastest" : "works everywhere"}</small></button>`).join("");
+  $$("#modeSeg [data-mode]").forEach(x => x.setAttribute("aria-checked", x.dataset.mode === state.mode));
+  $("#dKick").textContent = ED_NAME[v.edition || "java"] + (v.edition === "modded" ? " client" : " edition");
+  $("#fEd").textContent = ED_NAME[v.edition || "java"];
+  $("#fBuilds").textContent = v.builds.length;
+  $("#fOff").textContent = v.builds.some(x => x.dl) ? "Zip ready" : "Online only";
+  $("#fPlaySub").textContent = v.title.replace(/^BETA/, "Beta").replace(/^ALPHA/, "Alpha") + (one ? "" : " · " + (b.label === "WASM" ? "WebAssembly" : "JavaScript"));
+  $("#dCopy").hidden = !b.play;
   $("#launch").href = playHref(v, b);
   $("#details").href = "client.html#" + slug(v.id);
   $("#dImg").hidden = !v.image; $("#dArt").hidden = !!v.image;
@@ -109,13 +117,14 @@ $("#q").addEventListener("input", renderCards);
 $("#ed").addEventListener("change", () => { store.set("eag.edition", $("#ed").value); renderCards(); });
 $("#sort").addEventListener("change", () => { store.set("eag.sort", $("#sort").value); renderCards(); });
 $("#ver").addEventListener("change", e => { setVer(sel, e.target.value); renderCards(); renderPanel(); });
-$("#rt").addEventListener("change", e => { state.pref = e.target.value; store.set("eag.build", state.pref); renderCards(); renderPanel(); });
 document.addEventListener("click", e => {
   const t = e.target.closest("button,a"); if (!t) return;
   if (t.dataset.sel) select(t.dataset.sel);
   if (t.dataset.go){ const v = byId(t.dataset.go); if (v !== sel) select(v.id); launch(v, build(v), e); }
   if (t.id === "launch") launch(sel, build(sel), e);
-  if (t.id === "inPage"){ state.mode = state.mode === "page" ? "tab" : "page"; store.set("eag.mode", state.mode); renderCards(); renderPanel(); toast(state.mode === "page" ? "Games open inside the launcher" : "Games open in a new tab"); }
+  if (t.dataset.rt){ state.pref = t.dataset.rt; store.set("eag.build", state.pref); renderCards(); renderPanel(); }
+  if (t.dataset.mode && t.dataset.mode !== state.mode){ state.mode = t.dataset.mode; store.set("eag.mode", state.mode); renderCards(); renderPanel(); toast(state.mode === "page" ? "Games open inside the launcher" : "Games open in a new tab"); }
+  if (t.id === "dCopy"){ const u = new URL(build(sel).play, location.href).href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Play link copied"), () => toast(u)); }
 });
 const ev = store.get("eag.edition"); if (ED_NAME[ev]) $("#ed").value = ev;
 const sv = store.get("eag.sort"); if (sv && sv !== "az") $("#sort").value = sv;

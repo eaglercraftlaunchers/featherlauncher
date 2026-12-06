@@ -1,3 +1,7 @@
+/* fonts are served from this site and preloaded on every page, so Home's pixel headings never swap fonts mid-transition */
+@font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:block;src:url(../fonts/outfit-latin.woff2) format("woff2")}
+@font-face{font-family:Silkscreen;font-style:normal;font-weight:400;font-display:block;src:url(../fonts/silkscreen-400.woff2) format("woff2")}
+@font-face{font-family:Silkscreen;font-style:normal;font-weight:700;font-display:block;src:url(../fonts/silkscreen-700.woff2) format("woff2")}
 /* VOICE: a desktop game launcher, dark, calm and confident.
    IDEA: the launcher window itself: sidebar, status pills, one big version title over blurred game art.
    PICTURE: a pixel block landscape drawn per version, blurred and dimmed behind everything.
@@ -520,3 +524,79 @@ html[data-bg="creaking"] .bg.has-img::before{background-image:url(../images/bg/c
 .bgopt[aria-pressed="true"]{border-color:#5fd35a;box-shadow:0 0 0 1px #5fd35a,0 0 14px #5fd35a55}
 .bgopt[aria-pressed="true"]::after{content:"✓";position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:#5fd35a;color:#0d2b0c;font-weight:900;font-size:13px;display:grid;place-items:center}
 @media (prefers-reduced-motion:reduce){.bgopt{transition:none}.bgopt:hover{transform:none}}
+
+/* while a page is still being put together it stays invisible, and its fade-in waits until it's ready */
+html.boot .app{visibility:hidden}
+html.boot .main>section,html.boot .main>footer{animation:none}
+
+/* ---------- version info card (Versions page): FeatherLauncher's own layout ----------
+   banner with the name printed on it, a fact strip, segmented choices, and a wide play bar with the feather */
+.fcard{padding:0;gap:0;border-radius:22px;overflow:hidden;background:linear-gradient(180deg,#1d1828f2,#15111df5);border:1px solid #ffffff17;
+  clip-path:polygon(0 0,calc(100% - 26px) 0,100% 26px,100% 100%,0 100%)}
+.fcard::before{content:"";position:absolute;top:0;right:0;width:37px;height:1px;background:#ffffff30;transform-origin:right top;transform:rotate(45deg) translate(0,0);pointer-events:none}
+.fcard .dart{border-radius:0;aspect-ratio:16/8.4}
+.fcard .dart::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#15111d 0%,#15111dcc 22%,transparent 62%);pointer-events:none}
+.fcard .dtag{left:auto;right:34px;top:12px;background:#ffffff1f;backdrop-filter:blur(8px);border:1px solid #ffffff30;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.fcap{position:absolute;left:20px;right:20px;bottom:12px;z-index:1}
+.fkick{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#bfe9a8}
+.fkick::before{content:"";width:18px;height:2px;background:#6fcf48;border-radius:2px}
+.fcap h1{margin:4px 0 0;font:900 clamp(24px,2.3vw,32px)/1.05 Outfit,sans-serif;letter-spacing:-.01em;text-shadow:0 2px 12px #000a}
+.fbody{display:grid;gap:16px;padding:6px 20px 20px}
+.fcard .ddesc{padding:0;font-size:15px;line-height:1.55;color:#cfc8dc}
+.ffacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border:1px solid #ffffff14;border-radius:14px;background:#ffffff06}
+.ffacts div{padding:10px 12px;min-width:0}
+.ffacts div+div{border-left:1px dashed #ffffff1f}
+.ffacts dt{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ffacts dd{margin:2px 0 0;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ffield{display:grid;gap:8px}
+.flab{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.fcard .dselect{border-radius:12px;min-height:44px;background:#ffffff0d;border:1px solid #ffffff14}
+.fcard .dselect select{min-height:42px;font-size:15px}
+.fseg{display:flex;padding:4px;gap:4px;border-radius:12px;background:#0000004d;border:1px solid #ffffff12}
+.fseg button{flex:1;display:grid;gap:1px;justify-items:center;padding:8px 10px;border:0;border-radius:9px;background:none;color:#cfc8dc;font:600 14px Outfit,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.fseg button small{font-size:11px;font-weight:500;color:var(--mute)}
+.fseg button:hover:not(:disabled){background:#ffffff0d;color:#fff}
+.fseg button[aria-checked="true"]{background:#f4f1fa;color:#17121f}
+.fseg button[aria-checked="true"] small{color:#5d5670}
+.fseg button:disabled{cursor:default}
+.fseg button:focus-visible{outline:2px solid #6fcf48;outline-offset:2px}
+.fplay{display:flex;align-items:center;gap:14px;padding:10px 18px 10px 10px;border-radius:14px;color:#fff;text-decoration:none;
+  background:linear-gradient(100deg,#3f8a22,#5cb336);box-shadow:0 0 0 1px #8be35f55 inset,0 10px 26px -10px #5cb336aa;transition:filter .15s,transform .15s}
+.fplay:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.fplay img{width:40px;height:40px;border-radius:10px;background:#00000033;padding:6px;object-fit:contain}
+.fplay span{flex:1;display:grid;min-width:0}
+.fplay b{font:700 20px/1.1 Silkscreen,monospace;letter-spacing:.06em}
+.fplay small{font-size:13px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fplay svg{width:22px;height:22px;flex:none;transition:transform .15s}
+.fplay:hover svg{transform:translateX(3px)}
+.flinks{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.flinks a,.flinks button{background:none;border:0;padding:0;color:#bfb6d0;font:inherit;cursor:pointer;text-decoration:underline;text-decoration-color:#ffffff33;text-underline-offset:3px}
+.flinks a:hover,.flinks button:hover{color:#fff;text-decoration-color:#fff}
+@media (prefers-reduced-motion:reduce){.fplay,.fplay svg,.fseg button{transition:none}.fplay:hover{transform:none}}
+/* a more compact info card */
+@media (min-width:1001px){.vgrid{grid-template-columns:minmax(0,1fr) minmax(270px,330px)}}
+.fcard{border-radius:18px;clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,0 100%)}
+.fcard::before{display:none}
+.fcard .dart{aspect-ratio:16/8}
+.fcard .dtag{top:10px;right:28px;padding:2px 8px;font-size:10px}
+.fcap{left:16px;right:16px;bottom:10px}
+.fkick{font-size:10.5px;gap:6px}.fkick::before{width:14px}
+.fcap h1{font-size:clamp(20px,1.8vw,25px)}
+.fbody{gap:12px;padding:4px 16px 16px}
+.fcard .ddesc{font-size:14px;line-height:1.5}
+.ffacts{border-radius:12px}
+.ffacts div{padding:7px 10px}
+.ffacts dt{font-size:10px}
+.ffacts dd{font-size:13.5px}
+.ffield{gap:6px}
+.flab{font-size:10px}
+.fseg{padding:3px;gap:3px;border-radius:10px}
+.fseg button{padding:6px 8px;font-size:13px;border-radius:8px}
+.fseg button small{font-size:10px}
+.fcard .dselect{min-height:38px;border-radius:10px}.fcard .dselect select{min-height:36px;font-size:14px}
+.fplay{gap:12px;padding:8px 14px 8px 8px;border-radius:12px}
+.fplay img{width:34px;height:34px;padding:5px;border-radius:8px}
+.fplay b{font-size:17px}
+.fplay small{font-size:12px}
+.fplay svg{width:19px;height:19px}
+.flinks{font-size:13px}
