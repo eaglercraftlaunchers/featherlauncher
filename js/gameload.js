@@ -12,9 +12,14 @@
     "Stuck on a black screen? Click inside the game once to give it the keyboard."
   ];
 
+  /* clients on the second site are asked for through this site (clients/_extras/...) when the app's service worker
+     (sw.js) is running, so they're saved for offline play like the others */
+  const EXTRAS = "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/";
+  const viaApp = u => navigator.serviceWorker && navigator.serviceWorker.controller && u.startsWith(EXTRAS) ? "clients/_extras/" + u.slice(EXTRAS.length) : u;
   window.L_mountGame = function (wrap, opt) {
     const sizes = window.CLIENT_SIZES || {};
     const total = sizes[opt.src.split("?")[0]] || 0;
+    opt = Object.assign({}, opt, {src: viaApp(opt.src)});
     const box = document.createElement("div");
     box.className = "gload";
     box.setAttribute("role", "status");
