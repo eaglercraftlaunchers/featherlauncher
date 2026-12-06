@@ -259,16 +259,23 @@ $("#railOut").addEventListener("click", () => window.EAG_ACCOUNT && window.EAG_A
 /* the app: saves the launcher and the games you play so they work offline (sw.js), and the "Install app" button */
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(e => console.warn("[app]", e));
 let installPrompt = null;
-addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; });
-addEventListener("appinstalled", () => { installPrompt = null; const b = $("#instApp"); if (b) b.hidden = true; toast("Installed. Open FeatherLauncher from your apps"); });
+/* "featherapp.installed" (not "eag.", so it isn't synced to other devices) remembers an install from this browser.
+   A browser that offers the install prompt again means the app isn't installed (any more). */
+const INST = "featherapp.installed";
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; try { localStorage.removeItem(INST); } catch (err) {} });
+addEventListener("appinstalled", () => { store.set(INST, "1"); installPrompt = null; const b = $("#instApp"); if (b) b.hidden = true; toast("Installed. Open FeatherLauncher from your apps"); });
 if ($("#instApp")) $("#instApp").addEventListener("click", async () => {
   const slow = m => { toast(m); clearTimeout(toast.t); toast.t = setTimeout(() => $("#toast").classList.remove("show"), 7000); };
   if (installPrompt){ const p = installPrompt; installPrompt = null; p.prompt(); const r = await p.userChoice.catch(() => null); if (r && r.outcome !== "accepted") installPrompt = p; return; }
   const ua = navigator.userAgent;
-  if (/iPhone|iPad|iPod/.test(ua)) slow("Tap the Share button, then Add to Home Screen");
-  else if (/Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua)) slow("In Safari, open the File menu and pick Add to Dock");
-  else if (/Firefox/.test(ua)) slow("Firefox can't install apps. Open this site in Chrome or Edge to install it");
-  else slow("Use the install icon at the right of the address bar. If there isn't one, it's already installed: open FeatherLauncher from your apps");
+  /* Arc looks like Chrome but adds its own --arc-palette-* colours to the page; Opera and Opera GX say OPR */
+  const arc = !!getComputedStyle(document.documentElement).getPropertyValue("--arc-palette-title").trim();
+  const cant = "This browser can't install apps. Open the site in Chrome or Edge to install it";
+  if (store.get(INST)) slow("FeatherLauncher is already installed. Open it from your apps");
+  else if (/iPhone|iPad|iPod/.test(ua)) slow("Tap the Share button, then Add to Home Screen");
+  else if (/Safari/.test(ua) && !/Chrome|Chromium|Edg|OPR/.test(ua)) slow("In Safari, open the File menu and pick Add to Dock");
+  else if (arc || /OPR\/|Opera|Firefox|FxiOS/.test(ua)) slow(cant);
+  else slow("Use the install icon in the address bar, or the browser menu's Install option. If your browser has neither, open the site in Chrome or Edge");
 });
 /* play counter (js/plays.js) */
 if (!window.L_countPlay) { const sc = document.createElement("script"); sc.src = "js/plays.js?v=3"; document.head.appendChild(sc); }
