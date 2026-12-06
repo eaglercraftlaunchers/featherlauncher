@@ -85,7 +85,7 @@ window.VERSIONS = [
    scene:{sky:"#5fb4ff",sky2:"#1d2f6e",grass:"#56b04a",dirt:"#7f5236",stone:"#7c8394",leaf:"#2f7d3a",sun:"#e8f4ff",seed:83},
    builds:[{ver:"1.8.8",label:"WASM",play:"",local:"clients/astra-1.8.8-wasm/index.html",dl:""},{ver:"1.8.8",label:"JS",play:"",local:"",dl:""},
            {ver:"1.12.2",label:"",play:"",local:"",dl:""}]},
-  {id:"shadow", image:"", pop:15, title:"Shadow", name:"Shadow Client", group:"modded", edition:"modded",
+  {id:"shadow", image:"images/shadow.png", banner:"images/shadow-banner.png", pop:15, title:"Shadow", name:"Shadow Client", group:"modded", edition:"modded",
    desc:"Shadow Client, an EaglercraftX 1.8.8 client.",
    scene:{sky:"#4a4a5e",sky2:"#121218",grass:"#3f7f34",dirt:"#5e3f2a",stone:"#5c5c66",leaf:"#24572a",sun:"#c8c8ff",seed:84},
    builds:[{ver:"1.8.8",label:"JS",play:"",local:"clients/shadow-1.8.8-js/index.html",dl:""}]},
