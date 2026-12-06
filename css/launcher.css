@@ -509,6 +509,7 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
 
 /* picked background (Settings > Background). The default stays inlined above; others load from images/bg/ */
 html[data-bg="sunset"] .bg.has-img::before{background-image:url(../images/bg/sunset.jpg)}
+html[data-bg="creaking"] .bg.has-img::before{background-image:url(../images/bg/creaking.jpg)}
 /* background picker */
 .bgpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0 10px}
 .bgopt{position:relative;padding:0;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#0c0912;cursor:pointer;color:inherit;font:inherit;text-align:left;transition:border-color .15s,transform .15s}

@@ -115,6 +115,7 @@ if (bgImage) $(".bg").classList.add("has-img");  /* the picture itself is set in
 const BGS = [
   {id: "classic", name: "Classic", thumb: "images/bg/classic-thumb.jpg"},
   {id: "sunset", name: "Sunset River", thumb: "images/bg/sunset-thumb.jpg"},
+  {id: "creaking", name: "Pale Garden", thumb: "images/bg/creaking-thumb.jpg"},
 ];
 function applyBgPick(){
   const id = store.get("eag.bg"), ok = BGS.some(b => b.id === id && id !== "classic");
