@@ -25,7 +25,10 @@ window.CLIENT_SIZES = {
  "clients/tuff-beta-1.12.2-wasm/index.html": 30872063,
  "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/enhanced-1.14.4-wasm/index.html": 91156584,
  "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/modpack-1.14.4-wasm/index.html": 146976641,
- "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/festivecraft-1.8.8-wasm/index.html": 129397659
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/festivecraft-1.8.8-wasm/index.html": 129397659,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium%20Launcher.html": 2394677,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-vanilla.html": 2515,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-shaders.html": 2481
 };
 window.CLIENT_FILES = {
  "clients/eaglerforge/index.html": [
@@ -62,6 +65,50 @@ window.CLIENT_FILES = {
   "epw": [
    "assets.epw.0",
    "assets.epw.1"
+  ]
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium%20Launcher.html": {
+  "zip": [
+   "Chromium Launcher.html",
+   {
+    "name": "Chromium-Client-vanilla.html",
+    "parts": [
+     "Chromium-Client-vanilla.html.0",
+     "Chromium-Client-vanilla.html.1",
+     "Chromium-Client-vanilla.html.2",
+     "Chromium-Client-vanilla.html.3",
+     "Chromium-Client-vanilla.html.4"
+    ]
+   },
+   {
+    "name": "Chromium-Client-shaders.html",
+    "parts": [
+     "Chromium-Client-shaders.html.0",
+     "Chromium-Client-shaders.html.1",
+     "Chromium-Client-shaders.html.2",
+     "Chromium-Client-shaders.html.3"
+    ]
+   },
+   "chromium-packs.js",
+   "presets-info.js",
+   "READ ME.txt"
+  ]
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-vanilla.html": {
+  "parts": [
+   "Chromium-Client-vanilla.html.0",
+   "Chromium-Client-vanilla.html.1",
+   "Chromium-Client-vanilla.html.2",
+   "Chromium-Client-vanilla.html.3",
+   "Chromium-Client-vanilla.html.4"
+  ]
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-shaders.html": {
+  "parts": [
+   "Chromium-Client-shaders.html.0",
+   "Chromium-Client-shaders.html.1",
+   "Chromium-Client-shaders.html.2",
+   "Chromium-Client-shaders.html.3"
   ]
  }
 };

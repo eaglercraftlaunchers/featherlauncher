@@ -650,3 +650,8 @@ html.boot .main>section,html.boot .main>footer{animation:none}
 .edintro p{margin:0;color:#e4deef;font-size:15px;line-height:1.5}
 .edintro .credit{margin:4px 0 0;padding:0}
 .edintro[hidden]{display:none}
+
+/* version headings in lists split by Minecraft version (Modded, Hylex) */
+.gcards .vfam{grid-column:1/-1;display:flex;align-items:baseline;gap:10px;margin:6px 0 -4px;font-size:18px;font-weight:700;color:#f2f0f7;letter-spacing:.2px}
+.gcards .vfam:first-child{margin-top:0}
+.gcards .vfam small{font-size:12px;font-weight:500;color:#a9a2b8}

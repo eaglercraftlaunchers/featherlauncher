@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=24">
+<link rel="stylesheet" href="css/launcher.css?v=25">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="versions" data-bg="images/home-bg.png">
@@ -86,14 +86,47 @@ function emptyNote(){
     return `<div class="vempty"><strong>${ED_NAME[ed]} clients are coming soon</strong><p>There aren't any ${ED_NAME[ed]} clients in the launcher yet. Switch back to Java to play the versions that are here now.</p></div>`;
   return '<p class="lead">No versions match that search.</p>';
 }
+/* Lists with byVersion (see EDITIONS in js/clients.js) are split under Minecraft version headings (26.x, 1.14.x...).
+   A client with builds for several versions shows up under each of them, and that card opens that version. */
+const fam = ver => { const m = String(ver || "").match(/(\d+)\.(\d+)/); if (!m) return null;
+  const a = +m[1], b = +m[2]; return a === 1 ? {id: "1." + b + ".x", rank: 1000 + b} : {id: a + ".x", rank: a * 10000}; };
+const playable = (v, ver) => v.builds.filter(b => b.ver === ver && (b.local || b.play));
+const buildAt = (v, ver) => { const ok = playable(v, ver); return ok.find(b => b.label === state.pref) || ok[0]; };
+function card(v, ver){
+  const on = v === sel && (!ver || verOf(v) === ver), b = ver ? buildAt(v, ver) : build(v), dv = ver ? ` data-ver="${esc(ver)}"` : "";
+  return `
+    <div class="gcard${on ? " on" : ""}">
+      <button class="gart" type="button" data-sel="${esc(v.id)}"${dv} aria-pressed="${on}" aria-label="Select ${esc(v.name)}${ver ? " " + esc(ver) : ""}">${v.image ? `<img src="${esc(v.image)}" alt="">` : `<canvas data-art="${esc(v.id)}"></canvas><span class="glabel">${esc(short(v))}</span>`}${v.tag ? `<span class="gtag">${esc(v.tag)}</span>` : ""}</button>
+      <div class="gfoot"><span>${esc(short(v))}</span><a class="gplay" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-go="${esc(v.id)}"${dv} aria-label="Play ${esc(v.name)}${ver ? " " + esc(ver) : ""}"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></a></div>
+    </div>`;
+}
 function renderCards(){
   renderIntro();
-  const vs = sorted();
-  $("#gcards").innerHTML = vs.length ? vs.map(v => `
-    <div class="gcard${v === sel ? " on" : ""}">
-      <button class="gart" type="button" data-sel="${esc(v.id)}" aria-pressed="${v === sel}" aria-label="Select ${esc(v.name)}">${v.image ? `<img src="${esc(v.image)}" alt="">` : `<canvas data-art="${esc(v.id)}"></canvas><span class="glabel">${esc(short(v))}</span>`}${v.tag ? `<span class="gtag">${esc(v.tag)}</span>` : ""}</button>
-      <div class="gfoot"><span>${esc(short(v))}</span><a class="gplay" href="${esc(playHref(v, build(v)))}" target="_blank" rel="noopener" data-go="${esc(v.id)}" aria-label="Play ${esc(v.name)}"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></a></div>
-    </div>`).join("") : emptyNote();
+  const vs = sorted(), ed = EDS.find(x => x.id === $("#ed").value);
+  let html;
+  if (!vs.length) html = emptyNote();
+  else if (!(ed && ed.byVersion)) html = vs.map(v => card(v)).join("");
+  else {
+    const groups = new Map();
+    for (const v of vs){
+      const seen = new Set();
+      for (const ver of vers(v)){
+        const f = fam(ver);
+        if (!f || seen.has(f.id) || !playable(v, ver).length) continue;
+        seen.add(f.id);
+        if (!groups.has(f.id)) groups.set(f.id, {f, items: []});
+        groups.get(f.id).items.push([v, ver]);
+      }
+      if (!seen.size){ /* no game version given (e.g. a link to another site) */
+        if (!groups.has("other")) groups.set("other", {f: {id: "Other", rank: -1}, items: []});
+        groups.get("other").items.push([v, null]);
+      }
+    }
+    const old = $("#sort").value === "old";
+    html = [...groups.values()].sort((x, y) => x.f.rank < 0 ? 1 : y.f.rank < 0 ? -1 : old ? x.f.rank - y.f.rank : y.f.rank - x.f.rank)
+      .map(g => `<h2 class="vfam"><span>${esc(g.f.id)}</span><small>${g.items.length} client${g.items.length === 1 ? "" : "s"}</small></h2>` + g.items.map(([v, ver]) => card(v, ver)).join("")).join("");
+  }
+  $("#gcards").innerHTML = html;
   requestAnimationFrame(() => $$("#gcards [data-art]").forEach(c => paint(c, byId(c.dataset.art).scene, 5)));
 }
 function renderPanel(fade){
@@ -145,9 +178,10 @@ $("#sort").addEventListener("change", () => { store.set("eag.sort", $("#sort").v
 $("#ver").addEventListener("change", e => { setVer(sel, e.target.value); renderCards(); renderPanel(); });
 document.addEventListener("click", e => {
   const t = e.target.closest("button,a"); if (!t) return;
+  if (t.dataset.ver) setVer(byId(t.dataset.sel || t.dataset.go), t.dataset.ver);
   if (t.dataset.sel) select(t.dataset.sel);
   if (t.id === "dDl") offlineDl(sel, build(sel), t);
-  if (t.dataset.go){ const v = byId(t.dataset.go); if (v !== sel) select(v.id); launch(v, build(v), e); }
+  if (t.dataset.go){ const v = byId(t.dataset.go); if (v !== sel || t.dataset.ver) select(v.id); launch(v, build(v), e); }
   if (t.id === "launch") launch(sel, build(sel), e);
   if (t.dataset.rt){ state.pref = t.dataset.rt; store.set("eag.build", state.pref); renderCards(); renderPanel(); }
   if (t.dataset.mode && t.dataset.mode !== state.mode){ state.mode = t.dataset.mode; store.set("eag.mode", state.mode); renderCards(); renderPanel(); toast(state.mode === "page" ? "Games open inside the launcher" : "Games open in a new tab"); }

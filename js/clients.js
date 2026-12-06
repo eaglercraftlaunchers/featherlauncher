@@ -25,12 +25,13 @@ window.GROUPS = [
   {id:"vanilla", title:"Vanilla clients", blurb:"Every vanilla client from eaglercraft.com."},
   {id:"modded", title:"Modded clients", blurb:"PvP and modded Eaglercraft clients made by the community."}
 ];
-/* The lists in the edition dropdown on the Versions page, in order. intro/credit/site show above that list's cards. */
+/* The lists in the edition dropdown on the Versions page, in order. intro/credit/site show above that list's cards.
+   byVersion splits the list under Minecraft version headings (26.x, 1.14.x...), taken from each build's ver. */
 window.EDITIONS = [
   {id:"java", name:"Java"},
   {id:"bedrock", name:"Bedrock"},
-  {id:"modded", name:"Modded"},
-  {id:"hylex", name:"Hylex", intro:"Clients built with Minecraft mods ported to Eaglercraft, by the Hylex team. More are on the way.", credit:"Hylex Clients", site:"https://st4rf1re.space/"}
+  {id:"modded", name:"Modded", byVersion:true},
+  {id:"hylex", name:"Hylex", byVersion:true, intro:"Clients built with Minecraft mods ported to Eaglercraft, by the Hylex team. More are on the way.", credit:"Hylex Clients", site:"https://st4rf1re.space/"}
 ];
 window.VERSIONS = [
   {id:"26.3", image:"images/26-3.png", pop:3, title:"26.3", name:"Eaglercraft 26.3", group:"vanilla", tag:"Newest",
@@ -96,9 +97,12 @@ window.VERSIONS = [
    scene:{sky:"#8fb8ff",sky2:"#1d2f66",grass:"#4fa83a",dirt:"#7a4a30",stone:"#7a7f88",leaf:"#2c6d27",sun:"#fff6d8",seed:92},
    builds:[{ver:"26.3",label:"WASM",play:"",local:"clients/dylan-26.3/index.html",dl:""}]},
   {id:"chromium", image:"images/chromium.png", banner:"images/chromium-banner.png", pop:11, title:"Chromium", name:"Chromium Client", group:"modded", edition:"modded",
-   desc:"A modded Eaglercraft client that brings Minecraft 26.2 to your browser, with mods built in.",
+   desc:"A modded Eaglercraft client that brings Minecraft 26.2 to your browser, with mods built in. The Launcher lets you pick mods like Sodium and Iris shaders; Standard and Shaders start the game straight away.",
    scene:{sky:"#4aa8ff",sky2:"#0f3a7a",grass:"#4fb34a",dirt:"#7f5236",stone:"#7a8494",leaf:"#2b7d3a",sun:"#fff7c8",seed:88},
-   builds:[{label:"",play:"https://chromiumclient.com/",local:"",dl:""}]},
+   site:"https://chromiumclient.com/",
+   builds:[{ver:"26.2 · Launcher",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium%20Launcher.html",dl:""},
+           {ver:"26.2 · Standard",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-vanilla.html",dl:""},
+           {ver:"26.2 · Shaders",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-shaders.html",dl:""}]},
   {id:"modpack", image:"images/modpack.png", pop:12, title:"Modpacks", name:"Eaglercraft Modpacks", group:"modded", edition:"modded", tag:"Official",
    desc:"The official modpack from eaglercraft.com, with a big collection of mods ready to play.",
    scene:{sky:"#6a5acd",sky2:"#24184f",grass:"#4fae6a",dirt:"#7a4a2e",stone:"#6f6a80",leaf:"#2d7a3a",sun:"#ffd36b",seed:81},

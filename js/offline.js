@@ -1,6 +1,7 @@
 /* "Download offline" for hosted clients. A single-file client downloads its page as-is; a client made of
    several files (see CLIENT_FILES in js/client-sizes.js) is zipped up in the browser, so nothing is stored twice.
-   A client whose assets are split into parts ({epw:[...]}) is joined back into its original single HTML file.
+   A client whose assets are split into parts ({epw:[...]}) is joined back into its original single HTML file,
+   a page stored in pieces ({parts:[...]}) is joined back together, and {zip:[...]} bundles files and such pages.
    L_offline.can(b) -> true if the build can be downloaded; L_offline.get(v, b, onProgress) starts the download. */
 (function () {
   const files = () => window.CLIENT_FILES || {};
@@ -38,10 +39,33 @@
   }
   window.L_offline = {
     can: b => !!(b && b.local),
-    isZip: b => !!(b && b.local && Array.isArray(files()[b.local])),
+    isZip: b => { const f = b && b.local && files()[b.local]; return !!(f && (Array.isArray(f) || f.zip)); },
     async get(v, b, onProgress){
       const list = files()[b.local];
       const name = fileName(v, b);
+      if (list && (list.parts || list.zip)){
+        /* a page stored in pieces ({parts}) is joined back into one HTML file; {zip} bundles such pages with other files */
+        const dir = b.local.replace(/[^/]*$/, "");
+        const entries = list.zip || [{name: decodeURIComponent(b.local.split("/").pop()), parts: list.parts}];
+        const total = entries.reduce((n, e) => n + (e.parts ? e.parts.length : 1), 0);
+        let done = 0;
+        const fetchBlob = async f => { if (onProgress) onProgress(done++, total); const r = await fetch(dir + encodeURIComponent(f)); if (!r.ok) throw new Error(f + ": HTTP " + r.status); return r.blob(); };
+        const out = [];
+        for (const e of entries){
+          if (typeof e === "string"){ out.push({name: e, blob: await fetchBlob(e)}); continue; }
+          const bl = [];
+          for (const p of e.parts) bl.push(await fetchBlob(p));
+          /* part 0 holds the top of <head> with a <base> placeholder that only the hosted copy needs */
+          bl[0] = (await bl[0].text()).replace(/\n?<base href="" data-feather-base>/, "");
+          out.push({name: e.name, blob: new Blob(bl, {type: "text/html"})});
+        }
+        if (onProgress) onProgress(total, total);
+        if (!list.zip){ save(out[0].blob, name + ".html"); return; }
+        const z = [];
+        for (const o of out) z.push({name: name + "/" + o.name, data: new Uint8Array(await o.blob.arrayBuffer())});
+        save(zip(z), name + ".zip");
+        return;
+      }
       if (list && list.epw){
         /* game assets split into parts on the server: join them and put them back inside the page as one HTML file */
         const dir = b.local.replace(/[^/]*$/, ""), all = [b.local, ...list.epw.map(p => dir + p)], got = [];
