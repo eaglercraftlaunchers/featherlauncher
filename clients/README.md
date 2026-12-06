@@ -30,6 +30,8 @@ Put each client in its own folder, then point that build's `local` field in `js/
 Once `local` is set, every Play button for that build opens `play.html` and runs the game inside the launcher.
 Builds with an empty `local` keep linking to eaglercraft.com.
 
+Loading screen: after adding or replacing a client, run `python3 scripts/update-sizes.py` so its loading bar shows real progress.
+
 Auto-join: after adding a version here, run `python3 scripts/add-join-support.py` once. It lets the Servers page's Join button connect the game to the chosen server automatically.
 
 ## Clients bigger than 100 MB

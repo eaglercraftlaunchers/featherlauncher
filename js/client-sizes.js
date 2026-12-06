@@ -1,0 +1,25 @@
+/* Made by scripts/update-sizes.py: bytes of each hosted game page, for the loading screen's progress bar. */
+window.CLIENT_SIZES = {
+ "clients/1.12.2-js/index.html": 44291911,
+ "clients/1.12.2-wasm/index.html": 23308600,
+ "clients/1.5.2/index.html": 23536312,
+ "clients/1.8.8-js/index.html": 36243461,
+ "clients/1.8.8-wasm/index.html": 17066382,
+ "clients/26.2/index.html": 76803445,
+ "clients/26.3/index.html": 77840072,
+ "clients/astra-1.8.8-wasm/index.html": 39213517,
+ "clients/b1.3/index.html": 4534321,
+ "clients/b1.7.3/index.html": 16254275,
+ "clients/dylan-26.3/index.html": 88345987,
+ "clients/eaglerforge/index.html": 2494,
+ "clients/eb-1.14.4-wasm/index.html": 36158887,
+ "clients/eb-1.8.8-wasm/index.html": 18073755,
+ "clients/indev/index.html": 1145570,
+ "clients/modern-1.12.2-wasm/index.html": 4532,
+ "clients/pixel-1.12.2-wasm/index.html": 26494350,
+ "clients/reflex-1.8.8-wasm/index.html": 25988000,
+ "clients/resent-1.8.8-wasm/index.html": 16153391,
+ "clients/shadow-1.8.8-js/index.html": 74262201,
+ "clients/tuff-1.12.2-wasm/index.html": 33998416,
+ "clients/tuff-beta-1.12.2-wasm/index.html": 30872063
+};

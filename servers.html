@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=21">
+<link rel="stylesheet" href="css/launcher.css?v=22">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="servers" data-bg="images/home-bg.png">
@@ -43,7 +43,7 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=16"></script>
+<script src="js/launcher.js?v=17"></script>
 <script src="js/topservers.js"></script>
 <script>
 {
@@ -92,7 +92,7 @@ function joinWith(v){
   const copied = navigator.clipboard ? navigator.clipboard.writeText(sv.address).then(() => true, () => false) : Promise.resolve(false);
   /* hosted games open inside the launcher only when "Open inside launcher" is on; otherwise on their own in a new tab */
   if (b.local && state.mode === "page") location.href = "play.html?join=" + encodeURIComponent(sv.address) + "#" + buildSlug(v, b);
-  else window.open(b.local ? b.local + "?joinServer=" + encodeURIComponent(sv.address) : joinURL(b, sv.address), "_blank", "noopener");
+  else window.open(b.local ? "launch.html?join=" + encodeURIComponent(sv.address) + "#" + buildSlug(v, b) : joinURL(b, sv.address), "_blank", "noopener");
   copied.then(ok => toast(`Joining ${sv.name}...` + (ok ? " (address copied too)" : "")));
 }
 $("#jCopy").addEventListener("click", () => navigator.clipboard && navigator.clipboard.writeText(joining.address).then(() => toast("Address copied"), () => toast(joining.address)));
