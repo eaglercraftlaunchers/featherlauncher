@@ -41,7 +41,7 @@
               <button type="button" role="radio" data-mode="tab">New tab</button><button type="button" role="radio" data-mode="page">This window</button></div></div>
             <div class="fspace" aria-hidden="true"></div>
             <a class="fplay" id="launch" target="_blank" rel="noopener"><img src="images/logo.png" alt=""><span><b>PLAY</b><small id="fPlaySub"></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-            <div class="flinks"><a id="details">Details and downloads</a><button type="button" id="dCopy">Copy play link</button></div>
+            <div class="flinks"><a id="details">Details and downloads</a><button type="button" id="dDl">Download offline</button><button type="button" id="dCopy">Copy play link</button></div>
           </div>
         </aside>
       </div>
@@ -50,6 +50,8 @@
 </div>
 <script src="js/clients.js"></script>
 <script src="js/launcher.js?v=18"></script>
+<script src="js/client-sizes.js"></script>
+<script src="js/offline.js"></script>
 <script>
 {
 const {$, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
@@ -96,7 +98,8 @@ function renderPanel(fade){
   $("#dKick").textContent = ED_NAME[v.edition || "java"] + (v.edition === "modded" ? " client" : " edition");
   $("#fEd").textContent = ED_NAME[v.edition || "java"];
   $("#fBuilds").textContent = v.builds.length;
-  $("#fOff").textContent = v.builds.some(x => x.dl) ? "Zip ready" : "Online only";
+  $("#fOff").textContent = L_offline.can(b) ? "Download" : "Online only";
+  $("#dDl").hidden = !L_offline.can(b);
   $("#fPlaySub").textContent = v.title.replace(/^BETA/, "Beta").replace(/^ALPHA/, "Alpha") + (one ? "" : " · " + (b.label === "WASM" ? "WebAssembly" : "JavaScript"));
   $("#dCopy").hidden = !b.play;
   $("#launch").href = playHref(v, b);
@@ -114,6 +117,14 @@ function renderPanel(fade){
   setStatus(v, b);
   if (fade) setBg(v.scene, true);
 }
+/* save the selected build for offline play (multi-file clients are zipped in the browser) */
+async function offlineDl(v, b, btn){
+  if (btn.disabled) return;
+  const label = btn.textContent; btn.disabled = true;
+  try { await L_offline.get(v, b, (i, n) => { btn.textContent = n > 1 ? `Zipping ${i} of ${n} files...` : "Downloading..."; }); toast("Download started"); }
+  catch (e) { toast("Download failed, try again"); }
+  btn.textContent = label; btn.disabled = false;
+}
 function select(id){ sel = byId(id); store.set("eag.sel", sel.id); renderCards(); renderPanel(true); }
 $("#q").addEventListener("input", renderCards);
 $("#ed").addEventListener("change", () => { store.set("eag.edition", $("#ed").value); renderCards(); });
@@ -122,6 +133,7 @@ $("#ver").addEventListener("change", e => { setVer(sel, e.target.value); renderC
 document.addEventListener("click", e => {
   const t = e.target.closest("button,a"); if (!t) return;
   if (t.dataset.sel) select(t.dataset.sel);
+  if (t.id === "dDl") offlineDl(sel, build(sel), t);
   if (t.dataset.go){ const v = byId(t.dataset.go); if (v !== sel) select(v.id); launch(v, build(v), e); }
   if (t.id === "launch") launch(sel, build(sel), e);
   if (t.dataset.rt){ state.pref = t.dataset.rt; store.set("eag.build", state.pref); renderCards(); renderPanel(); }

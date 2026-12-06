@@ -15,6 +15,7 @@ Put each client in its own folder, then point that build's `local` field in `js/
 | Beta 1.3 | `clients/b1.3/` | `clients/b1.3/index.html` (added) |
 | Indev | `clients/indev/` | `clients/indev/index.html` (added) |
 | Astra Client 1.8.8 WASM | `clients/astra-1.8.8-wasm/` | `clients/astra-1.8.8-wasm/index.html` (added) |
+| Astra Client 2 1.8.8 WASM | `clients/astra2-1.8.8-wasm/` | `clients/astra2-1.8.8-wasm/index.html` (added) |
 | EaglerForge 1.8.8 JS | `clients/eaglerforge/` | `clients/eaglerforge/index.html` (added) |
 | Shadow Client 1.8.8 JS | `clients/shadow-1.8.8-js/` | `clients/shadow-1.8.8-js/index.html` (added) |
 | Tuff Client 1.12.2 WASM | `clients/tuff-1.12.2-wasm/` | `clients/tuff-1.12.2-wasm/index.html` (added) |
@@ -45,3 +46,7 @@ name that downloads the parts, joins them in the browser and opens the game.
 
 Keep the whole site under 1 GB (the GitHub Pages limit). Chromium Client (about 480 MB) is not hosted
 for that reason; its card opens chromiumclient.com instead.
+
+## Offline downloads
+
+Every hosted client gets a "Download offline" button. Single-file clients download their page as-is; clients made of several files are zipped in the browser (file list in `js/client-sizes.js`, made by `scripts/update-sizes.py`).

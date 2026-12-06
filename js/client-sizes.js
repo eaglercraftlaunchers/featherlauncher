@@ -1,4 +1,4 @@
-/* Made by scripts/update-sizes.py: bytes of each hosted game page, for the loading screen's progress bar. */
+/* Made by scripts/update-sizes.py. Sizes are for the loading screen; file lists are for zipping multi-file clients. */
 window.CLIENT_SIZES = {
  "clients/1.12.2-js/index.html": 44291911,
  "clients/1.12.2-wasm/index.html": 23308600,
@@ -8,6 +8,7 @@ window.CLIENT_SIZES = {
  "clients/26.2/index.html": 76803445,
  "clients/26.3/index.html": 77840072,
  "clients/astra-1.8.8-wasm/index.html": 39213517,
+ "clients/astra2-1.8.8-wasm/index.html": 32772026,
  "clients/b1.3/index.html": 4534321,
  "clients/b1.7.3/index.html": 16254275,
  "clients/dylan-26.3/index.html": 88345987,
@@ -22,4 +23,30 @@ window.CLIENT_SIZES = {
  "clients/shadow-1.8.8-js/index.html": 74262201,
  "clients/tuff-1.12.2-wasm/index.html": 33998416,
  "clients/tuff-beta-1.12.2-wasm/index.html": 30872063
+};
+window.CLIENT_FILES = {
+ "clients/eaglerforge/index.html": [
+  "ModAPI.js",
+  "ModGUI.js",
+  "ModLoader.js",
+  "assets.epk",
+  "classes.js",
+  "favicon.png",
+  "index.html"
+ ],
+ "clients/modern-1.12.2-wasm/index.html": [
+  "assets.epk",
+  "classes.wasm",
+  "classes.wasm-deobfuscator.wasm",
+  "classes.wasm.teadbg",
+  "crashLogo.png",
+  "eagruntime.js",
+  "enableJSPIScreen.html",
+  "favicon.png",
+  "index.html",
+  "loader.js",
+  "loader.wasm",
+  "pressAnyKey.png",
+  "splash.png"
+ ]
 };

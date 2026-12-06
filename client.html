@@ -31,6 +31,8 @@
 </div>
 <script src="js/clients.js"></script>
 <script src="js/launcher.js?v=18"></script>
+<script src="js/client-sizes.js"></script>
+<script src="js/offline.js"></script>
 <script>
 {
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
@@ -45,7 +47,7 @@ function render(){
       <div class="bn">${b.ver ? esc(b.ver) + " " : ""}${b.label ? esc(b.label) + " build" : b.ver ? "build" : "Standard build"}<small>${b.label === "WASM" ? "Faster on recent Chrome, Edge and Firefox" : b.label === "JS" ? "Works on more browsers and older devices" : "Runs in any modern browser"}</small></div>
       <a class="btn play sm" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-launch="${v.builds.indexOf(b)}">${ICON.play}Play</a>
       ${b.local || !b.play ? "" : `<button class="btn ghost sm" type="button" data-here="${v.builds.indexOf(b)}">Play here</button>`}
-      ${b.dl ? `<a class="btn ghost sm" href="${esc(b.dl)}" target="_blank" rel="noopener">Offline zip</a>` : '<span class="missing">No offline zip</span>'}
+      ${L_offline.can(b) ? `<button class="btn ghost sm" type="button" data-dl="${v.builds.indexOf(b)}">${L_offline.isZip && L_offline.isZip(b) ? "Download offline (zip)" : "Download offline"}</button>` : '<span class="missing">Online only</span>'}
       ${b.play ? `<button class="btn ghost sm" type="button" data-copy="${esc(b.play)}">Copy link</button>` : ""}
     </div>`).join("");
   const isHome = state.home === v;
@@ -63,6 +65,12 @@ document.addEventListener("click", e => {
   const pickB = i => v.builds[+i];
   if (t.dataset.launch !== undefined) launch(v, pickB(t.dataset.launch), e);
   if (t.dataset.here !== undefined) launch(v, pickB(t.dataset.here), e, true);
+  if (t.dataset.dl !== undefined && !t.disabled){
+    const label = t.textContent; t.disabled = true;
+    L_offline.get(v, pickB(t.dataset.dl), (i, n) => { t.textContent = n > 1 ? `Zipping ${i} of ${n} files...` : "Downloading..."; })
+      .then(() => toast("Download started"), () => toast("Download failed, try again"))
+      .finally(() => { t.textContent = label; t.disabled = false; });
+  }
   if (t.id === "setHome"){ state.home = v; store.set("eag.home", v.id); toast(`${v.name} is now on Home`); render(); }
 });
 }
