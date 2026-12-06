@@ -59,7 +59,9 @@ function sorted(){
   const q = $("#q").value.trim().toLowerCase(), s = $("#sort").value;
   const ed = $("#ed").value;
   const out = list.filter(v => (v.edition || "java") === ed && (!q || (v.title + " " + v.name + " " + v.desc).toLowerCase().includes(q)));
-  const f = {pop:(a,b) => (a.pop || 99) - (b.pop || 99), new:(a,b) => order.get(a) - order.get(b), old:(a,b) => order.get(b) - order.get(a)}[s] || ((a,b) => (a.pop || 99) - (b.pop || 99));
+  /* Java/Bedrock are listed newest version first; modded clients are listed in the order they were added (newest last) */
+  const age = v => v.edition === "modded" ? -order.get(v) : order.get(v);
+  const f = {pop:(a,b) => (a.pop || 99) - (b.pop || 99), new:(a,b) => age(a) - age(b), old:(a,b) => age(b) - age(a)}[s] || ((a,b) => (a.pop || 99) - (b.pop || 99));
   return out.sort(f);
 }
 const short = v => v.title.replace(/^BETA/, "Beta");
