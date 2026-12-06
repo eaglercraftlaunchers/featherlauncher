@@ -113,5 +113,9 @@ window.VERSIONS = [
   {id:"modern", image:"images/modern.png", banner:"images/modern-banner.png", pop:22, title:"Modern", name:"Modern Client", group:"modded", edition:"modded",
    desc:"An Eaglercraft 1.12.2 client. Needs a recent Chrome or Edge.",
    scene:{sky:"#6ad1e3",sky2:"#0f4a5a",grass:"#52a83a",dirt:"#7a4a30",stone:"#7a8088",leaf:"#2c6d27",sun:"#f4fff8",seed:91},
-   builds:[{ver:"1.12.2",label:"WASM",play:"",local:"clients/modern-1.12.2-wasm/index.html",dl:""}]}
+   builds:[{ver:"1.12.2",label:"WASM",play:"",local:"clients/modern-1.12.2-wasm/index.html",dl:""}]},
+  {id:"dylan", image:"", pop:23, title:"Dylan", name:"Dylan Client", group:"modded", edition:"modded",
+   desc:"DylanClient, an Eaglercraft 26.3 client from the LumiMC community.",
+   scene:{sky:"#8fb8ff",sky2:"#1d2f66",grass:"#4fa83a",dirt:"#7a4a30",stone:"#7a7f88",leaf:"#2c6d27",sun:"#fff6d8",seed:92},
+   builds:[{ver:"26.3",label:"WASM",play:"",local:"clients/dylan-26.3/index.html",dl:""}]}
 ];
