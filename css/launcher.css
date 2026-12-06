@@ -793,3 +793,14 @@ html[data-theme="oled"] .dind{background:#74e3a426}
 /* sidebar: Home sits in its own bubble above the other page buttons */
 .rail .navg{display:flex;flex-direction:column;align-items:center;gap:14px}
 @media(max-width:720px){.rail .navg{flex-direction:row;gap:8px}}
+/* sidebar: hovering a button shows its name in a bubble to the right (desktop only; phones have the bottom bar) */
+@media (hover:hover) and (min-width:721px){
+  .ibtn[data-tip]{position:relative}
+  .ibtn[data-tip]::after,.ibtn[data-tip]::before{position:absolute;left:calc(100% + 14px);top:50%;opacity:0;pointer-events:none;transform:translate(-4px,-50%);transition:opacity .15s,transform .15s;z-index:50}
+  .ibtn[data-tip]::after{content:attr(data-tip);white-space:nowrap;padding:9px 14px;border-radius:12px;background:#1c1726;border:1px solid #ffffff1f;color:#fff;font:600 15px/1.2 Outfit,system-ui,sans-serif;box-shadow:0 8px 24px #0008}
+  .ibtn[data-tip]::before{content:"";left:calc(100% + 9px);width:10px;height:10px;background:#1c1726;border-left:1px solid #ffffff1f;border-bottom:1px solid #ffffff1f;transform:translate(-4px,-50%) rotate(45deg);z-index:51}
+  .ibtn[data-tip]:hover::after,.ibtn[data-tip]:focus-visible::after{opacity:1;transform:translate(0,-50%)}
+  .ibtn[data-tip]:hover::before,.ibtn[data-tip]:focus-visible::before{opacity:1;transform:translate(0,-50%) rotate(45deg)}
+  html[data-theme="oled"] .ibtn[data-tip]::after,html[data-theme="oled"] .ibtn[data-tip]::before{background:#0b0b0b;border-color:#ffffff26}
+}
+@media (prefers-reduced-motion:reduce){.ibtn[data-tip]::after,.ibtn[data-tip]::before{transition:none}}

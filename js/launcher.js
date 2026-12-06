@@ -57,15 +57,15 @@ app.insertAdjacentHTML("afterbegin", `
   <div class="bg" aria-hidden="true"><canvas id="bgA"></canvas><canvas id="bgB" style="opacity:0"></canvas></div>
   <nav class="rail" aria-label="Launcher">
     <a href="index.html" aria-label="FeatherLauncher home"><img class="logo" src="images/logo.png" alt="FeatherLauncher"></a>
-    <div class="rgroup"><a class="ibtn" href="settings.html#profile" aria-label="Settings" title="Settings"${cur("settings")}>${ICON.gear}</a></div>
+    <div class="rgroup"><a class="ibtn" href="settings.html#profile" aria-label="Settings" data-tip="Settings"${cur("settings")}>${ICON.gear}</a></div>
     <div class="navg">
-    <div class="rgroup"><a class="ibtn" href="index.html" aria-label="Home"${cur("home")}>${ICON.home}</a></div>
+    <div class="rgroup"><a class="ibtn" href="index.html" aria-label="Home" data-tip="Home"${cur("home")}>${ICON.home}</a></div>
     <div class="rgroup">
-      <a class="ibtn" href="versions.html" aria-label="All versions"${cur("versions") || cur("client")}>${ICON.grid}</a>
-      <a class="ibtn" href="discover.html" aria-label="Discover mods and texture packs" title="Discover"${cur("discover") || cur("servers")}>${ICON.discover}</a>
+      <a class="ibtn" href="versions.html" aria-label="All versions" data-tip="All versions"${cur("versions") || cur("client")}>${ICON.grid}</a>
+      <a class="ibtn" href="discover.html" aria-label="Discover mods, texture packs and servers" data-tip="Discover content"${cur("discover") || cur("servers")}>${ICON.discover}</a>
     </div>
     </div>
-    <div class="rgroup bottom"><button class="ibtn danger" type="button" id="railOut" aria-label="Sign out" title="Sign out" hidden>${ICON.out}</button><a class="ibtn" href="about.html" aria-label="About and help"${cur("about")}>${ICON.info}</a></div>
+    <div class="rgroup bottom"><button class="ibtn danger" type="button" id="railOut" aria-label="Sign out" data-tip="Sign out" hidden>${ICON.out}</button><a class="ibtn" href="about.html" aria-label="About and help" data-tip="About and help"${cur("about")}>${ICON.info}</a></div>
   </nav>`);
 $(".main").insertAdjacentHTML("afterbegin", `
   <header class="top">
