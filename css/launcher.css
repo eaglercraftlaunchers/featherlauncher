@@ -608,3 +608,28 @@ html.boot .main>section,html.boot .main>footer{animation:none}
   .fbody{flex:1;display:flex;flex-direction:column;gap:14px}
   .fspace{display:block;flex:1;min-height:0}
 }
+/* ---- info card style options (preview) ---- */
+/* A: match the site - same grey as the search bar, round corners, green picks like the selected version card, pill Play */
+.fcard.va{clip-path:none;border-radius:24px;background:#1f1f22f0;border-color:#ffffff14}
+.fcard.va .dart::after{background:linear-gradient(0deg,#1f1f22 0%,#1f1f22cc 22%,transparent 62%)}
+.fcard.va .flab,.fcard.va .ffacts dt{text-transform:none;letter-spacing:0;font-size:13px;font-weight:500}
+.fcard.va .fkick{text-transform:none;letter-spacing:.02em;font-size:12.5px}
+.fcard.va .ffacts{background:#2a2a2e;border:0}.fcard.va .ffacts div+div{border-left:1px solid #ffffff12}
+.fcard.va .fseg{background:#2a2a2e;border:0;border-radius:999px}
+.fcard.va .fseg button{border-radius:999px}
+.fcard.va .fseg button[aria-checked="true"]{background:#4c8b2b;color:#fff}
+.fcard.va .fseg button[aria-checked="true"] small{color:#e3f5d8}
+.fcard.va .fplay{border-radius:999px;background:#4c8b2b;box-shadow:inset 0 -4px 0 #2f5d17;padding-left:10px}
+.fcard.va .fplay:hover{background:#5aa035;filter:none}
+.fcard.va .fplay img{border-radius:50%}
+/* B: glass - see-through like the top bar pills, soft violet accent, no cut corner */
+.fcard.vb{clip-path:none;border-radius:22px;background:var(--pill);backdrop-filter:blur(14px);border-color:var(--line)}
+.fcard.vb .dart{margin:10px 10px 0;border-radius:14px}
+.fcard.vb .dart::after{background:linear-gradient(0deg,#000c 0%,#0007 30%,transparent 65%)}
+.fcard.vb .flab,.fcard.vb .ffacts dt{text-transform:none;letter-spacing:0;font-size:13px;font-weight:500}
+.fcard.vb .ffacts{background:#ffffff08}
+.fcard.vb .ffacts div+div{border-left:1px solid #ffffff12}
+.fcard.vb .fseg{background:#ffffff08}
+.fcard.vb .fseg button[aria-checked="true"]{background:var(--acc);color:#fff}
+.fcard.vb .fseg button[aria-checked="true"] small{color:#e6deff}
+.fcard.vb .fplay{box-shadow:0 0 0 1px #8be35f44 inset}
