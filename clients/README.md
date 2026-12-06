@@ -57,3 +57,10 @@ Big clients live in [eaglercraftlaunchers/featherlauncher-clientextras](https://
 (served at https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/) because this site is close to the 1 GB limit:
 Enhanced Client 1.14.4, Modpack Version 1 (1.14.4) and Halloween FestiveCraft 1.8.8, all by Hylex Clients (st4rf1re.space), and Chromium Client 26.2 (Launcher, Standard, Shaders). They have their own "Hylex" list on the Versions page (edition "hylex"; see EDITIONS in js/clients.js).
 Their `local` in js/clients.js is the full URL. Their sizes and asset parts are listed in REMOTE in scripts/update-sizes.py.
+
+## Offline launcher (Install launcher)
+
+`scripts/build-offline.py` builds one zip with the whole launcher, every client in `clients/` and every client on the second site
+(joined back into whole files). Users unzip it and open `index.html`; the launcher notices it's running from `file://` and opens games from
+the folder. `.github/workflows/offline.yml` runs it when the site changes on main and every Monday, and uploads the zip to the `offline` release.
+A new client needs nothing extra: it's picked up the next time the workflow runs.

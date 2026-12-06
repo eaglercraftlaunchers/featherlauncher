@@ -37,6 +37,11 @@ const findBuild = s => { for (const v of list) for (const b of v.builds) if (bui
 const soloHref = (v, b) => "launch.html#" + buildSlug(v, b); /* the game on its own, with the loading screen */
 const playHref = (v, b) => b.local ? (state.mode === "page" ? "play.html#" + buildSlug(v, b) : soloHref(v, b)) : !b.play ? "play.html#" + buildSlug(v, b) : b.play;
 const page = document.body.dataset.page;
+/* the offline copy (the "Install launcher" zip) is opened straight from the computer, from file:// */
+const OFFLINE = location.protocol === "file:";
+/* the offline zip, made by scripts/build-offline.py and .github/workflows/offline.yml, kept on this GitHub release */
+const INSTALL_URL = "https://github.com/eaglercraftlaunchers/featherlauncher/releases/download/offline/FeatherLauncher-offline.zip";
+if (OFFLINE) document.documentElement.classList.add("offline");
 
 /* ---------- shell markup ---------- */
 const ICON = {
@@ -71,6 +76,7 @@ $(".main").insertAdjacentHTML("afterbegin", `
   <header class="top">
     <div class="pill"><img class="pillicon" src="images/pill-icon.png" alt=""><div><small>Eaglercraft clients</small><b>${list.reduce((n, v) => n + v.builds.length, 0)} builds, ${list.length} versions</b></div></div>
     <div class="pill status" id="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8"/><path d="M12 12v7m-3-3 3 3 3-3"/></svg><div><b id="stTitle">Ready</b><small id="stSub">eaglercraft.com</small></div><span class="spin"></span></div>
+    ${OFFLINE ? "" : `<a class="inst" href="${INSTALL_URL}" download data-tip="It's actually a zip file of the whole launcher that works without the internet.&#10;&#10;1. Unzip it (right-click, Extract All).&#10;2. Open the FeatherLauncher folder.&#10;3. Double-click index.html to start the launcher." aria-label="Install launcher: download a zip of the launcher that works without the internet">${ICON.dl}<span>Install launcher</span></a>`}
     <a class="user" href="settings.html#profile" aria-label="Edit profile"><span><b id="uName"></b><small id="uSub"></small></span><span class="avatar"><canvas id="ava" width="8" height="8"></canvas><img id="avaImg" alt="" referrerpolicy="no-referrer" hidden></span></a>
   </header>`);
 document.body.insertAdjacentHTML("beforeend", `
@@ -182,7 +188,7 @@ function renderUser(){
 function setStatus(v, b){
   if (state.busy) return;
   $("#stTitle").textContent = `Ready: ${v.name}`;
-  const src = b && b.local ? "Runs in this launcher" : b && !b.play ? "Coming soon" : "eaglercraft.com";
+  const src = b && b.local ? (OFFLINE && !/^https?:/.test(b.local) ? "Installed, works offline" : "Runs in this launcher") : b && !b.play ? "Coming soon" : OFFLINE ? "eaglercraft.com, needs internet" : "eaglercraft.com";
   $("#stSub").textContent = b && bName(b) ? `${bName(b)} build · ${src}` : src;
 }
 
@@ -219,6 +225,7 @@ document.addEventListener("click", e => {
   if (t.id === "pClose") closePlayer();
   if (t.id === "pFull"){ const f = $("#pFrame"); (f.requestFullscreen ? f.requestFullscreen() : Promise.reject()).catch(() => toast("Fullscreen isn't available here")); }
   if (t.dataset.copy) copy(t.dataset.copy);
+  if (t.classList.contains("inst")){ toast("Downloading. Unzip it, then open index.html to start the launcher"); clearTimeout(toast.t); toast.t = setTimeout(() => $("#toast").classList.remove("show"), 6000); }
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#player").classList.contains("open")) closePlayer(); });
 
@@ -244,14 +251,16 @@ document.addEventListener("click", e => {
 addEventListener("pageshow", () => document.body.classList.remove("leaving"));
 (window.requestIdleCallback || setTimeout)(() => list.forEach(v => { if (v.image) new Image().src = v.image; }));
 
-window.L = {BGS, applyBgPick, applyTheme, $, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
+window.L = {OFFLINE, INSTALL_URL, BGS, applyBgPick, applyTheme, $, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
 renderUser(); setBg(state.home.scene); setStatus(state.home, build(state.home));
 /* the page stays hidden (the browser keeps showing the old page) until the sidebar, top bar and background exist,
    then it fades in as one piece instead of flashing half-built */
 requestAnimationFrame(() => document.documentElement.classList.remove("boot"));
 $("#railOut").addEventListener("click", () => window.EAG_ACCOUNT && window.EAG_ACCOUNT.signOut());
-/* Google sign-in + settings sync (does nothing until js/account-config.js is filled in) */
-{ const sc = document.createElement("script"); sc.type = "module"; sc.src = "js/account.js?v=13"; document.head.appendChild(sc); }
-/* play counter (js/plays.js) */
-if (!window.L_countPlay) { const sc = document.createElement("script"); sc.src = "js/plays.js?v=1"; document.head.appendChild(sc); }
+/* Google sign-in + settings sync (does nothing until js/account-config.js is filled in).
+   Browsers don't load module scripts from file://, and Google sign-in needs a real website, so the offline copy skips it. */
+if (OFFLINE) { window.EAG_ACCOUNT = {ready: true, user: null, enabled: false, offline: true, signIn() {}, signOut() {}}; }
+else { const sc = document.createElement("script"); sc.type = "module"; sc.src = "js/account.js?v=13"; document.head.appendChild(sc); }
+/* play counter (js/plays.js); not counted from the offline copy */
+if (!window.L_countPlay && !OFFLINE) { const sc = document.createElement("script"); sc.src = "js/plays.js?v=2"; document.head.appendChild(sc); }
 }

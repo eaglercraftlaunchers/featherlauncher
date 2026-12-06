@@ -14,6 +14,7 @@
 - **WASM or JS.** WASM is faster on recent Chrome, Edge and Firefox. JS works on more browsers.
 - **Servers page.** Shows the top Eaglercraft servers, ranked live by player count, with a one-click Join that asks which version to join with.
 - **Google sign-in.** Sign in and your settings (player name, profile picture, Home version and more) follow you to every device where you sign in.
+- **Install launcher.** Download the whole launcher as one zip (about 1.2 GB) with every hosted game inside. Unzip it and double-click `index.html` to play without the internet. It's rebuilt by `.github/workflows/offline.yml` (using `scripts/build-offline.py`) and kept on the [offline release](https://github.com/eaglercraftlaunchers/featherlauncher/releases/tag/offline).
 - **Your profile.** Set a player name and a profile picture, and pick which version Play Now launches.
 
 ![All versions](screenshots/versions.png)
