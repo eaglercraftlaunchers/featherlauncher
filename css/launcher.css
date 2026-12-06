@@ -779,12 +779,17 @@ html[data-theme="oled"] .mart{background:#000}
 html[data-theme="oled"] .mcredit svg,html[data-theme="oled"] .mcredit a,html[data-theme="oled"] .mby a,html[data-theme="oled"] .mpage .hsechead a{color:var(--mint)}
 html[data-theme="oled"] .mbody .sjoin svg{fill:var(--mintink)}
 /* Discover page (discover.html): Mods / Texture packs / Servers tabs in one pill */
-.dtabs{display:flex;width:max-content;max-width:100%;margin:0 auto 18px;gap:4px;padding:5px;border-radius:999px;background:#16131cd9;border:1px solid #ffffff14;backdrop-filter:blur(10px);overflow-x:auto}
+.dtabs{position:relative;display:flex;width:max-content;max-width:100%;margin:0 auto 18px;gap:4px;padding:5px;border-radius:999px;background:#16131cd9;border:1px solid #ffffff14;backdrop-filter:blur(10px);overflow-x:auto}
 .dtabs button{flex:none;min-height:40px;padding:0 20px;border-radius:999px;border:0;background:none;font:600 15px Outfit,system-ui,sans-serif;color:var(--ink);cursor:pointer}
-.dtabs button:hover{background:#ffffff0d}
-.dtabs button[aria-pressed=true]{background:#7b5cf033;color:var(--acc2);border:0}
+.dtabs button{position:relative;z-index:1;transition:color .25s}
+.dtabs button:not([aria-pressed=true]):hover{color:#fff;opacity:.8}
+.dtabs button[aria-pressed=true]{color:var(--acc2)}
+.dind{position:absolute;left:0;top:5px;bottom:5px;border-radius:999px;background:#7b5cf033;pointer-events:none}
+.dtabs.ready .dind{transition:transform .35s cubic-bezier(.3,.7,.2,1),width .35s cubic-bezier(.3,.7,.2,1)}
+@media (prefers-reduced-motion:reduce){.dtabs.ready .dind{transition:none}}
 html[data-theme="oled"] .dtabs{background:#0b0b0b;backdrop-filter:none}
-html[data-theme="oled"] .dtabs button[aria-pressed=true]{background:#74e3a426;color:var(--mint)}
+html[data-theme="oled"] .dtabs button[aria-pressed=true]{color:var(--mint)}
+html[data-theme="oled"] .dind{background:#74e3a426}
 /* sidebar: Home sits in its own bubble above the other page buttons */
 .rail .navg{display:flex;flex-direction:column;align-items:center;gap:14px}
 @media(max-width:720px){.rail .navg{flex-direction:row;gap:8px}}
