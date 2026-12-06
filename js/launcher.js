@@ -37,6 +37,8 @@ const findBuild = s => { for (const v of list) for (const b of v.builds) if (bui
 const soloHref = (v, b) => "launch.html#" + buildSlug(v, b); /* the game on its own, with the loading screen */
 const playHref = (v, b) => b.local ? (state.mode === "page" ? "play.html#" + buildSlug(v, b) : soloHref(v, b)) : !b.play ? "play.html#" + buildSlug(v, b) : b.play;
 const page = document.body.dataset.page;
+/* running as the installed app (its own window), see manifest.webmanifest and sw.js */
+const APP = matchMedia("(display-mode: standalone), (display-mode: window-controls-overlay), (display-mode: minimal-ui)").matches || navigator.standalone === true;
 
 /* ---------- shell markup ---------- */
 const ICON = {
@@ -49,6 +51,7 @@ const ICON = {
   server:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m0 10h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1m3-7.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m0 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3"/></svg>',
   out:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h8v2H5v14h8v2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m11.6 4.6L21 12l-4.4 4.4-1.4-1.4 2-2H9v-2h8.2l-2-2z"/></svg>',
   discover:'<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21m0 2.2a8.3 8.3 0 1 0 0 16.6 8.3 8.3 0 0 0 0-16.6"/><path d="M16.6 7.4 14 14 7.4 16.6 10 10zm-2.6 2.6-2.9 1.1-1.1 2.9 2.9-1.1z"/></svg>',
+  app:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>',
   dl:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>'
 };
 const cur = p => page === p ? ' aria-current="page"' : "";
@@ -71,6 +74,7 @@ $(".main").insertAdjacentHTML("afterbegin", `
   <header class="top">
     <div class="pill"><img class="pillicon" src="images/pill-icon.png" alt=""><div><small>Eaglercraft clients</small><b>${list.reduce((n, v) => n + v.builds.length, 0)} builds, ${list.length} versions</b></div></div>
     <div class="pill status" id="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8"/><path d="M12 12v7m-3-3 3 3 3-3"/></svg><div><b id="stTitle">Ready</b><small id="stSub">eaglercraft.com</small></div><span class="spin"></span></div>
+    ${APP ? "" : `<button class="inst" type="button" id="instApp" data-tip="Installs FeatherLauncher as an app on this device.&#10;&#10;It opens in its own window, like a normal app. Every version you play is saved, so it works without the internet next time." aria-label="Install app: FeatherLauncher in its own window, and versions you've played work offline">${ICON.app}<div><small>Own window, plays offline</small><b>Install app</b></div></button>`}
     <a class="user" href="settings.html#profile" aria-label="Edit profile"><span><b id="uName"></b><small id="uSub"></small></span><span class="avatar"><canvas id="ava" width="8" height="8"></canvas><img id="avaImg" alt="" referrerpolicy="no-referrer" hidden></span></a>
   </header>`);
 document.body.insertAdjacentHTML("beforeend", `
@@ -244,7 +248,7 @@ document.addEventListener("click", e => {
 addEventListener("pageshow", () => document.body.classList.remove("leaving"));
 (window.requestIdleCallback || setTimeout)(() => list.forEach(v => { if (v.image) new Image().src = v.image; }));
 
-window.L = {BGS, applyBgPick, applyTheme, $, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
+window.L = {APP, BGS, applyBgPick, applyTheme, $, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
 renderUser(); setBg(state.home.scene); setStatus(state.home, build(state.home));
 /* the page stays hidden (the browser keeps showing the old page) until the sidebar, top bar and background exist,
    then it fades in as one piece instead of flashing half-built */
@@ -252,6 +256,20 @@ requestAnimationFrame(() => document.documentElement.classList.remove("boot"));
 $("#railOut").addEventListener("click", () => window.EAG_ACCOUNT && window.EAG_ACCOUNT.signOut());
 /* Google sign-in + settings sync (does nothing until js/account-config.js is filled in) */
 { const sc = document.createElement("script"); sc.type = "module"; sc.src = "js/account.js?v=13"; document.head.appendChild(sc); }
+/* the app: saves the launcher and the games you play so they work offline (sw.js), and the "Install app" button */
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(e => console.warn("[app]", e));
+let installPrompt = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; });
+addEventListener("appinstalled", () => { installPrompt = null; const b = $("#instApp"); if (b) b.hidden = true; toast("Installed. Open FeatherLauncher from your apps"); });
+if ($("#instApp")) $("#instApp").addEventListener("click", async () => {
+  const slow = m => { toast(m); clearTimeout(toast.t); toast.t = setTimeout(() => $("#toast").classList.remove("show"), 7000); };
+  if (installPrompt){ const p = installPrompt; installPrompt = null; p.prompt(); const r = await p.userChoice.catch(() => null); if (r && r.outcome !== "accepted") installPrompt = p; return; }
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua)) slow("Tap the Share button, then Add to Home Screen");
+  else if (/Safari/.test(ua) && !/Chrome|Chromium|Edg/.test(ua)) slow("In Safari, open the File menu and pick Add to Dock");
+  else if (/Firefox/.test(ua)) slow("Firefox can't install apps. Open this site in Chrome or Edge to install it");
+  else slow("Use the install icon at the right of the address bar. If there isn't one, it's already installed: open FeatherLauncher from your apps");
+});
 /* play counter (js/plays.js) */
 if (!window.L_countPlay) { const sc = document.createElement("script"); sc.src = "js/plays.js?v=3"; document.head.appendChild(sc); }
 }

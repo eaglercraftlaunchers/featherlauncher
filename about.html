@@ -8,8 +8,10 @@
 <link rel="preload" href="fonts/silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17121f">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=38">
+<link rel="stylesheet" href="css/launcher.css?v=39">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="about" data-bg="images/home-bg.png">
@@ -20,7 +22,7 @@
       <p class="lead">FeatherLauncher gathers Eaglercraft clients in one place. Most of them run right here in the launcher; the rest open on eaglercraft.com or the client's own site.</p>
       <div class="panels">
         <div class="panel"><h2>WASM or JS?</h2><p>WASM builds run faster on recent Chrome, Edge and Firefox. If one shows a blank screen or won't start, try the JS build of the same version, which works on more browsers.</p></div>
-        <div class="panel"><h2>Playing offline</h2><p>Versions with an Offline zip have an official download. Unzip it and open the HTML file inside to play without the internet.</p></div>
+        <div class="panel"><h2>Playing offline</h2><p>Press <b>Install app</b> at the top of any page to install FeatherLauncher as an app. It opens in its own window, and every version you play is saved on your device, so it works without the internet next time. Servers, Discover and Google sign-in still need the internet.</p></div>
         <div class="panel"><h2>Your worlds</h2><p>Singleplayer worlds are saved by your browser for the site you play on: this site for versions that run in the launcher, eaglercraft.com for the rest. Clearing that site's data deletes them, so back up worlds from the game menu first.</p></div>
         <div class="panel"><h2>Playing inside the launcher</h2><p>Turn it on in Settings. It only works when this site is on your own domain, and only if eaglercraft.com allows being shown inside another page.</p></div>
       </div>
@@ -30,7 +32,7 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=29"></script>
+<script src="js/launcher.js?v=30"></script>
 <script>
 {
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
