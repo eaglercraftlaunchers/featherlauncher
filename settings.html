@@ -9,8 +9,8 @@
 <link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=26">
-<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
+<link rel="stylesheet" href="css/launcher.css?v=27">
+<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="settings" data-bg="images/home-bg.png">
 <div class="app">
@@ -45,6 +45,14 @@
           <p>What Play Now on the Home page launches. Type to search, then pick one.</p></div>
       </div>
       <div class="panel">
+        <div class="field" style="margin-bottom:0"><span class="lab" id="themeLab">Theme</span>
+          <div class="bgpick" id="themePick" role="group" aria-labelledby="themeLab">
+            <button type="button" class="bgopt themeopt" data-theme-id="default"><span class="tprev"><i></i><b></b></span><span>Default</span></button>
+            <button type="button" class="bgopt themeopt oled" data-theme-id="oled"><span class="tprev"><i></i><b></b></span><span>OLED</span></button>
+          </div>
+          <p>OLED is pure black with a mint accent. It hides the background picture.</p></div>
+      </div>
+      <div class="panel">
         <div class="field" style="margin-bottom:0"><span class="lab" id="bgLab">Background</span>
           <div class="bgpick" id="bgPick" role="group" aria-labelledby="bgLab"></div>
           <p>The picture behind the launcher on every page.</p></div>
@@ -53,7 +61,7 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=18"></script>
+<script src="js/launcher.js?v=19"></script>
 <script>
 {
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
@@ -96,6 +104,17 @@ function render(){
   q.addEventListener("blur", () => close());
   show();
 }
+/* Theme picker */
+function renderTheme(){
+  const cur = store.get("eag.theme") === "oled" ? "oled" : "default";
+  $$("#themePick [data-theme-id]").forEach(b => b.setAttribute("aria-pressed", b.dataset.themeId === cur));
+}
+$("#themePick").addEventListener("click", e => {
+  const t = e.target.closest("[data-theme-id]"); if (!t) return;
+  store.set("eag.theme", t.dataset.themeId); window.L.applyTheme(); renderTheme(); toast("Theme saved");
+});
+document.addEventListener("eag-account", renderTheme);
+renderTheme();
 /* Background picker */
 function renderBgPick(){
   const cur = store.get("eag.bg") || "classic";

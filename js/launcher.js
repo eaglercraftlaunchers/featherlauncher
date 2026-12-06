@@ -122,7 +122,11 @@ function applyBgPick(){
   const id = store.get("eag.bg"), ok = BGS.some(b => b.id === id && id !== "classic");
   if (ok) document.documentElement.setAttribute("data-bg", id); else document.documentElement.removeAttribute("data-bg");
 }
-document.addEventListener("eag-account", applyBgPick);  /* a synced pick from your account shows right away */
+function applyTheme(){
+  if (store.get("eag.theme") === "oled") document.documentElement.setAttribute("data-theme", "oled"); else document.documentElement.removeAttribute("data-theme");
+}
+document.addEventListener("eag-account", applyBgPick);
+document.addEventListener("eag-account", applyTheme);  /* a synced pick from your account shows right away */
 function setBg(sc, fade){
   bgScene = sc;
   if (!fade){ paint(front, sc); return; }
@@ -225,7 +229,7 @@ document.addEventListener("click", e => {
 addEventListener("pageshow", () => document.body.classList.remove("leaving"));
 (window.requestIdleCallback || setTimeout)(() => list.forEach(v => { if (v.image) new Image().src = v.image; }));
 
-window.L = {BGS, applyBgPick, $, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
+window.L = {BGS, applyBgPick, applyTheme, $, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
 renderUser(); setBg(state.home.scene); setStatus(state.home, build(state.home));
 /* the page stays hidden (the browser keeps showing the old page) until the sidebar, top bar and background exist,
    then it fades in as one piece instead of flashing half-built */
