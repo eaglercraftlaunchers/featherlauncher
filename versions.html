@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=18">
+<link rel="stylesheet" href="css/launcher.css?v=19">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="versions" data-bg="images/home-bg.png">
@@ -39,6 +39,7 @@
             <div class="ffield"><span class="flab" id="rtLab">Runtime</span><div class="fseg" id="rtSeg" role="radiogroup" aria-labelledby="rtLab"></div></div>
             <div class="ffield"><span class="flab" id="modeLab">Opens in</span><div class="fseg" id="modeSeg" role="radiogroup" aria-labelledby="modeLab">
               <button type="button" role="radio" data-mode="tab">New tab</button><button type="button" role="radio" data-mode="page">This window</button></div></div>
+            <div class="fspace" aria-hidden="true"></div>
             <a class="fplay" id="launch" target="_blank" rel="noopener"><img src="images/logo.png" alt=""><span><b>PLAY</b><small id="fPlaySub"></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
             <div class="flinks"><a id="details">Details and downloads</a><button type="button" id="dCopy">Copy play link</button></div>
           </div>
