@@ -1,3 +1,7 @@
+/* fonts are served from this site and preloaded on every page, so Home's pixel headings never swap fonts mid-transition */
+@font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:block;src:url(../fonts/outfit-latin.woff2) format("woff2")}
+@font-face{font-family:Silkscreen;font-style:normal;font-weight:400;font-display:block;src:url(../fonts/silkscreen-400.woff2) format("woff2")}
+@font-face{font-family:Silkscreen;font-style:normal;font-weight:700;font-display:block;src:url(../fonts/silkscreen-700.woff2) format("woff2")}
 /* VOICE: a desktop game launcher, dark, calm and confident.
    IDEA: the launcher window itself: sidebar, status pills, one big version title over blurred game art.
    PICTURE: a pixel block landscape drawn per version, blurred and dimmed behind everything.
@@ -520,3 +524,7 @@ html[data-bg="creaking"] .bg.has-img::before{background-image:url(../images/bg/c
 .bgopt[aria-pressed="true"]{border-color:#5fd35a;box-shadow:0 0 0 1px #5fd35a,0 0 14px #5fd35a55}
 .bgopt[aria-pressed="true"]::after{content:"✓";position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:#5fd35a;color:#0d2b0c;font-weight:900;font-size:13px;display:grid;place-items:center}
 @media (prefers-reduced-motion:reduce){.bgopt{transition:none}.bgopt:hover{transform:none}}
+
+/* while a page is still being put together it stays invisible, and its fade-in waits until it's ready */
+html.boot .app{visibility:hidden}
+html.boot .main>section,html.boot .main>footer{animation:none}
