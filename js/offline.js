@@ -38,9 +38,7 @@
     return new Blob([...parts, ...central, e], {type: "application/zip"});
   }
   window.L_offline = {
-    /* in the offline copy (file://) the game files are already on this computer, so there's nothing to download */
-    can: b => !!(b && b.local) && location.protocol !== "file:",
-    installed: b => !!(b && b.local) && location.protocol === "file:" && !/^https?:/.test(b.local),
+    can: b => !!(b && b.local),
     isZip: b => { const f = b && b.local && files()[b.local]; return !!(f && (Array.isArray(f) || f.zip)); },
     async get(v, b, onProgress){
       const list = files()[b.local];
