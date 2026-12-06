@@ -621,3 +621,49 @@ html.boot .main>section,html.boot .main>footer{animation:none}
 .fcard.va .fplay{border-radius:999px;background:#4c8b2b;box-shadow:inset 0 -4px 0 #2f5d17;padding-left:10px}
 .fcard.va .fplay:hover{background:#5aa035;filter:none}
 .fcard.va .fplay img{border-radius:50%}
+
+/* ---------- OLED theme (Settings > Theme): pure black with a mint accent ---------- */
+html[data-theme="oled"]{--ground:#000;--win:#000;--rail:#000;--pill:#0b0b0b;--line:#ffffff14;--acc:#74e3a4;--acc2:#74e3a4;--mint:#74e3a4;--mint2:#8ff0b9;--mintink:#04261a;background:#000}
+html[data-theme="oled"] body{background:#000}
+html[data-theme="oled"] .bg{display:none}
+html[data-theme="oled"] .app{background:#000}
+html[data-theme="oled"] .rail{border-right:1px solid #ffffff0f}
+html[data-theme="oled"] .rgroup{background:#0b0b0b}
+html[data-theme="oled"] .pill,html[data-theme="oled"] .panel,html[data-theme="oled"] .stat,html[data-theme="oled"] .scard,
+html[data-theme="oled"] .vsearch,html[data-theme="oled"] .vsort,html[data-theme="oled"] .back,html[data-theme="oled"] .btn.ghost,
+html[data-theme="oled"] .fcard.va,html[data-theme="oled"] .hlist{background:#0b0b0b;backdrop-filter:none;border-color:#ffffff14}
+html[data-theme="oled"] .field input{background:#000}
+html[data-theme="oled"] .gart{border-color:#ffffff12;background:#0b0b0b}
+html[data-theme="oled"] .fcard.va .dart::after{background:linear-gradient(0deg,#0b0b0b 0%,#0b0b0bcc 22%,transparent 62%)}
+html[data-theme="oled"] .fcard.va .ffacts,html[data-theme="oled"] .fcard.va .fseg,html[data-theme="oled"] .fcard .dselect{background:#161616}
+/* mint fills with dark text */
+html[data-theme="oled"] .btn.play,html[data-theme="oled"] .gplay,html[data-theme="oled"] .hpbtn,html[data-theme="oled"] .hplay,html[data-theme="oled"] .sjoin,
+html[data-theme="oled"] .launch,html[data-theme="oled"] .fcard.va .fplay,html[data-theme="oled"] .gtag,html[data-theme="oled"] .dtag,html[data-theme="oled"] .tog[aria-checked=true],
+html[data-theme="oled"] .fcard.va .fseg button[aria-checked="true"],html[data-theme="oled"] .seg button[aria-pressed=true],html[data-theme="oled"] .tag.acc{background:var(--mint);color:var(--mintink);box-shadow:none;border-color:var(--mint)}
+html[data-theme="oled"] .gplay svg,html[data-theme="oled"] .hpbtn svg,html[data-theme="oled"] .gplay svg path,html[data-theme="oled"] .hpbtn svg path{fill:var(--mintink)!important}
+html[data-theme="oled"] .fcard.va .fseg button[aria-checked="true"] small{color:#0b4a30}
+html[data-theme="oled"] .gplay:hover,html[data-theme="oled"] .hpbtn:hover,html[data-theme="oled"] .hplay:hover,html[data-theme="oled"] .sjoin:hover,
+html[data-theme="oled"] .launch:hover,html[data-theme="oled"] .fcard.va .fplay:hover{background:var(--mint2)}
+html[data-theme="oled"] .fcard.va .fplay img{background:#04261a22}
+html[data-theme="oled"] .fcard .dtag{background:#0b0b0bcc;color:#fff;border-color:#ffffff30}
+html[data-theme="oled"] .gcard.on .gart{border-color:var(--mint);box-shadow:0 0 0 2px var(--mint)}
+html[data-theme="oled"] .ibtn[aria-current=page],html[data-theme="oled"] .ibtn[aria-current=true]{color:var(--mint);background:#74e3a414}
+html[data-theme="oled"] .back i{background:var(--mint);box-shadow:0 0 6px var(--mint)}
+html[data-theme="oled"] .sico{background:#74e3a41f;color:var(--mint)}
+html[data-theme="oled"] .schip[data-count]{background:#74e3a41f;border-color:#74e3a455;color:var(--mint)}
+html[data-theme="oled"] .fkick{color:var(--mint)}
+html[data-theme="oled"] .fkick::before{background:var(--mint)}
+html[data-theme="oled"] .official svg{color:var(--mint)}
+html[data-theme="oled"] .bgopt[aria-pressed="true"]{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint)}
+html[data-theme="oled"] .bgopt[aria-pressed="true"]::after{background:var(--mint);color:var(--mintink)}
+html[data-theme="oled"] .vsort:focus-within,html[data-theme="oled"] .vsearch:focus-within,html[data-theme="oled"] .dselect:focus-within{outline-color:var(--mint)}
+html[data-theme="oled"] #bgPick{opacity:.45;pointer-events:none}
+/* theme picker tiles: small drawn previews */
+.bgopt.themeopt .tprev{display:grid;grid-template-columns:18% 1fr;gap:6%;aspect-ratio:16/9;padding:8%;background:linear-gradient(135deg,#2a1f3d,#14101c)}
+.themeopt .tprev i{display:block;border-radius:6px;background:#ffffff14}
+.themeopt .tprev b{display:flex;flex-direction:column;justify-content:flex-end;gap:7px;border-radius:6px}
+.themeopt .tprev b::before{content:"";height:12px;width:70%;border-radius:4px;background:#ffffff40}
+.themeopt .tprev b::after{content:"";height:13px;width:42%;border-radius:999px;background:#4c8b2b}
+.themeopt.oled .tprev{background:#000}
+.themeopt.oled .tprev i{background:#111}
+.themeopt.oled .tprev b::after{background:#74e3a4}
