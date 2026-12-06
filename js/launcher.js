@@ -110,6 +110,17 @@ let front = $("#bgA"), back = $("#bgB"), bgScene = state.home.scene;
 /* a page can set <body data-bg="images/..."> to use a fixed picture instead of the pixel art */
 const bgImage = document.body.dataset.bg;
 if (bgImage) $(".bg").classList.add("has-img");  /* the picture itself is set in launcher.css (.bg.has-img::before) */
+/* background pictures you can pick in Settings. To add one: put the picture in images/bg/, add a line here,
+   and add a matching html[data-bg="id"] rule at the end of launcher.css */
+const BGS = [
+  {id: "classic", name: "Classic", thumb: "images/bg/classic-thumb.jpg"},
+  {id: "sunset", name: "Sunset River", thumb: "images/bg/sunset-thumb.jpg"},
+];
+function applyBgPick(){
+  const id = store.get("eag.bg"), ok = BGS.some(b => b.id === id && id !== "classic");
+  if (ok) document.documentElement.setAttribute("data-bg", id); else document.documentElement.removeAttribute("data-bg");
+}
+document.addEventListener("eag-account", applyBgPick);  /* a synced pick from your account shows right away */
 function setBg(sc, fade){
   bgScene = sc;
   if (!fade){ paint(front, sc); return; }
@@ -211,7 +222,7 @@ document.addEventListener("click", e => {
 addEventListener("pageshow", () => document.body.classList.remove("leaving"));
 (window.requestIdleCallback || setTimeout)(() => list.forEach(v => { if (v.image) new Image().src = v.image; }));
 
-window.L = {$, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
+window.L = {BGS, applyBgPick, $, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
 renderUser(); setBg(state.home.scene); setStatus(state.home, build(state.home));
 $("#railOut").addEventListener("click", () => window.EAG_ACCOUNT && window.EAG_ACCOUNT.signOut());
 /* Google sign-in + settings sync (does nothing until js/account-config.js is filled in) */
