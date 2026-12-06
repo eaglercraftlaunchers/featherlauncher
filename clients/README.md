@@ -25,6 +25,7 @@ Put each client in its own folder, then point that build's `local` field in `js/
 | EB Client 1.8.8 WASM | `clients/eb-1.8.8-wasm/` | `clients/eb-1.8.8-wasm/index.html` (added) |
 | Modern Client 1.12.2 WASM | `clients/modern-1.12.2-wasm/` | `clients/modern-1.12.2-wasm/index.html` (added; multi-file, needs JSPI) |
 | Dylan Client 26.3 WASM | `clients/dylan-26.3/` | `clients/dylan-26.3/index.html` (added) |
+| Resent Client 1.8.8 WASM | `clients/resent-1.8.8-wasm/` | `clients/resent-1.8.8-wasm/index.html` (added) |
 
 Once `local` is set, every Play button for that build opens `play.html` and runs the game inside the launcher.
 Builds with an empty `local` keep linking to eaglercraft.com.
