@@ -50,3 +50,10 @@ for that reason; its card opens chromiumclient.com instead.
 ## Offline downloads
 
 Every hosted client gets a "Download offline" button. Single-file clients download their page as-is; clients made of several files are zipped in the browser (file list in `js/client-sizes.js`, made by `scripts/update-sizes.py`).
+
+## Clients on the second site
+
+Big clients live in [eaglercraftlaunchers/featherlauncher-clientextras](https://github.com/eaglercraftlaunchers/featherlauncher-clientextras)
+(served at https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/) because this site is close to the 1 GB limit:
+Enhanced Client 1.14.4, Modpack Version 1 (1.14.4) and Halloween FestiveCraft 1.8.8, all by Hylex Clients (st4rf1re.space).
+Their `local` in js/clients.js is the full URL. Their sizes and asset parts are listed in REMOTE in scripts/update-sizes.py.

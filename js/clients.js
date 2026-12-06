@@ -11,6 +11,7 @@
    pop      popularity rank for the "Popular" sort (1 = most popular)
    tag      optional badge on the Versions page
    desc     one or two sentences
+   credit   optional maker shown under desc ("By Hylex Clients"), site optional link to where it comes from
    scene    background art colours: sky, sky2, grass, dirt, stone, leaf, sun, plus a seed number
    Leave play "" for a client whose game files aren't added yet: its Play button shows "Coming soon".
    builds   one entry per build: label ("WASM", "JS", or "" if only one), play URL, offline zip URL or "",
@@ -68,6 +69,14 @@ window.VERSIONS = [
    scene:{sky:"#b48cf0",sky2:"#4a3a9c",grass:"#4fae6a",dirt:"#9a5a3a",stone:"#7d7d85",leaf:"#2f8a4a",sun:"#ffe08a",seed:70},
    builds:[{label:"",play:"https://eaglercraft.com/play?version=bedrock",local:"",dl:""}]},
   /* ---------- Modded clients (edition "modded"). Fill in local once their game files are in clients/ ---------- */
+  {id:"enhanced", image:"images/enhanced.png", banner:"images/enhanced-banner.png", pop:24, title:"Enhanced", name:"Enhanced Client", group:"modded", edition:"modded", tag:"New",
+   desc:"Eaglercraft 1.14.4 but better, plus the 1.14.4 Modpack Version 1.", credit:"Hylex Clients", site:"https://st4rf1re.space/",
+   scene:{sky:"#7f8cff",sky2:"#1c1f4a",grass:"#5aa84a",dirt:"#7a4a30",stone:"#767a8a",leaf:"#2d6d34",sun:"#e9ecff",seed:41},
+   builds:[{ver:"1.14.4",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/enhanced-1.14.4-wasm/index.html",dl:""},{ver:"Modpack v1 · 1.14.4",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/modpack-1.14.4-wasm/index.html",dl:""}]},
+  {id:"festivecraft", image:"images/festivecraft.png", banner:"images/festivecraft-banner.png", pop:25, title:"FestiveCraft", name:"Halloween FestiveCraft", group:"modded", edition:"modded", tag:"New",
+   desc:"A spooky Halloween Eaglercraft 1.8.8 client.", credit:"Hylex Clients", site:"https://st4rf1re.space/",
+   scene:{sky:"#ff8a3a",sky2:"#2a0f20",grass:"#5a7a2a",dirt:"#5a3020",stone:"#5a5058",leaf:"#3a4a1a",sun:"#ffd36b",seed:31},
+   builds:[{ver:"1.8.8",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/festivecraft-1.8.8-wasm/index.html",dl:""}]},
   {id:"dylan", image:"images/dylan.png", banner:"images/dylan-banner.png", pop:23, title:"Dylan", name:"Dylan Client", group:"modded", edition:"modded", tag:"New",
    desc:"DylanClient, an Eaglercraft 26.3 client from the LumiMC community.",
    scene:{sky:"#8fb8ff",sky2:"#1d2f66",grass:"#4fa83a",dirt:"#7a4a30",stone:"#7a7f88",leaf:"#2c6d27",sun:"#fff6d8",seed:92},

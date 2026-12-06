@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=22">
+<link rel="stylesheet" href="css/launcher.css?v=23">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="versions" data-bg="images/home-bg.png">
@@ -30,6 +30,7 @@
             <div class="fcap"><span class="fkick" id="dKick"></span><h1 id="dTitle"></h1></div></div>
           <div class="fbody">
             <p class="ddesc" id="dDesc"></p>
+            <p class="credit" id="dCredit" hidden></p>
             <dl class="ffacts">
               <div><dt>Edition</dt><dd id="fEd"></dd></div>
               <div><dt>Builds</dt><dd id="fBuilds"></dd></div>
@@ -88,6 +89,7 @@ function renderPanel(fade){
   const v = sel, b = build(v);
   $("#dTitle").textContent = v.name;
   $("#dDesc").textContent = v.desc;
+  $("#dCredit").innerHTML = (v.credit || v.site ? `${v.credit ? "By " + esc(v.credit) : ""}${v.credit && v.site ? " · " : ""}${v.site ? `<a href="${esc(v.site)}" target="_blank" rel="noopener">${esc(v.site.replace(/^https?:\/\/|\/$/g, ""))}</a>` : ""}` : ""); $("#dCredit").hidden = !(v.credit || v.site);
   $("#dTag").textContent = v.tag || ""; $("#dTag").hidden = !v.tag;
   const bs = buildsOf(v), one = bs.length < 2, vs = vers(v);
   $("#verRow").hidden = vs.length < 2;

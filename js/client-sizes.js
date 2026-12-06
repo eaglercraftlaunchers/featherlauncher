@@ -22,7 +22,10 @@ window.CLIENT_SIZES = {
  "clients/resent-1.8.8-wasm/index.html": 16153391,
  "clients/shadow-1.8.8-js/index.html": 74262201,
  "clients/tuff-1.12.2-wasm/index.html": 33998416,
- "clients/tuff-beta-1.12.2-wasm/index.html": 30872063
+ "clients/tuff-beta-1.12.2-wasm/index.html": 30872063,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/enhanced-1.14.4-wasm/index.html": 91156584,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/modpack-1.14.4-wasm/index.html": 146976641,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/festivecraft-1.8.8-wasm/index.html": 129397659
 };
 window.CLIENT_FILES = {
  "clients/eaglerforge/index.html": [
@@ -48,5 +51,17 @@ window.CLIENT_FILES = {
   "loader.wasm",
   "pressAnyKey.png",
   "splash.png"
- ]
+ ],
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/modpack-1.14.4-wasm/index.html": {
+  "epw": [
+   "assets.epw.0",
+   "assets.epw.1"
+  ]
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/festivecraft-1.8.8-wasm/index.html": {
+  "epw": [
+   "assets.epw.0",
+   "assets.epw.1"
+  ]
+ }
 };

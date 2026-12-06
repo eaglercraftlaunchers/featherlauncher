@@ -50,16 +50,20 @@
     /* download the page first so the bar can show real progress; the iframe then reads it from the cache */
     (async () => {
       try {
-        const res = await fetch(opt.src.split("?")[0]);
-        if (!res.ok || !res.body) throw 0;
-        const reader = res.body.getReader();
+        /* clients whose assets are split into parts (CLIENT_FILES[src].epw) download those too, so the game finds them cached */
+        const page = opt.src.split("?")[0], extra = ((window.CLIENT_FILES || {})[page] || {}).epw || [];
         let got = 0;
-        for (;;) {
-          const {done, value} = await reader.read();
-          if (done) break;
-          got += value.length;
-          if (total){ fill.style.width = Math.min(100, got / total * 100).toFixed(1) + "%"; text.textContent = `Downloading ${mb(got)} of ${mb(total)}`; }
-          else text.textContent = `Downloading ${mb(got)}`;
+        for (const url of [page, ...extra.map(p => page.replace(/[^/]*$/, "") + p)]) {
+          const res = await fetch(url);
+          if (!res.ok || !res.body) throw 0;
+          const reader = res.body.getReader();
+          for (;;) {
+            const {done, value} = await reader.read();
+            if (done) break;
+            got += value.length;
+            if (total){ fill.style.width = Math.min(100, got / total * 100).toFixed(1) + "%"; text.textContent = `Downloading ${mb(got)} of ${mb(total)}`; }
+            else text.textContent = `Downloading ${mb(got)}`;
+          }
         }
       } catch (e) {}
       start();

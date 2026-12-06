@@ -1,5 +1,6 @@
 /* "Download offline" for hosted clients. A single-file client downloads its page as-is; a client made of
    several files (see CLIENT_FILES in js/client-sizes.js) is zipped up in the browser, so nothing is stored twice.
+   A client whose assets are split into parts ({epw:[...]}) is joined back into its original single HTML file.
    L_offline.can(b) -> true if the build can be downloaded; L_offline.get(v, b, onProgress) starts the download. */
 (function () {
   const files = () => window.CLIENT_FILES || {};
@@ -37,10 +38,27 @@
   }
   window.L_offline = {
     can: b => !!(b && b.local),
-    isZip: b => !!(b && b.local && files()[b.local]),
+    isZip: b => !!(b && b.local && Array.isArray(files()[b.local])),
     async get(v, b, onProgress){
       const list = files()[b.local];
       const name = fileName(v, b);
+      if (list && list.epw){
+        /* game assets split into parts on the server: join them and put them back inside the page as one HTML file */
+        const dir = b.local.replace(/[^/]*$/, ""), all = [b.local, ...list.epw.map(p => dir + p)], got = [];
+        for (let i = 0; i < all.length; i++){
+          if (onProgress) onProgress(i, all.length + 1);
+          const r = await fetch(all[i]);
+          if (!r.ok) throw new Error(all[i] + ": HTTP " + r.status);
+          got.push(i ? await r.blob() : await r.text());
+        }
+        if (onProgress) onProgress(all.length, all.length + 1);
+        const url = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = () => no(f.error); f.readAsDataURL(new Blob(got.slice(1), {type: "application/octet-stream"})); });
+        const page = got[0], mark = 'assetsURI = "assets.epw";', at = page.indexOf(mark);
+        if (at < 0) throw new Error("unexpected page");
+        save(new Blob([page.slice(0, at), 'assetsURI = "', url, '";', page.slice(at + mark.length)], {type: "text/html"}), name + ".html");
+        if (onProgress) onProgress(all.length + 1, all.length + 1);
+        return;
+      }
       if (!list){
         /* one HTML file: the hosted page is the offline download (fetched, then saved, so no page transition grabs the link) */
         if (onProgress) onProgress(0, 1);

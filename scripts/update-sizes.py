@@ -7,6 +7,16 @@
 """
 import json, pathlib, re
 
+# Clients hosted on the second site (eaglercraftlaunchers/featherlauncher-clientextras), which this script
+# can't see. Size of each index.html (plus its asset parts, which the loading screen downloads too), plus the parts its game assets are split into (offline.js joins them back
+# into one HTML file). Update these when a client there changes.
+EXTRAS = "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/"
+REMOTE = {
+    EXTRAS + "enhanced-1.14.4-wasm/index.html": {"size": 91156584},
+    EXTRAS + "modpack-1.14.4-wasm/index.html": {"size": 19922 + 146956719, "epw": ["assets.epw.0", "assets.epw.1"]},
+    EXTRAS + "festivecraft-1.8.8-wasm/index.html": {"size": 15070455 + 114327204, "epw": ["assets.epw.0", "assets.epw.1"]},
+}
+
 root = pathlib.Path(__file__).resolve().parent.parent
 clients = (root / "js" / "clients.js").read_text()
 sizes, files = {}, {}
@@ -18,6 +28,10 @@ for local in sorted(set(re.findall(r'local:"(clients/[^"]+)"', clients))):
     others = sorted(p.relative_to(f.parent).as_posix() for p in f.parent.rglob("*") if p.is_file() and p.name != "README.md")
     if others != [f.name]:
         files[local] = others
+for local, r in REMOTE.items():
+    sizes[local] = r["size"]
+    if "epw" in r:
+        files[local] = {"epw": r["epw"]}
 (root / "js" / "client-sizes.js").write_text(
     "/* Made by scripts/update-sizes.py. Sizes are for the loading screen; file lists are for zipping multi-file clients. */\n"
     "window.CLIENT_SIZES = " + json.dumps(sizes, indent=1) + ";\n"

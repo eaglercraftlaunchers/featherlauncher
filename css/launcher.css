@@ -638,3 +638,10 @@ html.boot .main>section,html.boot .main>footer{animation:none}
 @keyframes glFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @keyframes glBusy{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
 @media (prefers-reduced-motion:reduce){.gl-logo img,.gl-bar.busy i{animation:none}}
+/* "By Hylex Clients · st4rf1re.space" under a client's description */
+.credit{margin:-6px 0 12px;color:#a9a2b8;font-size:13px}
+.ddesc + .credit{margin:4px 0 0;padding:0 4px}
+.fcard .ddesc + .credit{padding:0}
+.credit a{color:#9fd77a;text-decoration:none}
+.credit a:hover{text-decoration:underline}
+.credit[hidden]{display:none}

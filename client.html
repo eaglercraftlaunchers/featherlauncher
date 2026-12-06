@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=22">
+<link rel="stylesheet" href="css/launcher.css?v=23">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="client" data-bg="images/home-bg.png">
@@ -20,6 +20,7 @@
       <h1 class="title" id="cTitle"></h1>
       <p class="subname" id="cName"></p>
       <p class="desc" id="cDesc"></p>
+      <p class="credit" id="cCredit" hidden></p>
       <div class="panel" id="cBuilds"></div>
       <div class="acts" style="margin-top:18px">
         <button class="btn ghost sm" type="button" id="setHome"><span class="dot">★</span><span id="setHomeTxt">Show on Home</span></button>
@@ -42,6 +43,7 @@ function render(){
   $("#cTitle").textContent = v.title;
   $("#cName").textContent = v.name;
   $("#cDesc").textContent = v.desc;
+  $("#cCredit").innerHTML = (v.credit || v.site ? `${v.credit ? "By " + esc(v.credit) : ""}${v.credit && v.site ? " · " : ""}${v.site ? `<a href="${esc(v.site)}" target="_blank" rel="noopener">${esc(v.site.replace(/^https?:\/\/|\/$/g, ""))}</a>` : ""}` : ""); $("#cCredit").hidden = !(v.credit || v.site);
   $("#cBuilds").innerHTML = `<h2>${v.builds.length > 1 ? "Builds" : "Play"}</h2>` + v.builds.map(b => `
     <div class="brow">
       <div class="bn">${b.ver ? esc(b.ver) + " " : ""}${b.label ? esc(b.label) + " build" : b.ver ? "build" : "Standard build"}<small>${b.label === "WASM" ? "Faster on recent Chrome, Edge and Firefox" : b.label === "JS" ? "Works on more browsers and older devices" : "Runs in any modern browser"}</small></div>
