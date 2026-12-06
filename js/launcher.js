@@ -48,8 +48,7 @@ const ICON = {
   play:'<span class="dot"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></span>',
   server:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m0 10h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1m3-7.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m0 10a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3"/></svg>',
   out:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h8v2H5v14h8v2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m11.6 4.6L21 12l-4.4 4.4-1.4-1.4 2-2H9v-2h8.2l-2-2z"/></svg>',
-  mods:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 2a2.5 2.5 0 0 1 2.5 2.5V5H17a2 2 0 0 1 2 2v4.5h.5a2.5 2.5 0 0 1 0 5H19V21a1 1 0 0 1-1 1h-4.5v-.5a2.5 2.5 0 0 0-5 0v.5H4a1 1 0 0 1-1-1v-4.5h.5a2.5 2.5 0 0 0 0-5H3V7a2 2 0 0 1 2-2h2.5v-.5A2.5 2.5 0 0 1 10 2"/></svg>',
-  packs:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6 2 11c0 3.9 3.1 7 7 7h1.5c.8 0 1.5.7 1.5 1.5 0 .4-.1.7-.4 1-.3.4-.1 1.5.9 1.5 5.5 0 10.5-4 10.5-10S17.5 2 12 2M6.5 12a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg>',
+  discover:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20m4.2 5.8-2.3 6.1-6.1 2.3 2.3-6.1zM12 10.6a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8"/></svg>',
   dl:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>'
 };
 const cur = p => page === p ? ' aria-current="page"' : "";
@@ -59,12 +58,13 @@ app.insertAdjacentHTML("afterbegin", `
   <nav class="rail" aria-label="Launcher">
     <a href="index.html" aria-label="FeatherLauncher home"><img class="logo" src="images/logo.png" alt="FeatherLauncher"></a>
     <div class="rgroup"><a class="ibtn" href="settings.html#profile" aria-label="Settings" title="Settings"${cur("settings")}>${ICON.gear}</a></div>
-    <div class="rgroup navg">
-      <a class="ibtn" href="index.html" aria-label="Home"${cur("home")}>${ICON.home}</a>
+    <div class="navg">
+    <div class="rgroup"><a class="ibtn" href="index.html" aria-label="Home"${cur("home")}>${ICON.home}</a></div>
+    <div class="rgroup">
       <a class="ibtn" href="versions.html" aria-label="All versions"${cur("versions") || cur("client")}>${ICON.grid}</a>
       <a class="ibtn" href="servers.html" aria-label="Servers"${cur("servers")}>${ICON.server}</a>
-      <a class="ibtn" href="mods.html" aria-label="Mods" title="Mods"${cur("mods")}>${ICON.mods}</a>
-      <a class="ibtn" href="texturepacks.html" aria-label="Texture packs" title="Texture packs"${cur("packs")}>${ICON.packs}</a>
+      <a class="ibtn" href="discover.html" aria-label="Discover mods and texture packs" title="Discover"${cur("discover")}>${ICON.discover}</a>
+    </div>
     </div>
     <div class="rgroup bottom"><button class="ibtn danger" type="button" id="railOut" aria-label="Sign out" title="Sign out" hidden>${ICON.out}</button><a class="ibtn" href="about.html" aria-label="About and help"${cur("about")}>${ICON.info}</a></div>
   </nav>`);
