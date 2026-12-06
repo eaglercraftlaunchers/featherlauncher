@@ -1,4 +1,4 @@
-/* The Servers list with Join: used by servers.html and the Servers tab on discover.html. Needs the markup
+/* The Servers list with Join: used by the Servers tab on discover.html (servers.html now forwards there). Needs the markup
    with ids q, tag, snote, sgrid, pager, prev, next, pgInfo, refresh and the jdlg dialog. */
 {
 const {$, $$, esc, list, byId, state, store, build, renderUser, toast} = window.L;
