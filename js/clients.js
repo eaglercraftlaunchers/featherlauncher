@@ -5,12 +5,13 @@
    name     full client name
    group    "vanilla" now; later clients can use e.g. "pvp" or "modded"
    edition  which list it shows in, picked from the dropdown next to the search bar on the
-            Versions page: "java" (the default when left out), "bedrock" or "modded"
+            Versions page: "java" (the default when left out), "bedrock", "modded" or "hylex" (see EDITIONS below)
    banner   optional wide picture for the side panel on the Versions page (16:9); without one, image is cropped to fit
    image    card picture (portrait, about 3:4). Swap the file in images/ or point this at your own .png/.jpg/.svg
    pop      popularity rank for the "Popular" sort (1 = most popular)
    tag      optional badge on the Versions page
    desc     one or two sentences
+   credit   optional maker shown under desc ("By Hylex Clients"), site optional link to where it comes from
    scene    background art colours: sky, sky2, grass, dirt, stone, leaf, sun, plus a seed number
    Leave play "" for a client whose game files aren't added yet: its Play button shows "Coming soon".
    builds   one entry per build: label ("WASM", "JS", or "" if only one), play URL, offline zip URL or "",
@@ -23,6 +24,14 @@
 window.GROUPS = [
   {id:"vanilla", title:"Vanilla clients", blurb:"Every vanilla client from eaglercraft.com."},
   {id:"modded", title:"Modded clients", blurb:"PvP and modded Eaglercraft clients made by the community."}
+];
+/* The lists in the edition dropdown on the Versions page, in order. intro/credit/site show above that list's cards.
+   byVersion splits the list under Minecraft version headings (26.x, 1.14.x...), taken from each build's ver. */
+window.EDITIONS = [
+  {id:"java", name:"Java"},
+  {id:"bedrock", name:"Bedrock"},
+  {id:"modded", name:"Modded", byVersion:true},
+  {id:"hylex", name:"Hylex", byVersion:true, intro:"Clients built with Minecraft mods ported to Eaglercraft, by the Hylex team. More are on the way.", credit:"Hylex Clients", site:"https://st4rf1re.space/"}
 ];
 window.VERSIONS = [
   {id:"26.3", image:"images/26-3.png", pop:3, title:"26.3", name:"Eaglercraft 26.3", group:"vanilla", tag:"Newest",
@@ -67,11 +76,33 @@ window.VERSIONS = [
    desc:"The Bedrock-style version on eaglercraft.com, playable right in your browser.",
    scene:{sky:"#b48cf0",sky2:"#4a3a9c",grass:"#4fae6a",dirt:"#9a5a3a",stone:"#7d7d85",leaf:"#2f8a4a",sun:"#ffe08a",seed:70},
    builds:[{label:"",play:"https://eaglercraft.com/play?version=bedrock",local:"",dl:""}]},
+  /* ---------- Hylex clients (edition "hylex"): Minecraft mods ported to Eaglercraft, from st4rf1re.space.
+     Their files are on the second site, https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/
+     Add a new release at the top of this block with edition:"hylex" and the same credit/site. ---------- */
+  {id:"enhanced", image:"images/enhanced.png", banner:"images/enhanced-banner.png", pop:1, title:"Enhanced", name:"Enhanced Client", group:"modded", edition:"hylex", tag:"New",
+   desc:"Eaglercraft 1.14.4 but better!", credit:"Hylex Clients", site:"https://st4rf1re.space/",
+   scene:{sky:"#7f8cff",sky2:"#1c1f4a",grass:"#5aa84a",dirt:"#7a4a30",stone:"#767a8a",leaf:"#2d6d34",sun:"#e9ecff",seed:41},
+   builds:[{ver:"1.14.4",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/enhanced-1.14.4-wasm/index.html",dl:""}]},
+  {id:"modpackv1", image:"images/modpackv1.png", banner:"images/modpackv1-banner.png", pop:2, title:"Modpack V1", name:"Modpack Version 1", group:"modded", edition:"hylex",
+   desc:"The Eaglercraft 1.14.4 Modpack Version 1, packed with mods ported from Minecraft.", credit:"Hylex Clients", site:"https://st4rf1re.space/",
+   scene:{sky:"#6fc0a0",sky2:"#123a3a",grass:"#5aa84a",dirt:"#7a4a30",stone:"#767a8a",leaf:"#2d6d34",sun:"#eafff4",seed:52},
+   builds:[{ver:"1.14.4",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/modpack-1.14.4-wasm/index.html",dl:""}]},
+  {id:"festivecraft", image:"images/festivecraft.png", banner:"images/festivecraft-banner.png", pop:3, title:"FestiveCraft", name:"Halloween FestiveCraft", group:"modded", edition:"hylex",
+   desc:"A spooky Halloween Eaglercraft 1.8.8 client.", credit:"Hylex Clients", site:"https://st4rf1re.space/",
+   scene:{sky:"#ff8a3a",sky2:"#2a0f20",grass:"#5a7a2a",dirt:"#5a3020",stone:"#5a5058",leaf:"#3a4a1a",sun:"#ffd36b",seed:31},
+   builds:[{ver:"1.8.8",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/festivecraft-1.8.8-wasm/index.html",dl:""}]},
   /* ---------- Modded clients (edition "modded"). Fill in local once their game files are in clients/ ---------- */
-  {id:"chromium", image:"images/chromium.png", banner:"images/chromium-banner.png", pop:11, title:"Chromium", name:"Chromium Client", group:"modded", edition:"modded", tag:"New",
-   desc:"A modded Eaglercraft client that brings Minecraft 26.2 to your browser, with mods built in.",
+  {id:"dylan", image:"images/dylan.png", banner:"images/dylan-banner.png", pop:23, title:"Dylan", name:"Dylan Client", group:"modded", edition:"modded", tag:"New",
+   desc:"DylanClient, an Eaglercraft 26.3 client from the LumiMC community.",
+   scene:{sky:"#8fb8ff",sky2:"#1d2f66",grass:"#4fa83a",dirt:"#7a4a30",stone:"#7a7f88",leaf:"#2c6d27",sun:"#fff6d8",seed:92},
+   builds:[{ver:"26.3",label:"WASM",play:"",local:"clients/dylan-26.3/index.html",dl:""}]},
+  {id:"chromium", image:"images/chromium.png", banner:"images/chromium-banner.png", pop:11, title:"Chromium", name:"Chromium Client", group:"modded", edition:"modded",
+   desc:"A modded Eaglercraft client that brings Minecraft 26.2 to your browser, with mods built in. The Launcher lets you pick mods like Sodium and Iris shaders; Standard and Shaders start the game straight away.",
    scene:{sky:"#4aa8ff",sky2:"#0f3a7a",grass:"#4fb34a",dirt:"#7f5236",stone:"#7a8494",leaf:"#2b7d3a",sun:"#fff7c8",seed:88},
-   builds:[{label:"",play:"https://chromiumclient.com/",local:"",dl:""}]},
+   site:"https://chromiumclient.com/",
+   builds:[{ver:"26.2 · Launcher",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium%20Launcher.html",dl:""},
+           {ver:"26.2 · Standard",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-vanilla.html",dl:""},
+           {ver:"26.2 · Shaders",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-shaders.html",dl:""}]},
   {id:"modpack", image:"images/modpack.png", pop:12, title:"Modpacks", name:"Eaglercraft Modpacks", group:"modded", edition:"modded", tag:"Official",
    desc:"The official modpack from eaglercraft.com, with a big collection of mods ready to play.",
    scene:{sky:"#6a5acd",sky2:"#24184f",grass:"#4fae6a",dirt:"#7a4a2e",stone:"#6f6a80",leaf:"#2d7a3a",sun:"#ffd36b",seed:81},
@@ -79,13 +110,13 @@ window.VERSIONS = [
   {id:"resent", image:"images/resent.png", banner:"images/resent-banner.png", pop:13, title:"Resent", name:"Resent Client", group:"modded", edition:"modded", tag:"PvP",
    desc:"A popular 1.8.8 PvP client with keystrokes, a movable HUD and built-in PvP mods.",
    scene:{sky:"#ff6b6b",sky2:"#5a1030",grass:"#5aa83a",dirt:"#7a3d24",stone:"#6e5a5a",leaf:"#33802a",sun:"#ffe0e0",seed:82},
-   builds:[{label:"",play:"",local:"",dl:""}]},
+   builds:[{ver:"1.8.8",label:"WASM",play:"",local:"clients/resent-1.8.8-wasm/index.html",dl:""}]},
   {id:"astra", image:"images/astra.png", banner:"images/astra-banner.png", pop:14, title:"Astra", name:"Astra Client", group:"modded", edition:"modded",
-   desc:"A client with a polished menu, cosmetics and PvP mods, for 1.8.8 and 1.12.2.",
+   desc:"A client with a polished menu, cosmetics and PvP mods, for 1.8.8 and 1.12.2. Astra Client 2 for 1.8.8 is in the version list too.",
    scene:{sky:"#5fb4ff",sky2:"#1d2f6e",grass:"#56b04a",dirt:"#7f5236",stone:"#7c8394",leaf:"#2f7d3a",sun:"#e8f4ff",seed:83},
-   builds:[{ver:"1.8.8",label:"WASM",play:"",local:"clients/astra-1.8.8-wasm/index.html",dl:""},{ver:"1.8.8",label:"JS",play:"",local:"",dl:""},
+   builds:[{ver:"1.8.8",label:"WASM",play:"",local:"clients/astra-1.8.8-wasm/index.html",dl:""},{ver:"Astra 2 · 1.8.8",label:"WASM",play:"",local:"clients/astra2-1.8.8-wasm/index.html",dl:""},{ver:"1.8.8",label:"JS",play:"",local:"",dl:""},
            {ver:"1.12.2",label:"",play:"",local:"",dl:""}]},
-  {id:"shadow", image:"", pop:15, title:"Shadow", name:"Shadow Client", group:"modded", edition:"modded",
+  {id:"shadow", image:"images/shadow.png", banner:"images/shadow-banner.png", pop:15, title:"Shadow", name:"Shadow Client", group:"modded", edition:"modded",
    desc:"Shadow Client, an EaglercraftX 1.8.8 client.",
    scene:{sky:"#4a4a5e",sky2:"#121218",grass:"#3f7f34",dirt:"#5e3f2a",stone:"#5c5c66",leaf:"#24572a",sun:"#c8c8ff",seed:84},
    builds:[{ver:"1.8.8",label:"JS",play:"",local:"clients/shadow-1.8.8-js/index.html",dl:""}]},

@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=22">
+<link rel="stylesheet" href="css/launcher.css?v=27">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="client" data-bg="images/home-bg.png">
@@ -20,6 +20,7 @@
       <h1 class="title" id="cTitle"></h1>
       <p class="subname" id="cName"></p>
       <p class="desc" id="cDesc"></p>
+      <p class="credit" id="cCredit" hidden></p>
       <div class="panel" id="cBuilds"></div>
       <div class="acts" style="margin-top:18px">
         <button class="btn ghost sm" type="button" id="setHome"><span class="dot">★</span><span id="setHomeTxt">Show on Home</span></button>
@@ -30,7 +31,9 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=17"></script>
+<script src="js/launcher.js?v=19"></script>
+<script src="js/client-sizes.js"></script>
+<script src="js/offline.js"></script>
 <script>
 {
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
@@ -40,12 +43,13 @@ function render(){
   $("#cTitle").textContent = v.title;
   $("#cName").textContent = v.name;
   $("#cDesc").textContent = v.desc;
+  $("#cCredit").innerHTML = (v.credit || v.site ? `${v.credit ? "By " + esc(v.credit) : ""}${v.credit && v.site ? " · " : ""}${v.site ? `<a href="${esc(v.site)}" target="_blank" rel="noopener">${esc(v.site.replace(/^https?:\/\/|\/$/g, ""))}</a>` : ""}` : ""); $("#cCredit").hidden = !(v.credit || v.site);
   $("#cBuilds").innerHTML = `<h2>${v.builds.length > 1 ? "Builds" : "Play"}</h2>` + v.builds.map(b => `
     <div class="brow">
       <div class="bn">${b.ver ? esc(b.ver) + " " : ""}${b.label ? esc(b.label) + " build" : b.ver ? "build" : "Standard build"}<small>${b.label === "WASM" ? "Faster on recent Chrome, Edge and Firefox" : b.label === "JS" ? "Works on more browsers and older devices" : "Runs in any modern browser"}</small></div>
       <a class="btn play sm" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-launch="${v.builds.indexOf(b)}">${ICON.play}Play</a>
       ${b.local || !b.play ? "" : `<button class="btn ghost sm" type="button" data-here="${v.builds.indexOf(b)}">Play here</button>`}
-      ${b.dl ? `<a class="btn ghost sm" href="${esc(b.dl)}" target="_blank" rel="noopener">Offline zip</a>` : '<span class="missing">No offline zip</span>'}
+      ${L_offline.can(b) ? `<button class="btn ghost sm" type="button" data-dl="${v.builds.indexOf(b)}">${L_offline.isZip && L_offline.isZip(b) ? "Download offline (zip)" : "Download offline"}</button>` : '<span class="missing">Online only</span>'}
       ${b.play ? `<button class="btn ghost sm" type="button" data-copy="${esc(b.play)}">Copy link</button>` : ""}
     </div>`).join("");
   const isHome = state.home === v;
@@ -63,6 +67,12 @@ document.addEventListener("click", e => {
   const pickB = i => v.builds[+i];
   if (t.dataset.launch !== undefined) launch(v, pickB(t.dataset.launch), e);
   if (t.dataset.here !== undefined) launch(v, pickB(t.dataset.here), e, true);
+  if (t.dataset.dl !== undefined && !t.disabled){
+    const label = t.textContent; t.disabled = true;
+    L_offline.get(v, pickB(t.dataset.dl), (i, n) => { t.textContent = n > 1 ? `Zipping ${i} of ${n} files...` : "Downloading..."; })
+      .then(() => toast("Download started"), () => toast("Download failed, try again"))
+      .finally(() => { t.textContent = label; t.disabled = false; });
+  }
   if (t.id === "setHome"){ state.home = v; store.set("eag.home", v.id); toast(`${v.name} is now on Home`); render(); }
 });
 }

@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=22">
+<link rel="stylesheet" href="css/launcher.css?v=27">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="versions" data-bg="images/home-bg.png">
@@ -19,10 +19,11 @@
       <div class="vgrid">
         <div class="vlist">
           <div class="vtools">
-            <label class="vsort vedition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg><span class="sr">Edition</span><select id="ed"><option value="java">Java</option><option value="bedrock">Bedrock</option><option value="modded">Modded</option></select></label>
+            <label class="vsort vedition"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3 3 7.5 12 12l9-4.5zM3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg><span class="sr">Edition</span><select id="ed"></select></label>
             <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search versions</span><input id="q" type="search" placeholder="Search versions..." autocomplete="off"></label>
             <label class="vsort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 4v16m0 0-3-3m3 3 3-3M17 20V4m0 0-3 3m3-3 3 3"/></svg><span class="sr">Sort</span><select id="sort"><option value="pop">Popular</option><option value="new">Newest</option><option value="old">Oldest</option></select></label>
           </div>
+          <div class="edintro" id="edIntro" hidden></div>
           <div class="gcards" id="gcards"></div>
         </div>
         <aside class="dpanel fcard va" id="dpanel" aria-live="polite">
@@ -30,6 +31,7 @@
             <div class="fcap"><span class="fkick" id="dKick"></span><h1 id="dTitle"></h1></div></div>
           <div class="fbody">
             <p class="ddesc" id="dDesc"></p>
+            <p class="credit" id="dCredit" hidden></p>
             <dl class="ffacts">
               <div><dt>Edition</dt><dd id="fEd"></dd></div>
               <div><dt>Builds</dt><dd id="fBuilds"></dd></div>
@@ -41,7 +43,7 @@
               <button type="button" role="radio" data-mode="tab">New tab</button><button type="button" role="radio" data-mode="page">This window</button></div></div>
             <div class="fspace" aria-hidden="true"></div>
             <a class="fplay" id="launch" target="_blank" rel="noopener"><img src="images/logo.png" alt=""><span><b>PLAY</b><small id="fPlaySub"></small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-            <div class="flinks"><a id="details">Details and downloads</a><button type="button" id="dCopy">Copy play link</button></div>
+            <div class="flinks"><a id="details">Details and downloads</a><button type="button" id="dDl">Download offline</button><button type="button" id="dCopy">Copy play link</button></div>
           </div>
         </aside>
       </div>
@@ -49,7 +51,9 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=17"></script>
+<script src="js/launcher.js?v=19"></script>
+<script src="js/client-sizes.js"></script>
+<script src="js/offline.js"></script>
 <script>
 {
 const {$, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
@@ -59,32 +63,77 @@ function sorted(){
   const q = $("#q").value.trim().toLowerCase(), s = $("#sort").value;
   const ed = $("#ed").value;
   const out = list.filter(v => (v.edition || "java") === ed && (!q || (v.title + " " + v.name + " " + v.desc).toLowerCase().includes(q)));
+  /* "Newest" follows the order in js/clients.js (newest first); put a new client at the top of its group there */
   const f = {pop:(a,b) => (a.pop || 99) - (b.pop || 99), new:(a,b) => order.get(a) - order.get(b), old:(a,b) => order.get(b) - order.get(a)}[s] || ((a,b) => (a.pop || 99) - (b.pop || 99));
   return out.sort(f);
 }
 const short = v => v.title.replace(/^BETA/, "Beta");
 /* a game version with no files and no link yet */
 const soon = (v, ver) => v.builds.filter(b => b.ver === ver).every(b => !b.local && !b.play);
-const ED_NAME = {java:"Java", bedrock:"Bedrock", modded:"Modded"};
+/* edition dropdown and names come from window.EDITIONS in js/clients.js */
+const EDS = window.EDITIONS || [{id:"java", name:"Java"}, {id:"bedrock", name:"Bedrock"}, {id:"modded", name:"Modded"}];
+const ED_NAME = Object.fromEntries(EDS.map(e => [e.id, e.name]));
+$("#ed").innerHTML = EDS.map(e => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join("");
+const creditHTML = o => `${o.credit ? "By " + esc(o.credit) : ""}${o.credit && o.site ? " · " : ""}${o.site ? `<a href="${esc(o.site)}" target="_blank" rel="noopener">${esc(o.site.replace(/^https?:\/\/|\/$/g, ""))}</a>` : ""}`;
+function renderIntro(){
+  const e = EDS.find(x => x.id === $("#ed").value), box = $("#edIntro");
+  box.hidden = !(e && e.intro);
+  box.innerHTML = e && e.intro ? `<p>${esc(e.intro)}</p>${e.credit || e.site ? `<p class="credit">${creditHTML(e)}</p>` : ""}` : "";
+}
 function emptyNote(){
   const ed = $("#ed").value;
   if (!list.some(v => (v.edition || "java") === ed))
     return `<div class="vempty"><strong>${ED_NAME[ed]} clients are coming soon</strong><p>There aren't any ${ED_NAME[ed]} clients in the launcher yet. Switch back to Java to play the versions that are here now.</p></div>`;
   return '<p class="lead">No versions match that search.</p>';
 }
+/* Lists with byVersion (see EDITIONS in js/clients.js) are split under Minecraft version headings (26.x, 1.14.x...).
+   A client with builds for several versions shows up under each of them, and that card opens that version. */
+const fam = ver => { const m = String(ver || "").match(/(\d+)\.(\d+)/); if (!m) return null;
+  const a = +m[1], b = +m[2]; return a === 1 ? {id: "1." + b + ".x", rank: 1000 + b} : {id: a + ".x", rank: a * 10000}; };
+const playable = (v, ver) => v.builds.filter(b => b.ver === ver && (b.local || b.play));
+const buildAt = (v, ver) => { const ok = playable(v, ver); return ok.find(b => b.label === state.pref) || ok[0]; };
+function card(v, ver){
+  const on = v === sel && (!ver || verOf(v) === ver), b = ver ? buildAt(v, ver) : build(v), dv = ver ? ` data-ver="${esc(ver)}"` : "";
+  return `
+    <div class="gcard${on ? " on" : ""}">
+      <button class="gart" type="button" data-sel="${esc(v.id)}"${dv} aria-pressed="${on}" aria-label="Select ${esc(v.name)}${ver ? " " + esc(ver) : ""}">${v.image ? `<img src="${esc(v.image)}" alt="">` : `<canvas data-art="${esc(v.id)}"></canvas><span class="glabel">${esc(short(v))}</span>`}${v.tag ? `<span class="gtag">${esc(v.tag)}</span>` : ""}</button>
+      <div class="gfoot"><span>${esc(short(v))}</span><a class="gplay" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-go="${esc(v.id)}"${dv} aria-label="Play ${esc(v.name)}${ver ? " " + esc(ver) : ""}"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></a></div>
+    </div>`;
+}
 function renderCards(){
-  const vs = sorted();
-  $("#gcards").innerHTML = vs.length ? vs.map(v => `
-    <div class="gcard${v === sel ? " on" : ""}">
-      <button class="gart" type="button" data-sel="${esc(v.id)}" aria-pressed="${v === sel}" aria-label="Select ${esc(v.name)}">${v.image ? `<img src="${esc(v.image)}" alt="">` : `<canvas data-art="${esc(v.id)}"></canvas><span class="glabel">${esc(short(v))}</span>`}${v.tag ? `<span class="gtag">${esc(v.tag)}</span>` : ""}</button>
-      <div class="gfoot"><span>${esc(short(v))}</span><a class="gplay" href="${esc(playHref(v, build(v)))}" target="_blank" rel="noopener" data-go="${esc(v.id)}" aria-label="Play ${esc(v.name)}"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></a></div>
-    </div>`).join("") : emptyNote();
+  renderIntro();
+  const vs = sorted(), ed = EDS.find(x => x.id === $("#ed").value);
+  let html;
+  if (!vs.length) html = emptyNote();
+  else if (!(ed && ed.byVersion)) html = vs.map(v => card(v)).join("");
+  else {
+    const groups = new Map();
+    for (const v of vs){
+      const seen = new Set();
+      for (const ver of vers(v)){
+        const f = fam(ver);
+        if (!f || seen.has(f.id) || !playable(v, ver).length) continue;
+        seen.add(f.id);
+        if (!groups.has(f.id)) groups.set(f.id, {f, items: []});
+        groups.get(f.id).items.push([v, ver]);
+      }
+      if (!seen.size){ /* no game version given (e.g. a link to another site) */
+        if (!groups.has("other")) groups.set("other", {f: {id: "Other", rank: -1}, items: []});
+        groups.get("other").items.push([v, null]);
+      }
+    }
+    const old = $("#sort").value === "old";
+    html = [...groups.values()].sort((x, y) => x.f.rank < 0 ? 1 : y.f.rank < 0 ? -1 : old ? x.f.rank - y.f.rank : y.f.rank - x.f.rank)
+      .map(g => `<h2 class="vfam"><span>${esc(g.f.id)}</span><small>${g.items.length} client${g.items.length === 1 ? "" : "s"}</small></h2>` + g.items.map(([v, ver]) => card(v, ver)).join("")).join("");
+  }
+  $("#gcards").innerHTML = html;
   requestAnimationFrame(() => $$("#gcards [data-art]").forEach(c => paint(c, byId(c.dataset.art).scene, 5)));
 }
 function renderPanel(fade){
   const v = sel, b = build(v);
   $("#dTitle").textContent = v.name;
   $("#dDesc").textContent = v.desc;
+  $("#dCredit").innerHTML = (v.credit || v.site ? `${v.credit ? "By " + esc(v.credit) : ""}${v.credit && v.site ? " · " : ""}${v.site ? `<a href="${esc(v.site)}" target="_blank" rel="noopener">${esc(v.site.replace(/^https?:\/\/|\/$/g, ""))}</a>` : ""}` : ""); $("#dCredit").hidden = !(v.credit || v.site);
   $("#dTag").textContent = v.tag || ""; $("#dTag").hidden = !v.tag;
   const bs = buildsOf(v), one = bs.length < 2, vs = vers(v);
   $("#verRow").hidden = vs.length < 2;
@@ -92,10 +141,11 @@ function renderPanel(fade){
   $("#rtSeg").innerHTML = one ? '<button type="button" role="radio" aria-checked="true" disabled>Standard</button>'
     : bs.map(x => `<button type="button" role="radio" data-rt="${esc(x.label)}" aria-checked="${x === b}">${x.label === "WASM" ? "WebAssembly" : "JavaScript"}<small>${x.label === "WASM" ? "fastest" : "works everywhere"}</small></button>`).join("");
   $$("#modeSeg [data-mode]").forEach(x => x.setAttribute("aria-checked", x.dataset.mode === state.mode));
-  $("#dKick").textContent = ED_NAME[v.edition || "java"] + (v.edition === "modded" ? " client" : " edition");
+  $("#dKick").textContent = ED_NAME[v.edition || "java"] + (["java", "bedrock"].includes(v.edition || "java") ? " edition" : " client");
   $("#fEd").textContent = ED_NAME[v.edition || "java"];
   $("#fBuilds").textContent = v.builds.length;
-  $("#fOff").textContent = v.builds.some(x => x.dl) ? "Zip ready" : "Online only";
+  $("#fOff").textContent = L_offline.can(b) ? "Download" : "Online only";
+  $("#dDl").hidden = !L_offline.can(b);
   $("#fPlaySub").textContent = v.title.replace(/^BETA/, "Beta").replace(/^ALPHA/, "Alpha") + (one ? "" : " · " + (b.label === "WASM" ? "WebAssembly" : "JavaScript"));
   $("#dCopy").hidden = !b.play;
   $("#launch").href = playHref(v, b);
@@ -113,6 +163,14 @@ function renderPanel(fade){
   setStatus(v, b);
   if (fade) setBg(v.scene, true);
 }
+/* save the selected build for offline play (multi-file clients are zipped in the browser) */
+async function offlineDl(v, b, btn){
+  if (btn.disabled) return;
+  const label = btn.textContent; btn.disabled = true;
+  try { await L_offline.get(v, b, (i, n) => { btn.textContent = n > 1 ? `Zipping ${i} of ${n} files...` : "Downloading..."; }); toast("Download started"); }
+  catch (e) { toast("Download failed, try again"); }
+  btn.textContent = label; btn.disabled = false;
+}
 function select(id){ sel = byId(id); store.set("eag.sel", sel.id); renderCards(); renderPanel(true); }
 $("#q").addEventListener("input", renderCards);
 $("#ed").addEventListener("change", () => { store.set("eag.edition", $("#ed").value); renderCards(); });
@@ -120,8 +178,10 @@ $("#sort").addEventListener("change", () => { store.set("eag.sort", $("#sort").v
 $("#ver").addEventListener("change", e => { setVer(sel, e.target.value); renderCards(); renderPanel(); });
 document.addEventListener("click", e => {
   const t = e.target.closest("button,a"); if (!t) return;
+  if (t.dataset.ver) setVer(byId(t.dataset.sel || t.dataset.go), t.dataset.ver);
   if (t.dataset.sel) select(t.dataset.sel);
-  if (t.dataset.go){ const v = byId(t.dataset.go); if (v !== sel) select(v.id); launch(v, build(v), e); }
+  if (t.id === "dDl") offlineDl(sel, build(sel), t);
+  if (t.dataset.go){ const v = byId(t.dataset.go); if (v !== sel || t.dataset.ver) select(v.id); launch(v, build(v), e); }
   if (t.id === "launch") launch(sel, build(sel), e);
   if (t.dataset.rt){ state.pref = t.dataset.rt; store.set("eag.build", state.pref); renderCards(); renderPanel(); }
   if (t.dataset.mode && t.dataset.mode !== state.mode){ state.mode = t.dataset.mode; store.set("eag.mode", state.mode); renderCards(); renderPanel(); toast(state.mode === "page" ? "Games open inside the launcher" : "Games open in a new tab"); }

@@ -1,0 +1,73 @@
+/* FeatherLauncher loading screen for hosted games.
+   L_mountGame(wrap, {name, sub, src}) shows the loading screen in `wrap`, downloads the game page
+   with a progress bar, then puts the game in an iframe (served from the browser's cache) and fades
+   the loading screen out once the game page has loaded. Returns the iframe. */
+(function () {
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const mb = n => (n / 1048576).toFixed(n < 10485760 ? 1 : 0) + " MB";
+  const TIPS = [
+    "Big clients can take a moment the first time. After that they load from your browser's cache.",
+    "Worlds are saved in this browser, so you can pick up where you left off.",
+    "Press F11 or use Fullscreen for the best view.",
+    "Stuck on a black screen? Click inside the game once to give it the keyboard."
+  ];
+
+  window.L_mountGame = function (wrap, opt) {
+    const sizes = window.CLIENT_SIZES || {};
+    const total = sizes[opt.src.split("?")[0]] || 0;
+    const box = document.createElement("div");
+    box.className = "gload";
+    box.setAttribute("role", "status");
+    box.innerHTML = `<div class="gl-card">
+        <div class="gl-logo"><img src="images/feather-hero.svg" alt=""></div>
+        <div class="gl-name">${esc(opt.name)}</div>
+        ${opt.sub ? `<div class="gl-sub">${esc(opt.sub)}</div>` : ""}
+        <div class="gl-bar${total ? "" : " busy"}"><i></i></div>
+        <div class="gl-text">Getting the game ready...</div>
+        <div class="gl-tip">${esc(TIPS[Math.floor(Math.random() * TIPS.length)])}</div>
+      </div>`;
+    wrap.appendChild(box);
+    const bar = box.querySelector(".gl-bar"), fill = bar.querySelector("i"), text = box.querySelector(".gl-text");
+    const frame = document.createElement("iframe");
+    frame.title = opt.name;
+    frame.setAttribute("allow", "fullscreen; pointer-lock; autoplay; gamepad");
+    frame.setAttribute("allowfullscreen", "");
+    frame.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0";
+    wrap.insertBefore(frame, box);
+
+    let shown = false;
+    const start = () => {
+      if (shown) return; shown = true;
+      text.textContent = "Starting the game...";
+      bar.classList.remove("busy"); fill.style.width = "100%";
+      frame.addEventListener("load", () => setTimeout(() => {
+        box.classList.add("done");
+        setTimeout(() => box.remove(), 500);
+      }, 350), {once: true});
+      frame.src = opt.src;
+    };
+
+    /* download the page first so the bar can show real progress; the iframe then reads it from the cache */
+    (async () => {
+      try {
+        /* clients whose assets are split into parts (CLIENT_FILES[src].epw) download those too, so the game finds them cached */
+        const page = opt.src.split("?")[0], extra = ((window.CLIENT_FILES || {})[page] || {}).epw || [];
+        let got = 0;
+        for (const url of [page, ...extra.map(p => page.replace(/[^/]*$/, "") + p)]) {
+          const res = await fetch(url);
+          if (!res.ok || !res.body) throw 0;
+          const reader = res.body.getReader();
+          for (;;) {
+            const {done, value} = await reader.read();
+            if (done) break;
+            got += value.length;
+            if (total){ fill.style.width = Math.min(100, got / total * 100).toFixed(1) + "%"; text.textContent = `Downloading ${mb(got)} of ${mb(total)}`; }
+            else text.textContent = `Downloading ${mb(got)}`;
+          }
+        }
+      } catch (e) {}
+      start();
+    })();
+    return frame;
+  };
+})();

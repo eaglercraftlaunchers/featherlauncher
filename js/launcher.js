@@ -34,7 +34,8 @@ const findBuild = s => { for (const v of list) for (const b of v.builds) if (bui
 /* hosted builds, and clients whose files aren't added yet (no play link), open play.html */
 /* Where a Play link goes. Games open inside the launcher only when "Open inside launcher" is on
    (the toggle on the Versions info card); otherwise a hosted game opens on its own in a new tab. */
-const playHref = (v, b) => b.local ? (state.mode === "page" ? "play.html#" + buildSlug(v, b) : b.local) : !b.play ? "play.html#" + buildSlug(v, b) : b.play;
+const soloHref = (v, b) => "launch.html#" + buildSlug(v, b); /* the game on its own, with the loading screen */
+const playHref = (v, b) => b.local ? (state.mode === "page" ? "play.html#" + buildSlug(v, b) : soloHref(v, b)) : !b.play ? "play.html#" + buildSlug(v, b) : b.play;
 const page = document.body.dataset.page;
 
 /* ---------- shell markup ---------- */
@@ -176,10 +177,11 @@ let lastFocus = null;
 function launch(v, b, e, forcePage){
   if (b.local || !b.play){
     if (e) e.preventDefault(); state.last = v.id; store.set("eag.last", v.id);
-    if (b.local && state.mode !== "page" && !forcePage){ renderUser(); window.open(b.local, "_blank", "noopener"); return; }
+    if (b.local && state.mode !== "page" && !forcePage){ renderUser(); window.open(soloHref(v, b), "_blank", "noopener"); return; }
     location.href = "play.html#" + buildSlug(v, b); return;
   }
   state.last = v.id; store.set("eag.last", v.id); renderUser();
+  if (window.L_countPlay) L_countPlay(v, b);   /* hosted games are counted by play.html / launch.html instead */
   state.busy = true; $("#status").classList.add("busy");
   $("#stTitle").textContent = `Launching ${v.name}`; $("#stSub").textContent = bName(b) ? `${bName(b)} build` : "opening eaglercraft.com";
   clearTimeout(launch.t); launch.t = setTimeout(() => { state.busy = false; $("#status").classList.remove("busy"); setStatus(v, b); }, 2500);
@@ -235,4 +237,6 @@ requestAnimationFrame(() => document.documentElement.classList.remove("boot"));
 $("#railOut").addEventListener("click", () => window.EAG_ACCOUNT && window.EAG_ACCOUNT.signOut());
 /* Google sign-in + settings sync (does nothing until js/account-config.js is filled in) */
 { const sc = document.createElement("script"); sc.type = "module"; sc.src = "js/account.js?v=13"; document.head.appendChild(sc); }
+/* play counter (js/plays.js) */
+if (!window.L_countPlay) { const sc = document.createElement("script"); sc.src = "js/plays.js?v=1"; document.head.appendChild(sc); }
 }

@@ -15,6 +15,7 @@ Put each client in its own folder, then point that build's `local` field in `js/
 | Beta 1.3 | `clients/b1.3/` | `clients/b1.3/index.html` (added) |
 | Indev | `clients/indev/` | `clients/indev/index.html` (added) |
 | Astra Client 1.8.8 WASM | `clients/astra-1.8.8-wasm/` | `clients/astra-1.8.8-wasm/index.html` (added) |
+| Astra Client 2 1.8.8 WASM | `clients/astra2-1.8.8-wasm/` | `clients/astra2-1.8.8-wasm/index.html` (added) |
 | EaglerForge 1.8.8 JS | `clients/eaglerforge/` | `clients/eaglerforge/index.html` (added) |
 | Shadow Client 1.8.8 JS | `clients/shadow-1.8.8-js/` | `clients/shadow-1.8.8-js/index.html` (added) |
 | Tuff Client 1.12.2 WASM | `clients/tuff-1.12.2-wasm/` | `clients/tuff-1.12.2-wasm/index.html` (added) |
@@ -24,9 +25,13 @@ Put each client in its own folder, then point that build's `local` field in `js/
 | EB Client 1.14.4 WASM | `clients/eb-1.14.4-wasm/` | `clients/eb-1.14.4-wasm/index.html` (added) |
 | EB Client 1.8.8 WASM | `clients/eb-1.8.8-wasm/` | `clients/eb-1.8.8-wasm/index.html` (added) |
 | Modern Client 1.12.2 WASM | `clients/modern-1.12.2-wasm/` | `clients/modern-1.12.2-wasm/index.html` (added; multi-file, needs JSPI) |
+| Dylan Client 26.3 WASM | `clients/dylan-26.3/` | `clients/dylan-26.3/index.html` (added) |
+| Resent Client 1.8.8 WASM | `clients/resent-1.8.8-wasm/` | `clients/resent-1.8.8-wasm/index.html` (added) |
 
 Once `local` is set, every Play button for that build opens `play.html` and runs the game inside the launcher.
 Builds with an empty `local` keep linking to eaglercraft.com.
+
+Loading screen: after adding or replacing a client, run `python3 scripts/update-sizes.py` so its loading bar shows real progress.
 
 Auto-join: after adding a version here, run `python3 scripts/add-join-support.py` once. It lets the Servers page's Join button connect the game to the chosen server automatically.
 
@@ -41,3 +46,14 @@ name that downloads the parts, joins them in the browser and opens the game.
 
 Keep the whole site under 1 GB (the GitHub Pages limit). Chromium Client (about 480 MB) is not hosted
 for that reason; its card opens chromiumclient.com instead.
+
+## Offline downloads
+
+Every hosted client gets a "Download offline" button. Single-file clients download their page as-is; clients made of several files are zipped in the browser (file list in `js/client-sizes.js`, made by `scripts/update-sizes.py`).
+
+## Clients on the second site
+
+Big clients live in [eaglercraftlaunchers/featherlauncher-clientextras](https://github.com/eaglercraftlaunchers/featherlauncher-clientextras)
+(served at https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/) because this site is close to the 1 GB limit:
+Enhanced Client 1.14.4, Modpack Version 1 (1.14.4) and Halloween FestiveCraft 1.8.8, all by Hylex Clients (st4rf1re.space), and Chromium Client 26.2 (Launcher, Standard, Shaders). They have their own "Hylex" list on the Versions page (edition "hylex"; see EDITIONS in js/clients.js).
+Their `local` in js/clients.js is the full URL. Their sizes and asset parts are listed in REMOTE in scripts/update-sizes.py.

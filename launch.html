@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FeatherLauncher</title>
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="css/launcher.css?v=27">
+<script>try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled")}catch(e){}</script>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}#game{position:fixed;inset:0}</style>
+</head>
+<body>
+<!-- A hosted game on its own in this tab (used when "Open inside launcher" is off), with the
+     FeatherLauncher loading screen while it downloads. launch.html?join=wss://...#build-slug -->
+<div id="game"></div>
+<script src="js/clients.js"></script>
+<script src="js/client-sizes.js"></script>
+<script src="js/gameload.js"></script>
+<script src="js/plays.js?v=1"></script>
+<script>
+(function () {
+  const slug = id => String(id).replace(/[^A-Za-z0-9]+/g, "-");
+  const buildSlug = (v, b) => slug(v.id + (b.ver ? "-" + b.ver : "") + (b.label ? "-" + b.label : "")).toLowerCase();
+  const want = location.hash.slice(1);
+  let hit = null;
+  for (const v of window.VERSIONS) for (const b of v.builds) if (!hit && b.local && buildSlug(v, b) === want) hit = {v, b};
+  if (!hit){ location.replace("versions.html"); return; }
+  const {v, b} = hit;
+  document.title = v.name + " · FeatherLauncher";
+  const join = new URLSearchParams(location.search).get("join");
+  const src = join && /^wss?:\/\//i.test(join) ? b.local + "?joinServer=" + encodeURIComponent(join) : b.local;
+  const wrap = document.getElementById("game");
+  L_countPlay(v, b);
+  const frame = L_mountGame(wrap, {name: v.name, sub: [b.ver, b.label].filter(Boolean).join(" "), src});
+  /* keep the keyboard on the game */
+  const focusGame = () => { try { frame.contentWindow.focus(); } catch (e) { frame.focus(); } };
+  frame.addEventListener("load", () => {
+    focusGame();
+    try { frame.contentWindow.addEventListener("pointerdown", focusGame, true); } catch (e) {}
+  });
+  addEventListener("keydown", focusGame);
+  addEventListener("focus", () => setTimeout(focusGame, 0));
+  addEventListener("hashchange", () => location.reload());
+})();
+</script>
+</body>
+</html>

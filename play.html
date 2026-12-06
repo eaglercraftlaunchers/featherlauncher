@@ -9,7 +9,7 @@
 <link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=22">
+<link rel="stylesheet" href="css/launcher.css?v=27">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="play" data-bg="images/home-bg.png">
@@ -27,7 +27,10 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=17"></script>
+<script src="js/plays.js?v=1"></script>
+<script src="js/launcher.js?v=19"></script>
+<script src="js/client-sizes.js"></script>
+<script src="js/gameload.js"></script>
 <script>
 {
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
@@ -46,11 +49,12 @@ if (!hit){
   const join = new URLSearchParams(location.search).get("join");
   const src = b.local && join && /^wss?:\/\//i.test(join) ? b.local + "?joinServer=" + encodeURIComponent(join) : b.local;
   if (b.local){
-    wrap.innerHTML = `<iframe src="${esc(src)}" title="${esc(v.name)}" allow="fullscreen; pointer-lock; autoplay; gamepad" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>`;
-    $("#gNew").href = src;
+    /* FeatherLauncher loading screen while the game downloads and starts (js/gameload.js) */
+    L_countPlay(v, b);
+    const frame = L_mountGame(wrap, {name: v.name, sub: L.bName(b), src});
+    $("#gNew").href = "launch.html" + (join ? "?join=" + encodeURIComponent(join) : "") + "#" + buildSlug(v, b);
     /* Keep keyboard focus in the game. The game blocks the browser's normal "click to focus",
        so a click on it could leave keys going to this page while the mouse still worked. */
-    const frame = wrap.querySelector("iframe");
     const focusGame = () => { try { frame.contentWindow.focus(); } catch (e) { frame.focus(); } };
     frame.addEventListener("load", () => {
       focusGame();
