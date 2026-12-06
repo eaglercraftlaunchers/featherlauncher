@@ -118,13 +118,25 @@ const BGS = [
   {id: "sunset", name: "Sunset River", thumb: "images/bg/sunset-thumb.jpg"},
   {id: "creaking", name: "Pale Garden", thumb: "images/bg/creaking-thumb.jpg"},
 ];
+/* OLED theme shows the background picture "glitched": three copies of it (a dark mint-tinted base and two
+   colour-split copies that jump now and then). They copy whatever picture launcher.css gives .bg::before */
+function syncGlitch(){
+  const bg = $(".bg"); if (!bg || !bg.classList.contains("has-img")) return;
+  let g = bg.querySelector(".glitch");
+  if (!g){ g = document.createElement("div"); g.className = "glitch"; g.innerHTML = "<i></i><i></i><i></i>"; bg.appendChild(g); }
+  const url = getComputedStyle(bg, "::before").backgroundImage;
+  g.querySelectorAll("i").forEach(i => { i.style.backgroundImage = url; });
+}
 function applyBgPick(){
   const id = store.get("eag.bg"), ok = BGS.some(b => b.id === id && id !== "classic");
   if (ok) document.documentElement.setAttribute("data-bg", id); else document.documentElement.removeAttribute("data-bg");
+  syncGlitch();
 }
 function applyTheme(){
   if (store.get("eag.theme") === "oled") document.documentElement.setAttribute("data-theme", "oled"); else document.documentElement.removeAttribute("data-theme");
+  syncGlitch();
 }
+syncGlitch();
 document.addEventListener("eag-account", applyBgPick);
 document.addEventListener("eag-account", applyTheme);  /* a synced pick from your account shows right away */
 function setBg(sc, fade){

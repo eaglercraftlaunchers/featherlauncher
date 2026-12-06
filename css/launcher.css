@@ -625,7 +625,6 @@ html.boot .main>section,html.boot .main>footer{animation:none}
 /* ---------- OLED theme (Settings > Theme): pure black with a mint accent ---------- */
 html[data-theme="oled"]{--ground:#000;--win:#000;--rail:#000;--pill:#0b0b0b;--line:#ffffff14;--acc:#74e3a4;--acc2:#74e3a4;--mint:#74e3a4;--mint2:#8ff0b9;--mintink:#04261a;background:#000}
 html[data-theme="oled"] body{background:#000}
-html[data-theme="oled"] .bg{display:none}
 html[data-theme="oled"] .app{background:#000}
 html[data-theme="oled"] .rail{border-right:1px solid #ffffff0f}
 html[data-theme="oled"] .rgroup{background:#0b0b0b}
@@ -657,7 +656,6 @@ html[data-theme="oled"] .official svg{color:var(--mint)}
 html[data-theme="oled"] .bgopt[aria-pressed="true"]{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint)}
 html[data-theme="oled"] .bgopt[aria-pressed="true"]::after{background:var(--mint);color:var(--mintink)}
 html[data-theme="oled"] .vsort:focus-within,html[data-theme="oled"] .vsearch:focus-within,html[data-theme="oled"] .dselect:focus-within{outline-color:var(--mint)}
-html[data-theme="oled"] #bgPick{opacity:.45;pointer-events:none}
 /* theme picker tiles: small drawn previews */
 .bgopt.themeopt .tprev{display:grid;grid-template-columns:18% 1fr;gap:6%;aspect-ratio:16/9;padding:8%;background:linear-gradient(135deg,#2a1f3d,#14101c)}
 .themeopt .tprev i{display:block;border-radius:6px;background:#ffffff14}
@@ -709,3 +707,30 @@ html[data-theme="oled"] .credit a{color:var(--mint)}
 html[data-theme="oled"] .edintro{background:#0b0b0b;backdrop-filter:none}
 html[data-theme="oled"] .gcards .vfam{color:var(--mint)}
 html[data-theme="oled"] .gcards .vfam::before{background:var(--mint)}
+
+/* OLED: the background picture comes back, glitched instead of blurred */
+.glitch{display:none}
+html[data-theme="oled"] .bg.has-img::before{display:none}
+html[data-theme="oled"] .glitch{display:block;position:absolute;inset:-12px;overflow:hidden}
+html[data-theme="oled"] .glitch i{position:absolute;inset:0;background:center/cover no-repeat}
+html[data-theme="oled"] .glitch i:nth-child(1){filter:grayscale(1) brightness(.6) contrast(1.35) sepia(.6) hue-rotate(95deg) saturate(1.6)}
+html[data-theme="oled"] .glitch i:nth-child(2),html[data-theme="oled"] .glitch i:nth-child(3){mix-blend-mode:screen;opacity:.45}
+html[data-theme="oled"] .glitch i:nth-child(2){filter:grayscale(1) brightness(.5) sepia(1) hue-rotate(-60deg) saturate(7);transform:translateX(7px);animation:glitchA 6.5s steps(1) infinite}
+html[data-theme="oled"] .glitch i:nth-child(3){filter:grayscale(1) brightness(.5) sepia(1) hue-rotate(110deg) saturate(7);transform:translateX(-7px);animation:glitchB 6.5s steps(1) infinite}
+html[data-theme="oled"] .glitch::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0000 0 2px,#0000008c 2px 3px);pointer-events:none}
+@keyframes glitchA{
+  0%,100%{transform:translateX(5px);clip-path:none}
+  62%{transform:translate(-14px,2px);clip-path:inset(18% 0 64% 0)}
+  63%{transform:translate(18px,-1px);clip-path:inset(52% 0 30% 0)}
+  64%{transform:translateX(5px);clip-path:none}
+  88%{transform:translate(-9px,0);clip-path:inset(76% 0 8% 0)}
+  89%{transform:translateX(5px);clip-path:none}}
+@keyframes glitchB{
+  0%,100%{transform:translateX(-5px);clip-path:none}
+  62%{transform:translate(16px,-2px);clip-path:inset(30% 0 48% 0)}
+  63%{transform:translate(-20px,1px);clip-path:inset(8% 0 80% 0)}
+  64%{transform:translateX(-5px);clip-path:none}
+  88%{transform:translate(11px,0);clip-path:inset(60% 0 22% 0)}
+  89%{transform:translateX(-5px);clip-path:none}}
+html[data-theme="oled"] .bg::after{background:linear-gradient(90deg,#000000e0 0%,#00000099 45%,#00000059 100%),linear-gradient(0deg,#000000b3,transparent 40%)}
+@media (prefers-reduced-motion:reduce){html[data-theme="oled"] .glitch i{animation:none!important}}
