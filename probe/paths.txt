@@ -1,6 +1,0 @@
-api/mods 404 text/html; charset=utf-8
-mods.json 404 text/html; charset=utf-8
-api/mods.json 404 text/html; charset=utf-8
-data/mods.json 404 text/html; charset=utf-8
-robots.txt 404 text/html; charset=utf-8
-sitemap.xml 404 text/html; charset=utf-8

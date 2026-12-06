@@ -1,0 +1,86 @@
+{
+ "source": "https://hylex.hbmc.net/",
+ "updated": "2026-12-06T12:09:01.409Z",
+ "mods": [
+  {
+   "id": "emerald",
+   "name": "Emerald and Ruby Armor",
+   "author": "@EaglerMeow",
+   "description": "Adds a full emerald and ruby armor set with a simple designs. Includes a helmet, chestplate, leggings, and boots for a complete set.",
+   "image": "https://hylex.hbmc.net/assets/rubys.png",
+   "download": "https://drive.usercontent.google.com/download?id=13g_TKc_TU3mTJMdok1kdYbaeeOvb61cm&export=download&authuser=0",
+   "category": "Client Mod",
+   "date": "2026-09-03"
+  },
+  {
+   "id": "herobrine",
+   "name": "Creepypasta Mod",
+   "author": "@Itzsplicez",
+   "description": "Adds a bunch of creepypastas from early minecraft.",
+   "image": "https://hylex.hbmc.net/assets/herobrine.png",
+   "download": "https://drive.usercontent.google.com/download?id=1_vnTzDnZj01MPcZjhmaV7egeKa7CRfar&export=download&authuser=0&confirm=t&uuid=61705208-16bf-40c6-b723-7aefc9bb717b&at=AFYLz4OIYtIMKseJlQMSwaoxaGG2:1788122221855",
+   "category": "Client Mod",
+   "date": "2026-08-30"
+  },
+  {
+   "id": "tbs",
+   "name": "The Broken Script",
+   "author": "@Itzsplicez",
+   "description": "Adds a psychological horror mod that gives Eaglercraft a creepy and unsettling feeling with a darker and more disturbing atmosphere.",
+   "image": "https://hylex.hbmc.net/assets/mm2.png",
+   "download": "https://drive.usercontent.google.com/u/0/uc?id=1GUtMP5_Ji4-oiB1YoV6vx0edu3nn19Uq&export=download",
+   "category": "Client Mod",
+   "date": "2026-08-15"
+  },
+  {
+   "id": "famf",
+   "name": "Familiar Fauna",
+   "author": "@Ellinuxchiep",
+   "description": "New Mobs such as Deer's And Turkey's, including insects too. More food, like venison and turkey legs. A ton of items like bug habitats and other stuff. Beta 1.0.0 Familiar Fauna port.",
+   "image": "https://hylex.hbmc.net/assets/deer.png",
+   "download": "https://drive.usercontent.google.com/u/0/uc?id=1_fGBDeRS3JgIgMZUdczHOmR4e_tZvnSK&export=download",
+   "category": "Client Mod",
+   "date": "2026-08-19"
+  },
+  {
+   "id": "wool",
+   "name": "Woolia Mod",
+   "author": "@Crazlymixed",
+   "description": "Adds tons of diffrent wool blocks to the game and there good for building.",
+   "image": "https://hylex.hbmc.net/assets/wool.png",
+   "download": "https://drive.usercontent.google.com/download?id=1zpAQyfrhut3SE5MnYANtGf1IV0tfxuck&export=download&authuser=0&confirm=t&uuid=7e122e5f-c423-4c47-aaf5-c39e9729f426&at=AMrWOn1xoy7_m6gIZbABTq4jjnzO:1788911798569",
+   "category": "Client Mod",
+   "date": "2026-09-08"
+  },
+  {
+   "id": "playime",
+   "name": "Playtime",
+   "author": "@Crazlymixed",
+   "description": "Tracks playime on servers and provides fps boost.",
+   "image": "https://hylex.hbmc.net/assets/clock.png",
+   "download": "https://drive.usercontent.google.com/u/0/uc?id=1AFdZHdY3-HtZ6Ezzloc-CYH_MyfKJDGI&export=download",
+   "category": "Client Mod",
+   "date": "2026-08-20"
+  },
+  {
+   "id": "furnace",
+   "name": "Ore Furnaces",
+   "author": "@Crazlymixed",
+   "description": "Adds new furnaces into the game with each having a boost in speed.",
+   "image": "https://hylex.hbmc.net/assets/furnace.png",
+   "download": "https://drive.usercontent.google.com/download?id=1WcH4-BXwJ6wLXMoYx7CTi4868aTAU6tp&export=download&authuser=0&confirm=t&uuid=bab05271-f6de-4400-bff2-ac32c12f9ac8&at=AFYLz4OavBGewwqZKZKY9XBWnoOQ:1788113539759",
+   "category": "Client Mod",
+   "date": "2026-08-30"
+  },
+  {
+   "id": "randomitem",
+   "name": "Random Item Drops",
+   "author": "@Crazlymixed",
+   "description": "Breaking blocks gives a random items challange yourself to beat the game this way.",
+   "image": "https://hylex.hbmc.net/assets/randomitems.png",
+   "download": "https://drive.usercontent.google.com/download?id=13Sv-vGGAVPQWUEq77_0f-7XE08Emoqcs&export=download&authuser=0&confirm=t&uuid=8ff8e14f-9a5c-4c1e-80be-61a1dea4eaf1&at=AFYLz4NEuK9OrDUSEFMwvK-LUEim:1787795933332",
+   "category": "Client Mod",
+   "date": "2026-08-26"
+  }
+ ]
+}

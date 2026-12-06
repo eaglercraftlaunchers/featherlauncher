@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texture packs · FeatherLauncher</title>
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="css/launcher.css?v=30">
+<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
+</head>
+<body data-page="packs" data-bg="images/home-bg.png">
+<div class="app">
+  <div class="main">
+    <section class="page vpage spage mpage">
+      <div class="hsechead">
+        <div><h2>TEXTURE PACKS</h2><p>Resource packs for Eaglercraft, live from <a href="https://modrinth.com/resourcepacks" target="_blank" rel="noopener">Modrinth</a>. Every pack belongs to its creator.</p></div>
+        <button class="sdet" type="button" id="refresh">Refresh</button>
+      </div>
+      <div class="vtools">
+        <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search texture packs</span><input id="q" type="search" placeholder="Search texture packs..." autocomplete="off"></label>
+        <label class="vsort"><span class="sr">Game version</span><select id="ver">
+          <option value="1.8">1.8.8 (most clients)</option><option value="1.12">1.12.2</option><option value="1.5">1.5.2</option><option value="1.14">1.14.4</option><option value="">Any version</option></select></label>
+        <label class="vsort"><span class="sr">Sort</span><select id="sort"><option value="downloads">Most downloaded</option><option value="follows">Most followed</option><option value="updated">Recently updated</option><option value="newest">Newest</option><option value="relevance">Best match</option></select></label>
+      </div>
+      <p class="mcredit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span>Packs and downloads come straight from <a href="https://modrinth.com" target="_blank" rel="noopener">Modrinth</a>. FeatherLauncher doesn't host or change them. To use one: download the .zip, then in Eaglercraft open Options, Resource Packs, and add it.</span></p>
+      <p class="snote" id="snote" role="status">Loading texture packs from Modrinth...</p>
+      <div class="mgrid" id="mgrid"></div>
+      <div class="smore" id="more" hidden><button class="sdet" type="button" id="moreBtn">Load more</button></div>
+    </section>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/launcher.js?v=21"></script>
+<script>
+{
+/* Live list from Modrinth's public API (api.modrinth.com/v2, no key needed, allows calls from any site).
+   Only resource packs that list the picked Minecraft version are shown. Download asks Modrinth for the
+   newest file made for that version and opens it; the pack page is always one click away. */
+const {$, esc, toast} = window.L;
+const API = "https://api.modrinth.com/v2";
+const VERS = {"1.8": ["1.8", "1.8.8", "1.8.9"], "1.12": ["1.12.2"], "1.5": ["1.5.2"], "1.14": ["1.14.4"], "": []};
+const PER = 24;
+let hits = [], offset = 0, total = 0, ticket = 0, timer;
+const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : String(n);
+const RES = /^\d+x$/;
+
+function card(h, i){
+  const res = (h.display_categories || h.categories || []).filter(c => RES.test(c)).slice(0, 1);
+  const pic = h.featured_gallery || h.gallery && h.gallery[0];
+  const art = pic ? `<div class="mart"><img src="${esc(pic)}" alt="" loading="lazy"></div>`
+            : h.icon_url ? `<div class="mart icon"><img src="${esc(h.icon_url)}" alt="" loading="lazy"></div>`
+            : `<div class="mart"><span>${esc(h.title.charAt(0))}</span></div>`;
+  return `<article class="mcard">${art}
+    <div class="mbody"><h3>${esc(h.title)}</h3>
+      <div class="mby">by <a href="https://modrinth.com/user/${encodeURIComponent(h.author)}" target="_blank" rel="noopener">${esc(h.author)}</a></div>
+      ${h.description ? `<p>${esc(h.description)}</p>` : ""}
+      <div class="schips"><span class="schip" data-count>${fmt(h.downloads)} downloads</span>${res.map(r => `<span class="schip">${esc(r)}</span>`).join("")}</div>
+      <div class="sacts"><button class="sjoin" type="button" data-dl="${i}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>GET</button>
+        <a class="sdet slink" href="https://modrinth.com/resourcepack/${esc(h.slug)}" target="_blank" rel="noopener">Modrinth page</a></div>
+    </div></article>`;
+}
+
+async function load(more){
+  const my = ++ticket, ver = $("#ver").value, q = $("#q").value.trim();
+  if (!more){ hits = []; offset = 0; $("#mgrid").innerHTML = ""; $("#snote").textContent = "Loading texture packs from Modrinth..."; }
+  const facets = [["project_type:resourcepack"]];
+  if (VERS[ver].length) facets.push(VERS[ver].map(v => "versions:" + v));
+  const u = `${API}/search?limit=${PER}&offset=${offset}&index=${$("#sort").value}&facets=${encodeURIComponent(JSON.stringify(facets))}` + (q ? "&query=" + encodeURIComponent(q) : "");
+  $("#moreBtn").disabled = true;
+  try {
+    const r = await fetch(u); if (!r.ok) throw new Error(r.status);
+    const d = await r.json(); if (my !== ticket) return;
+    const start = hits.length;
+    hits = hits.concat(d.hits); total = d.total_hits; offset = hits.length;
+    $("#mgrid").insertAdjacentHTML("beforeend", d.hits.map((h, k) => card(h, start + k)).join(""));
+    $("#snote").textContent = total ? `${total.toLocaleString()} packs on Modrinth for ${ver ? $("#ver").selectedOptions[0].text.replace(/ \(.*/, "") : "any version"}${q ? ` matching "${q}"` : ""}. Showing ${hits.length}.` : "No texture packs match that.";
+    $("#more").hidden = hits.length >= total;
+  } catch (e) {
+    if (my !== ticket) return;
+    $("#snote").textContent = "Couldn't reach Modrinth right now. Press Refresh to try again.";
+  }
+  $("#moreBtn").disabled = false;
+}
+
+async function download(h, btn){
+  const ver = VERS[$("#ver").value];
+  btn.disabled = true;
+  try {
+    const r = await fetch(`${API}/project/${h.project_id}/version` + (ver.length ? "?game_versions=" + encodeURIComponent(JSON.stringify(ver)) : ""));
+    const vs = r.ok ? await r.json() : [];
+    const f = vs[0] && (vs[0].files.find(x => x.primary) || vs[0].files[0]);
+    if (!f) throw 0;
+    const a = Object.assign(document.createElement("a"), {href: f.url, download: f.filename, rel: "noopener"});
+    document.body.appendChild(a); a.click(); a.remove();
+    toast(`Downloading ${f.filename} from Modrinth`);
+  } catch (e) {
+    window.open(`https://modrinth.com/resourcepack/${h.slug}/versions`, "_blank", "noopener");
+  }
+  btn.disabled = false;
+}
+
+$("#q").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => load(), 350); });
+$("#ver").addEventListener("change", () => load());
+$("#sort").addEventListener("change", () => load());
+$("#refresh").addEventListener("click", () => load());
+$("#moreBtn").addEventListener("click", () => load(true));
+$("#mgrid").addEventListener("click", e => { const b = e.target.closest("[data-dl]"); if (b) download(hits[+b.dataset.dl], b); });
+load();
+}
+</script>
+</body>
+</html>
