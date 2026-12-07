@@ -30,6 +30,8 @@
   for (const v of window.VERSIONS) for (const b of v.builds) if (!hit && b.local && buildSlug(v, b) === want) hit = {v, b};
   if (!hit){ location.replace("versions.html"); return; }
   const {v, b} = hit;
+  /* Bedrock and other builds that need their own tab can't run in a frame: go straight to the game */
+  if (b.isolated){ location.replace(L_isoHref(b)); return; }
   document.title = v.name + " · FeatherLauncher";
   const join = new URLSearchParams(location.search).get("join");
   const src = join && /^wss?:\/\//i.test(join) ? b.local + "?joinServer=" + encodeURIComponent(join) : b.local;

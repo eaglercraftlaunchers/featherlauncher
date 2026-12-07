@@ -35,7 +35,7 @@ const findBuild = s => { for (const v of list) for (const b of v.builds) if (bui
 /* Where a Play link goes. Games open inside the launcher only when "Open inside launcher" is on
    (the toggle on the Versions info card); otherwise a hosted game opens on its own in a new tab. */
 const soloHref = (v, b) => "launch.html#" + buildSlug(v, b); /* the game on its own, with the loading screen */
-const playHref = (v, b) => b.local ? (state.mode === "page" ? "play.html#" + buildSlug(v, b) : soloHref(v, b)) : !b.play ? "play.html#" + buildSlug(v, b) : b.play;
+const playHref = (v, b) => b.isolated ? L_isoHref(b) : b.local ? (state.mode === "page" ? "play.html#" + buildSlug(v, b) : soloHref(v, b)) : !b.play ? "play.html#" + buildSlug(v, b) : b.play;
 const page = document.body.dataset.page;
 /* running as the installed app (its own window), see manifest.webmanifest and sw.js */
 const APP = matchMedia("(display-mode: standalone), (display-mode: window-controls-overlay), (display-mode: minimal-ui)").matches || navigator.standalone === true;
@@ -186,7 +186,7 @@ function renderUser(){
 function setStatus(v, b){
   if (state.busy) return;
   $("#stTitle").textContent = `Ready: ${v.name}`;
-  const src = b && b.local ? "Runs in this launcher" : b && !b.play ? "Coming soon" : "eaglercraft.com";
+  const src = b && b.isolated ? "Opens in its own tab" : b && b.local ? "Runs in this launcher" : b && !b.play ? "Coming soon" : "eaglercraft.com";
   $("#stSub").textContent = b && bName(b) ? `${bName(b)} build · ${src}` : src;
 }
 
@@ -196,6 +196,9 @@ let lastFocus = null;
 function launch(v, b, e, forcePage){
   if (b.local || !b.play){
     if (e) e.preventDefault(); state.last = v.id; store.set("eag.last", v.id);
+    /* builds that need their own tab (Bedrock) skip the launcher's frame and loading screen */
+    if (b.isolated){ renderUser(); if (window.L_countPlay) L_countPlay(v, b);
+      if (state.mode === "page" || forcePage) location.href = L_isoHref(b); else window.open(L_isoHref(b), "_blank", "noopener"); return; }
     if (b.local && state.mode !== "page" && !forcePage){ renderUser(); window.open(soloHref(v, b), "_blank", "noopener"); return; }
     location.href = "play.html#" + buildSlug(v, b); return;
   }

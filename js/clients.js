@@ -73,9 +73,13 @@ window.VERSIONS = [
    scene:{sky:"#a9c8ff",sky2:"#6a8fd8",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:60},
    builds:[{label:"",play:"https://eaglercraft.com/play?version=indev",local:"clients/indev/index.html",dl:""}]},
   {id:"bedrock", image:"images/bedrock.png", pop:10, title:"Bedrock", name:"Eaglercraft Bedrock", group:"vanilla", edition:"bedrock",
-   desc:"The Bedrock-style version on eaglercraft.com, playable right in your browser.",
+   desc:"Minecraft Bedrock Edition running right in your browser. It opens in its own tab, and the first start takes a while.",
+   credit:"Jon",
    scene:{sky:"#b48cf0",sky2:"#4a3a9c",grass:"#4fae6a",dirt:"#9a5a3a",stone:"#7d7d85",leaf:"#2f8a4a",sun:"#ffe08a",seed:70},
-   builds:[{label:"",play:"https://eaglercraft.com/play?version=bedrock",local:"",dl:""}]},
+   /* Jon's "cronus" build. The page only holds the loader: the game files (.pak) come from Jon's server (net).
+      isolated: the page needs cross-origin isolation (coi-serviceworker.js next to it), which a page inside the
+      launcher's frame can't get, so Play always opens it on its own (see L_isoHref below). */
+   builds:[{label:"",play:"",local:"clients/bedrock/index.html",isolated:true,net:"https://feather.jonstearns00-3.workers.dev/",dl:""}]},
   /* ---------- Hylex clients (edition "hylex"): Minecraft mods ported to Eaglercraft, from st4rf1re.space.
      Their files are on the second site, https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/
      Add a new release at the top of this block with edition:"hylex" and the same credit/site. ---------- */
@@ -146,3 +150,12 @@ window.VERSIONS = [
    scene:{sky:"#6ad1e3",sky2:"#0f4a5a",grass:"#52a83a",dirt:"#7a4a30",stone:"#7a8088",leaf:"#2c6d27",sun:"#f4fff8",seed:91},
    builds:[{ver:"1.12.2",label:"WASM",play:"",local:"clients/modern-1.12.2-wasm/index.html",dl:""}]}
 ];
+/* Where an isolated build (one that needs its own tab, like Bedrock) opens. On Vercel, vercel.json forwards the
+   game's network calls (__cronus/) to the build's server, so the page needs nothing more. Anywhere else (GitHub
+   Pages) the page is told to send them straight to that server instead. */
+window.L_isoHref = function (b) {
+  let u = b.local;
+  if (b.net && !/\.vercel\.app$/.test(location.hostname))
+    u += "?proxy=" + encodeURIComponent(b.net) + "&music=" + encodeURIComponent(b.net + "cronus-music.zip");
+  return u;
+};

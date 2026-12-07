@@ -38,7 +38,7 @@
     return new Blob([...parts, ...central, e], {type: "application/zip"});
   }
   window.L_offline = {
-    can: b => !!(b && b.local),
+    can: b => !!(b && b.local && !b.isolated),   /* isolated builds (Bedrock) need http(s), so no offline file */
     isZip: b => { const f = b && b.local && files()[b.local]; return !!(f && (Array.isArray(f) || f.zip)); },
     async get(v, b, onProgress){
       const list = files()[b.local];

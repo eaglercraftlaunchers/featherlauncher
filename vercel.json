@@ -1,5 +1,7 @@
 {
   "rewrites": [
+    { "source": "/clients/bedrock/__cronus/:path*", "destination": "https://feather.jonstearns00-3.workers.dev/__cronus/:path*" },
+    { "source": "/clients/bedrock/cronus-music.zip", "destination": "https://feather.jonstearns00-3.workers.dev/cronus-music.zip" },
     { "source": "/__/auth/:path*", "destination": "https://featherlauncher-30f99.firebaseapp.com/__/auth/:path*" },
     { "source": "/__/firebase/:path*", "destination": "https://featherlauncher-30f99.firebaseapp.com/__/firebase/:path*" }
   ]
