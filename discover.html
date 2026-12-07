@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17121f">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=40">
+<link rel="stylesheet" href="css/launcher.css?v=41">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="discover" data-bg="images/home-bg.png">
@@ -29,6 +29,12 @@
         <button type="button" role="tab" id="tab-servers" data-tab="servers" aria-controls="pane-servers">Servers</button>
       </div>
       <div class="dpanel2" id="pane-mods" role="tabpanel" aria-labelledby="tab-mods">
+      <div class="dtabs msrc" role="tablist" aria-label="Mod source">
+        <span class="dind" aria-hidden="true"></span>
+        <button type="button" role="tab" data-src="hylex">Hylex</button>
+        <button type="button" role="tab" data-src="eaglerinth">Eaglerinth</button>
+      </div>
+      <div id="src-hylex">
       <div class="vtools">
         <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search mods</span><input id="mq" type="search" placeholder="Search mods by name, author..." autocomplete="off"></label>
         <label class="vsort"><span class="sr">Sort</span><select id="msort"><option value="new">Recently updated</option><option value="name">Name A to Z</option><option value="site">Hylex's order</option></select></label>
@@ -36,6 +42,11 @@
       <p class="mcredit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><span>All of these mods are made by their authors and published on <a href="https://hylex.hbmc.net/" target="_blank" rel="noopener">hylex.hbmc.net</a> by the Hylex Clients team. FeatherLauncher only lists them: downloads go to Hylex's own links. Need help installing, or made a mod? Ask in the <a href="https://discord.gg/kzGPAuY6GQ" target="_blank" rel="noopener">Hylex Discord</a> or <a href="https://forms.gle/wnMVx46mTPR687C4A" target="_blank" rel="noopener">upload it to Hylex</a>.</span></p>
       <p class="snote" id="msnote" role="status">Loading mods from Hylex...</p>
       <div class="mgrid" id="mmgrid"></div>
+      </div>
+      <div id="src-eaglerinth" hidden>
+      <p class="mcredit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><span>This is <a href="https://www.eaglerinth.xyz" target="_blank" rel="noopener">Eaglerinth</a>, a community library of Eaglercraft import-code mods, shown live from their own site. Every mod belongs to its author and Eaglerinth. FeatherLauncher doesn't host or change them. <a href="https://www.eaglerinth.xyz" target="_blank" rel="noopener">Open Eaglerinth in a new tab</a></span></p>
+      <div class="mframe"><iframe id="eframe" title="Eaglerinth mods" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      </div>
       </div>
       <div class="dpanel2" id="pane-packs" role="tabpanel" aria-labelledby="tab-packs" hidden>
       <div class="vtools">
@@ -263,11 +274,12 @@ window.packsLoad = load;
 {
 /* Mods, Texture packs and Servers as tabs. discover.html#mods, #texture-packs and #servers open a tab directly. */
 const $ = s => document.querySelector(s);
-const SUB = {mods: 'Minecraft mods ported to Eaglercraft, live from <a href="https://hylex.hbmc.net/" target="_blank" rel="noopener">Hylex</a>.',
+const SUB = {mods: 'Eaglercraft mods, live from <a href="https://hylex.hbmc.net/" target="_blank" rel="noopener">Hylex</a> and <a href="https://www.eaglerinth.xyz" target="_blank" rel="noopener">Eaglerinth</a>.',
   servers: 'Top Eaglercraft servers, ranked by <a href="https://topeaglerservers.com" target="_blank" rel="noopener">TopEaglerServers</a>. Join opens them in any client that can join.',
   "texture-packs": 'Texture packs that work in Eaglercraft, live from <a href="https://modrinth.com/resourcepacks" target="_blank" rel="noopener">Modrinth</a>. Every pack belongs to its creator.'};
 let cur = null, packsDone = false, serversDone = false;
 function show(tab){
+  if (tab === "eaglerinth"){ src("eaglerinth"); tab = "mods"; }
   if (!SUB[tab]) tab = "mods";
   cur = tab;
   document.querySelectorAll("[data-tab]").forEach(b => { const on = b.dataset.tab === tab; b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
@@ -279,17 +291,32 @@ function show(tab){
   if (tab === "servers" && !serversDone){ serversDone = true; const s = document.createElement("script"); s.src = "js/servers-page.js"; document.body.appendChild(s); }
   if (location.hash.slice(1) !== tab) history.replaceState(null, "", "#" + tab);
 }
+/* Mods has two sources: Hylex (read live into cards) and Eaglerinth (their site shown live in a frame;
+   its mods sit in Eaglerinth's own database, so the site itself is shown instead of copying from it) */
+function src(name){
+  if (name !== "eaglerinth") name = "hylex";
+  document.querySelectorAll("[data-src]").forEach(b => { const on = b.dataset.src === name; b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
+  $("#src-hylex").hidden = name !== "hylex"; $("#src-eaglerinth").hidden = name !== "eaglerinth";
+  if (name === "eaglerinth" && !$("#eframe").src) $("#eframe").src = "https://www.eaglerinth.xyz/";
+  try { localStorage.setItem("eag.modsrc", name); } catch (e) {}
+  slideIn($(".msrc"));
+}
+document.querySelectorAll("[data-src]").forEach(b => b.addEventListener("click", () => src(b.dataset.src)));
 /* the highlight slides under the picked tab */
-function slide(){
-  const b = document.querySelector('[data-tab][aria-pressed="true"]'), ind = $(".dind"); if (!b) return;
+function slideIn(bar){
+  const b = bar.querySelector('[aria-pressed="true"]'), ind = bar.querySelector(".dind"); if (!b || !b.offsetWidth) return;
   ind.style.width = b.offsetWidth + "px"; ind.style.transform = `translateX(${b.offsetLeft}px)`;
 }
+function slide(){ document.querySelectorAll(".dtabs").forEach(slideIn); }
 addEventListener("resize", slide);
 document.fonts && document.fonts.ready.then(slide);
-requestAnimationFrame(() => requestAnimationFrame(() => $(".dtabs").classList.add("ready")));
+requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".dtabs").forEach(t => t.classList.add("ready"))));
 document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => show(b.dataset.tab)));
 addEventListener("hashchange", () => show(location.hash.slice(1)));
-$("#drefresh").addEventListener("click", () => cur === "mods" ? window.modsLoad(true) : cur === "servers" ? $("#refresh").click() : window.packsLoad());
+$("#drefresh").addEventListener("click", () => cur === "mods" ? (!$("#src-eaglerinth").hidden ? ($("#eframe").src = "https://www.eaglerinth.xyz/") : window.modsLoad(true)) : cur === "servers" ? $("#refresh").click() : window.packsLoad());
+let savedSrc = null; try { savedSrc = localStorage.getItem("eag.modsrc"); } catch (e) {}
+if (location.hash === "#eaglerinth"){ savedSrc = "eaglerinth"; history.replaceState(null, "", "#mods"); }
+src(savedSrc);
 show(location.hash.slice(1));
 }
 </script>
