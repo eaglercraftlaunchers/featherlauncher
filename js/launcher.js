@@ -85,6 +85,7 @@ const ICON = {
   out:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3h8v2H5v14h8v2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2m11.6 4.6L21 12l-4.4 4.4-1.4-1.4 2-2H9v-2h8.2l-2-2z"/></svg>',
   discover:'<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21m0 2.2a8.3 8.3 0 1 0 0 16.6 8.3 8.3 0 0 0 0-16.6"/><path d="M16.6 7.4 14 14 7.4 16.6 10 10zm-2.6 2.6-2.9 1.1-1.1 2.9 2.9-1.1z"/></svg>',
   app:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>',
+  skin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3h7l5.5 3.2-2 4.3-2.5-1.2V21h-9V9.3L5 10.5 3 6.2z"/></svg>',
   friends:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="3.6"/><path d="M2 20c0-3.8 3.1-6 7-6s7 2.2 7 6z"/><circle cx="17" cy="9" r="2.8"/><path d="M17.6 13.1c2.7.3 4.4 2.1 4.4 4.9h-4.3c0-1.9-.7-3.6-2-4.7.6-.1 1.2-.2 1.9-.2"/></svg>',
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
   dl:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>'
@@ -103,6 +104,7 @@ app.insertAdjacentHTML("afterbegin", `
       <a class="ibtn" href="discover.html" aria-label="Discover mods, texture packs and servers" data-tip="Discover content"${cur("discover") || cur("servers")}>${ICON.discover}</a>
     </div>
     <div class="rgroup"><a class="ibtn" href="friends.html" aria-label="Friends" data-tip="Friends"${cur("friends")}>${ICON.friends}</a></div>
+    <div class="rgroup"><a class="ibtn" href="skins.html" aria-label="Skins" data-tip="Skins"${cur("skins")}>${ICON.skin}</a></div>
     </div>
     <div class="rgroup bottom"><button class="ibtn danger" type="button" id="railOut" aria-label="Sign out" data-tip="Sign out" hidden>${ICON.out}</button><a class="ibtn" href="about.html" aria-label="About and help" data-tip="About and help"${cur("about")}>${ICON.info}</a></div>
   </nav>`);
@@ -361,9 +363,11 @@ if ($("#instApp")) $("#instApp").addEventListener("click", async () => {
   else slow("Use the install icon in the address bar, or the browser menu's Install option. If your browser has neither, open the site in Chrome or Edge");
 });
 /* search (Ctrl K), What's new and Report a problem: js/extras.js */
-{ const sc = document.createElement("script"); sc.src = "js/extras.js?v=2"; document.head.appendChild(sc); }
+{ const sc = document.createElement("script"); sc.src = "js/extras.js?v=3"; document.head.appendChild(sc); }
 /* play counter (js/plays.js) */
 if (!window.L_countPlay) { const sc = document.createElement("script"); sc.src = "js/plays.js?v=4"; document.head.appendChild(sc); }
 /* friends and online status (js/friends.js) */
 { const sc = document.createElement("script"); sc.src = "js/friends.js?v=1"; document.head.appendChild(sc); }
+/* skins (js/skins.js): keeps the skin picked on the Skins page in every client's profile */
+if (!window.FSkins) { const sc = document.createElement("script"); sc.src = "js/skins.js?v=1"; document.head.appendChild(sc); }
 }

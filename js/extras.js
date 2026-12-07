@@ -21,6 +21,11 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2026-12-07-skins", title: "Skins", items: [
+    "New Skins page: upload a skin, pick a starter skin or copy a Minecraft player's skin.",
+    "Your skin goes into every client that supports skins, so you only set it once.",
+    "Signed in? Your skin follows you to your other devices."
+  ]},
   {id: "2026-12-07", title: "Pins, search and Report a problem", items: [
     "Pin your favourite versions and servers to Home with the star, and pick up where you left off under Recently played.",
     "Search everything: press Ctrl K (or the Search button at the top) to find versions, clients, servers and mods.",
@@ -98,6 +103,7 @@ const PAGES = [
   {t: "Texture packs", s: "Discover · resource packs from Modrinth", h: "discover.html#texture-packs", k: "discover resource packs textures"},
   {t: "Servers", s: "Discover · top Eaglercraft servers", h: "discover.html#servers", k: "discover multiplayer join"},
   {t: "Settings", s: "Profile, player name, theme, background, Performance mode", h: "settings.html#profile", k: "options profile name avatar picture theme oled background performance lite sign in google account"},
+  {t: "Skins", s: "Pick one skin for every client", h: "skins.html", k: "skin profile character steve alex upload cape"},
   {t: "Play stats", s: "Which clients get played most", h: "stats.html", k: "statistics popular counter"},
   {t: "About and help", s: "Blank screens, offline play, where worlds are saved", h: "about.html", k: "help faq wasm js offline worlds"},
   {t: "What's new", s: "Latest changes to FeatherLauncher", act: "news", k: "changelog updates news"},
