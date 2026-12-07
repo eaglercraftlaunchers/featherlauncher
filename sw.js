@@ -6,7 +6,7 @@
      so a version you've played works without the internet. A quick check (ETag) fetches a new copy when a game is updated.
    - Clients on the second site are asked for as clients/_extras/<path> (see js/gameload.js) so they're saved too.
    Bump VERSION to drop the saved launcher files (saved games are kept). */
-const VERSION = "1";
+const VERSION = "2";
 const SHELL = "feather-shell-v" + VERSION, GAMES = "feather-games-v1";
 const EXTRAS = "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/";
 const CORE = ["./", "index.html", "versions.html", "client.html", "play.html", "launch.html", "discover.html", "settings.html", "about.html",
@@ -15,7 +15,7 @@ const CORE = ["./", "index.html", "versions.html", "client.html", "play.html", "
   "js/topservers.js", "js/servers-page.js", "js/hylex.js", "js/plays.js", "js/account.js", "js/account-config.js",
   "data/servers.json", "data/hylex-mods.json",
   "fonts/outfit-latin.woff2", "fonts/silkscreen-400.woff2", "fonts/silkscreen-700.woff2",
-  "images/logo.png", "images/favicon.png", "images/pill-icon.png", "images/feather-hero.svg", "images/home-bg.png",
+  "images/logo.png", "images/favicon.png", "images/pill-icon.png", "images/feather-hero.svg", "images/home-bg.png", "images/bg/classic-soft.jpg",
   "images/app/icon-192.png", "images/app/icon-512.png"];
 
 self.addEventListener("install", e => {

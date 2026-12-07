@@ -11,8 +11,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17121f">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=41">
-<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
+<link rel="stylesheet" href="css/launcher.css?v=42">
+<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="versions" data-bg="images/home-bg.png">
 <div class="app">
@@ -53,7 +53,7 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=32"></script>
+<script src="js/launcher.js?v=33"></script>
 <script src="js/client-sizes.js"></script>
 <script src="js/offline.js"></script>
 <script>
@@ -98,7 +98,7 @@ function card(v, ver){
   const on = v === sel && (!ver || verOf(v) === ver), b = ver ? buildAt(v, ver) : build(v), dv = ver ? ` data-ver="${esc(ver)}"` : "";
   return `
     <div class="gcard${on ? " on" : ""}">
-      <button class="gart" type="button" data-sel="${esc(v.id)}"${dv} aria-pressed="${on}" aria-label="Select ${esc(v.name)}${ver ? " " + esc(ver) : ""}">${v.image ? `<img src="${esc(v.image)}" alt="">` : `<canvas data-art="${esc(v.id)}"></canvas><span class="glabel">${esc(short(v))}</span>`}${v.tag ? `<span class="gtag">${esc(v.tag)}</span>` : ""}</button>
+      <button class="gart" type="button" data-sel="${esc(v.id)}"${dv} aria-pressed="${on}" aria-label="Select ${esc(v.name)}${ver ? " " + esc(ver) : ""}">${v.image ? `<img src="${esc(v.image)}" alt="" loading="lazy" decoding="async">` : `<canvas data-art="${esc(v.id)}"></canvas><span class="glabel">${esc(short(v))}</span>`}${v.tag ? `<span class="gtag">${esc(v.tag)}</span>` : ""}</button>
       <div class="gfoot"><span>${esc(short(v))}</span><a class="gplay" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-go="${esc(v.id)}"${dv} aria-label="Play ${esc(v.name)}${ver ? " " + esc(ver) : ""}"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></a></div>
     </div>`;
 }
@@ -194,7 +194,7 @@ const sv = store.get("eag.sort"); if (sv && sv !== "az") $("#sort").value = sv;
 renderCards(); renderPanel();
 /* preload every info-card picture so switching cards shows the new one instantly */
 const preload = () => list.forEach(v => { const u = v.banner || v.image; if (u){ const i = new Image(); i.src = u; } });
-if (document.readyState === "complete") preload(); else addEventListener("load", preload);
+if (!window.L.isLite()){ if (document.readyState === "complete") preload(); else addEventListener("load", preload); }
 }
 </script>
 </body>

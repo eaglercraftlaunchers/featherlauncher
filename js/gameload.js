@@ -11,6 +11,8 @@
     "Press F11 or use Fullscreen for the best view.",
     "Stuck on a black screen? Click inside the game once to give it the keyboard."
   ];
+  /* shown instead in Performance mode (slower devices) */
+  const LITE_TIP = "Slower device? In the game's Options > Video Settings, set Render Distance to 2-4 chunks and Graphics to Fast.";
 
   /* clients on the second site are asked for through this site (clients/_extras/...) when the app's service worker
      (sw.js) is running, so they're saved for offline play like the others */
@@ -29,7 +31,7 @@
         ${opt.sub ? `<div class="gl-sub">${esc(opt.sub)}</div>` : ""}
         <div class="gl-bar${total ? "" : " busy"}"><i></i></div>
         <div class="gl-text">Getting the game ready...</div>
-        <div class="gl-tip">${esc(TIPS[Math.floor(Math.random() * TIPS.length)])}</div>
+        <div class="gl-tip">${esc(document.documentElement.classList.contains("lite") ? LITE_TIP : TIPS[Math.floor(Math.random() * TIPS.length)])}</div>
       </div>`;
     wrap.appendChild(box);
     const bar = box.querySelector(".gl-bar"), fill = bar.querySelector("i"), text = box.querySelector(".gl-text");
