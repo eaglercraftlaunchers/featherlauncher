@@ -22,7 +22,7 @@ const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, t
 
 const NEWS = [
   {id: "2026-12-07-skins", title: "Skins", items: [
-    "New Skins page: upload a skin, pick a starter skin or copy a Minecraft player's skin.",
+    "New Skins page: upload a skin, pick a starter skin like Steve or Alex, or copy a Minecraft player's skin.",
     "Your skin goes into every client that supports skins, so you only set it once.",
     "Signed in? Your skin follows you to your other devices."
   ]},
