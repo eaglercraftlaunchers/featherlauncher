@@ -164,6 +164,25 @@ async function start() {
     location.reload();
   };
 
+  /* a Google access token for one extra permission (world backups ask for drive.appdata, js/worlds-cloud.js).
+     Asks Google in a small window the first time and about once an hour after (Google tokens last an hour).
+     Call it straight from a click, so the window isn't blocked. */
+  acct.googleToken = scope => {
+    const k = "eagsync.tok." + scope, u = auth.currentUser;
+    if (!u) return Promise.reject(Object.assign(new Error("Sign in first."), {code: "signed-out"}));
+    try { const t = JSON.parse(sessionStorage.getItem(k) || "null"); if (t && t.uid === u.uid && t.exp > Date.now() + 120000) return Promise.resolve(t.tok); } catch (e) {}
+    const p = new A.GoogleAuthProvider(); p.addScope(scope);
+    if (u.email) p.setCustomParameters({login_hint: u.email});
+    return A.reauthenticateWithPopup(u, p).then(r => {
+      const c = A.GoogleAuthProvider.credentialFromResult(r);
+      if (!c || !c.accessToken) throw Object.assign(new Error("Google didn't give permission."), {code: "no-token"});
+      try { sessionStorage.setItem(k, JSON.stringify({tok: c.accessToken, uid: u.uid, exp: Date.now() + 55 * 60000})); } catch (e) {}
+      return c.accessToken;
+    });
+  };
+  acct.hasToken = scope => { try { const t = JSON.parse(sessionStorage.getItem("eagsync.tok." + scope) || "null"); return !!(t && auth.currentUser && t.uid === auth.currentUser.uid && t.exp > Date.now() + 120000); } catch (e) { return false; } };
+  acct.dropToken = scope => { try { sessionStorage.removeItem("eagsync.tok." + scope); } catch (e) {} };
+
   let back = false; try { back = sessionStorage.getItem("eagsync.redirect") === "1"; sessionStorage.removeItem("eagsync.redirect"); } catch (e) {}
   if (back) A.getRedirectResult(auth).catch(e => { console.warn("[account] redirect result", e); failed(e); });
   A.onAuthStateChanged(auth, async user => {

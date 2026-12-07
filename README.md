@@ -19,6 +19,7 @@
 - **Search everything.** Press Ctrl K (or the search button in the sidebar) to find versions, clients, servers, mods and pages.
 - **What's new.** A short changelog pops up once after each update. Add entries at the top of `NEWS` in `js/extras.js`.
 - **Report a problem.** On a client's page, while playing, or from About. Sends an anonymous report (no account) to Firestore `reports`, read in the Firebase console; falls back to a pre-filled GitHub issue.
+- **Cloud world backups.** The Worlds page finds the singleplayer worlds of every client that runs inside the launcher, and backs them up to the player's own Google Drive (a hidden app folder, `drive.appdata`), or to a `.flworld` file. Restore on any device. Needs the Google Drive API turned on and the `drive.appdata` scope on the OAuth consent screen (see `js/worlds-cloud.js`).
 - **Your profile.** Set a player name and a profile picture, and pick which version Play Now launches.
 
 ![All versions](screenshots/versions.png)

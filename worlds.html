@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worlds · FeatherLauncher</title>
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17121f">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="css/launcher.css?v=42">
+<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
+<style>
+body[data-page="worlds"] .page{margin-inline:auto;width:100%;max-width:1150px}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.wgrid .panel{margin-bottom:0}
+.whead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px;flex-wrap:wrap}
+.whead h2{margin:0}
+.whead small{color:var(--mute);font-size:14px}
+.wrow{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.wrow:first-child{border-top:0}
+.wico{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;background:linear-gradient(#5aa83a 0 38%,#8a5a34 38%);box-shadow:inset 0 0 0 1px #0004;image-rendering:pixelated}
+.wico.cloud{background:#2a2238;color:var(--acc2)}
+.wico svg{width:24px;height:24px}
+.wtxt{flex:1;min-width:0}
+.wtxt b{display:block;font-weight:800;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wtxt small{display:block;color:var(--mute);font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wtxt small.ok{color:#86efac}
+.wbtns{display:flex;gap:8px;flex:none;align-items:center}
+.wbtns .btn{white-space:nowrap}
+.wbar{height:4px;border-radius:4px;background:#ffffff14;overflow:hidden;margin-top:6px}
+.wbar i{display:block;height:100%;width:0;background:var(--acc2);transition:width .2s}
+.wempty{color:var(--mute);margin:10px 0 0;font-size:15px}
+.wgroup{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:16px 0 0}
+.wgroup:first-child{margin-top:6px}
+.wgate{text-align:center;padding:30px 20px}
+.wgate p{color:var(--mute);margin:0 auto 18px;max-width:44ch}
+.wperks{list-style:none;padding:0;margin:0 auto 20px;display:grid;gap:8px;max-width:340px;text-align:left}
+.wperks li{display:flex;gap:10px;align-items:flex-start;font-size:15px}
+.wperks li::before{content:"✓";color:#86efac;font-weight:800}
+.wnote{color:var(--mute);font-size:14px;margin:14px 0 0}
+.wnote a{text-decoration:underline}
+.wmsg{margin:10px 0 0;font-weight:600;font-size:14px}
+.wmsg.bad{color:#ffb4b4}
+.wmsg.ok{color:#86efac}
+.wtools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.xbtn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center;flex:none}
+.xbtn:hover{color:#ffb4b4;border-color:#ef444480}
+.xbtn svg{width:17px;height:17px}
+@media (max-width:900px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.wrow{flex-wrap:wrap}.wbtns{width:100%;justify-content:flex-end}}
+</style>
+</head>
+<body data-page="worlds" data-bg="images/home-bg.png">
+<div class="app">
+  <div class="main">
+    <section class="page">
+      <h1 class="h">Worlds</h1>
+      <p class="lead">Back up your singleplayer worlds to your Google account, then get them back on any device, or after clearing your browser.</p>
+      <div class="wgrid">
+        <div class="panel">
+          <div class="whead"><h2>On this device</h2><small id="locN"></small></div>
+          <div id="locList" aria-live="polite"><p class="wempty">Looking for worlds...</p></div>
+          <p class="wmsg" id="locMsg" role="status" hidden></p>
+          <p class="wnote">Close any game tab before backing up or restoring. Worlds from clients that open on eaglercraft.com or another site are saved there, so they don't show up here. <a href="#" id="howWhy">Why?</a></p>
+          <p class="wnote" id="whyMore" hidden>Your browser keeps each website's saves separate. This page can see the worlds of every client that runs inside FeatherLauncher on <b id="siteNm"></b>. Worlds on another FeatherLauncher address (like the github.io or vercel.app one) are separate too, and a cloud backup is the easy way to move them over.</p>
+        </div>
+        <div class="panel" id="cloudP">
+          <div class="whead"><h2>In your Google Drive</h2><small id="cloudN"></small></div>
+          <div id="cloudGate" class="wgate" hidden>
+            <h2 id="gateT" style="font-size:20px">Sign in to back up your worlds</h2>
+            <ul class="wperks" id="gatePerks">
+              <li>Back up any world in one click</li>
+              <li>Get it back on any computer or Chromebook</li>
+              <li>Saved in your own Google Drive, free</li>
+              <li>Your settings, pins and skin sync too</li>
+            </ul>
+            <p id="gateP" hidden></p>
+            <button class="btn play sm" type="button" id="gateIn">Sign in with Google</button>
+          </div>
+          <div id="cloudMain" hidden>
+            <div id="cloudList" aria-live="polite"></div>
+            <p class="wmsg" id="cloudMsg" role="status" hidden></p>
+            <p class="wnote" id="cloudNote">Backups go in a hidden FeatherLauncher folder in your Google Drive and use your Drive space (15 GB free). FeatherLauncher can't see any of your other files. The newest 5 backups of each world are kept.</p>
+          </div>
+          <div class="wtools">
+            <button class="btn ghost sm" type="button" id="fileIn">Restore from a file</button><input type="file" id="fileInp" accept=".flworld,application/octet-stream" class="sr">
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/skins.js?v=2"></script>
+<script src="js/worlds.js?v=1"></script>
+<script src="js/worlds-cloud.js?v=1"></script>
+<script src="js/launcher.js?v=39"></script>
+<script>
+{
+const {$, $$, esc, toast} = window.L;
+const W = window.FWorlds, C = window.FCloud;
+const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const CLOUD = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 19a4.5 4.5 0 0 1-.6-9A6.5 6.5 0 0 1 18.4 9 5 5 0 0 1 18 19z"/></svg>';
+let local = [], cloud = null, busy = false, cloudErr = "";
+$("#siteNm").textContent = location.host || "this site";
+$("#howWhy").addEventListener("click", e => { e.preventDefault(); $("#whyMore").hidden = !$("#whyMore").hidden; });
+
+const when = t => { if (!t) return ""; const d = new Date(t), s = (Date.now() - t) / 1000;
+  if (s < 60) return "just now"; if (s < 3600) return Math.round(s / 60) + " min ago"; if (s < 86400) return Math.round(s / 3600) + " h ago";
+  if (s < 86400 * 6) return Math.round(s / 86400) + (s < 86400 * 1.5 ? " day ago" : " days ago");
+  return d.toLocaleDateString(undefined, {day: "numeric", month: "short", year: d.getFullYear() === new Date().getFullYear() ? undefined : "numeric"}); };
+const signedIn = () => !!(window.EAG_ACCOUNT && window.EAG_ACCOUNT.user);
+function msg(id, text, ok){ const m = $(id); m.hidden = !text; m.textContent = text || ""; m.className = "wmsg " + (ok ? "ok" : "bad"); }
+const latest = w => cloud && cloud.find(b => b.db === w.db && b.root === w.root);
+
+/* ---------- this device ---------- */
+function renderLocal(){
+  $("#locN").textContent = local.length ? local.length + (local.length === 1 ? " world" : " worlds") : "";
+  if (!local.length) { $("#locList").innerHTML = `<p class="wempty">No singleplayer worlds here yet. Make one in any version that runs in FeatherLauncher and it shows up here.</p>`; return; }
+  let html = "", last = "";
+  for (const [i, w] of local.entries()) {
+    if (w.label !== last) { html += `<p class="wgroup">${esc(w.label)}</p>`; last = w.label; }
+    const b = latest(w);
+    const sub = b ? `<small class="ok">Backed up ${esc(when(b.at || b.created))}</small>` : `<small>${w.played ? "Played " + esc(when(w.played)) : esc(w.folder)}${w.version ? " · " + esc(w.version) : ""}</small>`;
+    html += `<div class="wrow"><span class="wico" aria-hidden="true"></span><span class="wtxt"><b>${esc(w.name)}</b>${sub}<span class="wbar" hidden><i></i></span></span>
+      <span class="wbtns"><button class="btn ghost sm" type="button" data-save="${i}" title="Download this world as a file">File</button><button class="btn play sm" type="button" data-up="${i}">${b ? "Back up again" : "Back up"}</button></span></div>`;
+  }
+  $("#locList").innerHTML = html;
+}
+async function loadLocal(){
+  try { local = await W.list(); } catch (e) { console.warn("[worlds]", e); local = []; msg("#locMsg", "Couldn't read this browser's worlds: " + (e.message || e)); }
+  local.sort((a, b) => a.label.localeCompare(b.label) || b.played - a.played);
+  renderLocal();
+}
+
+/* ---------- Google Drive ---------- */
+function renderCloud(){
+  const a = window.EAG_ACCOUNT, on = signedIn();
+  $("#cloudGate").hidden = on; $("#cloudMain").hidden = !on;
+  const gate = (title, text, perks, btn) => { $("#gateT").textContent = title; $("#gatePerks").hidden = !perks; $("#gateIn").hidden = !btn;
+    const p = $("#gateP"); p.hidden = !text; p.textContent = text || ""; };
+  if (!a || !a.ready) return gate("Checking your account...", "", false, false);
+  if (!a.enabled) return gate("Cloud backups aren't available", "Sign-in is turned off on this copy of FeatherLauncher. You can still save worlds as files.", false, false);
+  if (!on && a.error) return gate("Sign-in couldn't load", "If you use an ad blocker, turn it off for this site and reload. You can still save worlds as files.", false, false);
+  if (!on) return gate("Sign in to back up your worlds", "", true, true);
+  if (!cloud) {
+    $("#cloudN").textContent = "";
+    $("#cloudList").innerHTML = cloudErr ? `<p class="wempty">${esc(cloudErr)}</p><div class="wtools"><button class="btn play sm" type="button" id="cloudLoad">Try again</button></div>`
+      : `<p class="wempty">Connect your Google Drive to see your backups and make new ones. Google asks once to let FeatherLauncher use its own hidden folder.</p><div class="wtools"><button class="btn play sm" type="button" id="cloudLoad">Connect Google Drive</button></div>`;
+    return;
+  }
+  const total = cloud.reduce((n, b) => n + b.bytes, 0);
+  $("#cloudN").textContent = cloud.length ? cloud.length + (cloud.length === 1 ? " backup · " : " backups · ") + W.size(total) : "";
+  if (!cloud.length) { $("#cloudList").innerHTML = `<p class="wempty">No backups yet. Click Back up next to a world.</p>`; return; }
+  /* newest backup of each world first, older ones under it */
+  const groups = new Map();
+  for (const b of cloud) { const k = b.db + "|" + b.root; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(b); }
+  let html = "";
+  for (const list of groups.values()) list.forEach((b, j) => {
+    const i = cloud.indexOf(b);
+    html += `<div class="wrow"${j ? ' style="padding-left:20px"' : ""}><span class="wico cloud" aria-hidden="true">${CLOUD}</span><span class="wtxt"><b>${esc(b.name || b.folder || "World")}${j ? ' <small style="display:inline;font-weight:500">(older)</small>' : ""}</b>
+      <small>${esc(when(b.at || b.created))} · ${esc(W.size(b.bytes))} · ${esc(b.label || "")}</small><span class="wbar" hidden><i></i></span></span>
+      <span class="wbtns"><button class="btn play sm" type="button" data-get="${i}">Restore</button><button class="xbtn" type="button" data-del="${i}" aria-label="Delete this backup of ${esc(b.name || "world")}" title="Delete backup">${X}</button></span></div>`;
+  });
+  $("#cloudList").innerHTML = html;
+}
+async function loadCloud(tok){
+  try { cloud = await C.list(tok); cloudErr = ""; }
+  catch (e) { console.warn("[cloud]", e); cloud = null; cloudErr = e.message || String(e); }
+  renderCloud(); renderLocal();
+}
+/* Google may need a click to open its window, so every Drive action starts from a button */
+const driveToken = () => C.token();
+const tokErr = e => e && (e.code === "auth/popup-closed-by-user" || e.code === "auth/cancelled-popup-request") ? "The Google window was closed. Click again to connect."
+  : e && e.code === "auth/popup-blocked" ? "Your browser blocked the Google window. Allow pop-ups for this site and try again."
+  : e && e.code === "auth/user-mismatch" ? "Pick the same Google account you're signed in with."
+  : (e && e.message) || String(e);
+
+/* ---------- confirm (Replace / Keep both) ---------- */
+function ask(title, text, btns){
+  return new Promise(done => {
+    document.querySelector(".confirm")?.remove();
+    document.body.insertAdjacentHTML("beforeend", `<div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="cfT" aria-describedby="cfD"><div class="cbox"><h2 id="cfT">${esc(title)}</h2><p id="cfD">${esc(text)}</p>
+      <div class="cbtns" style="flex-wrap:wrap">${btns.map(b => `<button class="btn ${b.cls || "ghost"} sm" type="button" data-c="${b.v}">${esc(b.t)}</button>`).join("")}</div></div></div>`);
+    const box = document.querySelector(".confirm"), prev = document.activeElement;
+    const close = v => { box.remove(); document.removeEventListener("keydown", key); if (prev && prev.focus) prev.focus(); done(v); };
+    const key = e => { if (e.key === "Escape") close(null); };
+    document.addEventListener("keydown", key);
+    box.addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (b) close(b.dataset.c); else if (e.target === box) close(null); });
+    box.querySelector("[data-c]").focus();
+  });
+}
+function bar(btn){ const r = btn.closest(".wrow"), b = r && r.querySelector(".wbar"); if (b) b.hidden = false; return p => { if (b) b.querySelector("i").style.width = Math.round(p * 100) + "%"; }; }
+async function putBack(pk, from){
+  let how = "replace";
+  if (await W.exists(pk.meta)) {
+    how = await ask("Restore " + (pk.meta.name || "this world") + "?", "There's already a world in that save slot on this device. Replace it with the backup from " + when(pk.meta.at) + ", or keep both?",
+      [{v: "", t: "Cancel"}, {v: "copy", t: "Keep both"}, {v: "replace", t: "Replace", cls: "danger"}]);
+    if (!how) return false;
+  }
+  await W.restore(pk, how);
+  toast("✓ " + (pk.meta.name || "World") + (how === "copy" ? " restored as a copy" : " restored") + ". Open " + (pk.meta.label || "the game") + " to play it.");
+  await loadLocal();
+  return true;
+}
+
+document.addEventListener("click", async e => {
+  const t = e.target.closest("button"); if (!t || busy) return;
+  if (t.id === "gateIn") return window.EAG_ACCOUNT && window.EAG_ACCOUNT.signIn();
+  if (t.id === "fileIn") return $("#fileInp").click();
+  if (t.id === "cloudLoad") {
+    const p = driveToken(); t.disabled = true; t.textContent = "Connecting...";
+    try { await loadCloud(await p); } catch (er) { cloudErr = tokErr(er); renderCloud(); }
+    return;
+  }
+  const up = t.dataset.up, save = t.dataset.save, get = t.dataset.get, del = t.dataset.del;
+  if (up == null && save == null && get == null && del == null) return;
+  if (up != null && !signedIn()) { msg("#locMsg", "Sign in with Google to back up worlds to your Drive. Or use File to save one on this device.", true); return window.EAG_ACCOUNT && window.EAG_ACCOUNT.ready && window.EAG_ACCOUNT.signIn(); }
+  busy = true; const label = t.textContent; t.disabled = true;
+  /* ask Google first (while it's still a click), then do the slow part */
+  const tokP = up != null || get != null || del != null ? driveToken() : null;
+  try {
+    if (save != null) {
+      const w = local[+save]; t.textContent = "Packing...";
+      const pk = await W.pack(w);
+      const a = document.createElement("a"); a.href = URL.createObjectURL(pk.blob); a.download = (w.name || w.folder).replace(/[\\/:*?"<>|]/g, "_") + ".flworld";
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      msg("#locMsg", "Saved " + w.name + " as a file (" + W.size(pk.blob.size) + "). Open it here with Restore from a file.", true);
+    } else if (up != null) {
+      const w = local[+up]; const tok = await tokP; t.textContent = "Packing...";
+      const pk = await W.pack(w); t.textContent = "Uploading..."; const prog = bar(t);
+      await C.upload(pk, prog, tok);
+      msg("#locMsg", "✓ " + w.name + " is backed up (" + W.size(pk.blob.size) + ").", true);
+      await loadCloud(tok);
+    } else if (get != null) {
+      const b = cloud[+get]; const tok = await tokP; t.textContent = "Downloading..."; const prog = bar(t);
+      const pk = await W.unpack(await C.download(b.id, prog, tok));
+      t.textContent = "Restoring...";
+      if (await putBack(pk)) msg("#cloudMsg", "✓ " + (b.name || "World") + " is back on this device.", true);
+    } else if (del != null) {
+      const b = cloud[+del];
+      const tok = await tokP;
+      if ((await ask("Delete this backup?", "The backup of " + (b.name || "this world") + " from " + when(b.at || b.created) + " will be removed from your Google Drive. Worlds on this device aren't touched.", [{v: "", t: "Cancel"}, {v: "y", t: "Delete", cls: "danger"}])) !== "y") return;
+      await C.remove(b.id, tok); await loadCloud(tok);
+    }
+  } catch (er) {
+    console.warn("[worlds]", er);
+    const m = tokErr(er);
+    msg(get != null || del != null ? "#cloudMsg" : "#locMsg", "✗ " + m);
+  } finally { busy = false; if (document.contains(t)) { t.disabled = false; t.textContent = label; const r = t.closest(".wrow"), b = r && r.querySelector(".wbar"); if (b) b.hidden = true; } }
+});
+$("#fileInp").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try { const pk = await W.unpack(f); if (await putBack(pk)) msg("#cloudMsg", "✓ " + (pk.meta.name || "World") + " restored from the file.", true); }
+  catch (er) { console.warn("[worlds]", er); msg("#cloudMsg", "✗ " + (er.message || er)); }
+});
+document.addEventListener("eag-account", () => { if (!signedIn()) cloud = null; renderCloud(); renderLocal(); });
+/* already connected in this tab (Google's permission lasts about an hour): show the backups straight away */
+let auto = false;
+function autoLoad(){ if (auto || !signedIn() || !window.EAG_ACCOUNT.hasToken || !window.EAG_ACCOUNT.hasToken(C.SCOPE)) return; auto = true; driveToken().then(loadCloud).catch(() => {}); }
+document.addEventListener("eag-account", autoLoad);
+loadLocal(); renderCloud(); autoLoad();
+}
+</script>
+</body>
+</html>

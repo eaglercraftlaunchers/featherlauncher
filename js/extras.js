@@ -21,6 +21,11 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2026-12-07-worlds", title: "Cloud world backups", items: [
+    "New Worlds page: back up your singleplayer worlds to your Google Drive in one click.",
+    "Restore them on any computer or Chromebook, or after clearing your browser.",
+    "Works with every version that runs inside FeatherLauncher. Sign in with Google to use it."
+  ]},
   {id: "2026-12-07-skins", title: "Skins", items: [
     "New Skins page: upload a skin, pick a starter skin like Steve or Alex, or copy a Minecraft player's skin.",
     "Your skin goes into every client that supports skins, so you only set it once.",
@@ -104,6 +109,7 @@ const PAGES = [
   {t: "Servers", s: "Discover · top Eaglercraft servers", h: "discover.html#servers", k: "discover multiplayer join"},
   {t: "Settings", s: "Profile, player name, theme, background, Performance mode", h: "settings.html#profile", k: "options profile name avatar picture theme oled background performance lite sign in google account"},
   {t: "Skins", s: "Pick one skin for every client", h: "skins.html", k: "skin profile character steve alex upload cape"},
+  {t: "World backups", s: "Back up singleplayer worlds to Google Drive", h: "worlds.html", k: "worlds world backup restore save saves singleplayer cloud drive export import"},
   {t: "Play stats", s: "Which clients get played most", h: "stats.html", k: "statistics popular counter"},
   {t: "About and help", s: "Blank screens, offline play, where worlds are saved", h: "about.html", k: "help faq wasm js offline worlds"},
   {t: "What's new", s: "Latest changes to FeatherLauncher", act: "news", k: "changelog updates news"},

@@ -25,6 +25,7 @@
         case 9: { const et = dv.getInt8(p++), n = dv.getInt32(p); p += 4; const v = []; for (let i = 0; i < n; i++) v.push(val(et)); return {t, et, v}; }
         case 10: { const v = new Map(); for (;;) { const ct = dv.getInt8(p++); if (ct === 0) break; const k = str(); v.set(k, val(ct)); } return {t, v}; }
         case 11: { const n = dv.getInt32(p); p += 4; const v = []; for (let i = 0; i < n; i++, p += 4) v.push(dv.getInt32(p)); return {t, v}; }
+        case 12: { const n = dv.getInt32(p); p += 4; const v = []; for (let i = 0; i < n; i++, p += 8) v.push(dv.getBigInt64(p)); return {t, v}; }
         default: throw new Error("bad NBT tag " + t);
       }
     };
@@ -50,6 +51,7 @@
         case 9: u8(x.v.length ? x.v[0].t : (x.et || 0)); i32(x.v.length); x.v.forEach(val); break;
         case 10: for (const [k, c] of x.v) { u8(c.t); str(k); val(c); } u8(0); break;
         case 11: i32(x.v.length); x.v.forEach(i32); break;
+        case 12: i32(x.v.length); x.v.forEach(n => out.push(...num(n, "setBigInt64"))); break;
       }
     };
     u8(10); str(""); val(root);
