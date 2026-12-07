@@ -11,8 +11,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17121f">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=41">
-<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
+<link rel="stylesheet" href="css/launcher.css?v=42">
+<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="settings" data-bg="images/home-bg.png">
 <div class="app">
@@ -55,6 +55,15 @@
           <p id="themeNote"></p></div>
       </div>
       <div class="panel">
+        <div class="field" style="margin-bottom:0"><span class="lab" id="perfLab">Performance mode</span>
+          <div class="seg" id="perfPick" role="group" aria-labelledby="perfLab">
+            <button type="button" data-perf="auto">Auto</button>
+            <button type="button" data-perf="on">On</button>
+            <button type="button" data-perf="off">Off</button>
+          </div>
+          <p id="perfNote"></p></div>
+      </div>
+      <div class="panel">
         <div class="field" style="margin-bottom:0"><span class="lab" id="bgLab">Background</span>
           <div class="bgpick" id="bgPick" role="group" aria-labelledby="bgLab"></div>
           <p>The picture behind the launcher on every page.</p></div>
@@ -63,7 +72,7 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=32"></script>
+<script src="js/launcher.js?v=33"></script>
 <script>
 {
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
@@ -120,6 +129,23 @@ $("#themePick").addEventListener("click", e => {
 });
 document.addEventListener("eag-account", renderTheme);
 renderTheme();
+/* Performance mode (this device only, so it isn't synced to your account) */
+function renderPerf(){
+  const cur = window.L.perfPref(), lite = window.L.isLite();
+  $$("#perfPick [data-perf]").forEach(b => b.setAttribute("aria-pressed", b.dataset.perf === cur));
+  $("#perfNote").textContent = (cur === "auto"
+    ? `Auto turns it on for slower devices, like budget Chromebooks and phones. Right now it's ${lite ? "on" : "off"} for this device.`
+    : cur === "on" ? "On: no blur or moving effects, so the launcher stays smooth on slower devices."
+    : "Off: the full look with blur and animations, even on a slower device.")
+    + " Saved on this device only. Games run the same either way; for more speed in a game, lower its Render Distance.";
+}
+$("#perfPick").addEventListener("click", e => {
+  const t = e.target.closest("[data-perf]"); if (!t) return;
+  store.set("featherapp.perf", t.dataset.perf);
+  if (t.dataset.perf !== "auto") ["featherapp.slow", "featherapp.slowcount"].forEach(k => localStorage.removeItem(k));  /* picking yourself resets what Auto measured */
+  window.L.applyPerf(); renderPerf(); toast("Performance mode saved");
+});
+renderPerf();
 /* Background picker */
 function renderBgPick(){
   const cur = store.get("eag.bg") || "classic";

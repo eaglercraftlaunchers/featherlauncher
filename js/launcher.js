@@ -244,14 +244,46 @@ document.addEventListener("pointerover", e => {
 document.addEventListener("click", e => {
   const a = e.target.closest("a");
   if (hasVT || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !internal(a)) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || isLite()) return;
   e.preventDefault(); document.body.classList.add("leaving");
   setTimeout(() => { location.href = a.href; }, 200);
 });
 addEventListener("pageshow", () => document.body.classList.remove("leaving"));
-(window.requestIdleCallback || setTimeout)(() => list.forEach(v => { if (v.image) new Image().src = v.image; }));
+/* card pictures are fetched ahead of time so Versions opens with them showing (not in Performance mode or with Data Saver on) */
+if (!isLite()) (window.requestIdleCallback || setTimeout)(() => list.forEach(v => { if (v.image) new Image().src = v.image; }));
 
-window.L = {APP, BGS, applyBgPick, applyTheme, $, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
+/* ---------- Performance mode ----------
+   "featherapp.perf" (this device only, not synced): auto (default), on or off. The snippet at the top of every page
+   adds html.lite before anything draws: always when on; when auto, on devices with 4 GB of memory or less, 2 CPU cores
+   or less, Data Saver on, or when this check found the launcher running slowly here before ("featherapp.slow"). */
+function isLite(){ return document.documentElement.classList.contains("lite"); }
+function perfPref(){ const p = store.get("featherapp.perf"); return p === "on" || p === "off" ? p : "auto"; }
+function applyPerf(){
+  const p = perfPref(), n = navigator;
+  const low = !!(n.deviceMemory && n.deviceMemory <= 4 || n.hardwareConcurrency && n.hardwareConcurrency <= 2 || n.connection && n.connection.saveData);
+  document.documentElement.classList.toggle("lite", p === "on" || p === "auto" && (low || store.get("featherapp.slow") === "1"));
+}
+/* auto: a couple of seconds after the page settles, time the frames. If the launcher is drawing under ~30 frames
+   a second on two page loads in a row, turn Performance mode on for this device (not on game pages, where the game is what's busy) */
+if (perfPref() === "auto" && !isLite() && !/^(play|launch)$/.test(document.body.dataset.page || "")) addEventListener("load", () => setTimeout(() => {
+  if (document.hidden) return;
+  const gaps = []; let last = 0, hidden = false;
+  const onVis = () => { hidden = true; }; document.addEventListener("visibilitychange", onVis, {once: true});
+  const tick = t => {
+    if (last) gaps.push(t - last); last = t;
+    if (gaps.length < 90 && !hidden) requestAnimationFrame(tick);
+    else if (!hidden && gaps.length >= 60){
+      gaps.sort((a, b) => a - b);
+      /* two slow checks in a row (on different page loads) before switching, so one busy moment doesn't count */
+      const slow = gaps[gaps.length >> 1] > 33, n = slow ? (+store.get("featherapp.slowcount") || 0) + 1 : 0;
+      store.set("featherapp.slowcount", n);
+      if (n >= 2){ store.set("featherapp.slow", "1"); applyPerf(); toast("Performance mode is on to keep things smooth. Change it in Settings."); }
+    }
+  };
+  requestAnimationFrame(tick);
+}, 1500));
+
+window.L = {APP, BGS, applyBgPick, applyTheme, perfPref, applyPerf, isLite, $, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
 renderUser(); setBg(state.home.scene); setStatus(state.home, build(state.home));
 /* the page stays hidden (the browser keeps showing the old page) until the sidebar, top bar and background exist,
    then it fades in as one piece instead of flashing half-built */

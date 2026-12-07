@@ -835,3 +835,24 @@ html[data-theme="oled"] .inst::after,html[data-theme="oled"] .inst::before{backg
 .mframe{max-width:1100px;margin:0 auto;border-radius:20px;overflow:hidden;border:1px solid #ffffff14;background:#101116}
 .mframe iframe{display:block;width:100%;height:max(620px,calc(100vh - 360px));border:0}
 html[data-theme="oled"] .mframe{border-color:#ffffff14}
+/* Performance mode (html.lite; Settings > Performance mode, or turned on automatically on low-end devices).
+   Blur and backdrop blur are redone by the graphics chip on every frame something moves, which is what makes cheap
+   Chromebooks and phones stutter, so lite drops them (with more solid panels instead) and stops the looping animations. */
+html.lite *,html.lite *::before,html.lite *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html.lite .bg canvas,html.lite .bg .bgimg,html.lite .bg.has-img::before{filter:none}
+/* pictures with the blur already baked in, so the background looks the same without the live blur */
+html.lite:not([data-theme="oled"]) .bg.has-img::before{background-image:url(../images/bg/classic-soft.jpg)}
+html.lite:not([data-theme="oled"])[data-bg="sunset"] .bg.has-img::before{background-image:url(../images/bg/sunset-soft.jpg)}
+html.lite:not([data-theme="oled"])[data-bg="creaking"] .bg.has-img::before{background-image:url(../images/bg/creaking-soft.jpg)}
+html.lite{--pill:rgba(20,16,28,.92)}
+html.lite .stat,html.lite .scard,html.lite .mcard,html.lite .dtabs{background:#16131cf2}
+html.lite .edintro{background:rgba(20,18,30,.94)}
+html.lite .hf-img,html.lite .hfeather::before,html.lite .hf-ring,html.lite .back i,html.lite .gl-logo img,html.lite .main>section{animation:none}
+html.lite .hf-p{animation:none;opacity:.6}
+html.lite .hf-img,html.lite .gl-logo img{filter:none}
+html.lite[data-theme="oled"] .glitch i:nth-child(n+2){display:none}
+html.lite .app{box-shadow:none}
+/* while a game is running in the launcher (play.html): the background fades out and nothing behind the game moves,
+   so the graphics chip only has to draw the game */
+html.gaming .bg{opacity:0;transition:opacity .6s}
+html.gaming *,html.gaming *::before,html.gaming *::after{animation-play-state:paused!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
