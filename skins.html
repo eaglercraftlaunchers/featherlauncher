@@ -28,7 +28,7 @@
 .skbtns{display:flex;gap:8px;flex-wrap:wrap}
 .skrow{display:flex;gap:8px}
 .skrow input{flex:1;min-width:0}
-.skpre{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.skpre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .skpre button{border:1px solid var(--line);background:#0f0c15;border-radius:14px;padding:10px 6px 8px;cursor:pointer;display:grid;justify-items:center;gap:6px;color:inherit;font:inherit}
 .skpre button:hover,.skpre button:focus-visible{border-color:var(--acc2)}
 .skpre button[aria-pressed=true]{border-color:var(--acc2);box-shadow:0 0 0 2px var(--acc2) inset}
@@ -96,7 +96,7 @@
         <div class="skcol">
           <div class="panel">
             <h2>Starter skins</h2>
-            <p class="lead" style="font-size:15px;margin-bottom:14px">Or upload your own: any 64x64 or 64x32 Minecraft skin works.</p>
+            <p class="lead" style="font-size:15px;margin-bottom:14px">The nine default Minecraft skins. Or upload your own: any 64x64 or 64x32 skin works.</p>
             <div class="skpre" id="skPre"></div>
           </div>
           <div class="panel skwhere" id="skWhere">
@@ -140,50 +140,14 @@ function drawSkin(cv, skin, slim, back) {
   }
 }
 
-/* ---------- starter skins: simple original skins drawn here, no files needed ---------- */
+/* ---------- starter skins: the nine default Minecraft skins, each in classic (wide) and slim arms (images/skins/) ---------- */
 const STARTERS = [
-  {id: "feather", name: "Feather", tone: "#c9946f", hair: "#3b2a20", shirt: "#7b5cff", trim: "#b9a6ff", pants: "#2b2440", shoes: "#16121f", hood: true},
-  {id: "explorer", name: "Explorer", tone: "#e0ac7e", hair: "#a8642a", shirt: "#3f8f5a", trim: "#2c6b42", pants: "#6b4a2b", shoes: "#3a2616"},
-  {id: "miner", name: "Miner", tone: "#8d5a3b", hair: "#1c1410", shirt: "#d9a13b", trim: "#9c6f1c", pants: "#3b4a63", shoes: "#2a2a2a", cap: "#e3c13a"},
-  {id: "ocean", name: "Ocean", tone: "#f1c7a2", hair: "#e8d58a", shirt: "#2f9fd6", trim: "#ffffff", pants: "#1e4f7a", shoes: "#ffffff"},
-  {id: "ember", name: "Ember", tone: "#b97a53", hair: "#c2361e", shirt: "#e05a2b", trim: "#ffb347", pants: "#3a1f1a", shoes: "#1a1010", hood: true},
-  {id: "frost", name: "Frost", tone: "#f3d6c4", hair: "#f4f8ff", shirt: "#9fd3ff", trim: "#ffffff", pants: "#5d7fa8", shoes: "#e6eef8", hood: true},
-  {id: "night", name: "Night", tone: "#6e4a35", hair: "#0f0d14", shirt: "#23202e", trim: "#74e3a4", pants: "#14121a", shoes: "#74e3a4"},
-  {id: "rose", name: "Rose", tone: "#e8b896", hair: "#5a2a1c", shirt: "#e86a9a", trim: "#ffd1e3", pants: "#f4f0f2", shoes: "#c94a7a", slim: true}
+  {id: "steve", name: "Steve"}, {id: "alex", name: "Alex", slim: true}, {id: "ari", name: "Ari"},
+  {id: "efe", name: "Efe", slim: true}, {id: "kai", name: "Kai"}, {id: "makena", name: "Makena", slim: true},
+  {id: "noor", name: "Noor", slim: true}, {id: "sunny", name: "Sunny"}, {id: "zuri", name: "Zuri"}
 ];
-const shadeHex = (hex, f) => { const n = parseInt(hex.slice(1), 16); return "#" + [n >> 16, (n >> 8) & 255, n & 255].map(x => Math.max(0, Math.min(255, Math.round(x * f))).toString(16).padStart(2, "0")).join(""); };
-function makeStarter(s) {
-  const c = document.createElement("canvas"); c.width = c.height = 64;
-  const g = c.getContext("2d");
-  const r = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
-  /* all six faces of a box whose texture starts at (u, v) */
-  const box = (u, v, w, h, d, col) => { r(u + d, v, w, d, col); r(u + d + w, v, w, d, shadeHex(col, .85)); r(u, v + d, d + w + d + w, h, col); };
-  const a = s.slim ? 3 : 4;
-  /* head */
-  box(0, 0, 8, 8, 8, s.tone);
-  r(8, 0, 8, 8, s.hair); r(24, 8, 8, 8, s.hair);              /* top, back */
-  r(0, 8, 8, 3, s.hair); r(16, 8, 8, 3, s.hair);              /* sides */
-  r(8, 8, 8, 2, s.hair); r(8, 10, 1, 2, s.hair); r(15, 10, 1, 2, s.hair);  /* fringe */
-  r(9, 12, 2, 1, "#ffffff"); r(13, 12, 2, 1, "#ffffff"); r(10, 12, 1, 1, "#2b4a8a"); r(13, 12, 1, 1, "#2b4a8a");  /* eyes */
-  r(11, 14, 2, 1, shadeHex(s.tone, .7));                      /* mouth */
-  /* body, arms, legs */
-  box(16, 16, 8, 12, 4, s.shirt);
-  r(20, 30, 8, 2, s.trim); r(16, 30, 4, 2, s.trim); r(28, 30, 12, 2, s.trim);   /* hem */
-  for (const [u, v] of [[40, 16], [32, 48]]) {
-    box(u, v, a, 12, 4, s.tone);
-    r(u, v + 4, a + 4 + a + 4, s.hood ? 10 : 4, s.shirt);       /* sleeves */
-    r(u + 4, v, a, 4, s.shirt);                                 /* shoulder top */
-    if (s.hood) r(u, v + 13, a + 4 + a + 4, 1, s.trim);
-  }
-  for (const [u, v] of [[0, 16], [16, 48]]) {
-    box(u, v, 4, 12, 4, s.pants);
-    r(u, v + 13, 16, 3, s.shoes); r(u + 8, v, 4, 4, s.shoes);   /* shoes, soles */
-  }
-  /* overlays: a hood or a cap */
-  if (s.hood) { r(40, 0, 8, 8, s.shirt); r(56, 8, 8, 8, s.shirt); r(32, 8, 8, 8, s.shirt); r(48, 8, 8, 8, s.shirt); r(40, 8, 8, 1, s.shirt); r(40, 8, 1, 8, s.shirt); r(47, 8, 1, 8, s.shirt); r(20, 36, 8, 1, s.trim); }
-  if (s.cap) { r(40, 0, 8, 8, s.cap); r(40, 8, 8, 2, s.cap); r(32, 8, 8, 2, s.cap); r(48, 8, 8, 2, s.cap); r(56, 8, 8, 2, s.cap); r(41, 9, 6, 1, "#ffffff"); }
-  return c;
-}
+const starterSrc = (s, slim) => `images/skins/${slim ? "slim" : "wide"}-${s.id}.png`;
+const starter = (s, slim) => S.fromSrc(starterSrc(s, slim));
 
 /* ---------- the page ---------- */
 /* slim (3px) arm skins leave the last 2 columns of the right arm's back (x 54-55) empty */
@@ -199,7 +163,7 @@ async function show() {
   cur = S.saved();
   curImg = cur ? await S.fromSrc(cur.png).catch(() => null) : null;
   $("#skStage").classList.toggle("empty", !curImg);
-  drawSkin(big, curImg || makeStarter(STARTERS[0]), cur ? cur.slim : false, back);
+  drawSkin(big, curImg || await starter(STARTERS[0], false).catch(() => null), cur ? cur.slim : false, back);
   $("#skName").textContent = cur ? (cur.name || "Your skin") : "No skin picked yet";
   $("#skOk").hidden = !cur;
   if (cur) $("#skOk").textContent = `✓ In ${works.length} clients on this site`;
@@ -221,8 +185,10 @@ $("#skModel").addEventListener("click", async e => {
   const t = e.target.closest("[data-slim]"); if (!t) return;
   if (!cur || !curImg) { toast("Pick a skin first"); return; }
   const slim = t.dataset.slim === "1"; if (slim === !!cur.slim) return;
-  const keep = cur.starter;
-  await use(curImg, {slim, name: cur.name, starter: keep}, slim ? "Slim arms saved" : "Classic arms saved");
+  /* a default skin swaps to its own slim or classic picture */
+  const st = STARTERS.find(x => x.id === cur.starter);
+  const img = st ? await starter(st, slim) : curImg;
+  await use(img, {slim, name: cur.name, starter: cur.starter}, slim ? "Slim arms saved" : "Classic arms saved");
 });
 $("#skFile").addEventListener("change", async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
@@ -260,11 +226,11 @@ $("#skLook").addEventListener("submit", async e => {
 
 /* starter skin buttons */
 $("#skPre").innerHTML = STARTERS.map(s => `<button type="button" data-id="${s.id}" aria-pressed="false"><canvas width="16" height="32"></canvas><span>${esc(s.name)}</span></button>`).join("");
-STARTERS.forEach(s => { const b = $(`#skPre [data-id="${s.id}"]`); drawSkin(b.querySelector("canvas"), makeStarter(s), s.slim, false); });
-$("#skPre").addEventListener("click", e => {
+STARTERS.forEach(async s => { const b = $(`#skPre [data-id="${s.id}"]`); drawSkin(b.querySelector("canvas"), await starter(s, s.slim), s.slim, false); });
+$("#skPre").addEventListener("click", async e => {
   const b = e.target.closest("[data-id]"); if (!b) return;
   const s = STARTERS.find(x => x.id === b.dataset.id);
-  use(makeStarter(s), {slim: !!s.slim, name: s.name, starter: s.id}, `${s.name} skin saved`);
+  use(await starter(s, !!s.slim), {slim: !!s.slim, name: s.name, starter: s.id}, `${s.name} skin saved`);
 });
 
 /* ---------- which clients get the skin ---------- */
