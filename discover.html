@@ -51,8 +51,10 @@
       <div class="dpanel2" id="pane-packs" role="tabpanel" aria-labelledby="tab-packs" hidden>
       <div class="vtools">
         <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search texture packs</span><input id="pq" type="search" placeholder="Search texture packs..." autocomplete="off"></label>
-        <label class="vsort"><span class="sr">Game version</span><select id="pver">
-          <option value="1.8">1.8.8 (most clients)</option><option value="1.12">1.12.2</option><option value="1.14">1.14.4</option><option value="1.6">1.6.4</option><option value="1.5">1.5.2</option></select></label>
+        <div class="hpick pvpick">
+          <div class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg><input id="pver" type="text" role="combobox" aria-label="Game version" aria-autocomplete="list" aria-expanded="false" aria-controls="pverList" autocomplete="off" spellcheck="false" placeholder="Search versions..."></div>
+          <ul class="hlist" id="pverList" role="listbox" aria-label="Game versions" hidden></ul>
+        </div>
         <label class="vsort"><span class="sr">Sort</span><select id="psort"><option value="downloads">Most downloaded</option><option value="follows">Most followed</option><option value="updated">Recently updated</option><option value="newest">Newest</option><option value="relevance">Best match</option></select></label>
       </div>
       <p class="mcredit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8h.01M11 12h1v5h1"/></svg><span><b>Only packs that work in Eaglercraft are shown:</b> each one is made for the version you pick, and packs that need OptiFine, shaders, connected textures, custom models or mods are left out. Packs and downloads come straight from <a href="https://modrinth.com" target="_blank" rel="noopener">Modrinth</a>. FeatherLauncher doesn't host or change them. To use one: download the .zip, then in Eaglercraft open Options, Resource Packs, and add it.</span></p>
@@ -149,7 +151,7 @@ load();
 /* Live list from Modrinth's public API (api.modrinth.com/v2, no key needed, allows calls from any site).
    Only resource packs that list the picked Minecraft version are shown. Download asks Modrinth for the
    newest file made for that version and opens it; the pack page is always one click away. */
-const {$, esc, toast} = window.L;
+const {$, esc, toast, store} = window.L;
 const API = "https://api.modrinth.com/v2";
 /* Only the Minecraft versions FeatherLauncher hosts. Each lists the Modrinth versions that share its pack format,
    so a pack made for 1.8.9 counts for Eaglercraft 1.8.8. */
@@ -160,6 +162,10 @@ const NO_CATS = ["modded", "core-shaders"];
 /* and packs whose own text says they need OptiFine, shaders, CTM/CIT/CEM, or a mod loader */
 const NEEDS = /\b(optifine|optfine|shaders?|iris|sodium|connected textures?|ctm|cit|cem|emissive|custom entity models?|fabric|forge|quilt|polytone|entity texture features|etf|emf|continuity)\b/i;
 const fits = h => !(h.categories || []).some(c => NO_CATS.includes(c)) && !NEEDS.test(h.title + " " + h.description);
+/* the version list in the picker, newest first; note is shown beside the name */
+const VLIST = [{id: "1.14", name: "1.14.4"}, {id: "1.12", name: "1.12.2"}, {id: "1.8", name: "1.8.8", note: "Most clients"},
+               {id: "1.6", name: "1.6.4"}, {id: "1.5", name: "1.5.2"}];
+let pv = VLIST.find(v => v.id === store.get("eag.packver")) || VLIST[2];
 const PER = 24;
 let hits = [], offset = 0, total = 0, ticket = 0, timer;
 const fmt = n => n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : String(n);
@@ -181,7 +187,7 @@ function card(h, i){
 }
 
 async function load(more){
-  const my = ++ticket, ver = $("#pver").value, q = $("#pq").value.trim();
+  const my = ++ticket, ver = pv.id, q = $("#pq").value.trim();
   if (!more){ hits = []; offset = 0; $("#pmgrid").innerHTML = ""; $("#psnote").textContent = "Loading texture packs from Modrinth..."; }
   const facets = [["project_type:resourcepack"]];
   facets.push(VERS[ver].map(v => "versions:" + v));
@@ -193,7 +199,7 @@ async function load(more){
     const start = hits.length, ok = d.hits.filter(fits);
     hits = hits.concat(ok); total = d.total_hits; offset += d.hits.length;
     $("#pmgrid").insertAdjacentHTML("beforeend", ok.map((h, k) => card(h, start + k)).join(""));
-    const vname = $("#pver").selectedOptions[0].text.replace(/ \(.*/, "");
+    const vname = pv.name;
     $("#psnote").textContent = hits.length ? `Eaglercraft-ready packs for ${vname} from Modrinth${q ? ` matching "${q}"` : ""}. Showing ${hits.length}.` : offset < total ? "Looking for more packs..." : `No Eaglercraft-ready packs for ${vname}${q ? ` matching "${q}"` : ""}.`;
     $("#pmore").hidden = offset >= total;
     /* if a whole page got filtered out, fetch the next one so the grid isn't empty */
@@ -206,7 +212,7 @@ async function load(more){
 }
 
 async function download(h, btn){
-  const ver = VERS[$("#pver").value];
+  const ver = VERS[pv.id];
   btn.disabled = true;
   try {
     const r = await fetch(`${API}/project/${h.project_id}/version?game_versions=${encodeURIComponent(JSON.stringify(ver))}`);
@@ -225,7 +231,39 @@ async function download(h, btn){
 }
 
 $("#pq").addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => load(), 350); });
-$("#pver").addEventListener("change", () => load());
+/* Game version: a search box like the Home version picker in Settings. Type to filter, arrow keys + Enter or a click to pick, Esc to cancel. */
+{
+  const q = $("#pver"), ul = $("#pverList");
+  let shown = [], active = -1;
+  const label = () => { q.value = pv.name; };
+  function draw(){
+    const t = q.value.trim().toLowerCase(), typed = t && t !== pv.name.toLowerCase();
+    shown = VLIST.filter(v => !typed || (v.name + " " + (v.note || "") + " java").toLowerCase().includes(t));
+    ul.innerHTML = shown.length ? shown.map((v, i) =>
+      `<li role="option" id="pvopt${i}" data-i="${i}" aria-selected="${i === active}"${v === pv ? ' class="cur"' : ""}>${esc(v.name)}${v === pv ? "<small>Current</small>" : v.note ? `<small>${esc(v.note)}</small>` : ""}</li>`
+    ).join("") : '<li class="hnone" role="presentation">No versions match that search. Packs are listed for 1.5.2, 1.6.4, 1.8.8, 1.12.2 and 1.14.4.</li>';
+    q.setAttribute("aria-activedescendant", active >= 0 ? "pvopt" + active : "");
+    const a = ul.querySelector('[aria-selected="true"]'); if (a) a.scrollIntoView({block: "nearest"});
+  }
+  function open(){ ul.hidden = false; q.setAttribute("aria-expanded", "true"); draw(); }
+  function close(){ ul.hidden = true; q.setAttribute("aria-expanded", "false"); active = -1; label(); }
+  function pick(v){
+    const changed = v !== pv; pv = v; store.set("eag.packver", v.id);
+    close(); q.blur(); if (changed) load();
+  }
+  q.addEventListener("focus", () => { setTimeout(() => q.select()); active = VLIST.indexOf(pv); open(); });
+  q.addEventListener("input", () => { active = 0; open(); });
+  q.addEventListener("click", () => { if (ul.hidden){ setTimeout(() => q.select()); active = VLIST.indexOf(pv); open(); } });
+  q.addEventListener("keydown", e => {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp"){ e.preventDefault(); if (ul.hidden) open(); const n = shown.length; if (!n) return; active = ((active < 0 ? (e.key === "ArrowDown" ? -1 : 0) : active) + (e.key === "ArrowDown" ? 1 : -1) + n) % n; draw(); }
+    else if (e.key === "Enter"){ e.preventDefault(); if (shown[active]) pick(shown[active]); }
+    else if (e.key === "Escape"){ close(); q.select(); }
+  });
+  ul.addEventListener("mousedown", e => e.preventDefault());
+  ul.addEventListener("click", e => { const li = e.target.closest("[data-i]"); if (li) pick(shown[+li.dataset.i]); });
+  q.addEventListener("blur", () => close());
+  label();
+}
 $("#psort").addEventListener("change", () => load());
 $("#pmoreBtn").addEventListener("click", () => load(true));
 $("#pmgrid").addEventListener("click", e => { const b = e.target.closest("[data-dl]"); if (b) download(hits[+b.dataset.dl], b); });
