@@ -30,7 +30,7 @@
 </div>
 <script src="js/clients.js"></script>
 <script src="js/plays.js?v=3"></script>
-<script src="js/launcher.js?v=31"></script>
+<script src="js/launcher.js?v=32"></script>
 <script src="js/client-sizes.js"></script>
 <script src="js/gameload.js"></script>
 <script>
@@ -50,7 +50,12 @@ if (!hit){
   /* play.html?join=wss://...#version passes the server on to the game, which connects when it starts */
   const join = new URLSearchParams(location.search).get("join");
   const src = b.local && join && /^wss?:\/\//i.test(join) ? b.local + "?joinServer=" + encodeURIComponent(join) : b.local;
-  if (b.local){
+  if (b.isolated){
+    /* Bedrock and other builds that need their own tab can't run in this frame: go straight to the game */
+    wrap.innerHTML = '<div class="panel" style="margin:20px">Opening the game in this tab...</div>';
+    $("#gFull").hidden = true; $("#gNew").hidden = true;
+    location.replace(L_isoHref(b));
+  } else if (b.local){
     /* FeatherLauncher loading screen while the game downloads and starts (js/gameload.js) */
     L_countPlay(v, b);
     const frame = L_mountGame(wrap, {name: v.name, sub: L.bName(b), src});
