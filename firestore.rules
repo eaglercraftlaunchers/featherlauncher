@@ -30,6 +30,18 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['uid']) && request.resource.data.uid == request.auth.uid;
       allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
     }
+    // problem reports (Report a problem, js/extras.js): anyone can add one, nobody can read, change or
+    // delete them from the site. Read them in the Firebase console (Firestore Database > reports).
+    match /reports/{id} {
+      allow create: if id.matches('[a-z0-9]{8,24}')
+        && request.resource.data.keys().hasOnly(['v', 'b', 'kind', 'text', 'info', 't'])
+        && request.resource.data.v is string && request.resource.data.v.size() <= 40
+        && request.resource.data.b is string && request.resource.data.b.size() <= 40
+        && request.resource.data.kind is string && request.resource.data.kind.size() <= 60
+        && request.resource.data.text is string && request.resource.data.text.size() <= 1200
+        && request.resource.data.info is string && request.resource.data.info.size() <= 600
+        && request.resource.data.t == request.time;
+    }
     // play counter (js/plays.js, shown on stats.html): one document per build with a count.
     // Anyone can read the counts. Writes can only start a count at 1 or add exactly 1 to it.
     match /plays/{build} {

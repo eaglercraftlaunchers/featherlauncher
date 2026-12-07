@@ -2,7 +2,7 @@
    Every page loads clients.js then this file, and sets <body data-page="...">. */
 {
 /* styles for favorites, search, What's new and Report a problem (css/extras.css); the page waits for them below */
-const extrasCss = new Promise(res => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "css/extras.css?v=1";
+const extrasCss = new Promise(res => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "css/extras.css?v=2";
   l.onload = l.onerror = res; setTimeout(res, 800); document.head.appendChild(l); });
 /* a brand-new visitor (nothing saved yet), checked before any page saves something; js/extras.js uses it for What's new */
 try { window.L_fresh = !Object.keys(localStorage).some(k => k.startsWith("eag.") || k.startsWith("featherapp.")); } catch (e) { window.L_fresh = false; }
@@ -361,7 +361,7 @@ if ($("#instApp")) $("#instApp").addEventListener("click", async () => {
   else slow("Use the install icon in the address bar, or the browser menu's Install option. If your browser has neither, open the site in Chrome or Edge");
 });
 /* search (Ctrl K), What's new and Report a problem: js/extras.js */
-{ const sc = document.createElement("script"); sc.src = "js/extras.js?v=1"; document.head.appendChild(sc); }
+{ const sc = document.createElement("script"); sc.src = "js/extras.js?v=2"; document.head.appendChild(sc); }
 /* play counter (js/plays.js) */
 if (!window.L_countPlay) { const sc = document.createElement("script"); sc.src = "js/plays.js?v=4"; document.head.appendChild(sc); }
 /* friends and online status (js/friends.js) */

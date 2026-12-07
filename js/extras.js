@@ -8,8 +8,11 @@
    items    a few one-line changes. Keep them in plain words.
    The window doesn't pop up on someone's very first visit, and never on game pages.
 
-   REPORT A PROBLEM: opens a pre-filled issue on GitHub (REPORT_REPO). Nothing is sent until the
-   player presses Send on GitHub's own page, and nothing needs a secret in this repo.
+   REPORT A PROBLEM: sends the report, with no account needed, to the Firebase project in
+   js/account-config.js, as one document in the "reports" collection (read them in the Firebase console,
+   Firestore Database > reports). firestore.rules only lets anyone add a report, never read, change or delete one.
+   If that fails (no internet, or the rules aren't published yet) the window offers a pre-filled GitHub
+   issue on REPORT_REPO and Copy report instead. Nothing here needs a secret in this repo.
    Any element with data-report="<version id>" (or data-report="" for the launcher itself) opens it.
    ============================================================ */
 (function () {
@@ -64,8 +67,8 @@ document.body.insertAdjacentHTML("beforeend", `
       <div class="xfield"><span id="repKl">What happened?</span><div class="rkinds" role="radiogroup" aria-labelledby="repKl" id="repK"></div></div>
       <label class="xfield"><span>Anything else? <em>(optional)</em></span><textarea id="repD" rows="3" maxlength="1200" placeholder="What did you do, and what did you see? Error messages help a lot."></textarea></label>
       <p class="rinfo" id="repInfo"></p>
-      <div class="xacts"><button class="sdet" type="button" id="repCopy">Copy report</button><button class="sjoin" type="submit" id="repSend">Send on GitHub</button></div>
-      <p class="rnote">This opens a ready-to-send report on FeatherLauncher's GitHub page (a free GitHub account is needed to send it). No account? Press Copy report and paste it to us anywhere.</p>
+      <div class="xacts"><button class="sdet" type="button" id="repCopy">Copy report</button><button class="sjoin" type="submit" id="repSend">Send report</button></div>
+      <p class="rnote" id="repNote">No account needed. Reports go straight to the FeatherLauncher team.</p>
     </form>
   </dialog>`);
 document.addEventListener("click", e => {
@@ -228,21 +231,53 @@ function report(){
     "---", `- Browser: ${d.br} on ${d.os}${d.mem ? `, ${d.mem} memory` : ""}${d.cores ? `, ${d.cores} cores` : ""}`,
     `- WebAssembly: ${d.wasm ? "yes" : "no"} · Opens in: ${state.mode === "page" ? "this window" : "new tab"} · Performance mode: ${L.isLite() ? "on" : "off"}${L.APP ? " · Installed app" : ""}`,
     `- Site: ${location.host || "local file"} · Page: ${page || "?"}`];
-  return {title: `${what}: ${kind}`, body: lines.join("\n")};
+  return {title: `${what}: ${kind}`, body: lines.join("\n"), v: v ? v.id : "launcher", b: b ? bName(b) : "", kind, what,
+    text: $("#repD").value.trim(), info: lines.slice(6).join("\n").replace(/^- /gm, "")};
 }
 function refreshInfo(){ const d = device(); $("#repInfo").textContent = `We'll add your browser (${d.br} on ${d.os}) and launcher settings, so we can find the problem faster. Nothing else about you is included.`; }
 function openReport(id){
   const v = byId(id === undefined || id === null ? state.last : id);
   $("#repV").value = v ? v.id : "";
   $$("#repK [data-k]").forEach((x, i) => x.setAttribute("aria-checked", i === 0));
-  $("#repD").value = ""; refreshInfo(); open(rep);
+  $("#repD").value = ""; refreshInfo(); failed(false); open(rep);
 }
 window.L_report = openReport;
 document.addEventListener("click", e => { const t = e.target.closest("[data-report]"); if (t){ e.preventDefault(); openReport(t.dataset.report); } });
-$("#repForm").addEventListener("submit", e => {
+/* the Firestore write: one new reports/<random id> document, refused if that id is somehow taken */
+const cfgUrl = new URL("account-config.js?v=13", document.currentScript ? document.currentScript.src : location.href).href;
+async function sendReport(r){
+  const {default: cfg} = await import(cfgUrl);
+  if (!cfg || !cfg.projectId) throw new Error("no firebase");
+  const db = `projects/${cfg.projectId}/databases/(default)/documents`, id = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  const str = (x, n) => ({stringValue: String(x || "").slice(0, n)});
+  const res = await fetch(`https://firestore.googleapis.com/v1/${db}:commit?key=${encodeURIComponent(cfg.apiKey)}`, {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({writes: [{
+      update: {name: `${db}/reports/${id}`, fields: {v: str(r.v, 40), b: str(r.b, 40), kind: str(r.kind, 60), text: str(r.text, 1200), info: str(r.info, 600)}},
+      currentDocument: {exists: false},
+      updateTransforms: [{fieldPath: "t", setToServerValue: "REQUEST_TIME"}]
+    }]})
+  });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+}
+const githubUrl = r => `https://github.com/${REPORT_REPO}/issues/new?labels=bug&title=${encodeURIComponent(r.title)}&body=${encodeURIComponent(r.body)}`;
+function failed(on){
+  $("#repSend").textContent = on ? "Report on GitHub" : "Send report"; $("#repSend").dataset.gh = on ? "1" : "";
+  $("#repNote").textContent = on ? "Couldn't send it right now. You can report it on GitHub instead (needs a free account), or press Copy report and send it to us another way."
+    : "No account needed. Reports go straight to the FeatherLauncher team.";
+  $("#repNote").classList.toggle("bad", on);
+}
+$("#repForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const r = report(), url = `https://github.com/${REPORT_REPO}/issues/new?labels=bug&title=${encodeURIComponent(r.title)}&body=${encodeURIComponent(r.body)}`;
-  window.open(url, "_blank", "noopener"); close(rep); toast("Thanks! Press Submit on GitHub to send it");
+  const r = report(), btn = $("#repSend");
+  if (btn.dataset.gh){ window.open(githubUrl(r), "_blank", "noopener"); close(rep); toast("Thanks! Press Submit on GitHub to send it"); return; }
+  /* one report a minute from this browser */
+  const last = +store.get("featherapp.lastreport") || 0;
+  if (Date.now() - last < 60000){ toast("You just sent a report. Wait a minute before sending another"); return; }
+  btn.disabled = true; btn.textContent = "Sending...";
+  try { await sendReport(r); store.set("featherapp.lastreport", Date.now()); close(rep); toast("Thanks! Your report was sent"); }
+  catch (err) { console.warn("[report]", err); failed(true); }
+  finally { btn.disabled = false; if (!btn.dataset.gh) btn.textContent = "Send report"; }
 });
 $("#repCopy").addEventListener("click", () => {
   const r = report(), t = r.title + "\n\n" + r.body;

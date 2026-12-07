@@ -18,7 +18,7 @@
 - **Pinned and recently played.** Star any version or server to pin it to Home, next to the games you played last (synced when signed in).
 - **Search everything.** Press Ctrl K (or the search button in the sidebar) to find versions, clients, servers, mods and pages.
 - **What's new.** A short changelog pops up once after each update. Add entries at the top of `NEWS` in `js/extras.js`.
-- **Report a problem.** On a client's page, while playing, or from About: opens a ready-to-send GitHub issue with the browser and launcher settings filled in.
+- **Report a problem.** On a client's page, while playing, or from About. Sends an anonymous report (no account) to Firestore `reports`, read in the Firebase console; falls back to a pre-filled GitHub issue.
 - **Your profile.** Set a player name and a profile picture, and pick which version Play Now launches.
 
 ![All versions](screenshots/versions.png)
