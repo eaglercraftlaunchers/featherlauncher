@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends · FeatherLauncher</title>
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17121f">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="css/launcher.css?v=42">
+<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
+<style>
+.fgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.fgrid .panel{margin-bottom:0}
+.fcol{display:grid;gap:16px}
+.fhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+.fhead h2{margin:0}
+.fhead small{color:var(--mute);font-size:14px}
+.frow{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.frow:first-of-type{border-top:0}
+.fava{position:relative;width:48px;height:48px;flex:none}
+.fava img,.fava i{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block;background:#2a2238 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a99cc4'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 20c0-4 3.6-6 8-6s8 2 8 6z'/%3E%3C/svg%3E") center/60% no-repeat}
+.fava b{position:absolute;right:-1px;bottom:-1px;width:15px;height:15px;border-radius:50%;border:3px solid #17121f;background:#6b6478}
+.fava b.online{background:#4ade80}
+.fava b.playing{background:var(--acc2)}
+html[data-theme="oled"] .fava b{border-color:#000}
+html[data-theme="oled"] .fava b.playing{background:#60a5fa}
+.ftxt{flex:1;min-width:0}
+.ftxt b{display:block;font-weight:800;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ftxt small{display:block;color:var(--mute);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ftxt small.online{color:#86efac}
+.ftxt small.playing{color:var(--acc2);font-weight:600}
+html[data-theme="oled"] .ftxt small.playing{color:#93c5fd}
+.fbtns{display:flex;gap:8px;flex:none}
+.xbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--mute);cursor:pointer;display:grid;place-items:center;flex:none}
+.xbtn:hover{color:#ffb4b4;border-color:#ef444480}
+.xbtn svg{width:18px;height:18px}
+.fempty{color:var(--mute);margin:8px 0 0}
+.code{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:6px 0 4px}
+.code output{font-family:"Silkscreen",monospace;font-size:30px;letter-spacing:.14em;background:#0f0c15;border:1px solid var(--line);border-radius:14px;padding:6px 16px;min-width:6.5ch;text-align:center}
+html[data-theme="oled"] .code output{background:#000}
+.addf{display:flex;gap:10px;flex-wrap:wrap}
+.addf input{flex:1;min-width:150px;min-height:48px;border-radius:12px;border:1px solid #ffffff22;background:#0f0c15;padding:0 14px;font-size:18px;text-transform:uppercase;letter-spacing:.12em}
+html[data-theme="oled"] .addf input{background:#000}
+.panel>p{color:var(--mute);margin:6px 0 0;font-size:14px}
+.fmsg{margin:12px 0 0!important;font-weight:600;font-size:14px}
+.fmsg.bad{color:#ffb4b4!important}
+.fmsg.ok{color:#86efac!important}
+.seg.fst{margin-top:10px}
+.fgate{text-align:center;padding:34px 22px}
+.fgate p{color:var(--mute);margin:0 auto 18px;max-width:46ch}
+@media (max-width:900px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body data-page="friends" data-bg="images/home-bg.png">
+<div class="app">
+  <div class="main">
+    <section class="page">
+      <h1 class="h">Friends</h1>
+      <p class="lead" id="fLead">See which friends are online and what they're playing.</p>
+      <div class="panel fgate" id="gate" hidden>
+        <h2 id="gateT">Sign in to add friends</h2>
+        <p id="gateP">Friends use your Google account, so they can find you on any device. Only people you add can see when you're online.</p>
+        <button class="btn play sm" type="button" id="gateIn">Sign in with Google</button>
+      </div>
+      <div class="fgrid" id="fMain" hidden>
+        <div class="fcol">
+          <div class="panel" id="reqPanel" hidden>
+            <div class="fhead"><h2>Friend requests</h2><small id="reqN"></small></div>
+            <div id="reqList"></div>
+          </div>
+          <div class="panel">
+            <div class="fhead"><h2>Your friends</h2><small id="frN"></small></div>
+            <div id="frList" aria-live="polite"><p class="fempty">Loading...</p></div>
+          </div>
+          <div class="panel" id="sentPanel" hidden>
+            <div class="fhead"><h2>Waiting for them</h2><small id="sentN"></small></div>
+            <p style="margin:0 0 6px">You added these codes. They show up here as friends once they add you back.</p>
+            <div id="sentList"></div>
+          </div>
+        </div>
+        <div class="fcol">
+          <div class="panel">
+            <h2>Your friend code</h2>
+            <div class="code"><output id="myCode">······</output><button class="btn ghost sm" type="button" id="copyCode">Copy link</button></div>
+            <p>Send this code (or the link) to a friend. They add it here, then you add theirs back.</p>
+          </div>
+          <div class="panel">
+            <h2><label for="addIn">Add a friend</label></h2>
+            <form class="addf" id="addF" autocomplete="off">
+              <input id="addIn" maxlength="7" placeholder="CODE" spellcheck="false" aria-describedby="addMsg">
+              <button class="btn play sm" type="submit" id="addBtn">Add</button>
+            </form>
+            <p class="fmsg" id="addMsg" role="status" hidden></p>
+          </div>
+          <div class="panel">
+            <h2 id="stLab">Your status</h2>
+            <div class="seg fst" id="stPick" role="group" aria-labelledby="stLab">
+              <button type="button" data-m="all">Show game</button>
+              <button type="button" data-m="online">Online only</button>
+              <button type="button" data-m="off">Look offline</button>
+            </div>
+            <p id="stNote"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/launcher.js?v=34"></script>
+<script>
+{
+const {$, $$, esc, toast} = window.L;
+const X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+const F = () => window.EAG_FRIENDS;
+let data = null, busy = false, poll = 0;
+
+/* a friend code can come in the link: friends.html#add=ABC123 */
+const linkCode = (location.hash.match(/add=([A-Za-z0-9-]{6,7})/) || [])[1];
+if (linkCode) $("#addIn").value = linkCode.toUpperCase();
+
+const pic = p => p.photo && /^(data:image\/|https:)/.test(p.photo) ? `<img src="${esc(p.photo)}" alt="" referrerpolicy="no-referrer" loading="lazy">` : "<i></i>";
+function row(p, kind){
+  const st = kind === "friend" ? p.state : "", sub = kind === "friend" ? p.text : kind === "req" ? "Added you as a friend" : "";
+  const btns = kind === "req"
+    ? `<button class="btn play sm" type="button" data-acc="${esc(p.uid)}">Add back</button><button class="xbtn" type="button" data-ign="${esc(p.uid)}" aria-label="Ignore ${esc(p.name)}" title="Ignore">${X}</button>`
+    : `<button class="xbtn" type="button" data-rm="${esc(p.uid)}" data-nm="${esc(p.name || "")}" aria-label="Remove ${esc(p.name || "friend")}" title="Remove">${X}</button>`;
+  return `<div class="frow"><span class="fava">${pic(p)}${st ? `<b class="${st}" aria-hidden="true"></b>` : ""}</span>
+    <span class="ftxt"><b>${esc(p.name || "Player")}</b><small class="${st}">${esc(sub)}</small></span><span class="fbtns">${btns}</span></div>`;
+}
+function render(){
+  const d = data;
+  $("#gate").hidden = !!(d && d.signedIn); $("#fMain").hidden = !(d && d.signedIn);
+  if (!d || !d.signedIn) return;
+  $("#myCode").textContent = d.me.code;
+  const on = d.friends.filter(f => f.state !== "offline").length;
+  $("#fLead").textContent = d.friends.length ? `${on} of ${d.friends.length} ${d.friends.length === 1 ? "friend" : "friends"} online.` : "See which friends are online and what they're playing.";
+  $("#frN").textContent = d.friends.length ? `${on} online` : "";
+  $("#frList").innerHTML = d.friends.length ? d.friends.map(f => row(f, "friend")).join("")
+    : `<p class="fempty">No friends yet. Share your code, or add a friend's code on the right.</p>`;
+  $("#reqPanel").hidden = !d.requests.length; $("#reqN").textContent = d.requests.length || "";
+  $("#reqList").innerHTML = d.requests.map(p => row(p, "req")).join("");
+  $("#sentPanel").hidden = !d.sent.length; $("#sentN").textContent = d.sent.length || "";
+  $("#sentList").innerHTML = d.sent.map(s => row({uid: s.uid, name: s.code ? "Code " + s.code : "Friend"}, "sent")).join("");
+  renderMode();
+}
+function renderMode(){
+  const m = F() ? F().mode() : "all";
+  $$("#stPick [data-m]").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
+  $("#stNote").textContent = m === "all" ? "Friends see when you're online and which version you're playing."
+    : m === "online" ? "Friends see when you're online, but not what you're playing."
+    : "You look offline to everyone. You can still see your friends.";
+}
+function gate(text, sub){
+  data = {signedIn: false}; render();
+  $("#gateT").textContent = text; $("#gateP").textContent = sub;
+}
+async function refresh(){
+  const a = window.EAG_ACCOUNT;
+  if (!a || !a.enabled) return gate("Friends aren't available", "Sign-in is turned off on this copy of FeatherLauncher.");
+  if (!a.ready) return;
+  $("#gateIn").hidden = !!a.user;
+  if (!a.user) return gate("Sign in to add friends", "Friends use your Google account, so they can find you on any device. Only people you add can see when you're online.");
+  if (!F() || busy) return;
+  busy = true;
+  try { data = await F().load(); render(); }
+  catch (e) {
+    console.warn("[friends]", e);
+    if (!data || !data.signedIn) gate("Friends couldn't load", e.code === "permission-denied" ? "The database isn't set up for friends yet. Try again later." : e.code === "timeout" ? "It took too long. An ad blocker or extension may be blocking it." : "Check your internet and reload the page.");
+  } finally { busy = false; }
+  if (linkCode && data && data.signedIn && $("#addIn").value && !refresh.tried){ refresh.tried = true; $("#addIn").focus(); }
+}
+function msg(text, ok){ const m = $("#addMsg"); m.hidden = !text; m.textContent = text || ""; m.className = "fmsg " + (ok ? "ok" : "bad"); }
+const WHY = {"bad-code": "A friend code is 6 letters and numbers.", "own-code": "That's your own code.", "not-found": "No one has that code. Check it and try again.",
+  "already": "You already added them.", "permission-denied": "The database isn't set up for friends yet.", "timeout": "It took too long. Check your internet."};
+$("#addF").addEventListener("submit", async e => {
+  e.preventDefault();
+  const code = $("#addIn").value; $("#addBtn").disabled = true; msg("");
+  try {
+    const uid = await F().add(code); $("#addIn").value = "";
+    if (linkCode) history.replaceState(null, "", location.pathname);
+    await refresh();
+    msg(data && data.friends.some(x => x.uid === uid) ? "Added. You're now friends." : "Added. They'll show up as a friend once they add you back.", true);
+  } catch (err) { msg(WHY[err.code] || "Couldn't add that code. Try again."); }
+  finally { $("#addBtn").disabled = false; }
+});
+$("#addIn").addEventListener("input", () => msg(""));
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button"); if (!b || !data) return;
+  if (b.id === "gateIn") return window.EAG_ACCOUNT && window.EAG_ACCOUNT.signIn();
+  if (b.id === "copyCode"){
+    const url = new URL("friends.html#add=" + data.me.code, location.href).href;
+    Promise.resolve().then(() => navigator.clipboard.writeText(url)).then(() => toast("Link copied"), () => toast(url)); return;
+  }
+  if (b.dataset.m){ F().setMode(b.dataset.m); renderMode(); toast("Status saved"); return; }
+  try {
+    if (b.dataset.acc){ b.disabled = true; await F().accept(b.dataset.acc); toast("Friend added"); }
+    else if (b.dataset.ign){ F().ignore(b.dataset.ign); toast("Request hidden"); }
+    else if (b.dataset.rm){ if (!await confirmRemove(b.dataset.nm)) return; await F().remove(b.dataset.rm); toast("Removed"); }
+    else return;
+  } catch (err) { toast("That didn't work. Try again."); b.disabled = false; return; }
+  refresh();
+});
+function confirmRemove(name){
+  return new Promise(done => {
+    document.body.insertAdjacentHTML("beforeend", `<div class="confirm" role="alertdialog" aria-modal="true" aria-labelledby="rmT"><div class="cbox">
+      <h2 id="rmT">Remove ${esc(name || "this friend")}?</h2><p>They won't see your status any more. You can add them again with their code.</p>
+      <div class="cbtns"><button class="btn ghost sm" type="button" data-r="no">Cancel</button><button class="btn danger sm" type="button" data-r="yes">Remove</button></div></div></div>`);
+    const box = document.body.lastElementChild;
+    const close = y => { box.remove(); removeEventListener("keydown", key, true); done(y); };
+    const key = ev => { if (ev.key === "Escape") close(false); };
+    addEventListener("keydown", key, true);
+    box.addEventListener("click", ev => { ev.stopPropagation(); const r = ev.target.closest("[data-r]"); if (r) close(r.dataset.r === "yes"); else if (ev.target === box) close(false); });
+    box.querySelector('[data-r="no"]').focus();
+  });
+}
+document.addEventListener("eag-account", refresh);
+/* friends.js is added by launcher.js; wait for it, then refresh every 45 seconds while this page is showing */
+(function wait(){ if (F()) refresh(); else setTimeout(wait, 50); })();
+const tick = () => { clearInterval(poll); poll = setInterval(() => { if (!document.hidden) refresh(); }, 45000); };
+document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+tick();
+renderMode();
+}
+</script>
+</body>
+</html>

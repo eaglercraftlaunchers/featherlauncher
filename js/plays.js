@@ -11,6 +11,8 @@
   const buildSlug = (v, b) => slug(v.id + (b.ver ? "-" + b.ver : "") + (b.label ? "-" + b.label : "")).toLowerCase();
   const cfgUrl = new URL("account-config.js?v=13", document.currentScript ? document.currentScript.src : location.href).href;
   window.L_countPlay = function (v, b) {
+    /* tell js/friends.js what's being played, so friends can see it */
+    try { window.EAG_PLAYING = {id: String(v.id), name: v.name + (b.ver && !String(v.name).includes(b.ver) ? " " + b.ver : "")}; document.dispatchEvent(new CustomEvent("eag-playing")); } catch (e) {}
     try {
       const id = buildSlug(v, b), seen = "eagplay." + id;
       try { if (sessionStorage.getItem(seen)) return; sessionStorage.setItem(seen, "1"); } catch (e) {}

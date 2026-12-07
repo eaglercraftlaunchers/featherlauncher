@@ -5,6 +5,31 @@ service cloud.firestore {
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
     }
+    // Friends (js/friends.js, friends.html). profiles/<uid> is written only by its owner. Someone can read it
+    // only if the owner added them to "friends", so a status is shown only to people the owner added.
+    // Listing works the same way: a query has to ask for profiles whose "friends" contains the asker.
+    match /profiles/{uid} {
+      allow read: if request.auth != null
+        && (request.auth.uid == uid || request.auth.uid in resource.data.friends);
+      allow create, update: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'photo', 'code', 'friends', 'seen', 'playing', 'playingAt'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40
+        && request.resource.data.photo is string && request.resource.data.photo.size() <= 61000
+        && request.resource.data.code is string && request.resource.data.code.size() <= 10
+        && request.resource.data.friends is list && request.resource.data.friends.size() <= 300
+        && !(uid in request.resource.data.friends)
+        && request.resource.data.get('playing', '') is string && request.resource.data.get('playing', '').size() <= 80
+        && request.resource.data.get('seen', request.time) is timestamp
+        && request.resource.data.get('playingAt', request.time) is timestamp;
+      allow delete: if request.auth != null && request.auth.uid == uid;
+    }
+    // friend codes: codes/<CODE> = {uid}. Look up one code at a time; nobody can list them.
+    match /codes/{code} {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null && code.matches('[A-Z0-9]{6}')
+        && request.resource.data.keys().hasOnly(['uid']) && request.resource.data.uid == request.auth.uid;
+      allow delete: if request.auth != null && resource.data.uid == request.auth.uid;
+    }
     // play counter (js/plays.js, shown on stats.html): one document per build with a count.
     // Anyone can read the counts. Writes can only start a count at 1 or add exactly 1 to it.
     match /plays/{build} {

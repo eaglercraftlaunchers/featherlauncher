@@ -45,6 +45,8 @@ async function start() {
   const conf = Object.assign({}, cfg);
   if ((cfg.sameSiteAuth || []).includes(location.hostname)) conf.authDomain = location.host;
   const app = initializeApp(conf), auth = A.getAuth(app);
+  /* for the Friends feature (js/friends.js): a fresh sign-in token for Firestore calls */
+  acct.token = () => auth.currentUser ? auth.currentUser.getIdToken() : Promise.resolve(null);
   /* Google Analytics (page views), only if the config has a measurementId */
   if (cfg.measurementId) import(SDK + "firebase-analytics.js").then(G => G.getAnalytics(app)).catch(e => console.warn("[account] analytics", e));
   /* Firestore through its plain web address (REST) instead of the Firestore library: it's smaller and
@@ -168,6 +170,8 @@ async function start() {
     const fresh = signingIn || (back && !!user); signingIn = false;
     if (back && !user) result(false, "You came back from Google but weren't signed in. Your browser is blocking the cookies sign-in needs." + (location.hostname.endsWith("github.io") ? " Try signing in on featherlauncher.vercel.app instead." : ""));
     back = false;
+    /* game tabs (launch.html) don't load this file; this flag tells js/friends.js there to sign in quietly */
+    try { user ? raw.set.call(ls, "featherfriends.on", user.uid) : raw.del.call(ls, "featherfriends.on"); } catch (e) {}
     acct.user = user ? {uid: user.uid, name: user.displayName || "", email: user.email || "", photo: user.photoURL || ""} : null;
     /* show the signed-in state straight away; settings sync after */
     if (user && fresh) result(true, `Signed in as ${user.displayName || user.email}. Your settings now sync.`);
