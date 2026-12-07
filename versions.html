@@ -29,7 +29,7 @@
           <div class="gcards" id="gcards"></div>
         </div>
         <aside class="dpanel fcard va" id="dpanel" aria-live="polite">
-          <div class="dart"><canvas id="dArt"></canvas><img id="dImg" alt=""><span class="dtag" id="dTag"></span>
+          <div class="dart"><canvas id="dArt"></canvas><img id="dImg" alt=""><span class="dtag" id="dTag"></span><span class="dfav" id="dFav"></span>
             <div class="fcap"><span class="fkick" id="dKick"></span><h1 id="dTitle"></h1></div></div>
           <div class="fbody">
             <p class="ddesc" id="dDesc"></p>
@@ -53,7 +53,7 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=34"></script>
+<script src="js/launcher.js?v=35"></script>
 <script src="js/client-sizes.js"></script>
 <script src="js/offline.js"></script>
 <script>
@@ -97,7 +97,7 @@ const buildAt = (v, ver) => { const ok = playable(v, ver); return ok.find(b => b
 function card(v, ver){
   const on = v === sel && (!ver || verOf(v) === ver), b = ver ? buildAt(v, ver) : build(v), dv = ver ? ` data-ver="${esc(ver)}"` : "";
   return `
-    <div class="gcard${on ? " on" : ""}">
+    <div class="gcard${on ? " on" : ""}">${L.starBtn({k: "v", id: v.id}, "gfav")}
       <button class="gart" type="button" data-sel="${esc(v.id)}"${dv} aria-pressed="${on}" aria-label="Select ${esc(v.name)}${ver ? " " + esc(ver) : ""}">${v.image ? `<img src="${esc(v.image)}" alt="" loading="lazy" decoding="async">` : `<canvas data-art="${esc(v.id)}"></canvas><span class="glabel">${esc(short(v))}</span>`}${v.tag ? `<span class="gtag">${esc(v.tag)}</span>` : ""}</button>
       <div class="gfoot"><span>${esc(short(v))}</span><a class="gplay" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-go="${esc(v.id)}"${dv} aria-label="Play ${esc(v.name)}${ver ? " " + esc(ver) : ""}"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></a></div>
     </div>`;
@@ -137,6 +137,7 @@ function renderPanel(fade){
   $("#dDesc").textContent = v.desc;
   $("#dCredit").innerHTML = (v.credit || v.site ? `${v.credit ? "By " + esc(v.credit) : ""}${v.credit && v.site ? " · " : ""}${v.site ? `<a href="${esc(v.site)}" target="_blank" rel="noopener">${esc(v.site.replace(/^https?:\/\/|\/$/g, ""))}</a>` : ""}` : ""); $("#dCredit").hidden = !(v.credit || v.site);
   $("#dTag").textContent = v.tag || ""; $("#dTag").hidden = !v.tag;
+  $("#dFav").innerHTML = L.starBtn({k: "v", id: v.id});
   const bs = buildsOf(v), one = bs.length < 2, vs = vers(v);
   $("#verRow").hidden = vs.length < 2;
   $("#ver").innerHTML = vs.map(x => `<option value="${esc(x)}"${x === verOf(v) ? " selected" : ""}>${esc(x)}${soon(v, x) ? " (coming soon)" : ""}</option>`).join("");

@@ -26,6 +26,8 @@
       <div class="panel" id="cBuilds"></div>
       <div class="acts" style="margin-top:18px">
         <button class="btn ghost sm" type="button" id="setHome"><span class="dot">★</span><span id="setHomeTxt">Show on Home</span></button>
+        <span id="cFav"></span>
+        <button class="btn ghost sm" type="button" id="cReport" data-report="">Report a problem</button>
         <a class="btn ghost sm" id="prevV">‹ Previous</a>
         <a class="btn ghost sm" id="nextV">Next ›</a>
       </div>
@@ -33,7 +35,7 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=34"></script>
+<script src="js/launcher.js?v=35"></script>
 <script src="js/client-sizes.js"></script>
 <script src="js/offline.js"></script>
 <script>
@@ -54,6 +56,8 @@ function render(){
       ${L_offline.can(b) ? `<button class="btn ghost sm" type="button" data-dl="${v.builds.indexOf(b)}">${L_offline.isZip && L_offline.isZip(b) ? "Download offline (zip)" : "Download offline"}</button>` : '<span class="missing">Online only</span>'}
       ${b.play ? `<button class="btn ghost sm" type="button" data-copy="${esc(b.play)}">Copy link</button>` : ""}
     </div>`).join("");
+  $("#cFav").innerHTML = L.starBtn({k: "v", id: v.id}, "btn ghost sm wide");
+  $("#cReport").dataset.report = v.id;
   const isHome = state.home === v;
   $("#setHomeTxt").textContent = isHome ? "Shown on Home" : "Show on Home";
   $("#setHome").disabled = isHome;

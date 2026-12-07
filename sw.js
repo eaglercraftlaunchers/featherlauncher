@@ -12,7 +12,7 @@ const EXTRAS = "https://eaglercraftlaunchers.github.io/featherlauncher-clientext
 const CORE = ["./", "index.html", "versions.html", "client.html", "play.html", "launch.html", "discover.html", "settings.html", "about.html",
   "stats.html", "friends.html", "servers.html", "mods.html", "texturepacks.html", "manifest.webmanifest",
   "css/launcher.css", "js/clients.js", "js/launcher.js", "js/client-sizes.js", "js/gameload.js", "js/offline.js", "js/servers.js",
-  "js/topservers.js", "js/servers-page.js", "js/hylex.js", "js/plays.js", "js/friends.js", "js/account.js", "js/account-config.js",
+  "js/topservers.js", "js/servers-page.js", "js/hylex.js", "js/plays.js", "js/friends.js", "js/extras.js", "css/extras.css", "js/account.js", "js/account-config.js",
   "data/servers.json", "data/hylex-mods.json",
   "fonts/outfit-latin.woff2", "fonts/silkscreen-400.woff2", "fonts/silkscreen-700.woff2",
   "images/logo.png", "images/favicon.png", "images/pill-icon.png", "images/feather-hero.svg", "images/home-bg.png", "images/bg/classic-soft.jpg",

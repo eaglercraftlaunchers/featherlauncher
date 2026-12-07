@@ -54,6 +54,7 @@ function openJoin(sv){
 function joinWith(o){
   const sv = joining, v = o.v, b = o.b;
   store.set("eag.joinver", o.key); state.last = v.id; store.set("eag.last", v.id); renderUser();
+  L.recent.add({k: "s", name: sv.name, address: sv.address, icon: sv.icon || "", via: o.key});
   $("#jdlg").close ? $("#jdlg").close() : $("#jdlg").removeAttribute("open");
   /* copy the address too, in case the game doesn't pick up joinServer */
   const copied = navigator.clipboard ? navigator.clipboard.writeText(sv.address).then(() => true, () => false) : Promise.resolve(false);
@@ -83,7 +84,7 @@ function render(){
         <div class="sinfo"><h3>${esc(s.name)}</h3>${s.desc ? `<p>${esc(s.desc)}</p>` : ""}
           <div class="schips">${count}${s.tags.slice(0, 2).map(t => `<span class="schip">${esc(t)}</span>`).join("")}</div></div></div>
       <div class="sacts">${s.address ? `<button class="sjoin" type="button" data-join="${i}"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1 11 6 2 11z"/></svg>JOIN</button>` : `<span class="sjoin off" title="No address listed">JOIN</span>`}
-        <button class="sdet" type="button" data-det="${i}" aria-expanded="false">Details</button></div>
+        <button class="sdet" type="button" data-det="${i}" aria-expanded="false">Details</button>${s.address ? L.starBtn({k: "s", name: s.name, address: s.address, icon: s.icon || ""}) : ""}</div>
       <div class="sdetail" id="sd${i}" hidden>
         <div><small>Address</small>${s.address ? `<code>${esc(s.address)}</code>` : "Not listed"}</div>
         ${s.tags.length ? `<div><small>Tags</small>${esc(s.tags.join(", "))}</div>` : ""}
@@ -159,5 +160,7 @@ document.addEventListener("click", e => {
   if (t.dataset.copy){ navigator.clipboard && navigator.clipboard.writeText(t.dataset.copy).then(() => toast("Address copied"), () => toast(t.dataset.copy)); }
   if (t.dataset.join) openJoin(servers[+t.dataset.join]);
 });
+/* discover.html?q=...#servers (from the search box) starts with that search filled in */
+{ const pq = new URLSearchParams(location.search).get("q"); if (pq && !$("#q").value) $("#q").value = pq; }
 go(1);
 }

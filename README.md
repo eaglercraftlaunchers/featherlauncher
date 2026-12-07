@@ -15,6 +15,10 @@
 - **Servers page.** Shows the top Eaglercraft servers, ranked live by player count, with a one-click Join that asks which version to join with.
 - **Google sign-in.** Sign in and your settings (player name, profile picture, Home version and more) follow you to every device where you sign in.
 - **Install as an app.** Install app (top bar) adds FeatherLauncher to your device as an app that opens in its own window. Versions you've played are saved and work offline (`manifest.webmanifest`, `sw.js`).
+- **Pinned and recently played.** Star any version or server to pin it to Home, next to the games you played last (synced when signed in).
+- **Search everything.** Press Ctrl K (or the search button in the sidebar) to find versions, clients, servers, mods and pages.
+- **What's new.** A short changelog pops up once after each update. Add entries at the top of `NEWS` in `js/extras.js`.
+- **Report a problem.** On a client's page, while playing, or from About: opens a ready-to-send GitHub issue with the browser and launcher settings filled in.
 - **Your profile.** Set a player name and a profile picture, and pick which version Play Now launches.
 
 ![All versions](screenshots/versions.png)

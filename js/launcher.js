@@ -1,6 +1,11 @@
 /* Shared launcher shell: sidebar, top bar, background art, player, settings storage.
    Every page loads clients.js then this file, and sets <body data-page="...">. */
 {
+/* styles for favorites, search, What's new and Report a problem (css/extras.css); the page waits for them below */
+const extrasCss = new Promise(res => { const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "css/extras.css?v=1";
+  l.onload = l.onerror = res; setTimeout(res, 800); document.head.appendChild(l); });
+/* a brand-new visitor (nothing saved yet), checked before any page saves something; js/extras.js uses it for What's new */
+try { window.L_fresh = !Object.keys(localStorage).some(k => k.startsWith("eag.") || k.startsWith("featherapp.")); } catch (e) { window.L_fresh = false; }
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
@@ -30,6 +35,34 @@ const build = v => { const bs = buildsOf(v), ok = bs.filter(b => b.local || b.pl
 const bName = b => [b.ver, b.label].filter(Boolean).join(" ");
 const buildSlug = (v, b) => slug(v.id + (b.ver ? "-" + b.ver : "") + (b.label ? "-" + b.label : "")).toLowerCase();
 const findBuild = s => { for (const v of list) for (const b of v.builds) if (buildSlug(v, b) === s) return {v, b}; return null; };
+/* ---------- favorites and recently played ----------
+   Kept as "eag.favs" and "eag.recent" (JSON lists), so they sync to your account like other settings.
+   An item is a version {k:"v", id} or a server {k:"s", name, address, icon}. A recent server also keeps
+   via, the client it was joined with ("<version id>|<game version>", like eag.joinver). */
+const jget = (k, d) => { try { const x = JSON.parse(store.get(k)); return Array.isArray(x) ? x : d; } catch (e) { return d; } };
+const itemKey = it => it.k + ":" + (it.k === "s" ? it.address : it.id);
+const cleanItem = it => it.k === "s" ? {k: "s", name: String(it.name || it.address).slice(0, 60), address: String(it.address).slice(0, 200), icon: it.icon ? String(it.icon).slice(0, 300) : ""} : {k: "v", id: String(it.id)};
+const favs = {
+  all: () => jget("eag.favs", []).filter(f => f && (f.k === "s" ? f.address : byId(f.id))),
+  has: it => favs.all().some(f => itemKey(f) === itemKey(it)),
+  toggle(it){
+    const key = itemKey(it), a = jget("eag.favs", []), on = a.some(f => itemKey(f) === key);
+    store.set("eag.favs", JSON.stringify(on ? a.filter(f => itemKey(f) !== key) : [cleanItem(it), ...a].slice(0, 30)));
+    document.dispatchEvent(new CustomEvent("eag-favs"));
+    return !on;
+  }
+};
+const recent = {
+  all: () => jget("eag.recent", []).filter(r => r && (r.k === "s" ? r.address : byId(r.id))),
+  add(it){
+    const key = itemKey(it), r = Object.assign(cleanItem(it), {t: Date.now()});
+    if (it.via) r.via = String(it.via).slice(0, 60);
+    store.set("eag.recent", JSON.stringify([r, ...jget("eag.recent", []).filter(x => x && itemKey(x) !== key)].slice(0, 12)));
+  }
+};
+/* the star button that pins a version or server to Home (any page can put one in its markup) */
+const starBtn = (it, cls) => { const on = favs.has(it), nm = it.k === "s" ? it.name : (byId(it.id) || {}).name;
+  return `<button type="button" class="fav${cls ? " " + cls : ""}" data-fav="${esc(JSON.stringify(cleanItem(it)))}" aria-pressed="${on}" aria-label="${on ? "Unpin" : "Pin"} ${esc(nm || "")} ${on ? "from" : "to"} Home" title="${on ? "Pinned to Home" : "Pin to Home"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg></button>`; };
 /* where Play goes: the local copy inside this site if there is one, else eaglercraft.com */
 /* hosted builds, and clients whose files aren't added yet (no play link), open play.html */
 /* Where a Play link goes. Games open inside the launcher only when "Open inside launcher" is on
@@ -53,6 +86,7 @@ const ICON = {
   discover:'<svg viewBox="0 0 24 24" fill="currentColor" fill-rule="evenodd"><path d="M12 1.5a10.5 10.5 0 1 1 0 21 10.5 10.5 0 0 1 0-21m0 2.2a8.3 8.3 0 1 0 0 16.6 8.3 8.3 0 0 0 0-16.6"/><path d="M16.6 7.4 14 14 7.4 16.6 10 10zm-2.6 2.6-2.9 1.1-1.1 2.9 2.9-1.1z"/></svg>',
   app:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/></svg>',
   friends:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="3.6"/><path d="M2 20c0-3.8 3.1-6 7-6s7 2.2 7 6z"/><circle cx="17" cy="9" r="2.8"/><path d="M17.6 13.1c2.7.3 4.4 2.1 4.4 4.9h-4.3c0-1.9-.7-3.6-2-4.7.6-.1 1.2-.2 1.9-.2"/></svg>',
+  search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
   dl:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>'
 };
 const cur = p => page === p ? ' aria-current="page"' : "";
@@ -61,7 +95,7 @@ app.insertAdjacentHTML("afterbegin", `
   <div class="bg" aria-hidden="true"><canvas id="bgA"></canvas><canvas id="bgB" style="opacity:0"></canvas></div>
   <nav class="rail" aria-label="Launcher">
     <a href="index.html" aria-label="FeatherLauncher home"><img class="logo" src="images/logo.png" alt="FeatherLauncher"></a>
-    <div class="rgroup"><a class="ibtn" href="settings.html#profile" aria-label="Settings" data-tip="Settings"${cur("settings")}>${ICON.gear}</a></div>
+    <div class="rgroup"><a class="ibtn" href="settings.html#profile" aria-label="Settings" data-tip="Settings"${cur("settings")}>${ICON.gear}</a><button class="ibtn" type="button" id="railSearch" aria-label="Search (Ctrl K)" data-tip="Search  ·  Ctrl K" aria-keyshortcuts="Control+K /">${ICON.search}</button></div>
     <div class="navg">
     <div class="rgroup"><a class="ibtn" href="index.html" aria-label="Home" data-tip="Home"${cur("home")}>${ICON.home}</a></div>
     <div class="rgroup">
@@ -76,12 +110,13 @@ $(".main").insertAdjacentHTML("afterbegin", `
   <header class="top">
     <div class="pill"><img class="pillicon" src="images/pill-icon.png" alt=""><div><small>Eaglercraft clients</small><b>${list.reduce((n, v) => n + v.builds.length, 0)} builds, ${list.length} versions</b></div></div>
     <div class="pill status" id="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8"/><path d="M12 12v7m-3-3 3 3 3-3"/></svg><div><b id="stTitle">Ready</b><small id="stSub">eaglercraft.com</small></div><span class="spin"></span></div>
+    <button class="pill sbtn" type="button" id="searchBtn" aria-label="Search versions, clients, servers and mods" aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><div><small>Versions, servers, mods</small><b>Search</b></div><kbd>Ctrl K</kbd></button>
     ${APP ? "" : `<button class="inst" type="button" id="instApp" data-tip="Installs FeatherLauncher as an app on this device.&#10;&#10;It opens in its own window, like a normal app. Every version you play is saved, so it works without the internet next time." aria-label="Install app: FeatherLauncher in its own window, and versions you've played work offline">${ICON.app}<div><small>Own window, plays offline</small><b>Install app</b></div></button>`}
     <a class="user" href="settings.html#profile" aria-label="Edit profile"><span><b id="uName"></b><small id="uSub"></small></span><span class="avatar"><canvas id="ava" width="8" height="8"></canvas><img id="avaImg" alt="" referrerpolicy="no-referrer" hidden></span></a>
   </header>`);
 document.body.insertAdjacentHTML("beforeend", `
   <div class="player" id="player" role="dialog" aria-modal="true" aria-labelledby="pTitle">
-    <div class="bar"><strong id="pTitle"></strong><a class="btn play" id="pNew" target="_blank" rel="noopener">Open in new tab</a><button class="btn ghost" type="button" id="pFull">Fullscreen</button><button class="btn ghost" type="button" id="pClose">Close</button></div>
+    <div class="bar"><strong id="pTitle"></strong><a class="btn play" id="pNew" target="_blank" rel="noopener">Open in new tab</a><button class="btn ghost" type="button" id="pFull">Fullscreen</button><button class="btn ghost" type="button" id="pReport" data-report="">Report a problem</button><button class="btn ghost" type="button" id="pClose">Close</button></div>
     <p class="note">If the game stays blank, the site doesn't allow being shown here. Use Open in new tab.</p>
     <iframe id="pFrame" title="Eaglercraft game" allow="fullscreen; pointer-lock; autoplay; gamepad" allowfullscreen></iframe>
   </div>
@@ -197,14 +232,14 @@ function toast(m){const t = $("#toast"); t.textContent = m; t.classList.add("sho
 let lastFocus = null;
 function launch(v, b, e, forcePage){
   if (b.local || !b.play){
-    if (e) e.preventDefault(); state.last = v.id; store.set("eag.last", v.id);
+    if (e) e.preventDefault(); state.last = v.id; store.set("eag.last", v.id); recent.add({k: "v", id: v.id});
     /* builds that need their own tab (Bedrock) skip the launcher's frame and loading screen */
     if (b.isolated){ renderUser(); if (window.L_countPlay) L_countPlay(v, b);
       if (state.mode === "page" || forcePage) location.href = L_isoHref(b); else window.open(L_isoHref(b), "_blank", "noopener"); return; }
     if (b.local && state.mode !== "page" && !forcePage){ renderUser(); window.open(soloHref(v, b), "_blank", "noopener"); return; }
     location.href = "play.html#" + buildSlug(v, b); return;
   }
-  state.last = v.id; store.set("eag.last", v.id); renderUser();
+  state.last = v.id; store.set("eag.last", v.id); recent.add({k: "v", id: v.id}); renderUser();
   if (window.L_countPlay) L_countPlay(v, b);   /* hosted games are counted by play.html / launch.html instead */
   state.busy = true; $("#status").classList.add("busy");
   $("#stTitle").textContent = `Launching ${v.name}`; $("#stSub").textContent = bName(b) ? `${bName(b)} build` : "opening eaglercraft.com";
@@ -213,7 +248,7 @@ function launch(v, b, e, forcePage){
     if (e) e.preventDefault();
     lastFocus = document.activeElement;
     $("#pTitle").textContent = v.name + (bName(b) ? " · " + bName(b) : "");
-    $("#pNew").href = b.play; $("#pFrame").src = b.play;
+    $("#pNew").href = b.play; $("#pFrame").src = b.play; $("#pReport").dataset.report = v.id;
     $("#player").classList.add("open"); $("#pClose").focus();
   }
 }
@@ -285,11 +320,22 @@ if (perfPref() === "auto" && !isLite() && !/^(play|launch)$/.test(document.body.
   requestAnimationFrame(tick);
 }, 1500));
 
-window.L = {APP, BGS, applyBgPick, applyTheme, perfPref, applyPerf, isLite, $, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
+/* star buttons: pin or unpin, then update every star for the same thing on the page */
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-fav]"); if (!t) return;
+  e.preventDefault(); e.stopPropagation();
+  let it; try { it = JSON.parse(t.dataset.fav); } catch (err) { return; }
+  const on = favs.toggle(it), key = itemKey(it), nm = it.k === "s" ? it.name : (byId(it.id) || {}).name || "";
+  $$("[data-fav]").forEach(b => { try { if (itemKey(JSON.parse(b.dataset.fav)) !== key) return; } catch (err) { return; }
+    b.setAttribute("aria-pressed", on); b.title = on ? "Pinned to Home" : "Pin to Home";
+    b.setAttribute("aria-label", `${on ? "Unpin" : "Pin"} ${nm} ${on ? "from" : "to"} Home`); });
+  toast(on ? `${nm} pinned to Home` : `${nm} unpinned`);
+}, true);
+window.L = {favs, recent, starBtn, itemKey, APP, BGS, applyBgPick, applyTheme, perfPref, applyPerf, isLite, $, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups: window.GROUPS};
 renderUser(); setBg(state.home.scene); setStatus(state.home, build(state.home));
 /* the page stays hidden (the browser keeps showing the old page) until the sidebar, top bar and background exist,
    then it fades in as one piece instead of flashing half-built */
-requestAnimationFrame(() => document.documentElement.classList.remove("boot"));
+extrasCss.then(() => requestAnimationFrame(() => document.documentElement.classList.remove("boot")));
 $("#railOut").addEventListener("click", () => window.EAG_ACCOUNT && window.EAG_ACCOUNT.signOut());
 /* Google sign-in + settings sync (does nothing until js/account-config.js is filled in) */
 { const sc = document.createElement("script"); sc.type = "module"; sc.src = "js/account.js?v=14"; document.head.appendChild(sc); }
@@ -314,6 +360,8 @@ if ($("#instApp")) $("#instApp").addEventListener("click", async () => {
   else if (arc || /OPR\/|Opera|Firefox|FxiOS/.test(ua)) slow(cant);
   else slow("Use the install icon in the address bar, or the browser menu's Install option. If your browser has neither, open the site in Chrome or Edge");
 });
+/* search (Ctrl K), What's new and Report a problem: js/extras.js */
+{ const sc = document.createElement("script"); sc.src = "js/extras.js?v=1"; document.head.appendChild(sc); }
 /* play counter (js/plays.js) */
 if (!window.L_countPlay) { const sc = document.createElement("script"); sc.src = "js/plays.js?v=4"; document.head.appendChild(sc); }
 /* friends and online status (js/friends.js) */

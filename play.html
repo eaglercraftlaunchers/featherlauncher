@@ -21,6 +21,7 @@
       <div class="acts">
         <a class="back" href="versions.html" style="margin:0"><i></i>ALL VERSIONS</a>
         <strong id="gTitle" style="font-weight:800;font-size:22px;margin-right:auto"></strong>
+        <button class="btn ghost sm" type="button" id="gReport" data-report="">Report a problem</button>
         <button class="btn ghost sm" type="button" id="gFull">Fullscreen</button>
         <a class="btn ghost sm" id="gNew" target="_blank" rel="noopener">Open on its own</a>
       </div>
@@ -30,7 +31,7 @@
 </div>
 <script src="js/clients.js"></script>
 <script src="js/plays.js?v=4"></script>
-<script src="js/launcher.js?v=34"></script>
+<script src="js/launcher.js?v=35"></script>
 <script src="js/client-sizes.js"></script>
 <script src="js/gameload.js"></script>
 <script>
@@ -46,6 +47,7 @@ if (!hit){
   const {v, b} = hit;
   document.title = `${v.name} · FeatherLauncher`;
   $("#gTitle").textContent = v.name + (L.bName(b) ? " · " + L.bName(b) : "");
+  $("#gReport").dataset.report = v.id;
   setBg(v.scene, true); setStatus(v, b);
   /* play.html?join=wss://...#version passes the server on to the game, which connects when it starts */
   const join = new URLSearchParams(location.search).get("join");
