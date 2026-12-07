@@ -31,7 +31,7 @@
 @media (max-width:700px){.spage .sgrid .scard:has(.sacts > .fav){grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Home: Pinned and Recently played ---------- */
-.hmine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:10px 34px}
+.hmine{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px 40px;margin-top:clamp(28px,3.4vw,52px);padding-bottom:clamp(44px,5vw,76px)}
 .hmine .hsechead{margin-bottom:12px}
 .hmine .hsechead h2{font-size:clamp(20px,1.9vw,26px)}
 .hmine .hsechead p{font-size:14px}

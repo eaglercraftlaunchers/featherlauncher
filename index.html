@@ -61,7 +61,7 @@
 </div>
 <script src="js/clients.js"></script>
 <script src="js/servers.js"></script>
-<script src="js/launcher.js?v=36"></script>
+<script src="js/launcher.js?v=37"></script>
 <script>
 {
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
@@ -192,7 +192,7 @@ renderServers();
 }
 /* line the Popular servers heading up with the hero text (the hero group is centred, so its left edge moves with the window size) */
 function alignHead(){
-  const t = document.querySelector(".hhero > :first-child"), h = document.querySelector(".hsechead");
+  const t = document.querySelector(".hhero > :first-child"), h = document.querySelector("#sgrid").previousElementSibling;
   if (!t || !h) return;
   h.style.paddingLeft = "0px";
   const d = Math.round(t.getBoundingClientRect().left - h.getBoundingClientRect().left);
