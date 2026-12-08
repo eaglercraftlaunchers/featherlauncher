@@ -13,6 +13,7 @@ import json, pathlib, re
 # into one HTML file). Update these when a client there changes.
 EXTRAS = "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/"
 REMOTE = {
+    EXTRAS + "1.20.6-wasm/index.html": {"join": True, "size": 55586111},
     EXTRAS + "enhanced-1.14.4-wasm/index.html": {"join": True, "size": 91156584},
     EXTRAS + "modpack-1.14.4-wasm/index.html": {"join": True, "size": 19922 + 146956719, "epw": ["assets.epw.0", "assets.epw.1"]},
     EXTRAS + "festivecraft-1.8.8-wasm/index.html": {"join": True, "size": 15070455 + 114327204, "epw": ["assets.epw.0", "assets.epw.1"]},

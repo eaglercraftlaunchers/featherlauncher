@@ -21,6 +21,10 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2026-12-08-1.20.6", title: "1.20.6 and 1.21.11 JS", items: [
+    "New version: EaglercraftX 1.20.6, right in the launcher.",
+    "1.21.11 now has a JS build too, for browsers where WASM doesn't work. Pick it under Runtime."
+  ]},
   {id: "2026-12-08-1.21.11", title: "Eaglercraft 1.21.11", items: [
     "New version: Eaglercraft 1.21.11 (Mounts of Mayhem), right in the launcher.",
     "Find it in All versions under Java. It's WASM only, so use a recent Chrome, Edge or Firefox."
