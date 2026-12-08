@@ -21,8 +21,11 @@
      plain text: the service worker hands them back as clients/_modpacks/... web pages, and without it the downloaded
      page is shown from memory (a blob: link) instead */
   const MODPACKS = window.MODPACKS || "\u0000";
+  /* the older versions on the third and fourth sites (window.VERSIONS1 / VERSIONS2) go through the app like the second site */
+  const V1 = window.VERSIONS1 || "\u0000", V2 = window.VERSIONS2 || "\u0000";
   const sw = () => navigator.serviceWorker && navigator.serviceWorker.controller;
   const viaApp = u => !sw() ? u : u.startsWith(EXTRAS) ? "clients/_extras/" + u.slice(EXTRAS.length)
+    : u.startsWith(V1) ? "clients/_v1/" + u.slice(V1.length) : u.startsWith(V2) ? "clients/_v2/" + u.slice(V2.length)
     : u.startsWith(MODPACKS) ? "clients/_modpacks/" + u.slice(MODPACKS.length) : u;
   window.L_mountGame = function (wrap, opt) {
     const sizes = window.CLIENT_SIZES || {};
