@@ -24,7 +24,8 @@ const NEWS = [
   {id: "2026-12-08-modpacks", title: "Eaglercraft Official Modpacks", items: [
     "New Official Modpacks list (pick it in the edition menu on All versions): all seven Eagler Modpacks for 1.6.4.",
     "Ultimate, Explore, Tech, Magic, Sky Factory, Lite and Vanilla+, each in WASM and JS.",
-    "The old single Modpacks card in Modded is gone, since every pack is on the new page."
+    "The old single Modpacks card in Modded is gone, since every pack is on the new page.",
+    "New Update log button in the sidebar: see this list of updates any time."
   ]},
   {id: "2026-12-07-worlds", title: "Cloud world backups", items: [
     "New Worlds page: back up your singleplayer worlds to your Google Drive in one click.",

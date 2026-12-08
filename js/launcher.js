@@ -89,6 +89,7 @@ const ICON = {
   skin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3h7l5.5 3.2-2 4.3-2.5-1.2V21h-9V9.3L5 10.5 3 6.2z"/></svg>',
   friends:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="3.6"/><path d="M2 20c0-3.8 3.1-6 7-6s7 2.2 7 6z"/><circle cx="17" cy="9" r="2.8"/><path d="M17.6 13.1c2.7.3 4.4 2.1 4.4 4.9h-4.3c0-1.9-.7-3.6-2-4.7.6-.1 1.2-.2 1.9-.2"/></svg>',
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+  log:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2m8 1.8V8h4.2zM7.5 11v2h9v-2zm0 4v2h9v-2zm0-8v2h5V7z"/></svg>',
   dl:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>'
 };
 const cur = p => page === p ? ' aria-current="page"' : "";
@@ -102,6 +103,7 @@ app.insertAdjacentHTML("afterbegin", `
     <div class="rgroup"><a class="ibtn" href="index.html" aria-label="Home" data-tip="Home"${cur("home")}>${ICON.home}</a></div>
     <div class="rgroup">
       <a class="ibtn" href="versions.html" aria-label="All versions" data-tip="All versions"${cur("versions") || cur("client")}>${ICON.grid}</a>
+      <button class="ibtn" type="button" id="railNews" aria-label="Update log" data-tip="Update log">${ICON.log}</button>
       <a class="ibtn" href="discover.html" aria-label="Discover mods, texture packs and servers" data-tip="Discover content"${cur("discover") || cur("servers")}>${ICON.discover}</a>
     </div>
     <div class="rgroup"><a class="ibtn" href="friends.html" aria-label="Friends" data-tip="Friends"${cur("friends")}>${ICON.friends}</a></div>
@@ -215,10 +217,12 @@ function drawAvatar(){
                "SSSssSSS"];
   map.forEach((row, y) => [...row].forEach((k, x) => { g.fillStyle = C[k]; g.fillRect(x, y, 1, 1); }));
 }
+/* Update log button in the sidebar: the What's new window with every update (js/extras.js) */
+$("#railNews").addEventListener("click", () => { if (window.L_news) window.L_news(); });
 function renderUser(){
   $("#uName").textContent = state.name;
   const acct = window.EAG_ACCOUNT;
-  $("#railOut").hidden = !(acct && acct.user);   /* Sign out button in the sidebar, only while signed in */
+$("#railOut").hidden = !(acct && acct.user);   /* Sign out button in the sidebar, only while signed in */
   const lv = byId(state.last);
   $("#uSub").textContent = lv ? `Last played ${lv.name.replace(/^Eaglercraft(X)? /, "")}` : "No games yet";
   drawAvatar();
