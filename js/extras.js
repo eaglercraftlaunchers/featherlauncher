@@ -21,9 +21,9 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
-  {id: "2026-12-08-older", title: "24 more versions", items: [
+  {id: "2026-12-08-older", title: "23 more versions", items: [
     "New versions: 26.1.2, 1.19.4, 1.16.5, 1.15.2, 1.14.4, 1.13.2, 1.9.4, 1.7.10, 1.6.4, 1.4.7, 1.3.2, 1.2.5, 1.2.3, 1.1 and 1.0.",
-    "Old-school too: Beta 1.9 to Beta 1.0.2, Alpha 1.0, Indev 2010, Classic and Pre-Classic. Cards with several builds let you pick one.",
+    "Old-school too: Beta 1.9 to Beta 1.0.2, Alpha 1.0, Classic and Pre-Classic, plus more Indev builds on the Indev card. Cards with several builds let you pick one.",
     "Alpha 1.2.6 now plays right in the launcher, in WASM or JS."
   ]},
   {id: "2026-12-08-1.20.6", title: "1.20.6 and 1.21.11 JS", items: [
