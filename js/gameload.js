@@ -17,7 +17,13 @@
   /* clients on the second site are asked for through this site (clients/_extras/...) when the app's service worker
      (sw.js) is running, so they're saved for offline play like the others */
   const EXTRAS = "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/";
-  const viaApp = u => navigator.serviceWorker && navigator.serviceWorker.controller && u.startsWith(EXTRAS) ? "clients/_extras/" + u.slice(EXTRAS.length) : u;
+  /* the Official Modpacks come from GitHub's raw file server (window.MODPACKS in js/clients.js), which sends them as
+     plain text: the service worker hands them back as clients/_modpacks/... web pages, and without it the downloaded
+     page is shown from memory (a blob: link) instead */
+  const MODPACKS = window.MODPACKS || "\u0000";
+  const sw = () => navigator.serviceWorker && navigator.serviceWorker.controller;
+  const viaApp = u => !sw() ? u : u.startsWith(EXTRAS) ? "clients/_extras/" + u.slice(EXTRAS.length)
+    : u.startsWith(MODPACKS) ? "clients/_modpacks/" + u.slice(MODPACKS.length) : u;
   window.L_mountGame = function (wrap, opt) {
     const sizes = window.CLIENT_SIZES || {};
     const total = sizes[opt.src.split("?")[0]] || 0;
@@ -42,6 +48,8 @@
     frame.style.cssText = "position:absolute;inset:0;width:100%;height:100%;border:0";
     wrap.insertBefore(frame, box);
 
+    /* a page GitHub sends as plain text: keep what's downloaded and show it from memory */
+    const asText = opt.src.startsWith(MODPACKS), kept = [];
     let shown = false;
     const start = () => {
       if (shown) return; shown = true;
@@ -51,7 +59,11 @@
         box.classList.add("done");
         setTimeout(() => box.remove(), 500);
       }, 350), {once: true});
-      frame.src = opt.src;
+      if (asText){
+        if (!kept.length){ text.textContent = "Couldn't download the game. Check your connection and try again."; bar.classList.add("busy"); return; }
+        frame.src = URL.createObjectURL(new Blob(kept, {type: "text/html"}));
+        kept.length = 0;
+      } else frame.src = opt.src;
     };
 
     /* download the page first so the bar can show real progress; the iframe then reads it from the cache */
@@ -68,11 +80,12 @@
             const {done, value} = await reader.read();
             if (done) break;
             got += value.length;
+            if (asText) kept.push(value);
             if (total){ fill.style.width = Math.min(100, got / total * 100).toFixed(1) + "%"; text.textContent = `Downloading ${mb(got)} of ${mb(total)}`; }
             else text.textContent = `Downloading ${mb(got)}`;
           }
         }
-      } catch (e) {}
+      } catch (e) { kept.length = 0; }
       start();
     })();
     return frame;

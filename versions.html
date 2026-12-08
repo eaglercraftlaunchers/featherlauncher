@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17121f">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=42">
+<link rel="stylesheet" href="css/launcher.css?v=43">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="versions" data-bg="images/home-bg.png">
@@ -53,7 +53,7 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=39"></script>
+<script src="js/launcher.js?v=40"></script>
 <script src="js/client-sizes.js"></script>
 <script src="js/offline.js"></script>
 <script>
@@ -80,7 +80,7 @@ const creditHTML = o => `${o.credit ? "By " + esc(o.credit) : ""}${o.credit && o
 function renderIntro(){
   const e = EDS.find(x => x.id === $("#ed").value), box = $("#edIntro");
   box.hidden = !(e && e.intro);
-  box.innerHTML = e && e.intro ? `<p>${esc(e.intro)}</p>${e.credit || e.site ? `<p class="credit">${creditHTML(e)}</p>` : ""}` : "";
+  box.innerHTML = e && e.intro ? `${e.heading ? `<h2>${esc(e.heading)}</h2>` : ""}<p>${esc(e.intro)}</p>${e.credit || e.site ? `<p class="credit">${creditHTML(e)}</p>` : ""}` : "";
 }
 function emptyNote(){
   const ed = $("#ed").value;
@@ -190,7 +190,9 @@ document.addEventListener("click", e => {
   if (t.dataset.mode && t.dataset.mode !== state.mode){ state.mode = t.dataset.mode; store.set("eag.mode", state.mode); renderCards(); renderPanel(); toast(state.mode === "page" ? "Games open inside the launcher" : "Games open in a new tab"); }
   if (t.id === "dCopy"){ const u = new URL(build(sel).play, location.href).href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Play link copied"), () => toast(u)); }
 });
-const ev = store.get("eag.edition"); if (ED_NAME[ev]) $("#ed").value = ev;
+/* versions.html?ed=official opens that list (modpacks.html links here) */
+const edq = new URLSearchParams(location.search).get("ed"), ev = edq || store.get("eag.edition"); if (ED_NAME[ev]) $("#ed").value = ev;
+if (ED_NAME[edq] && (sel.edition || "java") !== edq){ const first = sorted()[0]; if (first) sel = first; }
 const sv = store.get("eag.sort"); if (sv && sv !== "az") $("#sort").value = sv;
 renderCards(); renderPanel();
 /* preload every info-card picture so switching cards shows the new one instantly */
