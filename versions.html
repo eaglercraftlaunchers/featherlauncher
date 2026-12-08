@@ -62,12 +62,29 @@
 const {$, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
 let sel = byId(store.get("eag.sel")) || state.home;
 const order = new Map(list.map((v, i) => [v, i]));
+/* sort key for a vanilla version from its id: era (release 5, Beta 4, Alpha 3, Indev 2, Classic 1, Pre-Classic 0), then the numbers */
+function vkey(v){
+  if (v.group !== "vanilla") return null;
+  const id = v.id.toLowerCase(), nums = (id.match(/\d+/g) || []).map(Number);
+  if (id === "pre-classic") return [0];
+  if (id === "classic") return [1];
+  if (id.startsWith("indev")) return [2];
+  if (/^(a|alpha-)\d/.test(id)) return [3, ...nums];
+  if (/^b\d/.test(id)) return [4, ...nums];
+  if (/^\d/.test(id)) return [5, ...nums];
+  return null;
+}
 function sorted(){
   const q = $("#q").value.trim().toLowerCase(), s = $("#sort").value;
   const ed = $("#ed").value;
   const out = list.filter(v => (v.edition || "java") === ed && (!q || (v.title + " " + v.name + " " + v.desc).toLowerCase().includes(q)));
-  /* "Newest" follows the order in js/clients.js (newest first); put a new client at the top of its group there */
-  const f = {pop:(a,b) => (a.pop || 99) - (b.pop || 99), new:(a,b) => order.get(a) - order.get(b), old:(a,b) => order.get(b) - order.get(a)}[s] || ((a,b) => (a.pop || 99) - (b.pop || 99));
+  /* "Newest" puts the vanilla versions in game-version order (26.3 first, Pre-Classic last); other clients
+     follow the order in js/clients.js (newest first), so put a new client at the top of its group there */
+  const byVer = (a,b) => { const x = vkey(a), y = vkey(b);
+    if (!x || !y) return order.get(a) - order.get(b);
+    for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (y[i] || 0) - (x[i] || 0);
+    return order.get(a) - order.get(b); };
+  const f = {pop:(a,b) => (a.pop || 99) - (b.pop || 99), new:byVer, old:(a,b) => byVer(b, a)}[s] || ((a,b) => (a.pop || 99) - (b.pop || 99));
   return out.sort(f);
 }
 const short = v => v.title.replace(/^BETA/, "Beta");
