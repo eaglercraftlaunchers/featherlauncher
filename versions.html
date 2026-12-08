@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17121f">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=43">
+<link rel="stylesheet" href="css/launcher.css?v=44">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="versions" data-bg="images/home-bg.png">
@@ -53,7 +53,8 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=40"></script>
+<script src="js/launcher.js?v=41"></script>
+<script src="js/dropdown.js?v=1"></script>
 <script src="js/client-sizes.js"></script>
 <script src="js/offline.js"></script>
 <script>
@@ -75,7 +76,8 @@ const soon = (v, ver) => v.builds.filter(b => b.ver === ver).every(b => !b.local
 /* edition dropdown and names come from window.EDITIONS in js/clients.js */
 const EDS = window.EDITIONS || [{id:"java", name:"Java"}, {id:"bedrock", name:"Bedrock"}, {id:"modded", name:"Modded"}];
 const ED_NAME = Object.fromEntries(EDS.map(e => [e.id, e.name]));
-$("#ed").innerHTML = EDS.map(e => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join("");
+const edCount = id => list.filter(v => (v.edition || "java") === id).length;
+$("#ed").innerHTML = EDS.map(e => { const n = edCount(e.id); return `<option value="${esc(e.id)}" data-hint="${n ? n + (n === 1 ? " client" : " clients") : "Coming soon"}">${esc(e.name)}</option>`; }).join("");
 const creditHTML = o => `${o.credit ? "By " + esc(o.credit) : ""}${o.credit && o.site ? " · " : ""}${o.site ? `<a href="${esc(o.site)}" target="_blank" rel="noopener">${esc(o.site.replace(/^https?:\/\/|\/$/g, ""))}</a>` : ""}`;
 function renderIntro(){
   const e = EDS.find(x => x.id === $("#ed").value), box = $("#edIntro");
@@ -140,7 +142,7 @@ function renderPanel(fade){
   $("#dFav").innerHTML = L.starBtn({k: "v", id: v.id});
   const bs = buildsOf(v), one = bs.length < 2, vs = vers(v);
   $("#verRow").hidden = vs.length < 2;
-  $("#ver").innerHTML = vs.map(x => `<option value="${esc(x)}"${x === verOf(v) ? " selected" : ""}>${esc(x)}${soon(v, x) ? " (coming soon)" : ""}</option>`).join("");
+  $("#ver").innerHTML = vs.map(x => `<option value="${esc(x)}"${soon(v, x) ? ' data-hint="Coming soon"' : ""}${x === verOf(v) ? " selected" : ""}>${esc(x)}</option>`).join("");
   $("#rtSeg").innerHTML = one ? '<button type="button" role="radio" aria-checked="true" disabled>Standard</button>'
     : bs.map(x => `<button type="button" role="radio" data-rt="${esc(x.label)}" aria-checked="${x === b}">${x.label === "WASM" ? "WebAssembly" : "JavaScript"}<small>${x.label === "WASM" ? "fastest" : "works everywhere"}</small></button>`).join("");
   $$("#modeSeg [data-mode]").forEach(x => x.setAttribute("aria-checked", x.dataset.mode === state.mode));

@@ -479,15 +479,57 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
 /* Settings: searchable Home version picker */
 .hpick{position:relative;max-width:520px}
 .hpick .vsearch input{min-height:48px}
-.hlist{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:20;margin:0;padding:6px;list-style:none;max-height:300px;overflow:auto;background:#1b1b1e;border:1px solid #ffffff22;border-radius:16px;box-shadow:0 18px 40px #000a}
-.hlist li[role=option]{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:500}
-.hlist li[role=option]:hover,.hlist li[aria-selected=true]{background:#ffffff14}
-.hlist li.cur{color:#9fe07a}
-.hlist li small{font-size:12px;color:#9a9aa3;font-weight:500}
+.hlist{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:20;margin:0;padding:6px;list-style:none;max-height:320px;overflow:auto;overscroll-behavior:contain;background:#232326;border:1px solid #ffffff1f;border-radius:18px;box-shadow:0 18px 44px #000b,0 2px 6px #0006}
+.hlist li[role=option]{display:flex;align-items:center;gap:10px;min-height:46px;padding:9px 12px 9px 14px;border-radius:12px;cursor:pointer;font-weight:500;font-size:16px;color:#f4f1fa}
+.hlist li[role=option]:hover,.hlist li[aria-selected=true]{background:#ffffff0f}
+.hlist li.cur{background:#ffffff17}
+.hlist li.cur::after{content:"";margin-left:auto;flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--ddtick) center/contain no-repeat;mask:var(--ddtick) center/contain no-repeat}
+.hlist li small{font-size:14px;color:#8f8a99;font-weight:400}
+.hlist li.cur small{color:#c9c5d2}
 .hlist .hgroup{padding:10px 14px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8d8d96}
 .hlist .hnone{padding:12px 14px;color:#9a9aa3}
 .pvpick{flex:0 1 230px;min-width:190px}
 .pvpick .hlist{min-width:240px}
+/* an open picker list sits above the panels that come after it */
+.panel:has(.hlist:not([hidden])),.vtools:has(.hlist:not([hidden])){position:relative;z-index:30}
+
+/* ---------- Dropdowns (js/dropdown.js): a button in the pill, and a rounded dark list with a check on the chosen row ---------- */
+:root{--ddtick:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+.ddnative{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;opacity:0;pointer-events:none;clip:rect(0 0 0 0);overflow:hidden}
+.hasdd::after{display:none!important}
+.dd{display:flex;align-items:center;gap:10px;flex:1 1 auto;min-height:48px;margin:0;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-size:16px;text-align:left;cursor:pointer;outline:0;-webkit-tap-highlight-color:transparent}
+.dd:disabled{opacity:.6;cursor:default}
+.ddval{flex:1 1 auto;display:flex;align-items:center;gap:8px;min-width:0}
+.ddval span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ddval img{width:20px;height:20px;border-radius:5px;object-fit:cover;flex:none}
+.ddchev{width:18px;height:18px;flex:none;color:#b9b9bf;transition:transform .18s}
+.ddopen .ddchev{transform:rotate(180deg)}
+.vedition .dd{font-weight:600}
+.vsort.ddopen,.dselect.ddopen{outline:3px solid #6fbf4a;outline-offset:2px}
+.ddlist{position:fixed;inset:auto;z-index:400;box-sizing:border-box;margin:0;padding:6px;overflow:auto;overscroll-behavior:contain;background:#232326;color:var(--ink);border:1px solid #ffffff1f;border-radius:18px;box-shadow:0 18px 44px #000b,0 2px 6px #0006;font:15px/1.3 Outfit,system-ui,sans-serif;outline:0;animation:ddIn .14s ease-out}
+.ddlist.up{animation-name:ddUp}
+.ddlist::backdrop{background:none}
+@keyframes ddIn{from{opacity:0;transform:translateY(-6px) scale(.98)}}
+@keyframes ddUp{from{opacity:0;transform:translateY(6px) scale(.98)}}
+.ddopt{display:flex;align-items:center;gap:12px;min-height:46px;padding:9px 12px 9px 14px;border-radius:12px;cursor:pointer;color:#f4f1fa;user-select:none}
+.ddopt + .ddopt{margin-top:2px}
+.ddopt.act{background:#ffffff0f}
+.ddopt.on{background:#ffffff17}
+.ddopt.on.act{background:#ffffff1f}
+.ddlist:focus-visible .ddopt.act{box-shadow:inset 0 0 0 2px #6fbf4a}
+.ddopt[aria-disabled=true]{opacity:.45;cursor:default}
+.ddicon{width:24px;height:24px;border-radius:6px;object-fit:cover;flex:none}
+.ddtxt{flex:1 1 auto;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:10px;row-gap:0;min-width:0}
+.ddtxt b{font-weight:500;font-size:16px}
+.ddtxt small{font-size:14px;color:#8f8a99}
+.ddopt.on .ddtxt small{color:#c9c5d2}
+.ddcheck{width:18px;height:18px;flex:none;opacity:0}
+.ddopt.on .ddcheck{opacity:1}
+.ddgroup{padding:10px 14px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#8d8d96}
+.ddnone{padding:12px 14px;color:#9a9aa3}
+@media (pointer:coarse){.ddopt,.hlist li[role=option]{min-height:50px}}
+@media (prefers-reduced-motion:reduce){.ddlist{animation:none}.ddchev{transition:none}}
+html.lite .ddlist{animation:none;box-shadow:0 10px 24px #000a}
 
 /* ---------- Google account (Settings) ---------- */
 .acctRow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
@@ -658,6 +700,13 @@ html[data-theme="oled"] .official svg{color:var(--mint)}
 html[data-theme="oled"] .bgopt[aria-pressed="true"]{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint)}
 html[data-theme="oled"] .bgopt[aria-pressed="true"]::after{background:var(--mint);color:var(--mintink)}
 html[data-theme="oled"] .vsort:focus-within,html[data-theme="oled"] .vsearch:focus-within,html[data-theme="oled"] .dselect:focus-within{outline-color:var(--mint)}
+html[data-theme="oled"] .ddlist{background:#0b0b0b;border-color:#ffffff1f}
+html[data-theme="oled"] .ddopt.act,html[data-theme="oled"] .hlist li[role=option]:hover,html[data-theme="oled"] .hlist li[aria-selected=true]{background:#151515}
+html[data-theme="oled"] .ddopt.on,html[data-theme="oled"] .hlist li.cur{background:#1b1b1b}
+html[data-theme="oled"] .ddopt.on.act{background:#222}
+html[data-theme="oled"] .ddopt.on .ddcheck,html[data-theme="oled"] .hlist li.cur::after{color:var(--mint)}
+html[data-theme="oled"] .ddlist:focus-visible .ddopt.act{box-shadow:inset 0 0 0 2px var(--mint)}
+html[data-theme="oled"] .vsort.ddopen,html[data-theme="oled"] .dselect.ddopen{outline-color:var(--mint)}
 /* theme picker tiles: small drawn previews */
 .bgopt.themeopt .tprev{display:grid;grid-template-columns:18% 1fr;gap:6%;aspect-ratio:16/9;padding:8%;background:linear-gradient(135deg,#2a1f3d,#14101c)}
 .themeopt .tprev i{display:block;border-radius:6px;background:#ffffff14}
