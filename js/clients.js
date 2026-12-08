@@ -5,7 +5,7 @@
    name     full client name
    group    "vanilla" now; later clients can use e.g. "pvp" or "modded"
    edition  which list it shows in, picked from the dropdown next to the search bar on the
-            Versions page: "java" (the default when left out), "bedrock", "modded" or "hylex" (see EDITIONS below)
+            Versions page: "java" (the default when left out), "bedrock", "modded", "hylex" or "official" (see EDITIONS below)
    banner   optional wide picture for the side panel on the Versions page (16:9); without one, image is cropped to fit
    image    card picture (portrait, about 3:4). Swap the file in images/ or point this at your own .png/.jpg/.svg
    pop      popularity rank for the "Popular" sort (1 = most popular)
@@ -31,8 +31,13 @@ window.EDITIONS = [
   {id:"java", name:"Java"},
   {id:"bedrock", name:"Bedrock"},
   {id:"modded", name:"Modded", byVersion:true},
-  {id:"hylex", name:"Hylex", byVersion:true, intro:"Clients built with Minecraft mods ported to Eaglercraft, by the Hylex team. More are on the way.", credit:"Hylex Clients", site:"https://st4rf1re.space/"}
+  {id:"hylex", name:"Hylex", byVersion:true, intro:"Clients built with Minecraft mods ported to Eaglercraft, by the Hylex team. More are on the way.", credit:"Hylex Clients", site:"https://st4rf1re.space/"},
+  {id:"official", name:"Official Modpacks", heading:"Eaglercraft Official Modpacks", intro:"The official Eagler Modpacks for Minecraft 1.6.4 with Forge, by lax1dude. Each pack comes in WASM (faster) and JS (works in more browsers). Switch between them on the info card.", credit:"lax1dude", site:"https://eaglercraft.com/"}
 ];
+/* Official Eagler Modpacks: played straight from the copies in the Beacon Launcher repo on GitHub, pinned to one
+   commit so they can't change under us. GitHub serves them as plain text, so js/gameload.js (and sw.js, once the
+   app's service worker is running, as clients/_modpacks/...) turn them back into a web page. */
+window.MODPACKS = "https://raw.githubusercontent.com/BeaconLauncher/BeaconLauncher.github.io/b6ee4b09a233fa46d6ea21c7f105f6c0fbc60893/mc/modpacks/";
 window.VERSIONS = [
   {id:"26.3", image:"images/26-3.webp", pop:3, title:"26.3", name:"Eaglercraft 26.3", group:"vanilla", tag:"Newest",
    desc:"The latest update on eaglercraft.com, with the newest blocks, mobs and features, right in your browser.",
@@ -95,6 +100,36 @@ window.VERSIONS = [
    desc:"A spooky Halloween Eaglercraft 1.8.8 client.", credit:"Hylex Clients", site:"https://st4rf1re.space/",
    scene:{sky:"#ff8a3a",sky2:"#2a0f20",grass:"#5a7a2a",dirt:"#5a3020",stone:"#5a5058",leaf:"#3a4a1a",sun:"#ffd36b",seed:31},
    builds:[{ver:"1.8.8",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/festivecraft-1.8.8-wasm/index.html",dl:""}]},
+  /* ---------- Eaglercraft Official Modpacks (edition "official"): the Eagler Modpacks for 1.6.4 by lax1dude.
+     Their files come from window.MODPACKS (see EDITIONS above). ---------- */
+  {id:"modpack-ultimate", pop:1, title:"Ultimate", name:"Ultimate Modpack", group:"modded", edition:"official", tag:"Official",
+   desc:"The biggest pack: every mod from the other packs in one game.", credit:"lax1dude", site:"https://eaglercraft.com/",
+   scene:{sky:"#6a5acd",sky2:"#24184f",grass:"#4fae6a",dirt:"#7a4a2e",stone:"#6f6a80",leaf:"#2d7a3a",sun:"#ffd36b",seed:81},
+   builds:[{ver:"1.6.4",label:"WASM",play:"",local:window.MODPACKS + "ultimate-wasm/index.html",dl:""},{ver:"1.6.4",label:"JS",play:"",local:window.MODPACKS + "ultimate/index.html",dl:""}]},
+  {id:"modpack-explore", pop:2, title:"Explore", name:"Explore Modpack", group:"modded", edition:"official",
+   desc:"Adventure mods with new places to find and things to fight.", credit:"lax1dude", site:"https://eaglercraft.com/",
+   scene:{sky:"#59b7ff",sky2:"#12406e",grass:"#58b04a",dirt:"#7f5236",stone:"#7c8394",leaf:"#2f7d3a",sun:"#fff3c4",seed:101},
+   builds:[{ver:"1.6.4",label:"WASM",play:"",local:window.MODPACKS + "explore-wasm/index.html",dl:""},{ver:"1.6.4",label:"JS",play:"",local:window.MODPACKS + "explore/index.html",dl:""}]},
+  {id:"modpack-tech", pop:3, title:"Tech", name:"Tech Modpack", group:"modded", edition:"official",
+   desc:"Machines, power and automation mods.", credit:"lax1dude", site:"https://eaglercraft.com/",
+   scene:{sky:"#8a9bb0",sky2:"#263241",grass:"#5a8f4a",dirt:"#6a4a34",stone:"#8a8f99",leaf:"#2f6a34",sun:"#ffe9a8",seed:102},
+   builds:[{ver:"1.6.4",label:"WASM",play:"",local:window.MODPACKS + "tech-wasm/index.html",dl:""},{ver:"1.6.4",label:"JS",play:"",local:window.MODPACKS + "tech/index.html",dl:""}]},
+  {id:"modpack-magic", pop:4, title:"Magic", name:"Magic Modpack", group:"modded", edition:"official",
+   desc:"Spells, wands and magic mods.", credit:"lax1dude", site:"https://eaglercraft.com/",
+   scene:{sky:"#c06bff",sky2:"#2b0f4a",grass:"#4fa86a",dirt:"#6a3d52",stone:"#6e5f88",leaf:"#2d6d4a",sun:"#ffd6ff",seed:103},
+   builds:[{ver:"1.6.4",label:"WASM",play:"",local:window.MODPACKS + "magic-wasm/index.html",dl:""},{ver:"1.6.4",label:"JS",play:"",local:window.MODPACKS + "magic/index.html",dl:""}]},
+  {id:"modpack-skyfactory", pop:5, title:"Sky Factory", name:"Sky Factory Modpack", group:"modded", edition:"official",
+   desc:"Start on a tiny island in the sky and build everything up from there.", credit:"lax1dude", site:"https://eaglercraft.com/",
+   scene:{sky:"#7fd3ff",sky2:"#1e5d8a",grass:"#5ab84a",dirt:"#7a4a30",stone:"#8a8f99",leaf:"#2f7d3a",sun:"#ffffff",seed:104},
+   builds:[{ver:"1.6.4",label:"WASM",play:"",local:window.MODPACKS + "skyfactory-wasm/index.html",dl:""},{ver:"1.6.4",label:"JS",play:"",local:window.MODPACKS + "skyfactory/index.html",dl:""}]},
+  {id:"modpack-lite", pop:6, title:"Lite", name:"Lite Modpack", group:"modded", edition:"official",
+   desc:"A smaller pack that runs better on slower computers and Chromebooks.", credit:"lax1dude", site:"https://eaglercraft.com/",
+   scene:{sky:"#9fe0b0",sky2:"#1f4f3a",grass:"#62b85a",dirt:"#7a5236",stone:"#7c8890",leaf:"#348a3e",sun:"#f4fff0",seed:105},
+   builds:[{ver:"1.6.4",label:"WASM",play:"",local:window.MODPACKS + "lite-wasm/index.html",dl:""},{ver:"1.6.4",label:"JS",play:"",local:window.MODPACKS + "lite/index.html",dl:""}]},
+  {id:"modpack-vanilla", pop:7, title:"Vanilla+", name:"Vanilla+ Modpack", group:"modded", edition:"official",
+   desc:"Feels like normal Minecraft, with a few handy mods added.", credit:"lax1dude", site:"https://eaglercraft.com/",
+   scene:{sky:"#8fc8ff",sky2:"#2a4f88",grass:"#5ab04a",dirt:"#7f5236",stone:"#7c8394",leaf:"#2f7d3a",sun:"#fff7d0",seed:106},
+   builds:[{ver:"1.6.4",label:"WASM",play:"",local:window.MODPACKS + "vanilla-wasm/index.html",dl:""},{ver:"1.6.4",label:"JS",play:"",local:window.MODPACKS + "vanilla/index.html",dl:""}]},
   /* ---------- Modded clients (edition "modded"). Fill in local once their game files are in clients/ ---------- */
   {id:"dylan", image:"images/dylan.webp", banner:"images/dylan-banner.webp", pop:23, title:"Dylan", name:"Dylan Client", group:"modded", edition:"modded", tag:"New",
    desc:"DylanClient, an Eaglercraft 26.3 client from the LumiMC community.",
@@ -107,10 +142,6 @@ window.VERSIONS = [
    builds:[{ver:"26.2 · Launcher",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium%20Launcher.html",dl:""},
            {ver:"26.2 · Standard",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-vanilla.html",dl:""},
            {ver:"26.2 · Shaders",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-shaders.html",dl:""}]},
-  {id:"modpack", image:"images/modpack.webp", pop:12, title:"Modpacks", name:"Eaglercraft Modpacks", group:"modded", edition:"modded", tag:"Official",
-   desc:"The official modpack from eaglercraft.com, with a big collection of mods ready to play.",
-   scene:{sky:"#6a5acd",sky2:"#24184f",grass:"#4fae6a",dirt:"#7a4a2e",stone:"#6f6a80",leaf:"#2d7a3a",sun:"#ffd36b",seed:81},
-   builds:[{ver:"1.6.4",label:"",play:"https://eaglercraft.com/play?version=modpack-ultimate-wasm",local:"",dl:""}]},
   {id:"resent", image:"images/resent.webp", banner:"images/resent-banner.webp", pop:13, title:"Resent", name:"Resent Client", group:"modded", edition:"modded", tag:"PvP",
    desc:"A popular 1.8.8 PvP client with keystrokes, a movable HUD and built-in PvP mods.",
    scene:{sky:"#ff6b6b",sky2:"#5a1030",grass:"#5aa83a",dirt:"#7a3d24",stone:"#6e5a5a",leaf:"#33802a",sun:"#ffe0e0",seed:82},

@@ -89,6 +89,7 @@ const ICON = {
   skin:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8.5 3h7l5.5 3.2-2 4.3-2.5-1.2V21h-9V9.3L5 10.5 3 6.2z"/></svg>',
   friends:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="9" cy="8" r="3.6"/><path d="M2 20c0-3.8 3.1-6 7-6s7 2.2 7 6z"/><circle cx="17" cy="9" r="2.8"/><path d="M17.6 13.1c2.7.3 4.4 2.1 4.4 4.9h-4.3c0-1.9-.7-3.6-2-4.7.6-.1 1.2-.2 1.9-.2"/></svg>',
   search:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>',
+  pack:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 21 6.5v11L12 22l-9-4.5v-11zm0 2.2L5.4 7.5 12 10.8l6.6-3.3zM5 9.1v7.2l6 3V12.1zm14 0-6 3v7.2l6-3z"/><path d="M9 5.6 15.6 9v3l-1.8.9V10L7.2 6.6z"/></svg>',
   dl:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>'
 };
 const cur = p => page === p ? ' aria-current="page"' : "";
@@ -101,7 +102,8 @@ app.insertAdjacentHTML("afterbegin", `
     <div class="navg">
     <div class="rgroup"><a class="ibtn" href="index.html" aria-label="Home" data-tip="Home"${cur("home")}>${ICON.home}</a></div>
     <div class="rgroup">
-      <a class="ibtn" href="versions.html" aria-label="All versions" data-tip="All versions"${cur("versions") || cur("client")}>${ICON.grid}</a>
+      <a class="ibtn" href="versions.html" aria-label="All versions" data-tip="All versions"${new URLSearchParams(location.search).get("ed") === "official" ? "" : cur("versions") || cur("client")}>${ICON.grid}</a>
+      <a class="ibtn" href="versions.html?ed=official" aria-label="Eaglercraft Official Modpacks" data-tip="Official Modpacks"${page === "versions" && new URLSearchParams(location.search).get("ed") === "official" ? ' aria-current="page"' : ""}>${ICON.pack}</a>
       <a class="ibtn" href="discover.html" aria-label="Discover mods, texture packs and servers" data-tip="Discover content"${cur("discover") || cur("servers")}>${ICON.discover}</a>
     </div>
     <div class="rgroup"><a class="ibtn" href="friends.html" aria-label="Friends" data-tip="Friends"${cur("friends")}>${ICON.friends}</a></div>
@@ -364,7 +366,7 @@ if ($("#instApp")) $("#instApp").addEventListener("click", async () => {
   else slow("Use the install icon in the address bar, or the browser menu's Install option. If your browser has neither, open the site in Chrome or Edge");
 });
 /* search (Ctrl K), What's new and Report a problem: js/extras.js */
-{ const sc = document.createElement("script"); sc.src = "js/extras.js?v=4"; document.head.appendChild(sc); }
+{ const sc = document.createElement("script"); sc.src = "js/extras.js?v=5"; document.head.appendChild(sc); }
 /* play counter (js/plays.js) */
 if (!window.L_countPlay) { const sc = document.createElement("script"); sc.src = "js/plays.js?v=4"; document.head.appendChild(sc); }
 /* friends and online status (js/friends.js) */

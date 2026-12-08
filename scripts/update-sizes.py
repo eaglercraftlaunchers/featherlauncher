@@ -25,6 +25,15 @@ REMOTE = {
     EXTRAS + "chromium-26.2/Chromium-Client-shaders.html": {"join": True, "size": 2481, "files": {"parts": [f"Chromium-Client-shaders.html.{k}" for k in range(4)]}},
 }
 
+# Eaglercraft Official Modpacks, played from the Beacon Launcher repo on GitHub (window.MODPACKS in js/clients.js).
+MODPACKS = "https://raw.githubusercontent.com/BeaconLauncher/BeaconLauncher.github.io/b6ee4b09a233fa46d6ea21c7f105f6c0fbc60893/mc/modpacks/"
+for _name, _size in {
+    "ultimate-wasm": 61200294, "ultimate": 77243682, "explore-wasm": 54620230, "explore": 66981178,
+    "tech-wasm": 37343222, "tech": 47049290, "magic-wasm": 39667510, "magic": 48280566,
+    "skyfactory-wasm": 34832446, "skyfactory": 43096678, "lite-wasm": 33846994, "lite": 41595062,
+    "vanilla-wasm": 12347366, "vanilla": 14850470}.items():
+    REMOTE[MODPACKS + _name + "/index.html"] = {"size": _size}
+
 root = pathlib.Path(__file__).resolve().parent.parent
 clients = (root / "js" / "clients.js").read_text()
 sizes, files, join = {}, {}, []
