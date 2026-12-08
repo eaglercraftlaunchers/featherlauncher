@@ -2,6 +2,8 @@
 window.CLIENT_SIZES = {
  "clients/1.12.2-js/index.html": 44291911,
  "clients/1.12.2-wasm/index.html": 23308600,
+ "clients/1.21.11-js/index.html": 36927625,
+ "clients/1.21.11-wasm/index.html": 48845084,
  "clients/1.5.2/index.html": 23536312,
  "clients/1.8.8-js/index.html": 36243461,
  "clients/1.8.8-wasm/index.html": 17066382,
@@ -24,6 +26,7 @@ window.CLIENT_SIZES = {
  "clients/shadow-1.8.8-js/index.html": 74262201,
  "clients/tuff-1.12.2-wasm/index.html": 33998416,
  "clients/tuff-beta-1.12.2-wasm/index.html": 30872063,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/1.20.6-wasm/index.html": 55586111,
  "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/enhanced-1.14.4-wasm/index.html": 91156584,
  "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/modpack-1.14.4-wasm/index.html": 146976641,
  "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/festivecraft-1.8.8-wasm/index.html": 129397659,
@@ -134,6 +137,8 @@ window.CLIENT_FILES = {
 window.CLIENT_JOIN = [
  "clients/1.12.2-js/index.html",
  "clients/1.12.2-wasm/index.html",
+ "clients/1.21.11-js/index.html",
+ "clients/1.21.11-wasm/index.html",
  "clients/1.5.2/index.html",
  "clients/1.8.8-js/index.html",
  "clients/1.8.8-wasm/index.html",
@@ -152,6 +157,7 @@ window.CLIENT_JOIN = [
  "clients/shadow-1.8.8-js/index.html",
  "clients/tuff-1.12.2-wasm/index.html",
  "clients/tuff-beta-1.12.2-wasm/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/1.20.6-wasm/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-shaders.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-vanilla.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/enhanced-1.14.4-wasm/index.html",
