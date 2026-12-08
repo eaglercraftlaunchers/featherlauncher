@@ -21,6 +21,10 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2026-12-08-1.21.11", title: "Eaglercraft 1.21.11", items: [
+    "New version: Eaglercraft 1.21.11 (Mounts of Mayhem), right in the launcher.",
+    "Find it in All versions under Java. It's WASM only, so use a recent Chrome, Edge or Firefox."
+  ]},
   {id: "2026-12-08-modpacks", title: "Eaglercraft Official Modpacks", items: [
     "New Official Modpacks list (pick it in the edition menu on All versions): all seven Eagler Modpacks for 1.6.4.",
     "Ultimate, Explore, Tech, Magic, Sky Factory, Lite and Vanilla+, each in WASM and JS.",

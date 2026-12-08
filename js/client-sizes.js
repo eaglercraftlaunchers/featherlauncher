@@ -11,6 +11,7 @@ window.CLIENT_SIZES = {
  "clients/astra2-1.8.8-wasm/index.html": 32772026,
  "clients/b1.3/index.html": 4534321,
  "clients/b1.7.3/index.html": 16254275,
+ "clients/bedrock/index.html": 5392203,
  "clients/dylan-26.3/index.html": 88345987,
  "clients/eaglerforge/index.html": 2494,
  "clients/eb-1.14.4-wasm/index.html": 36158887,
@@ -45,6 +46,10 @@ window.CLIENT_SIZES = {
  "https://raw.githubusercontent.com/BeaconLauncher/BeaconLauncher.github.io/b6ee4b09a233fa46d6ea21c7f105f6c0fbc60893/mc/modpacks/vanilla/index.html": 14850470
 };
 window.CLIENT_FILES = {
+ "clients/bedrock/index.html": [
+  "coi-serviceworker.js",
+  "index.html"
+ ],
  "clients/eaglerforge/index.html": [
   "ModAPI.js",
   "ModGUI.js",
