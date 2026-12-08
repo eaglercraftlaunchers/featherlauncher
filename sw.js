@@ -4,16 +4,19 @@
      from the saved copy when offline.
    - Games (clients/...): saved the first time they're played, then started from the saved copy,
      so a version you've played works without the internet. A quick check (ETag) fetches a new copy when a game is updated.
-   - Clients on the second site are asked for as clients/_extras/<path> (see js/gameload.js) so they're saved too.
-   - The Official Modpacks are asked for as clients/_modpacks/<path>, and the older Beacon Launcher versions as
-     clients/_beacon/<path>: they come from GitHub's raw file server, which sends them as plain text, so they're handed back as web pages.
+   - Clients on the second site are asked for as clients/_extras/<path> (see js/gameload.js) so they're saved too,
+     and the older versions on the third and fourth sites as clients/_v1/<path> and clients/_v2/<path>.
+   - The Official Modpacks are asked for as clients/_modpacks/<path>: they come from GitHub's raw file server,
+     which sends them as plain text, so they're handed back as web pages.
    Bump VERSION to drop the saved launcher files (saved games are kept). */
 const VERSION = "8";
 const SHELL = "feather-shell-v" + VERSION, GAMES = "feather-games-v1";
 const EXTRAS = "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/";
+/* keep in step with window.VERSIONS1 / VERSIONS2 in js/clients.js */
+const V1 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/";
+const V2 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/";
 /* keep in step with window.MODPACKS in js/clients.js */
-const BEACON = "https://raw.githubusercontent.com/BeaconLauncher/BeaconLauncher.github.io/b6ee4b09a233fa46d6ea21c7f105f6c0fbc60893/mc/";
-const MODPACKS = BEACON + "modpacks/";
+const MODPACKS = "https://raw.githubusercontent.com/BeaconLauncher/BeaconLauncher.github.io/b6ee4b09a233fa46d6ea21c7f105f6c0fbc60893/mc/modpacks/";
 const CORE = ["./", "index.html", "versions.html", "client.html", "play.html", "launch.html", "discover.html", "settings.html", "about.html",
   "stats.html", "friends.html", "skins.html", "worlds.html", "servers.html", "mods.html", "modpacks.html", "texturepacks.html", "manifest.webmanifest",
   "css/launcher.css", "js/clients.js", "js/launcher.js", "js/dropdown.js", "js/client-sizes.js", "js/gameload.js", "js/offline.js", "js/servers.js",
@@ -42,8 +45,9 @@ self.addEventListener("fetch", e => {
   if (!inScope(url)) return;
   const path = rel(url);
   if (path.startsWith("clients/_extras/")) e.respondWith(game(req, EXTRAS + path.slice("clients/_extras/".length) + url.search));
+  else if (path.startsWith("clients/_v1/")) e.respondWith(game(req, V1 + path.slice("clients/_v1/".length) + url.search));
+  else if (path.startsWith("clients/_v2/")) e.respondWith(game(req, V2 + path.slice("clients/_v2/".length) + url.search));
   else if (path.startsWith("clients/_modpacks/")) e.respondWith(game(req, MODPACKS + path.slice("clients/_modpacks/".length)));
-  else if (path.startsWith("clients/_beacon/")) e.respondWith(game(req, BEACON + path.slice("clients/_beacon/".length)));
   else if (path.startsWith("clients/")) e.respondWith(game(req, req.url));
   else e.respondWith(shell(req));
 });
@@ -94,7 +98,7 @@ function rewrap(res){
   const h = new Headers();
   for (const k of ["Content-Type", "ETag", "Last-Modified"]) if (res.headers.get(k)) h.set(k, res.headers.get(k));
   /* GitHub's raw file server sends pages as plain text */
-  if (res.url.startsWith(BEACON) && /\.html$/.test(new URL(res.url).pathname)) h.set("Content-Type", "text/html; charset=utf-8");
+  if (res.url.startsWith(MODPACKS) && /\.html$/.test(new URL(res.url).pathname)) h.set("Content-Type", "text/html; charset=utf-8");
   return new Response(res.body, {status: res.status, statusText: res.statusText, headers: h});
 }
 async function save(c, key, res){
