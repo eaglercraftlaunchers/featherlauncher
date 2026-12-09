@@ -107,7 +107,7 @@ window.VERSIONS = [
    scene:{sky:"#5a7a9a",sky2:"#1e2a3a",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:98},
    builds:[{label:"WASM",play:"",local:window.VERSIONS1 + "1.19.4-wasm/index.html",dl:""},
            {label:"JS",play:"",local:window.VERSIONS2 + "1.19.4/index.html",dl:""}]},
-  {id:"1.16.5", pop:15, title:"1.16.5", name:"EaglercraftX 1.16.5", group:"vanilla", credit:"Beacon Launcher",
+  {id:"1.16.5", image:"images/1-16-5.webp", pop:15, title:"1.16.5", name:"EaglercraftX 1.16.5", group:"vanilla", credit:"Beacon Launcher",
    desc:"The Nether Update: new biomes, piglins, netherite and respawn anchors.",
    scene:{sky:"#c0503a",sky2:"#3a0e0e",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:105},
    builds:[{label:"",play:"",local:window.VERSIONS2 + "1.16.5/index.html",dl:""}]},
