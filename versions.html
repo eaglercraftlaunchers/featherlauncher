@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17121f">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=42">
+<link rel="stylesheet" href="css/launcher.css?v=44">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="versions" data-bg="images/home-bg.png">
@@ -29,7 +29,7 @@
           <div class="gcards" id="gcards"></div>
         </div>
         <aside class="dpanel fcard va" id="dpanel" aria-live="polite">
-          <div class="dart"><canvas id="dArt"></canvas><img id="dImg" alt=""><span class="dtag" id="dTag"></span>
+          <div class="dart"><canvas id="dArt"></canvas><img id="dImg" alt=""><span class="dtag" id="dTag"></span><span class="dfav" id="dFav"></span>
             <div class="fcap"><span class="fkick" id="dKick"></span><h1 id="dTitle"></h1></div></div>
           <div class="fbody">
             <p class="ddesc" id="dDesc"></p>
@@ -53,7 +53,8 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=33"></script>
+<script src="js/launcher.js?v=41"></script>
+<script src="js/dropdown.js?v=1"></script>
 <script src="js/client-sizes.js"></script>
 <script src="js/offline.js"></script>
 <script>
@@ -61,12 +62,29 @@
 const {$, $$, esc, slug, vers, verOf, setVer, buildsOf, bName, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
 let sel = byId(store.get("eag.sel")) || state.home;
 const order = new Map(list.map((v, i) => [v, i]));
+/* sort key for a vanilla version from its id: era (release 5, Beta 4, Alpha 3, Indev 2, Classic 1, Pre-Classic 0), then the numbers */
+function vkey(v){
+  if (v.group !== "vanilla") return null;
+  const id = v.id.toLowerCase(), nums = (id.match(/\d+/g) || []).map(Number);
+  if (id === "pre-classic") return [0];
+  if (id === "classic") return [1];
+  if (id.startsWith("indev")) return [2];
+  if (/^(a|alpha-)\d/.test(id)) return [3, ...nums];
+  if (/^b\d/.test(id)) return [4, ...nums];
+  if (/^\d/.test(id)) return [5, ...nums];
+  return null;
+}
 function sorted(){
   const q = $("#q").value.trim().toLowerCase(), s = $("#sort").value;
   const ed = $("#ed").value;
   const out = list.filter(v => (v.edition || "java") === ed && (!q || (v.title + " " + v.name + " " + v.desc).toLowerCase().includes(q)));
-  /* "Newest" follows the order in js/clients.js (newest first); put a new client at the top of its group there */
-  const f = {pop:(a,b) => (a.pop || 99) - (b.pop || 99), new:(a,b) => order.get(a) - order.get(b), old:(a,b) => order.get(b) - order.get(a)}[s] || ((a,b) => (a.pop || 99) - (b.pop || 99));
+  /* "Newest" puts the vanilla versions in game-version order (26.3 first, Pre-Classic last); other clients
+     follow the order in js/clients.js (newest first), so put a new client at the top of its group there */
+  const byVer = (a,b) => { const x = vkey(a), y = vkey(b);
+    if (!x || !y) return order.get(a) - order.get(b);
+    for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (y[i] || 0) - (x[i] || 0);
+    return order.get(a) - order.get(b); };
+  const f = {pop:(a,b) => (a.pop || 99) - (b.pop || 99), new:byVer, old:(a,b) => byVer(b, a)}[s] || ((a,b) => (a.pop || 99) - (b.pop || 99));
   return out.sort(f);
 }
 const short = v => v.title.replace(/^BETA/, "Beta");
@@ -75,12 +93,13 @@ const soon = (v, ver) => v.builds.filter(b => b.ver === ver).every(b => !b.local
 /* edition dropdown and names come from window.EDITIONS in js/clients.js */
 const EDS = window.EDITIONS || [{id:"java", name:"Java"}, {id:"bedrock", name:"Bedrock"}, {id:"modded", name:"Modded"}];
 const ED_NAME = Object.fromEntries(EDS.map(e => [e.id, e.name]));
-$("#ed").innerHTML = EDS.map(e => `<option value="${esc(e.id)}">${esc(e.name)}</option>`).join("");
+const edCount = id => list.filter(v => (v.edition || "java") === id).length;
+$("#ed").innerHTML = EDS.map(e => { const n = edCount(e.id); return `<option value="${esc(e.id)}" data-hint="${n ? n + (n === 1 ? " client" : " clients") : "Coming soon"}">${esc(e.name)}</option>`; }).join("");
 const creditHTML = o => `${o.credit ? "By " + esc(o.credit) : ""}${o.credit && o.site ? " · " : ""}${o.site ? `<a href="${esc(o.site)}" target="_blank" rel="noopener">${esc(o.site.replace(/^https?:\/\/|\/$/g, ""))}</a>` : ""}`;
 function renderIntro(){
   const e = EDS.find(x => x.id === $("#ed").value), box = $("#edIntro");
   box.hidden = !(e && e.intro);
-  box.innerHTML = e && e.intro ? `<p>${esc(e.intro)}</p>${e.credit || e.site ? `<p class="credit">${creditHTML(e)}</p>` : ""}` : "";
+  box.innerHTML = e && e.intro ? `${e.heading ? `<h2>${esc(e.heading)}</h2>` : ""}<p>${esc(e.intro)}</p>${e.credit || e.site ? `<p class="credit">${creditHTML(e)}</p>` : ""}` : "";
 }
 function emptyNote(){
   const ed = $("#ed").value;
@@ -97,7 +116,7 @@ const buildAt = (v, ver) => { const ok = playable(v, ver); return ok.find(b => b
 function card(v, ver){
   const on = v === sel && (!ver || verOf(v) === ver), b = ver ? buildAt(v, ver) : build(v), dv = ver ? ` data-ver="${esc(ver)}"` : "";
   return `
-    <div class="gcard${on ? " on" : ""}">
+    <div class="gcard${on ? " on" : ""}">${L.starBtn({k: "v", id: v.id}, "gfav")}
       <button class="gart" type="button" data-sel="${esc(v.id)}"${dv} aria-pressed="${on}" aria-label="Select ${esc(v.name)}${ver ? " " + esc(ver) : ""}">${v.image ? `<img src="${esc(v.image)}" alt="" loading="lazy" decoding="async">` : `<canvas data-art="${esc(v.id)}"></canvas><span class="glabel">${esc(short(v))}</span>`}${v.tag ? `<span class="gtag">${esc(v.tag)}</span>` : ""}</button>
       <div class="gfoot"><span>${esc(short(v))}</span><a class="gplay" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-go="${esc(v.id)}"${dv} aria-label="Play ${esc(v.name)}${ver ? " " + esc(ver) : ""}"><svg viewBox="0 0 12 12" fill="#fff"><path d="M3 1.5 10 6 3 10.5z"/></svg></a></div>
     </div>`;
@@ -137,9 +156,10 @@ function renderPanel(fade){
   $("#dDesc").textContent = v.desc;
   $("#dCredit").innerHTML = (v.credit || v.site ? `${v.credit ? "By " + esc(v.credit) : ""}${v.credit && v.site ? " · " : ""}${v.site ? `<a href="${esc(v.site)}" target="_blank" rel="noopener">${esc(v.site.replace(/^https?:\/\/|\/$/g, ""))}</a>` : ""}` : ""); $("#dCredit").hidden = !(v.credit || v.site);
   $("#dTag").textContent = v.tag || ""; $("#dTag").hidden = !v.tag;
+  $("#dFav").innerHTML = L.starBtn({k: "v", id: v.id});
   const bs = buildsOf(v), one = bs.length < 2, vs = vers(v);
   $("#verRow").hidden = vs.length < 2;
-  $("#ver").innerHTML = vs.map(x => `<option value="${esc(x)}"${x === verOf(v) ? " selected" : ""}>${esc(x)}${soon(v, x) ? " (coming soon)" : ""}</option>`).join("");
+  $("#ver").innerHTML = vs.map(x => `<option value="${esc(x)}"${soon(v, x) ? ' data-hint="Coming soon"' : ""}${x === verOf(v) ? " selected" : ""}>${esc(x)}</option>`).join("");
   $("#rtSeg").innerHTML = one ? '<button type="button" role="radio" aria-checked="true" disabled>Standard</button>'
     : bs.map(x => `<button type="button" role="radio" data-rt="${esc(x.label)}" aria-checked="${x === b}">${x.label === "WASM" ? "WebAssembly" : "JavaScript"}<small>${x.label === "WASM" ? "fastest" : "works everywhere"}</small></button>`).join("");
   $$("#modeSeg [data-mode]").forEach(x => x.setAttribute("aria-checked", x.dataset.mode === state.mode));
@@ -189,7 +209,9 @@ document.addEventListener("click", e => {
   if (t.dataset.mode && t.dataset.mode !== state.mode){ state.mode = t.dataset.mode; store.set("eag.mode", state.mode); renderCards(); renderPanel(); toast(state.mode === "page" ? "Games open inside the launcher" : "Games open in a new tab"); }
   if (t.id === "dCopy"){ const u = new URL(build(sel).play, location.href).href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => toast("Play link copied"), () => toast(u)); }
 });
-const ev = store.get("eag.edition"); if (ED_NAME[ev]) $("#ed").value = ev;
+/* versions.html?ed=official opens that list (modpacks.html links here) */
+const edq = new URLSearchParams(location.search).get("ed"), ev = edq || store.get("eag.edition"); if (ED_NAME[ev]) $("#ed").value = ev;
+if (ED_NAME[edq] && (sel.edition || "java") !== edq){ const first = sorted()[0]; if (first) sel = first; }
 const sv = store.get("eag.sort"); if (sv && sv !== "az") $("#sort").value = sv;
 renderCards(); renderPanel();
 /* preload every info-card picture so switching cards shows the new one instantly */

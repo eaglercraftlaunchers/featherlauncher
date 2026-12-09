@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skins · FeatherLauncher</title>
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/silkscreen-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" type="image/png" href="images/favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#17121f">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="stylesheet" href="css/launcher.css?v=44">
+<script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
+<style>
+body[data-page="skins"] .page{margin-inline:auto;width:100%;max-width:1100px}
+.skgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:16px;align-items:start}
+.skgrid .panel{margin-bottom:0}
+.skcol{display:grid;gap:16px}
+.skmine{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.skstage{position:relative;width:200px;height:260px;flex:none;border-radius:16px;border:1px solid var(--line);background:radial-gradient(120% 90% at 50% 20%,#ffffff14,#0000 70%),#0f0c15;display:grid;place-items:center;cursor:pointer}
+.skstage canvas{image-rendering:pixelated;width:112px;height:224px;margin-bottom:18px}
+.skstage small{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:var(--mute);font-size:12px}
+.skstage.empty canvas{opacity:.25;filter:grayscale(1)}
+.skinfo{flex:1;min-width:200px;display:grid;gap:12px}
+.skinfo b.nm{font-size:20px;font-weight:800;overflow-wrap:anywhere}
+.skinfo .ok{color:var(--acc2);font-size:14px;font-weight:600;margin:0}
+.skbtns{display:flex;gap:8px;flex-wrap:wrap}
+.skrow{display:flex;gap:8px}
+.skrow input{flex:1;min-width:0}
+.skpre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.skpre button{border:1px solid var(--line);background:#0f0c15;border-radius:14px;padding:10px 6px 8px;cursor:pointer;display:grid;justify-items:center;gap:6px;color:inherit;font:inherit}
+.skpre button:hover,.skpre button:focus-visible{border-color:var(--acc2)}
+.skpre button[aria-pressed=true]{border-color:var(--acc2);box-shadow:0 0 0 2px var(--acc2) inset}
+.skpre canvas{image-rendering:pixelated;width:48px;height:96px}
+.skpre span{font-size:13px;font-weight:600}
+.skwhere h3{font-size:15px;margin:16px 0 8px;display:flex;align-items:center;gap:8px}
+.skwhere h3:first-of-type{margin-top:8px}
+.skwhere h3 i{width:10px;height:10px;border-radius:50%;background:#4ade80;flex:none}
+.skwhere h3 i.no{background:#6b6478}
+.skwhere h3 i.away{background:#f5b453}
+.skchips{display:flex;flex-wrap:wrap;gap:6px}
+.skchips a,.skchips span{font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#ffffff08}
+.skchips a:hover{border-color:var(--acc2)}
+.skwhere p{color:var(--mute);font-size:14px;margin:6px 0 0}
+.sktips{color:var(--mute);font-size:14px;margin:0;padding-left:18px;display:grid;gap:6px}
+@media (max-width:900px){.skgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body data-page="skins" data-bg="images/home-bg.png">
+<div class="app">
+  <div class="main">
+    <section class="page">
+      <h1 class="h">Skins</h1>
+      <p class="lead">Pick a skin once and FeatherLauncher puts it in every client that supports skins. In the game it shows up as <b>FeatherLauncher</b> in Edit Profile.</p>
+      <div class="skgrid">
+        <div class="skcol">
+          <div class="panel">
+            <h2>Your skin</h2>
+            <div class="skmine">
+              <div class="skstage empty" id="skStage" role="button" tabindex="0" aria-label="Turn the skin around"><canvas id="skBig" width="16" height="32"></canvas><small id="skSide">Front · click to turn</small></div>
+              <div class="skinfo">
+                <b class="nm" id="skName">No skin picked yet</b>
+                <p class="ok" id="skOk" hidden></p>
+                <div class="field" style="margin:0"><span class="lab" id="skModelLab">Arms</span>
+                  <div class="seg" id="skModel" role="group" aria-labelledby="skModelLab">
+                    <button type="button" data-slim="0" aria-pressed="true">Classic (4px)</button>
+                    <button type="button" data-slim="1" aria-pressed="false">Slim (3px)</button>
+                  </div></div>
+                <div class="skbtns">
+                  <label class="btn play sm" for="skFile">Upload skin</label><input id="skFile" type="file" accept="image/png,image/*" class="sr">
+                  <a class="btn ghost sm" id="skSave" download="skin.png" hidden>Download</a>
+                  <button class="btn ghost sm" type="button" id="skDel" hidden>Remove</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="panel">
+            <h2>Use a Minecraft player's skin</h2>
+            <p class="lead" style="font-size:15px;margin-bottom:12px">Type a Java Edition username to copy their skin.</p>
+            <form class="skrow field" id="skLook" style="margin:0">
+              <input id="skUser" maxlength="16" autocomplete="off" spellcheck="false" placeholder="Username" aria-label="Minecraft username">
+              <button class="btn ghost sm" type="submit">Get skin</button>
+            </form>
+          </div>
+          <div class="panel">
+            <h2>Good to know</h2>
+            <ul class="sktips">
+              <li>A game that's already open needs a restart to pick up a new skin.</li>
+              <li>Changed your skin inside a game? That stays until you pick a new one here.</li>
+              <li>Signed in? Your skin follows you to your other devices.</li>
+              <li>On servers, other players see your skin if the server supports Eaglercraft skins.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="skcol">
+          <div class="panel">
+            <h2>Starter skins</h2>
+            <p class="lead" style="font-size:15px;margin-bottom:14px">Pick one to start with. Or upload your own: any 64x64 or 64x32 skin works.</p>
+            <div class="skpre" id="skPre"></div>
+          </div>
+          <div class="panel skwhere" id="skWhere">
+            <h2>Where your skin shows up</h2>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="js/clients.js"></script>
+<script src="js/skins.js?v=2"></script>
+<script src="js/launcher.js?v=41"></script>
+<script src="js/dropdown.js?v=1"></script>
+<script>
+{
+const {$, $$, esc, slug, list, toast} = window.L;
+const S = window.FSkins;
+
+/* ---------- drawing a skin (front or back view, 16x32 pixels) ---------- */
+/* face rectangles in the 64x64 skin: [sx, sy, w, h] for the front and back of each part, base layer then overlay */
+function parts(slim) {
+  const a = slim ? 3 : 4;
+  return [
+    /* [dx, dy, front, back, frontOverlay, backOverlay] */
+    {dx: 4, dy: 0, w: 8, h: 8, f: [8, 8], b: [24, 8], fo: [40, 8], bo: [56, 8]},                 /* head */
+    {dx: 4, dy: 8, w: 8, h: 12, f: [20, 20], b: [32, 20], fo: [20, 36], bo: [32, 36]},           /* body */
+    {dx: 4 - a, dy: 8, w: a, h: 12, f: [44, 20], b: [48 + a, 20], fo: [44, 36], bo: [48 + a, 36], side: "R"},  /* right arm */
+    {dx: 12, dy: 8, w: a, h: 12, f: [36, 52], b: [40 + a, 52], fo: [52, 52], bo: [56 + a, 52], side: "L"},     /* left arm */
+    {dx: 4, dy: 20, w: 4, h: 12, f: [4, 20], b: [12, 20], fo: [4, 36], bo: [12, 36], side: "R"},  /* right leg */
+    {dx: 8, dy: 20, w: 4, h: 12, f: [20, 52], b: [28, 52], fo: [4, 52], bo: [12, 52], side: "L"} /* left leg */
+  ];
+}
+function drawSkin(cv, skin, slim, back) {
+  const g = cv.getContext("2d"); g.imageSmoothingEnabled = false;
+  g.clearRect(0, 0, cv.width, cv.height);
+  if (!skin) return;
+  for (const p of parts(slim)) {
+    /* seen from behind, left and right swap places */
+    const dx = back ? (p.side === "R" ? 16 - p.dx - p.w : p.side === "L" ? 16 - p.dx - p.w : p.dx) : p.dx;
+    for (const [sx, sy] of back ? [p.b, p.bo] : [p.f, p.fo]) g.drawImage(skin, sx, sy, p.w, p.h, dx, p.dy, p.w, p.h);
+  }
+}
+
+/* ---------- starter skins: one picture each in images/skins/<id>.png; slim: 3px arms ---------- */
+const STARTERS = [
+  {id: "steve", name: "Steve"}, {id: "alex", name: "Alex", slim: true}, {id: "ari", name: "Ari", slim: true},
+  {id: "efe", name: "Efe", slim: true}, {id: "kai", name: "Kai", slim: true}, {id: "makena", name: "Makena", slim: true},
+  {id: "noor", name: "Noor", slim: true}, {id: "sunny", name: "Sunny"}, {id: "zuri", name: "Zuri"}
+];
+const starterSrc = s => `images/skins/${s.id}.png`;
+const starter = (s, slim) => S.fromSrc(starterSrc(s, slim));
+
+/* ---------- the page ---------- */
+/* slim (3px) arm skins leave the last 2 columns of the right arm's back (x 54-55) empty */
+function isSlim(c, img) {
+  if (img.height !== 64) return false;
+  const px = c.getContext("2d").getImageData(54, 20, 2, 12).data;
+  for (let i = 3; i < px.length; i += 4) if (px[i] !== 0) return false;
+  return true;
+}
+let cur = null, curImg = null, back = false;
+const big = $("#skBig");
+async function show() {
+  cur = S.saved();
+  curImg = cur ? await S.fromSrc(cur.png).catch(() => null) : null;
+  $("#skStage").classList.toggle("empty", !curImg);
+  drawSkin(big, curImg || await starter(STARTERS[0], false).catch(() => null), cur ? cur.slim : false, back);
+  $("#skName").textContent = cur ? (cur.name || "Your skin") : "No skin picked yet";
+  $("#skOk").hidden = !cur;
+  if (cur) $("#skOk").textContent = `✓ In ${works.length} clients on this site`;
+  $("#skSave").hidden = $("#skDel").hidden = !cur;
+  if (cur) { $("#skSave").href = cur.png; $("#skSave").download = (cur.name || "skin").replace(/[^\w.-]+/g, "_").replace(/(\.png)?$/i, ".png"); }
+  $$("#skModel [data-slim]").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.slim === "1") === !!(cur && cur.slim))));
+  $$("#skPre [data-id]").forEach(b => b.setAttribute("aria-pressed", String(!!cur && cur.starter === b.dataset.id)));
+}
+async function use(canvas, opt, msg) {
+  try {
+    const rec = await S.setSkin(canvas, opt);
+    if (opt.starter) { rec.starter = opt.starter; localStorage.setItem("eag.skin", JSON.stringify(rec)); }
+    back = false; await show(); toast(msg || "Skin saved");
+  } catch (e) { toast(e.message || "Couldn't save that skin"); }
+}
+$("#skStage").addEventListener("click", () => { back = !back; $("#skSide").textContent = (back ? "Back" : "Front") + " · click to turn"; show(); });
+$("#skStage").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); $("#skStage").click(); } });
+$("#skModel").addEventListener("click", async e => {
+  const t = e.target.closest("[data-slim]"); if (!t) return;
+  if (!cur || !curImg) { toast("Pick a skin first"); return; }
+  const slim = t.dataset.slim === "1"; if (slim === !!cur.slim) return;
+  await use(curImg, {slim, name: cur.name, starter: cur.starter}, slim ? "Slim arms saved" : "Classic arms saved");
+});
+$("#skFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const url = URL.createObjectURL(f);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error("That file isn't a picture")); i.src = url; });
+    const c = S.to64(img);
+    await use(c, {slim: isSlim(c, img), name: f.name.replace(/\.[^.]+$/, "")}, "Skin uploaded");
+  } catch (err) { toast(err.message || "Couldn't open that skin"); }
+  URL.revokeObjectURL(url);
+});
+$("#skDel").addEventListener("click", async () => { await S.clearSkin(); back = false; await show(); toast("Skin removed from the clients"); });
+$("#skLook").addEventListener("submit", async e => {
+  e.preventDefault();
+  const name = $("#skUser").value.trim();
+  if (!/^[A-Za-z0-9_]{2,16}$/.test(name)) { toast("Usernames are 2-16 letters, numbers or _"); return; }
+  const btn = e.target.querySelector("button"); btn.disabled = true; btn.textContent = "Getting...";
+  let img = null;
+  /* two public skin services, in case one is down */
+  for (const u of ["https://mc-heads.net/skin/", "https://minotar.net/skin/"]) {
+    try {
+      const r = await fetch(u + encodeURIComponent(name)); if (!r.ok) continue;
+      const url = URL.createObjectURL(await r.blob());
+      img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+      break;
+    } catch (err) {}
+  }
+  btn.disabled = false; btn.textContent = "Get skin";
+  if (!img) { toast("Couldn't find that player's skin"); return; }
+  try {
+    const c = S.to64(img);
+    await use(c, {slim: isSlim(c, img), name}, `Got ${name}'s skin`);
+  } catch (err) { toast(err.message || "Couldn't use that skin"); }
+});
+
+/* starter skin buttons */
+$("#skPre").innerHTML = STARTERS.map(s => `<button type="button" data-id="${s.id}" aria-pressed="false"><canvas width="16" height="32"></canvas><span>${esc(s.name)}</span></button>`).join("");
+STARTERS.forEach(async s => { const b = $(`#skPre [data-id="${s.id}"]`); drawSkin(b.querySelector("canvas"), await starter(s, s.slim), s.slim, false); });
+$("#skPre").addEventListener("click", async e => {
+  const b = e.target.closest("[data-id]"); if (!b) return;
+  const s = STARTERS.find(x => x.id === b.dataset.id);
+  use(await starter(s, !!s.slim), {slim: !!s.slim, name: s.name, starter: s.id}, `${s.name} skin saved`);
+});
+
+/* ---------- which clients get the skin ---------- */
+/* No skins at all in these old versions; these keep skins in their own way the launcher can't write yet */
+const NO_SKINS = ["indev", "b1.3", "b1.7.3", "a1.2.6"];
+const own = (v, b) => v.id === "1.5.2" ? "Eaglercraft 1.5.2" : v.edition === "bedrock" ? v.name : /^1\.14/.test(b.ver || "") ? `${v.name} ${b.ver}` : "";
+const works = [], away = [], others = [], none = [];
+const add = (arr, txt, v) => { if (!arr.some(x => x.txt === txt)) arr.push({txt, v}); };
+const elsewhere = u => { try { const o = new URL(u, location.href).origin; return o !== location.origin && !(navigator.serviceWorker && navigator.serviceWorker.controller); } catch (e) { return false; } };
+for (const v of list) {
+  if (NO_SKINS.includes(v.id)) { add(none, v.name, v); continue; }
+  for (const b of v.builds) {
+    if (!b.local && !b.play) continue;   /* coming soon */
+    const ver = b.ver ? " " + b.ver.split(" · ")[0] : "";
+    const multi = new Set(v.builds.map(x => (x.ver || "").split(" · ")[0])).size > 1;
+    /* "Astra 2 · 1.8.8" -> "Astra Client 2" */
+    const nm = !multi ? v.name : ver.startsWith(" " + v.title + " ") ? v.name + ver.slice(v.title.length + 1) : v.name + ver;
+    const o = own(v, b);
+    if (o) add(others, o, v);
+    else if (!b.local) add(away, nm, v);
+    else if (elsewhere(b.local)) add(away, nm, v);
+    else add(works, nm, v);
+  }
+}
+const chips = arr => `<div class="skchips">${arr.map(x => `<a href="client.html#${slug(x.v.id)}">${esc(x.txt)}</a>`).join("")}</div>`;
+$("#skWhere").insertAdjacentHTML("beforeend",
+  `<h3><i></i>Gets your skin (${works.length})</h3>${chips(works)}` +
+  (away.length ? `<h3><i class="away"></i>Opens on another site (${away.length})</h3>${chips(away)}<p>These run on eaglercraft.com or another address, which keeps its own skins. Set your skin inside the game there.</p>` : "") +
+  (others.length ? `<h3><i class="no"></i>Not yet (${others.length})</h3>${chips(others)}<p>These keep skins in their own way. Use Add Skin inside the game; you can download your skin above to upload it there.</p>` : "") +
+  `<h3><i class="no"></i>No skins in this version (${none.length})</h3>${chips(none)}`);
+
+S.ready.then(show);
+}
+</script>
+</body>
+</html>

@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17121f">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=42">
+<link rel="stylesheet" href="css/launcher.css?v=44">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="discover" data-bg="images/home-bg.png">
@@ -88,7 +88,8 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=33"></script>
+<script src="js/launcher.js?v=41"></script>
+<script src="js/dropdown.js?v=1"></script>
 <script src="js/client-sizes.js"></script>
 <script src="js/topservers.js"></script>
 <script src="js/hylex.js"></script>
@@ -143,6 +144,8 @@ $("#mq").addEventListener("input", render);
 $("#msort").addEventListener("change", render);
 $("#mmgrid").addEventListener("click", e => { const a = e.target.closest("[data-name]"); if (a) toast(`Downloading ${a.dataset.name} from Hylex's link`); });
 window.modsLoad = load;
+/* discover.html?q=...#mods (from the search box) starts with that search filled in */
+{ const pq = new URLSearchParams(location.search).get("q"); if (pq && /^#?(mods)?$/.test(location.hash)) $("#mq").value = pq; }
 load();
 }
 </script>
@@ -288,7 +291,7 @@ function show(tab){
   slide();
   if (tab === "texture-packs" && !packsDone){ packsDone = true; window.packsLoad(); }
   /* the servers list is only fetched the first time its tab opens */
-  if (tab === "servers" && !serversDone){ serversDone = true; const s = document.createElement("script"); s.src = "js/servers-page.js"; document.body.appendChild(s); }
+  if (tab === "servers" && !serversDone){ serversDone = true; const s = document.createElement("script"); s.src = "js/servers-page.js?v=2"; document.body.appendChild(s); }
   if (location.hash.slice(1) !== tab) history.replaceState(null, "", "#" + tab);
 }
 /* Mods has two sources: Hylex (read live into cards) and Eaglerinth (their site shown live in a frame;
@@ -315,6 +318,7 @@ document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click",
 addEventListener("hashchange", () => show(location.hash.slice(1)));
 $("#drefresh").addEventListener("click", () => cur === "mods" ? (!$("#src-eaglerinth").hidden ? ($("#eframe").src = "https://www.eaglerinth.xyz/") : window.modsLoad(true)) : cur === "servers" ? $("#refresh").click() : window.packsLoad());
 let savedSrc = null; try { savedSrc = localStorage.getItem("eag.modsrc"); } catch (e) {}
+if (new URLSearchParams(location.search).get("q") && /^#?(mods)?$/.test(location.hash)) savedSrc = "hylex";
 if (location.hash === "#eaglerinth"){ savedSrc = "eaglerinth"; history.replaceState(null, "", "#mods"); }
 src(savedSrc);
 show(location.hash.slice(1));

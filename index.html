@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17121f">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=42">
+<link rel="stylesheet" href="css/launcher.css?v=44">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="home" data-bg="images/home-bg.png">
@@ -40,6 +40,17 @@
       <div class="stat"><span class="sico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b id="sLast"></b><small>Last played</small></div></div>
     </section>
 
+    <section class="hsec hmine" id="hmine" aria-label="Pinned and recently played">
+      <div class="mhalf" id="favBox">
+        <div class="hsechead"><div><h2>PINNED</h2><p>Your favourite versions and servers. Tap the star on any of them to pin it here.</p></div></div>
+        <div class="mrow" id="favRow"></div>
+      </div>
+      <div class="mhalf" id="recBox">
+        <div class="hsechead"><div><h2>RECENTLY PLAYED</h2><p>Jump back in where you left off.</p></div><button class="sdet mclear" type="button" id="recClear" hidden>Clear</button></div>
+        <div class="mrow" id="recRow"></div>
+      </div>
+    </section>
+
     <section class="hsec">
       <div class="hsechead"><div><h2>POPULAR SERVERS</h2><p>The busiest servers right now, ranked by players.</p></div></div>
       <div class="sgrid" id="sgrid"></div>
@@ -50,7 +61,8 @@
 </div>
 <script src="js/clients.js"></script>
 <script src="js/servers.js"></script>
-<script src="js/launcher.js?v=33"></script>
+<script src="js/launcher.js?v=41"></script>
+<script src="js/dropdown.js?v=1"></script>
 <script>
 {
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
@@ -78,9 +90,60 @@ function render(){
 document.addEventListener("click", e => {
   const t = e.target.closest("a"); if (!t) return;
   if (t.id === "playNow") launch(state.home, build(state.home), e);
-  if (t.dataset.go){ const v = byId(t.dataset.go); launch(v, build(v), e); setTimeout(render, 50); }
+  if (t.dataset.go){ const v = byId(t.dataset.go); launch(v, build(v), e); setTimeout(() => { render(); renderMine(); }, 50); }
 });
 render();
+/* ---------- pinned and recently played (eag.favs / eag.recent, see launcher.js) ---------- */
+const {favs, recent, starBtn, buildSlug: bslug} = L;
+const ago = t => { const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago"; };
+const EDN = Object.fromEntries((window.EDITIONS || []).map(e => [e.id, e.name]));
+/* a server opens in the client you last joined it with (or last joined any server with), else EaglercraftX 1.8.8 */
+function joinTarget(via){
+  const [id, ver = ""] = String(via || store.get("eag.joinver") || "1.8.8|").split("|");
+  const v = byId(id) || byId("1.8.8") || list[0];
+  const bs = v.builds.filter(b => b.local && (b.ver || "") === ver), ok = bs.length ? bs : v.builds.filter(b => b.local);
+  return {v, b: ok.find(b => b.label === state.pref) || ok[0] || build(v)};
+}
+const joinHref = sv => { const {v, b} = joinTarget(sv.via);
+  return b.local ? (state.mode === "page" ? "play.html" : "launch.html") + "?join=" + encodeURIComponent(sv.address) + "#" + bslug(v, b)
+    : "discover.html?q=" + encodeURIComponent(sv.name) + "#servers"; };
+function tile(it, rec){
+  if (it.k === "s"){
+    const {v} = joinTarget(it.via), ico = it.icon ? `<img src="${esc(it.icon)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:${esc(JSON.stringify(it.name.charAt(0)))}}))">` : `<span>${esc(it.name.charAt(0))}</span>`;
+    return `<article class="mtile">
+      <span class="mthumb srv">${ico}</span>
+      <div class="mtxt"><b>${esc(it.name)}</b><small>${rec ? "Server · " + ago(it.t) : "Server · joins with " + esc(v.title.replace(/^BETA/, "Beta"))}</small></div>
+      ${starBtn(it)}
+      <a class="mgo" href="${esc(joinHref(it))}"${state.mode === "page" ? "" : ' target="_blank" rel="noopener"'} data-mjoin="${esc(it.address)}" aria-label="Join ${esc(it.name)}"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1 11 6 2 11z"/></svg></a>
+    </article>`;
+  }
+  const v = byId(it.id), b = build(v);
+  return `<article class="mtile">
+    <a class="mthumb" href="client.html#${slug(v.id)}" aria-label="${esc(v.name)} details">${v.image ? `<img src="${esc(v.image)}" alt="" loading="lazy">` : `<canvas data-art="${esc(v.id)}"></canvas>`}</a>
+    <div class="mtxt"><b>${esc(nice(v))}</b><small>${esc(rec ? (EDN[v.edition || "java"] || "Java") + " · " + ago(it.t) : v.name)}</small></div>
+    ${starBtn(it)}
+    <a class="mgo" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-go="${esc(v.id)}" aria-label="Play ${esc(v.name)}"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M3 1.5 10 6 3 10.5z"/></svg></a>
+  </article>`;
+}
+function renderMine(){
+  const f = favs.all(), r = recent.all().slice(0, 6);
+  $("#favRow").innerHTML = f.length ? f.map(x => tile(x)).join("")
+    : `<p class="mempty2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>Nothing pinned yet. Star a version on <a href="versions.html">All versions</a> or a server in <a href="discover.html#servers">Discover</a>.</p>`;
+  $("#recRow").innerHTML = r.length ? r.map(x => tile(x, true)).join("") : `<p class="mempty2">Games and servers you play show up here.</p>`;
+  $("#recClear").hidden = !r.length;
+  requestAnimationFrame(() => $$("#hmine [data-art]").forEach(c => paint(c, byId(c.dataset.art).scene, 4)));
+}
+renderMine();
+document.addEventListener("eag-favs", renderMine);
+document.addEventListener("eag-account", renderMine);   /* pins and history synced from your account */
+$("#recClear").addEventListener("click", () => { store.set("eag.recent", "[]"); renderMine(); });
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-mjoin]"); if (!a) return;
+  const it = [...favs.all(), ...recent.all()].find(x => x.k === "s" && x.address === a.dataset.mjoin); if (!it) return;
+  const {v, b} = joinTarget(it.via);
+  if (b.local){ state.last = v.id; store.set("eag.last", v.id); renderUser(); recent.add(Object.assign({}, it, {via: v.id + "|" + (b.ver || "")})); setTimeout(renderMine, 50);
+    navigator.clipboard && navigator.clipboard.writeText(it.address).then(() => toast(`Joining ${it.name}... (address copied too)`), () => toast(`Joining ${it.name}...`)); }
+});
 /* ---------- popular servers ---------- */
 const SERVERS = window.SERVERS || [];
 const joinURL = sv => { const v = byId(sv.version) || list[0]; return build(v).play + (build(v).play.includes("?") ? "&" : "?") + "joinServer=" + encodeURIComponent(sv.address); };
@@ -93,7 +156,7 @@ function renderServers(){
         <div class="sinfo"><h3>${esc(sv.name)}</h3><p>${esc(sv.desc)}</p>
           <div class="schips"><span class="schip" data-count="${i}" hidden></span><span class="schip">${esc(sv.versions || (v ? v.title.replace(/^BETA/, "Beta") : sv.version))}</span></div></div></div>
       <div class="sacts">${sv.address ? `<a class="sjoin" href="${esc(joinURL(sv))}" target="_blank" rel="noopener" data-join="${i}"><svg viewBox="0 0 12 12" fill="currentColor"><path d="M2 1 11 6 2 11z"/></svg>JOIN</a>` : `<span class="sjoin off" title="Server address not added yet">JOIN</span>`}
-        <button class="sdet" type="button" data-det="${i}" aria-expanded="false">Details</button></div>
+        <button class="sdet" type="button" data-det="${i}" aria-expanded="false">Details</button>${sv.address ? L.starBtn({k: "s", name: sv.name, address: sv.address, icon: sv.icon || ""}) : ""}</div>
       <div class="sdetail" id="sd${i}" hidden><div><small>Address</small>${sv.address ? `<code>${esc(sv.address)}</code>` : "Not added yet"}</div><div><small>Versions</small>${esc(sv.versions || (v ? v.name : sv.version))}</div><div><small>Joins with</small>${esc(v ? v.name : sv.version)}</div>${sv.address ? `<button class="sdet" type="button" data-copy="${esc(sv.address)}">Copy address</button>` : ""}</div>
     </article>`;
   }).join("");
@@ -122,14 +185,15 @@ function queryServer(addr){
 document.addEventListener("click", e => {
   const t = e.target.closest("button,a"); if (!t) return;
   if (t.dataset.det){ const d = $("#sd" + t.dataset.det); d.hidden = !d.hidden; t.setAttribute("aria-expanded", !d.hidden); }
-  if (t.dataset.join){ const sv = SERVERS[+t.dataset.join], v = byId(sv.version); if (v){ state.last = v.id; store.set("eag.last", v.id); renderUser(); } }
+  if (t.dataset.join){ const sv = SERVERS[+t.dataset.join], v = byId(sv.version); if (v){ state.last = v.id; store.set("eag.last", v.id); renderUser(); }
+    L.recent.add({k: "s", name: sv.name, address: sv.address, icon: sv.icon || "", via: v ? v.id + "|" : ""}); renderMine(); }
 });
 renderServers();
 
 }
 /* line the Popular servers heading up with the hero text (the hero group is centred, so its left edge moves with the window size) */
 function alignHead(){
-  const t = document.querySelector(".hhero > :first-child"), h = document.querySelector(".hsechead");
+  const t = document.querySelector(".hhero > :first-child"), h = document.querySelector("#sgrid").previousElementSibling;
   if (!t || !h) return;
   h.style.paddingLeft = "0px";
   const d = Math.round(t.getBoundingClientRect().left - h.getBoundingClientRect().left);

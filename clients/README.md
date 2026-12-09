@@ -6,6 +6,8 @@ Put each client in its own folder, then point that build's `local` field in `js/
 |---|---|---|
 | 26.3 | `clients/26.3/` | `clients/26.3/index.html` (added) |
 | 26.2 | `clients/26.2/` | `clients/26.2/index.html` (added) |
+| 1.21.11 WASM | `clients/1.21.11-wasm/` | `clients/1.21.11-wasm/index.html` (added) |
+| 1.21.11 JS | `clients/1.21.11-js/` | `clients/1.21.11-js/index.html` (added) |
 | 1.12.2 WASM | `clients/1.12.2-wasm/` | `clients/1.12.2-wasm/index.html` (added) |
 | 1.12.2 JS | `clients/1.12.2-js/` | `clients/1.12.2-js/index.html` (added) |
 | 1.8.8 WASM | `clients/1.8.8-wasm/` | `clients/1.8.8-wasm/index.html` (added) |
@@ -56,5 +58,5 @@ Every hosted client gets a "Download offline" button. Single-file clients downlo
 
 Big clients live in [eaglercraftlaunchers/featherlauncher-clientextras](https://github.com/eaglercraftlaunchers/featherlauncher-clientextras)
 (served at https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/) because this site is close to the 1 GB limit:
-Enhanced Client 1.14.4, Modpack Version 1 (1.14.4) and Halloween FestiveCraft 1.8.8, all by Hylex Clients (st4rf1re.space), and Chromium Client 26.2 (Launcher, Standard, Shaders). They have their own "Hylex" list on the Versions page (edition "hylex"; see EDITIONS in js/clients.js).
+EaglercraftX 1.20.6 (WASM, in the Java list), Enhanced Client 1.14.4, Modpack Version 1 (1.14.4) and Halloween FestiveCraft 1.8.8, all by Hylex Clients (st4rf1re.space), and Chromium Client 26.2 (Launcher, Standard, Shaders). They have their own "Hylex" list on the Versions page (edition "hylex"; see EDITIONS in js/clients.js).
 Their `local` in js/clients.js is the full URL. Their sizes and asset parts are listed in REMOTE in scripts/update-sizes.py.

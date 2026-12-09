@@ -8,13 +8,18 @@
 
 ## Features
 
-- **18 versions, 22 builds.** Includes Eaglercraft 26.3, 26.2, EaglercraftX 1.8.8, 1.12.2, 1.5.2, Beta 1.7.3, Beta 1.3, Alpha 1.2.6, Indev, Bedrock and modpacks.
+- **43 versions, 86 builds.** Includes Eaglercraft 26.3, 26.2, 1.21.11, 1.20.6, 1.19.4, 1.16.5, 1.12.2, EaglercraftX 1.8.8, 1.7.10, 1.5.2, 1.0, every Beta and Alpha from Beta 1.9 down, Indev, Classic, Pre-Classic, Bedrock and modpacks.
 - **Clients** like Astra, Chromium, Resent, Tuff, Shadow and EaglerForge.
 - **Runs inside the launcher.** Most versions are hosted right here. The rest open on eaglercraft.com or on the client's own site.
 - **WASM or JS.** WASM is faster on recent Chrome, Edge and Firefox. JS works on more browsers.
 - **Servers page.** Shows the top Eaglercraft servers, ranked live by player count, with a one-click Join that asks which version to join with.
 - **Google sign-in.** Sign in and your settings (player name, profile picture, Home version and more) follow you to every device where you sign in.
 - **Install as an app.** Install app (top bar) adds FeatherLauncher to your device as an app that opens in its own window. Versions you've played are saved and work offline (`manifest.webmanifest`, `sw.js`).
+- **Pinned and recently played.** Star any version or server to pin it to Home, next to the games you played last (synced when signed in).
+- **Search everything.** Press Ctrl K (or the search button in the sidebar) to find versions, clients, servers, mods and pages.
+- **What's new.** A short changelog pops up once after each update. Add entries at the top of `NEWS` in `js/extras.js`.
+- **Report a problem.** On a client's page, while playing, or from About. Sends an anonymous report (no account) to Firestore `reports`, read in the Firebase console; falls back to a pre-filled GitHub issue.
+- **Cloud world backups.** The Worlds page finds the singleplayer worlds of every client that runs inside the launcher, and backs them up to the player's own Google Drive (a hidden app folder, `drive.appdata`), or to a `.flworld` file. Restore on any device. Needs the Google Drive API turned on and the `drive.appdata` scope on the OAuth consent screen (see `js/worlds-cloud.js`).
 - **Your profile.** Set a player name and a profile picture, and pick which version Play Now launches.
 
 ![All versions](screenshots/versions.png)
