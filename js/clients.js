@@ -111,7 +111,7 @@ window.VERSIONS = [
    desc:"The Nether Update: new biomes, piglins, netherite and respawn anchors.",
    scene:{sky:"#c0503a",sky2:"#3a0e0e",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:105},
    builds:[{label:"",play:"",local:window.VERSIONS2 + "1.16.5/index.html",dl:""}]},
-  {id:"1.15.2", pop:16, title:"1.15.2", name:"EaglercraftX 1.15.2", group:"vanilla", credit:"Beacon Launcher",
+  {id:"1.15.2", image:"images/1-15-2.webp", pop:16, title:"1.15.2", name:"EaglercraftX 1.15.2", group:"vanilla", credit:"Beacon Launcher",
    desc:"Buzzy Bees: bees, beehives and honey blocks.",
    scene:{sky:"#ffd36b",sky2:"#d08a20",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:112},
    builds:[{label:"WASM",play:"",local:window.VERSIONS1 + "1.15.2-wasm/index.html",dl:""},
