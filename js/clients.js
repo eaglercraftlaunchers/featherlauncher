@@ -116,7 +116,7 @@ window.VERSIONS = [
    scene:{sky:"#ffd36b",sky2:"#d08a20",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:112},
    builds:[{label:"WASM",play:"",local:window.VERSIONS1 + "1.15.2-wasm/index.html",dl:""},
            {label:"JS",play:"",local:window.VERSIONS2 + "1.15.2/index.html",dl:""}]},
-  {id:"1.14.4", pop:17, title:"1.14.4", name:"EaglercraftX 1.14.4", group:"vanilla", credit:"Beacon Launcher",
+  {id:"1.14.4", image:"images/1-14-4.webp", pop:17, title:"1.14.4", name:"EaglercraftX 1.14.4", group:"vanilla", credit:"Beacon Launcher",
    desc:"Village & Pillage: new villages, pillagers, raids and the bell.",
    scene:{sky:"#9ad0f0",sky2:"#4a86c8",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:119},
    builds:[{label:"",play:"",local:window.VERSIONS1 + "1.14.4-wasm/index.html",dl:""}]},
