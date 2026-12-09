@@ -102,7 +102,7 @@ window.VERSIONS = [
    desc:"An earlier 26.x update, with copper golems, shelves and the copper age blocks.",
    scene:{sky:"#f0a060",sky2:"#7a3a2a",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:91},
    builds:[{label:"WASM",play:"",local:window.VERSIONS1 + "26.1.2-wasm/index.html",dl:""}]},
-  {id:"1.19.4", pop:14, title:"1.19.4", name:"EaglercraftX 1.19.4", group:"vanilla", credit:"Beacon Launcher",
+  {id:"1.19.4", image:"images/1-19-4.webp", pop:14, title:"1.19.4", name:"EaglercraftX 1.19.4", group:"vanilla", credit:"Beacon Launcher",
    desc:"The Wild Update: deep dark, the warden, mangrove swamps, frogs and allays.",
    scene:{sky:"#5a7a9a",sky2:"#1e2a3a",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:98},
    builds:[{label:"WASM",play:"",local:window.VERSIONS1 + "1.19.4-wasm/index.html",dl:""},
