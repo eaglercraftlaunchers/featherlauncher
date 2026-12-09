@@ -882,9 +882,6 @@ html[data-theme="oled"] .inst::after,html[data-theme="oled"] .inst::before{backg
 /* Discover > Mods: Hylex / Eaglerinth source switch (smaller copy of the tab pill) and the Eaglerinth frame */
 .dtabs.msrc{margin-top:-6px}
 .dtabs.msrc button{min-height:34px;padding:0 16px;font-size:14px}
-.mframe{max-width:1100px;margin:0 auto;border-radius:20px;overflow:hidden;border:1px solid #ffffff14;background:#101116}
-.mframe iframe{display:block;width:100%;height:max(620px,calc(100vh - 360px));border:0}
-html[data-theme="oled"] .mframe{border-color:#ffffff14}
 /* Performance mode (html.lite; Settings > Performance mode, or turned on automatically on low-end devices).
    Blur and backdrop blur are redone by the graphics chip on every frame something moves, which is what makes cheap
    Chromebooks and phones stutter, so lite drops them (with more solid panels instead) and stops the looping animations. */

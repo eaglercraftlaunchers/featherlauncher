@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17121f">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=44">
+<link rel="stylesheet" href="css/launcher.css?v=45">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="discover" data-bg="images/home-bg.png">
@@ -44,8 +44,14 @@
       <div class="mgrid" id="mmgrid"></div>
       </div>
       <div id="src-eaglerinth" hidden>
-      <p class="mcredit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><span>This is <a href="https://www.eaglerinth.xyz" target="_blank" rel="noopener">Eaglerinth</a>, a community library of Eaglercraft import-code mods, shown live from their own site. Every mod belongs to its author and Eaglerinth. FeatherLauncher doesn't host or change them. <a href="https://www.eaglerinth.xyz" target="_blank" rel="noopener">Open Eaglerinth in a new tab</a></span></p>
-      <div class="mframe"><iframe id="eframe" title="Eaglerinth mods" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="vtools">
+        <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search Eaglerinth mods</span><input id="eq" type="search" placeholder="Search mods by name, author..." autocomplete="off"></label>
+        <label class="vsort"><span class="sr">Category</span><select id="ecat"><option value="">All categories</option></select></label>
+        <label class="vsort"><span class="sr">Sort</span><select id="esort"><option value="new">Newest</option><option value="installs">Most installed</option><option value="name">Name A to Z</option></select></label>
+      </div>
+      <p class="mcredit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><span>These mods are made by their authors and published on <a href="https://www.eaglerinth.xyz" target="_blank" rel="noopener">Eaglerinth</a>, read live from Eaglerinth's own mod list. FeatherLauncher doesn't host or change them. They're import-code mods for Eaglercraft 26.2 and 26.3: press COPY to copy a mod's code, then paste it into the game's mod import. Mod pages, reviews and publishing are on <a href="https://www.eaglerinth.xyz" target="_blank" rel="noopener">eaglerinth.xyz</a>.</span></p>
+      <p class="snote" id="esnote" role="status">Loading mods from Eaglerinth...</p>
+      <div class="mgrid" id="egrid"></div>
       </div>
       </div>
       <div class="dpanel2" id="pane-packs" role="tabpanel" aria-labelledby="tab-packs" hidden>
@@ -93,6 +99,7 @@
 <script src="js/client-sizes.js"></script>
 <script src="js/topservers.js"></script>
 <script src="js/hylex.js"></script>
+<script src="js/eaglerinth.js"></script>
 <script>
 {
 const {$, esc, toast} = window.L;
@@ -275,6 +282,56 @@ window.packsLoad = load;
 </script>
 <script>
 {
+/* Eaglerinth mods (Discover > Mods > Eaglerinth), via js/eaglerinth.js */
+const {$, esc, toast} = window.L, E = window.EAGLERINTH;
+let emods = [];
+const COLORS = {Gameplay:"#6fbf4a", Utility:"#3fb6c9", Performance:"#e9b35f", Visuals:"#d36bd8", Building:"#f08a5c", Tools:"#7b5cf0", Other:"#8d86a0"};
+const fmt = n => n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : String(n || 0);
+function erender(){
+  const q = $("#eq").value.trim().toLowerCase(), cat = $("#ecat").value, sort = $("#esort").value;
+  let shown = emods.filter(m => (!cat || m.category === cat) && (!q || [m.title, m.description, m.category, m.author && m.author.username].join(" ").toLowerCase().includes(q)));
+  if (sort === "installs") shown = [...shown].sort((a, b) => (b.installs || 0) - (a.installs || 0));
+  if (sort === "name") shown = [...shown].sort((a, b) => a.title.localeCompare(b.title));
+  $("#egrid").innerHTML = shown.map(m => `<article class="mcard">
+    <div class="mart icon"><img src="${esc(E.icon(m))}" alt="" loading="lazy"></div>
+    <div class="mbody"><h3>${esc(m.title)}</h3>
+      <div class="mby">by ${esc(m.author && m.author.username || "unknown")} · on <a href="${esc(E.page(m))}" target="_blank" rel="noopener">Eaglerinth</a></div>
+      ${m.description ? `<p>${esc(m.description)}</p>` : ""}
+      <div class="schips">${m.category ? `<span class="schip" style="border-color:${COLORS[m.category] || "#ffffff1a"}66">${esc(m.category)}</span>` : ""}<span class="schip" data-count>${fmt(m.installs)} installs</span></div>
+      <div class="sacts"><button class="sjoin" type="button" data-ecode="${esc(m.id)}" data-name="${esc(m.title)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 3h11a2 2 0 0 1 2 2v11h-2V5H8zM4 7h11a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2m0 2v11h11V9z"/></svg>COPY</button>
+        <a class="sdet slink" href="${esc(E.page(m))}" target="_blank" rel="noopener">On Eaglerinth</a></div>
+    </div></article>`).join("") || `<p class="snote">${emods.length ? "No mods match that." : "No mods on Eaglerinth right now."}</p>`;
+}
+window.eLoad = async function(){
+  $("#esnote").textContent = "Loading mods from Eaglerinth...";
+  try {
+    emods = await E.list();
+    const cats = [...new Set(emods.map(m => m.category).filter(Boolean))].sort(), cur = $("#ecat").value;
+    $("#ecat").innerHTML = `<option value="">All categories</option>` + cats.map(c => `<option${c === cur ? " selected" : ""}>${esc(c)}</option>`).join("");
+    $("#esnote").textContent = `${emods.length} mod${emods.length === 1 ? "" : "s"}, live from Eaglerinth. For Eaglercraft 26.2 and 26.3.`;
+  } catch (e) {
+    emods = [];
+    $("#esnote").innerHTML = `Couldn't reach Eaglerinth right now. Press Refresh, or <a href="https://www.eaglerinth.xyz" target="_blank" rel="noopener">open Eaglerinth</a>.`;
+  }
+  erender();
+};
+$("#eq").addEventListener("input", erender);
+$("#ecat").addEventListener("change", erender);
+$("#esort").addEventListener("change", erender);
+$("#egrid").addEventListener("click", async e => {
+  const b = e.target.closest("[data-ecode]"); if (!b) return;
+  b.disabled = true;
+  try {
+    const c = await E.code(b.dataset.ecode); if (!c) throw 0;
+    await navigator.clipboard.writeText(c);
+    toast(`${b.dataset.name}: mod code copied`);
+  } catch (err) { toast("Couldn't copy the code. Open the mod on Eaglerinth instead."); }
+  b.disabled = false;
+});
+}
+</script>
+<script>
+{
 /* Mods, Texture packs and Servers as tabs. discover.html#mods, #texture-packs and #servers open a tab directly. */
 const $ = s => document.querySelector(s);
 const SUB = {mods: 'Eaglercraft mods, live from <a href="https://hylex.hbmc.net/" target="_blank" rel="noopener">Hylex</a> and <a href="https://www.eaglerinth.xyz" target="_blank" rel="noopener">Eaglerinth</a>.',
@@ -294,13 +351,12 @@ function show(tab){
   if (tab === "servers" && !serversDone){ serversDone = true; const s = document.createElement("script"); s.src = "js/servers-page.js?v=2"; document.body.appendChild(s); }
   if (location.hash.slice(1) !== tab) history.replaceState(null, "", "#" + tab);
 }
-/* Mods has two sources: Hylex (read live into cards) and Eaglerinth (their site shown live in a frame;
-   its mods sit in Eaglerinth's own database, so the site itself is shown instead of copying from it) */
+/* Mods has two sources, both read live into cards: Hylex and Eaglerinth */
 function src(name){
   if (name !== "eaglerinth") name = "hylex";
   document.querySelectorAll("[data-src]").forEach(b => { const on = b.dataset.src === name; b.setAttribute("aria-pressed", on); b.setAttribute("aria-selected", on); });
   $("#src-hylex").hidden = name !== "hylex"; $("#src-eaglerinth").hidden = name !== "eaglerinth";
-  if (name === "eaglerinth" && !$("#eframe").src) $("#eframe").src = "https://www.eaglerinth.xyz/";
+  if (name === "eaglerinth" && !window.eLoaded){ window.eLoaded = true; window.eLoad(); }
   try { localStorage.setItem("eag.modsrc", name); } catch (e) {}
   slideIn($(".msrc"));
 }
@@ -316,7 +372,7 @@ document.fonts && document.fonts.ready.then(slide);
 requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".dtabs").forEach(t => t.classList.add("ready"))));
 document.querySelectorAll("[data-tab]").forEach(b => b.addEventListener("click", () => show(b.dataset.tab)));
 addEventListener("hashchange", () => show(location.hash.slice(1)));
-$("#drefresh").addEventListener("click", () => cur === "mods" ? (!$("#src-eaglerinth").hidden ? ($("#eframe").src = "https://www.eaglerinth.xyz/") : window.modsLoad(true)) : cur === "servers" ? $("#refresh").click() : window.packsLoad());
+$("#drefresh").addEventListener("click", () => cur === "mods" ? (!$("#src-eaglerinth").hidden ? window.eLoad() : window.modsLoad(true)) : cur === "servers" ? $("#refresh").click() : window.packsLoad());
 let savedSrc = null; try { savedSrc = localStorage.getItem("eag.modsrc"); } catch (e) {}
 if (new URLSearchParams(location.search).get("q") && /^#?(mods)?$/.test(location.hash)) savedSrc = "hylex";
 if (location.hash === "#eaglerinth"){ savedSrc = "eaglerinth"; history.replaceState(null, "", "#mods"); }
