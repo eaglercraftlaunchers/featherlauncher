@@ -1,0 +1,2 @@
+index.html
+asset1.txt

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beacon Launcher</title>
+    <link rel="stylesheet" href="./css/style2.css">
+    <link rel="stylesheet" media="screen and (max-width: 1100px)" href="css/screensize.css">
+    <link rel="stylesheet" media="screen and (max-height: 550px)" href="css/screensize.css">
+    <link rel="shortcut icon" href="./assets/images/logo.png" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto&display=swap" rel="stylesheet">
+    <script>
+        // Apply saved theme before first paint
+        try {
+            var root = document.documentElement;
+            if (localStorage.getItem("theme")) {root.dataset.theme = localStorage.getItem("theme")};
+        } catch (e) {}
+    </script>
+    <!-- Discord-->
+    <meta content="Beacon Launcher" property="og:title">
+    <meta content="Play Minecraft in your browser! No download required! 75+ Eaglercraft versions!" property="og:description">
+    <meta content="https://beaconlauncher.github.io/" property="og:url">
+    <meta content="https://beaconlauncher.github.io/assets/images/logo.png" property="og:image">
+    <meta content="#786d81" data-react-helmet="true" name="theme-color">
+
+</head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TQSDFHBX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<body>
+    <div id="externalmenu"></div>
+    <div id="naerror" class="error">
+        <div>
+            <p style="margin-left: 1vw;" id="sorry" class="bolded">SORRY!</p>
+            <p style="color: goldenrod;" id="errortext">This feature hasn't been made yet.</p>
+        </div>
+    </div>
+    <div id="screenerror" class="error">
+        <div>
+            <p style="margin-left: 1vw;" class="bolded">ERROR!</p>
+            <p>Currently this screen resolution is buggy.</p>
+        </div>
+    </div>
+     <div id="confirmationmenu">
+        <div class="confrimationmenuscreen">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" onclick="confirmationcancel()"><path stroke="none" d="M0 0h24v24H0z" fill="none" /><path d="M18 6l-12 12" /><path d="M6 6l12 12" /></svg>
+            <p class="bolded warningtitle"></p>
+            <p class="warningdesc"></p>
+            <div class="confirmationbuttons">
+                <div class="classicbutton" onclick="confirmationcancel();">
+                    <p class="bolded">Cancel</p>
+                </div>
+                <div class="redbutton classicbutton warningbutton">
+                    <p class="bolded">Yes, Delete</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar" id="sidebar">
+        <div id="gtabs1" class="sidebarOptions" style="gap: 1vw;" onclick=location.href='https://discord.gg/37uV9PVYQG'>
+            <img src="./assets/images/sidebar/m-discord.png"><div class="gTabsText"><p>Discord</p></div>
+        </div>
+        <div onclick="webedition()" id="gtabs2" class="sidebarOptions selected">
+            <img src="./assets/images/sidebar/i-web.png">
+            <div class="gTabsText">
+                <p class="eaglercraftText"> EAGLERCRAFT : </p>
+                <p>Vanilla </p>
+            </div>
+        </div>
+        <div onclick="moddededition()" id="gtabs3" class="sidebarOptions">
+            <img src="./assets/images/sidebar/i-modded.png">
+            <div class="gTabsText">
+                <p class="eaglercraftText"> EAGLERCRAFT : </p>
+                <p>Modded Editions </p>
+            </div>
+        </div>
+        <div onclick="eaglercontrols()" id="gtabs4" class="sidebarOptions">
+            <img src="./assets/images/sidebar/i-controls.png">
+            <div class="gTabsText">
+                <p class="eaglercraftText"> EAGLERCRAFT : </p>
+                <p>Mobile/Controller </p>
+            </div>
+        </div>
+        <div onclick="serversmenu()" id="gtabs7" class="sidebarOptions">
+            <img src="./assets/images/sidebar/i-servers.png">
+            <div class="gTabsText">
+                <p class="eaglercraftText"> EAGLERCRAFT : </p>
+                <p>Servers </p>
+            </div>
+		</div>
+		<div onclick="packsmenu()" id="gtabs8" class="sidebarOptions">
+            <img src="./assets/images/sidebar/i-packs.png">
+            <div class="gTabsText">
+                <p class="eaglercraftText"> EAGLERCRAFT : </p>
+                <p>Resource Packs </p>
+            </div>
+		</div>
+        <div id="gtabs5" class="sidebarOptions sidebarBottom" onclick="creditsmenu()">
+            <img src="./assets/images/sidebar/m-credits.png"><div class="gTabsText"><p> Credits</p></div>
+        </div>
+        <div id="gtabs6" class="sidebarOptions sidebarBottom" onclick="settingsmenu()">
+            <img src="./assets/images/sidebar/m-settings.png"><div class="gTabsText"><p> Settings</p></div>
+        </div>
+        <div class="launcherVersion"><p>v1.6.5</p></div>
+    </div>
+    <div class="mainPage">
+        <div class="gameHeader">
+            <p id="gameedition" class="currentGame bolded">EAGLERCRAFT WEB EDITION</p>
+                <ul class="gameTabs">
+                    <li id="header1" class="headerButtons selected" onclick="playheader()">Play</li>
+                    <li id="header2" class="headerButtons" onclick="modsheader()">Mods</li>
+                    <li id="header3" class="headerButtons" onclick="faqsheader()">FAQ</li>
+                    <li id="header13" class="headerButtons" onclick="statsheader()">Stats</li>
+                    <li id="header4" class="headerButtons" onclick="installationheader()">Installations</li>
+                    <li id="header5" class="headerButtons" onclick="skinsheader()">Skins</li>
+                    <li id="header6" class="headerButtons" onclick="patchnotesheader()">Patch Notes</li>
+                    <li id="header7" class="headerButtons" onclick="contributorsheader()">Contributors</li>
+                    <li id="header8" class="headerButtons" onclick="creditsheader()">Credits</li>
+                    <li id="header9" class="headerButtons" onclick="generalsettingsheader()">General</li>
+                    <li id="header10" class="headerButtons" onclick="aboutsettingsheader()">About</li>
+                    <li id="header11" class="headerButtons" onclick="serversheader()">Server List</li>
+                    <li id="header12" class="headerButtons" onclick="downloadsheader()">Downloads</li>
+					<li id="header14" class="headerButtons" onclick="packsheader()">Resource Pack List</li>
+                </ul>
+        </div>
+
+        <div id="mods">
+            <img id="modsimg" class="modketplace-title" src="./assets/images/modketplace-title.png" alt="modketplace">
+            <p id="modstxt" class="bolded modssubtitle">Eaglerinth mods for 26.2/26.3 Installation.</p>
+            <div id="modsbox"></div>
+            <p id="rinthtext" style="padding: 1vw;">Powered by <a href="https://eaglerinth.vercel.app" style="color: green; text-shadow: 0 0 1vw;">Eaglerinth</a></p>
+        </div>
+        <div id="faq">
+            <p class="bolded faqtitle">Frequently Asked Questions</p>
+            <p>Here are some frequently asked questions about Beacon Launcher.</p>
+            <div id="faqbox"></div>
+        </div>
+        <div id="stats">
+            <p class="bolded statstitle">Site Statistics</p>
+            <p>These are the stats of Beacon Launcher.</p>
+            <div id="statsbox">
+				<div class="statsoption">
+					<div class="bolded statstext">
+						<p>All-time users:</p>
+						<div class="statstext">
+							<p id="usersnumber">Loading...</p>
+						</div>
+					</div>
+				</div>
+				<div class="statsoption">
+					<div class="bolded statstext">
+						<p>Estimated amount of money Microsoft has lost to my website 😁:</p>
+						<div class="statstext">
+							<p id="lossnumber">Loading...</p>
+						</div>
+					</div>
+				</div>
+				<div class="statsoption">
+					<div class="bolded statstext">
+						<p>Average rating:</p>
+						<div class="statstext">
+							<p id="stars">Loading...</p>
+						</div>
+							<div class="classicbutton" id="review" onclick="location.href='https://docs.google.com/forms/d/e/1FAIpQLScu0EeJLukO-5I8OsG2C_WSZKJWWv-99ul2qigEpwYhf_Isvg/viewform'">
+							<p class="bolded">Review the Launcher</p>
+						</div> 
+					</div>
+				</div>
+			</div>
+        </div>
+        <div id="installations">
+            <div class="newinstallation">
+                <div id="newinstallationbutton" class="classicbutton" onclick="newinstallation('./assets/json/base.json');">
+                    <p class="bolded">New installation</p>
+                </div>
+            </div>
+            <div id="installationsbox"></div>
+        </div>
+        <div id="game-bg" style="background-image: url(./assets/images/web-edition.png);">
+            <img id="game-title" src="./assets/images/web-title.png" alt="eaglercraft">
+        </div>
+        <div id="patchNotes">
+            <div style="padding: 2vh 3vw 7vh;">
+                <p class="bolded patchnotes-title">Versions</p>
+                <div id="versionscontainer" class="versionscontainer">
+                    <input class="versionBox" type="checkbox" onchange="sortnote('game')" checked><p id="gameselect">Game Releases</p><input class="versionBox" type="checkbox" onchange="sortnote('site')" checked><p id="siteselect" >Site Releases</p><input id="hotfixselect" class="versionBox" type="checkbox" onchange="sortnote('hotfix')" checked><p id="p">Hotfixes</p>
+                </div>
+                <hr>
+                <div id="patchnotesbox"></div>
+            </div>
+        </div>
+        <div id="servers">
+            <div style="padding: 2vh 3vw 7vh;">
+                <p class="bolded servers-title"></p>
+                <div id="versionsremove" class="versionscontainerserver">
+                    <input class="versionBox" type="checkbox" onchange="sortserver('1.8.8')" checked><p>1.8.8</p><input class="versionBox" type="checkbox" onchange="sortserver('1.12.2')" checked><p>1.12.2</p><input class="versionBox" type="checkbox" onchange="sortserver('other')" checked><p>Other</p>
+                </div>
+                <div class="classicbutton" id="addpack" onclick="newpack()">
+					<p class="bolded">Add a resource pack</p>
+	            </div> <br id="hidebr">
+                <hr>
+                <div id="serversbox"></div>
+            </div>
+        </div>
+        <div id="skineditor">
+            <div>
+                <p class="bolded servers-title"></p>
+				<iframe src="./skineditor" id="skinsiframe">iframe isnt enabled! if you can't enable it, go to BeaconLauncher.github.io/skineditor</iframe>
+            </div>
+        </div>
+         <div id="contributors">
+            <div style="text-align: center;">
+                <p class="bolded contributorstitle">Contributors</p>
+                <p>People who have added to Beacon Launcher</p>
+            </div>
+            <div class="contributorsdiv">
+                <div class="contributortile">
+                    <div class="contributorside">
+                        <p class="bolded contributoruser">IRV77</p>
+                        <p class="contributordescription">Creator of Ampler Launcher (Currently the original Ampler Launcher is down)</p>
+                    </div>
+                        <img src="./assets/images/credits/irv77.png">
+                </div>
+                <div class="contributortile">
+                    <div class="contributorside">
+                        <p class="bolded contributoruser">DutchDucksDevelopment</p>
+                        <p class="contributordescription">Creator of BeaconLauncher, added offline download, more clients and modpacks and QOL features</p>
+                    </div>
+                        <img src="./assets/images/credits/DDD.png">
+                </div>
+            </div>
+        </div>
+        <div id="credits">
+            <div style="text-align: center;">
+                <p class="bolded contributorstitle">Credits</p>
+                <p>Resources that are used</p>
+            </div>
+            <div class="contributorsdiv">
+                <div class="credittile">
+                    <div class="contributorside">
+                        <p class="bolded contributoruser">Web Jeet</p>
+                        <p class="contributordescription">Original minecraft launcher concept code</p>
+                    </div>
+                        <img src="./assets/images/credits/web-jeet.png">
+                </div>
+                <div class="credittile">
+                    <div class="contributorside">
+                        <p class="bolded contributoruser">Eaglercraft</p>
+                        <p class="contributordescription">Minecraft code for website</p>
+                    </div>
+                        <img src="./assets/images/icons/eaglercraft.png">
+                </div>
+                <div class="credittile">
+                    <div class="contributorside">
+                        <p class="bolded contributoruser">TheCreationKing</p>
+                        <p class="contributordescription">Made the skin editor</p>
+                    </div>
+                        <img src="./assets/images/credits/TheCreationKing.png">
+                </div>
+                <div class="credittile">
+                    <div class="contributorside">
+                        <p class="bolded contributoruser">StarlightGG</p>
+                        <p class="contributordescription">Made themes and more open game options (ported from GX Launcher)</p>
+                    </div>
+                        <img src="./assets/images/credits/StarlightGG.png">
+                </div>
+            </div>
+        </div>
+        <div id="settings">
+            <div id="generalsettings">
+				<div id="settingsbuttons" style="display: flex; gap: 10px; padding-left: 0vw; padding: 0.5vw;">
+					<div class="classicbutton" id="review" onclick="location.href='https://docs.google.com/forms/d/e/1FAIpQLScu0EeJLukO-5I8OsG2C_WSZKJWWv-99ul2qigEpwYhf_Isvg/viewform'">
+	                    <p class="bolded">Review the Launcher</p>
+	                </div> <br>
+	                <div class="classicbutton" id="download" onclick="location.href='https://github.com/BeaconLauncher/BeaconLauncher.github.io/releases/latest'">
+	                    <p class="bolded">Download offline version</p>
+	                </div>
+					<div class="classicbutton" id="minimal" onclick="location.href='./minimal'">
+	                    <p class="bolded">Open minimal launcher</p>
+	                </div>
+				</div>
+                <p class="bolded settingstitle" style="padding-top: 0.65vw;">LAUNCHER SETTINGS</p>
+                <div class="settingoption"><input id="launcherpresets" class="settingsbox" type="checkbox" onchange="presetlaunchers()"><p>Preset installations</p></div>
+                <div class="settingoption"><input id="stealthmode" class="settingsbox" type="checkbox" onchange="stealthmode()"><p>Stealth mode</p></div>
+                <div class="settingoption"><input id="musicbtn" class="settingsbox" type="checkbox" onchange="togglemusic()"><p>Ambient music</p></div>
+                <input id="stealthinput" type="text" autocomplete="off" placeholder="https://docs.google.com" value="https://docs.google.com" onkeyup="if (event.key === 'Enter') stealthnamechange()">
+                <p class="bolded settingstitle">LAUNCH MODE</p>
+                <p class="settingsdesc">How the game opens when you press Play.</p>
+                <div class="settingcards" id="launchmodecards">
+                    <div class="settingcard" data-launchmode="same" onclick="setlaunchmode('same')"><p class="bolded">Same tab</p><p class="carddesc">Replaces the launcher with the game.</p></div>
+                    <div class="settingcard" data-launchmode="tab" onclick="setlaunchmode('tab')"><p class="bolded">New tab</p><p class="carddesc">Opens the game in a new browser tab.</p></div>
+                    <div class="settingcard" data-launchmode="blank" onclick="setlaunchmode('blank')"><p class="bolded">About:blank</p><p class="carddesc">Opens a blank tab and runs the game inside it.</p></div>
+                    <div class="settingcard" data-launchmode="popup" onclick="setlaunchmode('popup')"><p class="bolded">Popup window</p><p class="carddesc">Opens a 1280x720 window. Popups must be allowed.</p></div>
+                </div>
+                <p class="bolded settingstitle">APPEARANCE</p>
+                <p class="settingsdesc">Theme</p>
+                <div class="settingcards">
+                    <div class="settingcard compact" data-themename="default" onclick="settheme('default')"><span class="themedot" style="background: #008542;"></span><p class="bolded">Default</p></div>
+                    <div class="settingcard compact" data-themename="redstone" onclick="settheme('redstone')"><span class="themedot" style="background: #b02a2a;"></span><p class="bolded">Redstone</p></div>
+                    <div class="settingcard compact" data-themename="lapis" onclick="settheme('lapis')"><span class="themedot" style="background: #1f5fbf;"></span><p class="bolded">Lapis</p></div>
+                    <div class="settingcard compact" data-themename="amethyst" onclick="settheme('amethyst')"><span class="themedot" style="background: #7b3fb5;"></span><p class="bolded">Amethyst</p></div>
+                    <div class="settingcard compact" data-themename="gold" onclick="settheme('gold')"><span class="themedot" style="background: #b8860b;"></span><p class="bolded">Gold</p></div>
+                    <div class="settingcard compact" data-themename="midnight" onclick="settheme('midnight')"><span class="themedot" style="background: #2a6fb8;"></span><p class="bolded">Midnight</p></div>
+                    <div class="settingcard compact" data-themename="blood" onclick="settheme('blood')"><span class="themedot" style="background: #cc0000;"></span><p class="bolded">Blood</p></div>
+                    <div class="settingcard compact" data-themename="hacked" onclick="settheme('hacked')"><span class="themedot" style="background: #0a3502;"></span><p class="bolded">Hacked</p></div>
+                    <div class="settingcard compact" data-themename="nebula" onclick="settheme('nebula')"><span class="themedot" style="background: #220328;"></span><p class="bolded">Nebula</p></div>
+                </div>
+                <p class="bolded settingstitle">ZEUS MOD IMPORT MODE</p>
+                <p class="settingsdesc">How a zeus mod gets imported onto your device.</p>
+                <div class="settingcards" id="launchmodecards">
+                    <div class="settingcard" data-modmode="copy" onclick="setmodmode('copy')"><p class="bolded">Copy</p><p class="carddesc">Copies the mod code onto your clipboard</p></div>
+                    <div class="settingcard" data-modmode="download" onclick="setmodmode('download')"><p class="bolded">Download</p><p class="carddesc">Downloads the .lua file to your device</p></div>
+                    <div class="settingcard" data-modmode="popup" disabled><p class="bolded">Inject into zeus build</p><p class="carddesc">Coming soon!</p></div>
+                </div>
+                <p class="bolded settingstitle">LAUNCHER USERNAME</p>
+                <input id="usernameinput" type="text" autocomplete="off" placeholder="Username" onkeyup="usernamechange()">
+                <div class="clearstoragebutton" onclick="clearlocalstorage()">
+                    <p class="bolded">Reset Launcher</p>
+                </div>
+            </div>
+            <div id="aboutsettings">
+                <div style="position: relative;">
+                    <div class="whatsnewbutton" onclick="generaterecentnote();">
+                        <p class="bolded">What's New</p>
+                    </div>
+                    <p class="bolded settingstitle">BEACON LAUNCHER</p>
+                    <p class="settingsdetails">A minecraft themed launcher for Eaglercraft!</p>
+                    <p class="settingsdetails">Created by irv77, Forked by Dutch Ducks Development</p>
+                </div>
+                <hr>
+                <p class="bolded settingstitle">UI</p>
+                <p class="settingsdetails">v1.6.5</p>
+                <p class="settingsdetails">December 3st, 2026</p>
+                <hr>
+                <p class="bolded settingstitle">LEGAL AND CREDITS</p>
+                <p class="settingsdetails">This website is not affiliated with Mojang.</p>
+                <p class="settingsdetails">Copyright © 2024-2026 <span style="color: green; text-shadow: 0 0 1vw;">Dutch Ducks Development</span>. All rights reserved.</p>
+            </div>
+        </div>
+        <div id="gameSelection">
+                <div class="dropdownSelector" onclick="dropdowntoggle()">
+                    <div style="display: flex; gap: 1vw;">
+                        <div class="centeredIcon">
+                            <img id="gameicon" src="./assets/images/mc-icons/poplar-log-wasm.png" style="width: 2.5vw;" />
+                        </div>
+                        <div class="versionText">
+                            <p id="gametitle" class="bolded">Latest release</p>
+                            <p id="gameversion">26.3-beta-wasm</p>
+                        </div>
+                        <div id="dropdownuparrow" class="centeredIcon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                                 viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round" class="dropdownIcon">
+                                <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                                <path d="M6 9l6 6l6 -6" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            <div id="dropdn" class="dropdownMenu" style="visibility: hidden;"></div>
+            <a id="playbutton" onclick="openmc()"><div id="mainbutton" class="playButton"></div></a>
+            <div class="username centeredIcon bolded"><p id="username">Generic User</p></div>
+        </div>
+    </div>
+    <script src="./js/index.js"></script>
+</body>
+</html>
