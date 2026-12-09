@@ -1,2 +1,0 @@
-./js/index.js
-https://www.googletagmanager.com/gtm.js?id=GTM-TQSDFHBX
