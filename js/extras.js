@@ -21,6 +21,9 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2026-12-09-eaglerforge-1.12.2", title: "EaglerForge 1.12.2", items: [
+    "The EaglerForge card now has 1.12.2 too: a Forge modpack with JEI and more. Pick 1.12.2 on the card. WASM only, so use a recent Chrome, Edge or Firefox."
+  ]},
   {id: "2026-12-08-older", title: "23 more versions", items: [
     "New versions: 26.1.2, 1.19.4, 1.16.5, 1.15.2, 1.14.4, 1.13.2, 1.9.4, 1.7.10, 1.6.4, 1.4.7, 1.3.2, 1.2.5, 1.2.3, 1.1 and 1.0.",
     "Old-school too: Beta 1.9 to Beta 1.0.2, Alpha 1.0, Classic and Pre-Classic, plus more Indev builds on the Indev card. Cards with several builds let you pick one.",
