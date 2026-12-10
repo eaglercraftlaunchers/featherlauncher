@@ -295,6 +295,12 @@ window.VERSIONS = [
    credit:"Chromium Client", site:"https://chromiumclient.com/",
    scene:{sky:"#8a3dff",sky2:"#1a0b3d",grass:"#4fb34a",dirt:"#7f5236",stone:"#6e6a80",leaf:"#2b7d3a",sun:"#ffd6f5",seed:124},
    builds:[{ver:"26.2",label:"WASM",play:"",local:window.VERSIONS1 + "oneclient-26.2/index.html",dl:"",noDl:true}]},
+  /* Lunar 26.2 (unofficial port) by the Chromium Client team, hosted with their permission on the versions1 site */
+  {id:"lunar", pop:24, title:"Lunar", name:"Lunar 26.2 (unofficial port)", group:"modded", edition:"ported", tag:"New",
+   desc:"An unofficial port of Lunar Client to Minecraft 26.2, made by the Chromium Client team. WASM only, so use a recent Chrome, Edge or Firefox.",
+   credit:"Chromium Client", site:"https://chromiumclient.com/",
+   scene:{sky:"#3d7dff",sky2:"#0b1a3d",grass:"#4fb34a",dirt:"#7f5236",stone:"#6a7080",leaf:"#2b7d3a",sun:"#d6ecff",seed:125},
+   builds:[{ver:"26.2",label:"WASM",play:"",local:window.VERSIONS1 + "lunar-26.2/index.html",dl:""}]},
   {id:"resent", image:"images/resent.webp", banner:"images/resent-banner.webp", pop:13, title:"Resent", name:"Resent Client", group:"modded", edition:"modded", tag:"PvP",
    desc:"A popular 1.8.8 PvP client with keystrokes, a movable HUD and built-in PvP mods.",
    scene:{sky:"#ff6b6b",sky2:"#5a1030",grass:"#5aa83a",dirt:"#7a3d24",stone:"#6e5a5a",leaf:"#33802a",sun:"#ffe0e0",seed:82},

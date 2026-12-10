@@ -48,6 +48,7 @@ window.CLIENT_SIZES = {
  "https://raw.githubusercontent.com/BeaconLauncher/BeaconLauncher.github.io/b6ee4b09a233fa46d6ea21c7f105f6c0fbc60893/mc/modpacks/vanilla-wasm/index.html": 12347366,
  "https://raw.githubusercontent.com/BeaconLauncher/BeaconLauncher.github.io/b6ee4b09a233fa46d6ea21c7f105f6c0fbc60893/mc/modpacks/vanilla/index.html": 14850470,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/eaglerforge-1.12.2-wasm/index.html": 26857244,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/lunar-26.2/index.html": 45262706,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/1.0-wasm-offline/index.html": 23719604,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/1.13.2-wasm/index.html": 46508946,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/1.14.4-wasm/index.html": 36010201,
