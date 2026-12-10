@@ -108,7 +108,8 @@ window.CLIENT_SIZES = {
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/c0.30-offline/index.html": 3749490,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/indev-20100214/index.html": 17537354,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/rd-132211-offline/index.html": 986103,
- "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/rd-132328-offline/index.html": 996367
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/rd-132328-offline/index.html": 996367,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/oneclient-26.2/index.html": 146402802
 };
 window.CLIENT_FILES = {
  "clients/bedrock/index.html": [
@@ -193,6 +194,15 @@ window.CLIENT_FILES = {
    "Chromium-Client-shaders.html.1",
    "Chromium-Client-shaders.html.2",
    "Chromium-Client-shaders.html.3"
+  ]
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/oneclient-26.2/index.html": {
+  "parts": [
+   "parts/oneclient-0.txt",
+   "parts/oneclient-1.txt",
+   "parts/oneclient-2.txt",
+   "parts/oneclient-3.txt",
+   "parts/oneclient-4.txt"
   ]
  }
 };

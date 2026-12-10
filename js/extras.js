@@ -21,6 +21,10 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2026-12-10-oneclient", title: "OneClient 26.2", items: [
+    "New client: OneClient 26.2 (unofficial port) by the Chromium Client team, with 69 mods built in. Find it under Modded.",
+    "Thanks to the Chromium Client team for letting us host it. Visit them at chromiumclient.com."
+  ]},
   {id: "2026-12-09-eaglerforge-1.12.2", title: "EaglerForge 1.12.2", items: [
     "The EaglerForge card now has 1.12.2 too: a Forge modpack with JEI and more. Pick 1.12.2 on the card. WASM only, so use a recent Chrome, Edge or Firefox."
   ]},
