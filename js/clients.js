@@ -289,7 +289,7 @@ window.VERSIONS = [
            {ver:"26.2 · Shaders",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-shaders.html",dl:""}]},
   /* OneClient 26.2 (unofficial port) by the Chromium Client team, hosted with their permission on the
      versions1 site (140 MB, so the page is stored in parts and joined in the browser) */
-  {id:"oneclient", pop:24, title:"OneClient", name:"OneClient 26.2 (unofficial port)", group:"modded", edition:"modded", tag:"New",
+  {id:"oneclient", image:"images/oneclient.webp", banner:"images/oneclient-banner.webp", pop:24, title:"OneClient", name:"OneClient 26.2 (unofficial port)", group:"modded", edition:"modded", tag:"New",
    desc:"An unofficial port of OneClient to Minecraft 26.2, made by the Chromium Client team, with 69 mods built in. WASM only, so use a recent Chrome, Edge or Firefox.",
    credit:"Chromium Client", site:"https://chromiumclient.com/",
    scene:{sky:"#8a3dff",sky2:"#1a0b3d",grass:"#4fb34a",dirt:"#7f5236",stone:"#6e6a80",leaf:"#2b7d3a",sun:"#ffd6f5",seed:124},
