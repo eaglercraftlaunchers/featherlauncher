@@ -21,6 +21,10 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2026-12-10-lunar", title: "Lunar 26.2", items: [
+    "New client: Lunar 26.2 (unofficial port) by the Chromium Client team. Find it under Ported Clients on the Versions page.",
+    "Thanks to the Chromium Client team for letting us host it. Visit them at chromiumclient.com."
+  ]},
   {id: "2026-12-10-oneclient", title: "OneClient 26.2", items: [
     "New client: OneClient 26.2 (unofficial port) by the Chromium Client team, with 69 mods built in. Find it under Ported Clients on the Versions page.",
     "Thanks to the Chromium Client team for letting us host it. Visit them at chromiumclient.com."
