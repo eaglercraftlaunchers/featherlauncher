@@ -302,7 +302,7 @@ window.VERSIONS = [
    scene:{sky:"#3d7dff",sky2:"#0b1a3d",grass:"#4fb34a",dirt:"#7f5236",stone:"#6a7080",leaf:"#2b7d3a",sun:"#d6ecff",seed:125},
    builds:[{ver:"26.2",label:"WASM",play:"",local:window.VERSIONS1 + "lunar-26.2/index.html",dl:""}]},
   /* Dawn 26.2 (unofficial port) by the Chromium Client team, hosted with their permission on the versions1 site */
-  {id:"dawn", pop:24, title:"Dawn", name:"Dawn 26.2 (unofficial port)", group:"modded", edition:"ported", tag:"New",
+  {id:"dawn", image:"images/dawn.webp", banner:"images/dawn-banner.webp", pop:24, title:"Dawn", name:"Dawn 26.2 (unofficial port)", group:"modded", edition:"ported", tag:"New",
    desc:"An unofficial port of Dawn Client to Minecraft 26.2, made by the Chromium Client team. WASM only, so use a recent Chrome, Edge or Firefox.",
    credit:"Chromium Client", site:"https://chromiumclient.com/",
    scene:{sky:"#ff9a5c",sky2:"#3d1a3d",grass:"#4fb34a",dirt:"#7f5236",stone:"#7a6a70",leaf:"#2b7d3a",sun:"#ffe2b8",seed:126},
