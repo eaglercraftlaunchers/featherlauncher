@@ -294,7 +294,7 @@ window.VERSIONS = [
    desc:"An unofficial port of OneClient to Minecraft 26.2, made by the Chromium Client team, with 69 mods built in. WASM only, so use a recent Chrome, Edge or Firefox.",
    credit:"Chromium Client", site:"https://chromiumclient.com/",
    scene:{sky:"#8a3dff",sky2:"#1a0b3d",grass:"#4fb34a",dirt:"#7f5236",stone:"#6e6a80",leaf:"#2b7d3a",sun:"#ffd6f5",seed:124},
-   builds:[{ver:"26.2",label:"WASM",play:"",local:window.VERSIONS1 + "oneclient-26.2/index.html",dl:""}]},
+   builds:[{ver:"26.2",label:"WASM",play:"",local:window.VERSIONS1 + "oneclient-26.2/index.html",dl:"",noDl:true}]},
   {id:"resent", image:"images/resent.webp", banner:"images/resent-banner.webp", pop:13, title:"Resent", name:"Resent Client", group:"modded", edition:"modded", tag:"PvP",
    desc:"A popular 1.8.8 PvP client with keystrokes, a movable HUD and built-in PvP mods.",
    scene:{sky:"#ff6b6b",sky2:"#5a1030",grass:"#5aa83a",dirt:"#7a3d24",stone:"#6e5a5a",leaf:"#33802a",sun:"#ffe0e0",seed:82},
