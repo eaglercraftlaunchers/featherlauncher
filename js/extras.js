@@ -22,7 +22,7 @@ const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, t
 
 const NEWS = [
   {id: "2026-12-10-oneclient", title: "OneClient 26.2", items: [
-    "New client: OneClient 26.2 (unofficial port) by the Chromium Client team, with 69 mods built in. Find it under Modded.",
+    "New client: OneClient 26.2 (unofficial port) by the Chromium Client team, with 69 mods built in. Find it under Ported Clients on the Versions page.",
     "Thanks to the Chromium Client team for letting us host it. Visit them at chromiumclient.com."
   ]},
   {id: "2026-12-09-eaglerforge-1.12.2", title: "EaglerForge 1.12.2", items: [
