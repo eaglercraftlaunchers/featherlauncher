@@ -43,6 +43,9 @@ for _site, _builds in ((VERSIONS1, {"eaglerforge-1.12.2-wasm": (26857244, True),
     for _name, (_size, _join) in _builds.items():
         REMOTE[_site + _name + "/index.html"] = {"size": _size, "join": _join}
 
+# OneClient 26.2 on the versions1 site: a 140 MB page stored in parts/ (made by scripts/split-big-client.py)
+REMOTE[VERSIONS1 + "oneclient-26.2/index.html"] = {"size": 146402802, "files": {"parts": [f"parts/oneclient-{k}.txt" for k in range(5)]}}
+
 root = pathlib.Path(__file__).resolve().parent.parent
 clients = (root / "js" / "clients.js").read_text()
 sizes, files, join = {}, {}, []
