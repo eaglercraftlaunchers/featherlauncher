@@ -5,7 +5,7 @@
    name     full client name
    group    "vanilla" now; later clients can use e.g. "pvp" or "modded"
    edition  which list it shows in, picked from the dropdown next to the search bar on the
-            Versions page: "java" (the default when left out), "bedrock", "modded", "hylex" or "official" (see EDITIONS below)
+            Versions page: "java" (the default when left out), "bedrock", "modded", "hylex", "ported" or "official" (see EDITIONS below)
    banner   optional wide picture for the side panel on the Versions page (16:9); without one, image is cropped to fit
    image    card picture (portrait, about 3:4). Swap the file in images/ or point this at your own .png/.jpg/.svg
    pop      popularity rank for the "Popular" sort (1 = most popular)
@@ -32,6 +32,7 @@ window.EDITIONS = [
   {id:"bedrock", name:"Bedrock"},
   {id:"modded", name:"Modded", byVersion:true},
   {id:"hylex", name:"Hylex", byVersion:true, intro:"Clients built with Minecraft mods ported to Eaglercraft, by the Hylex team. More are on the way.", credit:"Hylex Clients", site:"https://st4rf1re.space/"},
+  {id:"ported", name:"Ported Clients", heading:"Ported Minecraft clients", intro:"Minecraft clients ported to run in your browser. Each one is made by its own team and hosted here with their permission."},
   {id:"official", name:"Official Modpacks", heading:"Eaglercraft Official Modpacks", intro:"The official Eagler Modpacks for Minecraft 1.6.4 with Forge, by lax1dude. Each pack comes in WASM (faster) and JS (works in more browsers). Switch between them on the info card.", credit:"lax1dude", site:"https://eaglercraft.com/"}
 ];
 /* Official Eagler Modpacks: played straight from the copies in the Beacon Launcher repo on GitHub, pinned to one
@@ -289,7 +290,7 @@ window.VERSIONS = [
            {ver:"26.2 · Shaders",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-shaders.html",dl:""}]},
   /* OneClient 26.2 (unofficial port) by the Chromium Client team, hosted with their permission on the
      versions1 site (140 MB, so the page is stored in parts and joined in the browser) */
-  {id:"oneclient", image:"images/oneclient.webp", banner:"images/oneclient-banner.webp", pop:24, title:"OneClient", name:"OneClient 26.2 (unofficial port)", group:"modded", edition:"modded", tag:"New",
+  {id:"oneclient", image:"images/oneclient.webp", banner:"images/oneclient-banner.webp", pop:24, title:"OneClient", name:"OneClient 26.2 (unofficial port)", group:"modded", edition:"ported", tag:"New",
    desc:"An unofficial port of OneClient to Minecraft 26.2, made by the Chromium Client team, with 69 mods built in. WASM only, so use a recent Chrome, Edge or Firefox.",
    credit:"Chromium Client", site:"https://chromiumclient.com/",
    scene:{sky:"#8a3dff",sky2:"#1a0b3d",grass:"#4fb34a",dirt:"#7f5236",stone:"#6e6a80",leaf:"#2b7d3a",sun:"#ffd6f5",seed:124},
