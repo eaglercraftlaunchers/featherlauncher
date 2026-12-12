@@ -910,3 +910,17 @@ html.gaming *,html.gaming *::before,html.gaming *::after{animation-play-state:pa
 .vseo{padding-top:8px}
 .vseo h2.vseoh{font-weight:900;font-size:clamp(24px,3vw,34px);margin:0 0 8px}
 body[data-page=versions] .main{grid-template-rows:auto auto auto;align-content:start}
+/* ---------- Home: 3D hero (js/home3d.js, only where Chrome's HTML-in-Canvas works and Performance mode is off) ----------
+   The hero text and three version cards sit inside a WebGL canvas and are drawn as floating panels. They're still the
+   real elements (links, focus, screen readers), so they're styled here like normal HTML; the canvas only draws them. */
+.hhero.h3d-on{display:block;padding:0;margin:0 calc(-1 * clamp(18px,4vw,72px))}
+.hhero.h3d-on .hfeather{display:none}
+.hhero.h3d-on>.h3d{max-width:none}
+.h3d{display:block;width:100%;height:clamp(560px,74vh,780px);touch-action:pan-y}
+.h3d-panel{box-sizing:border-box;width:min(46vw,640px);padding:34px 38px 30px;border-radius:26px;background:rgba(22,18,32,.86);border:1px solid #ffffff1f;color:#fff;font-family:Outfit,system-ui,sans-serif}
+.h3d-panel .hp{margin:18px 0 24px}
+.h3d-panel .hnote{margin-top:12px}
+.h3d-card.hc{position:relative;width:220px;box-shadow:none;transition:none;border-color:#ffffff33}
+.h3d-card .hver{font-size:22px}
+.h3d-card a:focus-visible,.h3d-panel a:focus-visible{outline:3px solid #9be36d;outline-offset:3px}
+html[data-theme="oled"] .h3d-panel{background:rgba(0,0,0,.9);border-color:#ffffff26}
