@@ -65,14 +65,6 @@
           </div>
           <p id="perfNote"></p></div>
       </div>
-      <div class="panel" id="h3dBox">
-        <div class="field" style="margin-bottom:0"><span class="lab" id="h3dLab">3D home screen</span>
-          <div class="seg" id="h3dPick" role="group" aria-labelledby="h3dLab">
-            <button type="button" data-h3d="on">On</button>
-            <button type="button" data-h3d="off">Off</button>
-          </div>
-          <p id="h3dNote"></p></div>
-      </div>
       <div class="panel">
         <div class="field" style="margin-bottom:0"><span class="lab" id="bgLab">Background</span>
           <div class="bgpick" id="bgPick" role="group" aria-labelledby="bgLab"></div>
@@ -154,26 +146,9 @@ $("#perfPick").addEventListener("click", e => {
   const t = e.target.closest("[data-perf]"); if (!t) return;
   store.set("featherapp.perf", t.dataset.perf);
   if (t.dataset.perf !== "auto") ["featherapp.slow", "featherapp.slowcount"].forEach(k => localStorage.removeItem(k));  /* picking yourself resets what Auto measured */
-  window.L.applyPerf(); renderPerf(); renderH3d(); toast("Performance mode saved");
+  window.L.applyPerf(); renderPerf(); toast("Performance mode saved");
 });
 renderPerf();
-/* 3D home screen (js/home3d.js): needs Chrome's HTML-in-Canvas. Saved on this device only. */
-function renderH3d(){
-  let ok = false;
-  try { const c = document.createElement("canvas"); c.setAttribute("content", "drawable"); ok = c.content === "drawable" && typeof c.requestPaint === "function"; } catch (e) {}
-  const saved = store.get("featherapp.home3d"), cur = saved === "off" ? "off" : "on";
-  $$("#h3dPick [data-h3d]").forEach(b => { b.setAttribute("aria-pressed", b.dataset.h3d === cur && saved !== "slow"); b.disabled = !ok; });
-  $("#h3dNote").textContent = !ok ? "Your browser can't show it yet (it needs Chrome 157 or newer), so Home uses the normal look."
-    : window.L.isLite() ? "Performance mode is on, so Home uses the normal look. Turn Performance mode off to see it."
-    : saved === "slow" ? "It was turned off because it ran slowly on this device. Pick On to try it again."
-    : cur === "on" ? "On: the Home page hero floats in a small 3D scene. Everything in it still works like normal buttons and links. Saved on this device only."
-    : "Off: Home uses the normal flat look. Saved on this device only.";
-}
-$("#h3dPick").addEventListener("click", e => {
-  const t = e.target.closest("[data-h3d]"); if (!t) return;
-  store.set("featherapp.home3d", t.dataset.h3d); renderH3d(); toast("3D home screen saved");
-});
-renderH3d();
 /* Background picker */
 function renderBgPick(){
   const cur = store.get("eag.bg") || "classic";

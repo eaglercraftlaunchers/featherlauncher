@@ -20,7 +20,7 @@ const MODPACKS = "https://raw.githubusercontent.com/BeaconLauncher/BeaconLaunche
 const CORE = ["./", "index.html", "versions.html", "client.html", "play.html", "launch.html", "discover.html", "settings.html", "about.html",
   "stats.html", "friends.html", "skins.html", "worlds.html", "servers.html", "mods.html", "modpacks.html", "texturepacks.html", "manifest.webmanifest",
   "css/launcher.css", "js/clients.js", "js/launcher.js", "js/dropdown.js", "js/client-sizes.js", "js/gameload.js", "js/offline.js", "js/servers.js",
-  "js/topservers.js", "js/servers-page.js", "js/hylex.js", "js/plays.js", "js/friends.js", "js/skins.js", "js/worlds.js", "js/worlds-cloud.js", "js/extras.js", "js/home3d.js", "css/extras.css", "js/account.js", "js/account-config.js",
+  "js/topservers.js", "js/servers-page.js", "js/hylex.js", "js/plays.js", "js/friends.js", "js/skins.js", "js/worlds.js", "js/worlds-cloud.js", "js/extras.js", "js/feather3d.js", "css/extras.css", "js/account.js", "js/account-config.js",
   "data/servers.json", "data/hylex-mods.json",
   "fonts/outfit-latin.woff2", "fonts/silkscreen-400.woff2", "fonts/silkscreen-700.woff2",
   "images/logo.png", "images/favicon.png", "images/pill-icon.png", "images/feather-hero.svg", "images/home-bg.png", "images/bg/classic-soft.jpg",
