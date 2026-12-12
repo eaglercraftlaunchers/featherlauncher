@@ -924,3 +924,11 @@ body[data-page=versions] .main{grid-template-rows:auto auto auto;align-content:s
 .h3d-card .hver{font-size:22px}
 .h3d-card a:focus-visible,.h3d-panel a:focus-visible{outline:3px solid #9be36d;outline-offset:3px}
 html[data-theme="oled"] .h3d-panel{background:rgba(0,0,0,.9);border-color:#ffffff26}
+.hhero.h3d-on[data-h3d-layout="center"] .h3d,.hhero.h3d-on[data-h3d-layout="stage"] .h3d{height:clamp(640px,84vh,880px)}
+.hhero.h3d-on[data-h3d-layout="center"] .h3d-panel{width:min(56vw,720px);text-align:center}
+.hhero.h3d-on[data-h3d-layout="center"] .hp{margin-left:auto;margin-right:auto}
+.hhero.h3d-on[data-h3d-layout="center"] .hacts{justify-content:center}
+.hhero.h3d-on[data-h3d-layout="stage"] .h3d-panel{width:min(42vw,580px)}
+.hhero.h3d-on[data-h3d-layout="center"] .h3d-panel{background:rgba(22,18,32,.74)}
+.hhero.h3d-on[data-h3d-layout="stage"] .h3d-panel{width:min(44vw,620px)}
+.hhero.h3d-on[data-h3d-layout="stage"] .hh{font-size:clamp(26px,2.7vw,40px)}

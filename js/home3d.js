@@ -139,7 +139,7 @@ function island(){
 function clouds(){
   const r = rng(5), inst = [], list = [];
   for (let k = 0; k < 6; k++){
-    const a0 = k / 7 * Math.PI * 2 + r(), rad = 17 + r() * 9, cx = Math.cos(a0) * rad, cz = Math.sin(a0) * rad * .8, cy = 6 + r() * 6, w = 2 + r() * 3 | 0, d = 1 + r() * 2 | 0;
+    const a0 = k / 7 * Math.PI * 2 + r(), rad = 17 + r() * 9, cx = Math.cos(a0) * rad, cz = Math.sin(a0) * rad * .8, cy = 10 + r() * 5, w = 2 + r() * 3 | 0, d = 1 + r() * 2 | 0;
     for (let a = -w; a <= w; a++) for (let b = -d; b <= d; b++) if (Math.hypot(a / w, b / d) < 1 - r() * .25) inst.push(cx + a * 1.6, cy, cz + b * 1.6, T.cloud, T.cloud, T.cloud);
     list.push({cx, cz});
   }
@@ -193,7 +193,7 @@ const PANEL_FS = `#version 300 es
 precision mediump float;
 in vec2 vUV; uniform sampler2D uTex; uniform float uAlpha;
 out vec4 o;
-void main(){ vec4 c = texture(uTex, vUV); o = vec4(c.rgb, c.a * uAlpha); }`;
+void main(){ vec4 c = texture(uTex, vUV); o = vec4(c.rgb * uAlpha, c.a); }`;
 
 function cubeMesh(){
   const faces = [ /* normal, 4 corners (counter-clockwise from outside), uv top-left origin */
@@ -321,11 +321,40 @@ function start(){
 
   /* ---- layout: where things sit on screen, as fractions of the canvas ---- */
   const FOV = 38 * Math.PI / 180, TAN = Math.tan(FOV / 2);
-  const SPOTS = [ /* sx, sy (centre on screen), depth, yaw, roll, bob phase, scale */
-    {sx: .29, sy: .5, d: 10, yaw: .16, roll: 0, ph: 0, s: 1},
-    {sx: .6, sy: .7, d: 11, yaw: -.22, roll: -.03, ph: 1.7, s: .78},
-    {sx: .735, sy: .74, d: 10.6, yaw: -.3, roll: .02, ph: 3.1, s: .82},
-    {sx: .865, sy: .69, d: 11.4, yaw: -.38, roll: .05, ph: 4.4, s: .76}];
+  /* Layouts (pick one with ?layout=... while we compare them; "side" is the default):
+     side   - text panel on the left, island top right, cards fanned under it
+     center - island centred behind the text, cards in a row underneath
+     orbit  - text panel on the left, cards slowly circling the island on the right
+     stage  - island on the left, text panel on the right with the cards in a row below it */
+  const LAYOUT = (new URLSearchParams(location.search).get("layout") || hero.dataset.layout || "side");
+  hero.dataset.h3dLayout = LAYOUT;
+  let orbitA = 0;
+  const LAYOUTS = {
+    side: () => ({isl: {sx: .74, sy: .34, w: .34}, spots: [
+      {sx: .29, sy: .5, d: 10, yaw: .16, roll: 0, ph: 0, s: 1},
+      {sx: .6, sy: .7, d: 11, yaw: -.22, roll: -.03, ph: 1.7, s: .78},
+      {sx: .735, sy: .74, d: 10.6, yaw: -.3, roll: .02, ph: 3.1, s: .82},
+      {sx: .865, sy: .69, d: 11.4, yaw: -.38, roll: .05, ph: 4.4, s: .76}]}),
+    center: () => ({isl: {sx: .5, sy: .5, w: .66}, spots: [
+      {sx: .5, sy: .36, d: 10, yaw: 0, roll: 0, ph: 0, s: .92},
+      {sx: .37, sy: .8, d: 11, yaw: .12, roll: -.02, ph: 1.7, s: .62},
+      {sx: .5, sy: .82, d: 10.7, yaw: 0, roll: 0, ph: 3.1, s: .64},
+      {sx: .63, sy: .8, d: 11, yaw: -.12, roll: .02, ph: 4.4, s: .62}]}),
+    orbit: () => {
+      const cx = .755, cy = .5, out = [{sx: .28, sy: .5, d: 10, yaw: .16, roll: 0, ph: 0, s: 1}];
+      for (let k = 0; k < 3; k++){
+        const a = orbitA + k * Math.PI * 2 / 3, front = (Math.sin(a) + 1) / 2;   /* 1 = nearest the viewer */
+        out.push({sx: cx + Math.cos(a) * .165, sy: cy + Math.sin(a) * .27, d: 11.6 - front * 1.6, yaw: -Math.cos(a) * .35, roll: 0, ph: k * 1.9, s: .58 + front * .16, dim: .55 + front * .45});
+      }
+      return {isl: {sx: cx, sy: cy - .04, w: .3}, spots: out};
+    },
+    stage: () => ({isl: {sx: .27, sy: .48, w: .42}, spots: [
+      {sx: .69, sy: .33, d: 10, yaw: -.14, roll: 0, ph: 0, s: .9},
+      {sx: .56, sy: .79, d: 11, yaw: -.08, roll: -.02, ph: 1.7, s: .6},
+      {sx: .69, sy: .8, d: 11, yaw: -.14, roll: 0, ph: 3.1, s: .6},
+      {sx: .82, sy: .79, d: 11, yaw: -.2, roll: .02, ph: 4.4, s: .6}]})
+  };
+  const layoutOf = LAYOUTS[LAYOUT] || LAYOUTS.side;
   const at = (sx, sy, d, asp) => [(sx * 2 - 1) * d * TAN * asp, (1 - sy * 2) * d * TAN, -d];
 
   canvas.onpaint = e => {
@@ -345,7 +374,9 @@ function start(){
     const P = M.persp(FOV, asp, .5, 200);
 
     /* island: on the right, above the cards, turning slowly */
-    const D = Math.max(58, 30 / (.34 * 2 * TAN * asp)), c = at(.74, .34, D, asp);
+    if (mo && LAYOUT === "orbit" && !items.some(it => it.liftTo)) orbitA += dt / 1000 * .12;   /* stops while you point at a card */
+    const lay = layoutOf(), SPOTS = lay.spots;
+    const D = Math.max(40, 30 / (lay.isl.w * 2 * TAN * asp)), c = at(lay.isl.sx, lay.isl.sy, D, asp);
     const MV = M.chain(M.tr(c[0], c[1] + Math.sin(t * .6) * .35, c[2]), M.rx(.42 + my * .04), M.ry(t * .06 + mx * .12 - .5));
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.CULL_FACE); gl.disable(gl.BLEND);
     gl.useProgram(prog.p);
@@ -377,7 +408,7 @@ function start(){
         M.ry(sp.yaw * (1 - it.lift * .6) + mx * .07), M.rx(my * .05 + (mo ? Math.sin(t * .7 + sp.ph) * .015 : 0)), M.rz(sp.roll * (1 - it.lift)),
         M.sc(px, -px, px), M.tr(-ew / 2, -eh / 2, 0));       /* element pixels (y down) -> centred, y up */
       const MVP = M.mul(P, Mdl);
-      gl.uniformMatrix4fv(panelProg.u.uMVP, false, MVP); gl.uniform2f(panelProg.u.uSize, ew, eh); gl.uniform1f(panelProg.u.uAlpha, 1);
+      gl.uniformMatrix4fv(panelProg.u.uMVP, false, MVP); gl.uniform2f(panelProg.u.uSize, ew, eh); gl.uniform1f(panelProg.u.uAlpha, sp.dim ? Math.min(1, sp.dim + it.lift) : 1);
       gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, it.tex); gl.uniform1i(panelProg.u.uTex, 0);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       canvas.updateElementGeometry(it.el, {canvasTransform: DOMMatrix.fromFloat32Array(M.mul(vp, MVP))});
