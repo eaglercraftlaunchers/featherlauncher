@@ -1,20 +1,19 @@
-/* Home page text "unscramble" intro.
+/* Home page title "unscramble" intro (FEATHERLAUNCHER and its tagline only).
    The real words are always in the HTML (search engines and screen readers get them as-is);
    this only swaps letters for random ones for under a second, then puts the real ones back.
-   Text below the fold unscrambles the first time it scrolls into view.
    Skipped for reduced motion, performance (lite) mode, and crawlers. */
 (() => {
   const doc = document.documentElement;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || doc.classList.contains("lite")
     || /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent)) return;
-  const main = document.querySelector(".main"); if (!main) return;
+  const main = document.querySelector(".hh"); if (!main) return;
 
   const UP = "ABCDEFGHIJKLMNOPQRSTUVWXYZ", LO = "abcdefghijklmnopqrstuvwxyz", NUM = "0123456789";
   const pick = s => s[Math.random() * s.length | 0];
   /* swap like for like (upper for upper, lower for lower, digit for digit) so words keep roughly their width */
   const junk = c => c >= "A" && c <= "Z" ? pick(UP) : c >= "a" && c <= "z" ? pick(LO) : c >= "0" && c <= "9" ? pick(NUM) : c;
 
-  /* every visible text node in the page body, grouped by the element that holds it */
+  /* the title's text nodes, grouped by the element that holds it */
   const groups = new Map();
   const walk = document.createTreeWalker(main, NodeFilter.SHOW_TEXT, {
     acceptNode: n => !n.data.trim() || n.parentElement.closest("svg,script,style,code,[aria-hidden=true]")
@@ -28,8 +27,8 @@
 
   const live = [];          /* nodes currently animating */
   let raf = 0, t0 = 0;
-  function start(nodes){
-    const now = performance.now();
+  function start(nodes, el){
+    const now = performance.now(), h = el.getBoundingClientRect().height;
     for (const n of nodes){
       const text = n.data, len = text.length;
       /* each letter settles somewhere in 0.15s to 0.85s, loosely left to right */
@@ -38,6 +37,12 @@
       for (let i = 0; i < len; i++){ at.push(now + 150 + (i / len) * 400 + Math.random() * 300); shown += junk(text[i]); }
       n.data = shown;           /* scrambled straight away, so the real words don't flash first */
       live.push({n, text, at, shown});
+    }
+    /* random letters can be a little wider than the real ones; if that would wrap the line, keep it on one
+       line until the real text is back (it fit before, so nothing else on the page moves) */
+    if (el.getBoundingClientRect().height > h + 1){
+      el.style.whiteSpace = "nowrap";
+      setTimeout(() => el.style.whiteSpace = "", 1000);
     }
     if (!raf) raf = requestAnimationFrame(tick);
   }
@@ -62,12 +67,12 @@
 
   /* each block scrambles and settles the first time it is on screen */
   const io = new IntersectionObserver(entries => {
-    for (const e of entries) if (e.isIntersecting){ io.unobserve(e.target); start(groups.get(e.target)); }
+    for (const e of entries) if (e.isIntersecting){ io.unobserve(e.target); start(groups.get(e.target), e.target); }
   });
   /* wait until the page is shown (launcher.js removes html.boot once styles are in) */
   const go = () => groups.forEach((nodes, el) => {
     const r = el.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < innerHeight && r.width) start(nodes); else io.observe(el);
+    if (r.bottom > 0 && r.top < innerHeight && r.width) start(nodes, el); else io.observe(el);
   });
   if (!doc.classList.contains("boot")) go();
   else new MutationObserver((m, o) => { if (!doc.classList.contains("boot")){ o.disconnect(); go(); } })
