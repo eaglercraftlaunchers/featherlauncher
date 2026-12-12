@@ -1,0 +1,9 @@
+# Google only reads robots.txt at the root of a host. This file takes effect on featherlauncher.vercel.app;
+# on eaglercraftlaunchers.github.io it sits under /featherlauncher/ and is ignored, so submit the sitemap in Search Console there.
+User-agent: *
+Allow: /
+# game files are huge single pages with nothing to index
+Disallow: /clients/
+Disallow: /api/
+
+Sitemap: https://eaglercraftlaunchers.github.io/featherlauncher/sitemap.xml

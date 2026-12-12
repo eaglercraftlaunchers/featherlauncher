@@ -315,7 +315,7 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
 .stat small{color:var(--mute);font-size:15px}
 .hsec{padding-bottom:30px}
 .hsechead{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:18px}
-.hsechead h2{font:700 clamp(24px,2.4vw,32px)/1.1 Silkscreen,monospace;margin:0}
+.hsechead h1,.hsechead h2{font:700 clamp(24px,2.4vw,32px)/1.1 Silkscreen,monospace;margin:0}
 .hsechead p{color:var(--mute);margin:6px 0 0}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:16px}
 .hc-grid{position:relative;width:auto;transform:none}
@@ -585,7 +585,7 @@ html.boot .main>section,html.boot .main>footer{animation:none}
 .fcap{position:absolute;left:20px;right:20px;bottom:12px;z-index:1}
 .fkick{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#bfe9a8}
 .fkick::before{content:"";width:18px;height:2px;background:#6fcf48;border-radius:2px}
-.fcap h1{margin:4px 0 0;font:900 clamp(24px,2.3vw,32px)/1.05 Outfit,sans-serif;letter-spacing:-.01em;text-shadow:0 2px 12px #000a}
+.fcap h1,.fcap h2{margin:4px 0 0;font:900 clamp(24px,2.3vw,32px)/1.05 Outfit,sans-serif;letter-spacing:-.01em;text-shadow:0 2px 12px #000a}
 .fbody{display:grid;gap:16px;padding:6px 20px 20px}
 .fcard .ddesc{padding:0;font-size:15px;line-height:1.55;color:#cfc8dc}
 .ffacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;border:1px solid #ffffff14;border-radius:14px;background:#ffffff06}
@@ -626,7 +626,7 @@ html.boot .main>section,html.boot .main>footer{animation:none}
 .fcard .dtag{top:10px;right:28px;padding:2px 8px;font-size:10px}
 .fcap{left:16px;right:16px;bottom:10px}
 .fkick{font-size:10.5px;gap:6px}.fkick::before{width:14px}
-.fcap h1{font-size:clamp(20px,1.8vw,25px)}
+.fcap h1,.fcap h2{font-size:clamp(20px,1.8vw,25px)}
 .fbody{gap:12px;padding:4px 16px 16px}
 .fcard .ddesc{font-size:14px;line-height:1.5}
 .ffacts{border-radius:12px}
@@ -903,3 +903,10 @@ html.lite .app{box-shadow:none}
    so the graphics chip only has to draw the game */
 html.gaming .bg{opacity:0;transition:opacity .6s}
 html.gaming *,html.gaming *::before,html.gaming *::after{animation-play-state:paused!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* "About FeatherLauncher" on Home and the plain-text version list under the Versions page (readable by search engines) */
+.habout .panel h3,.vseo .panel h3{font-weight:800;font-size:19px;margin:0 0 6px}
+.habout .panel a,.vseo .panel a{text-decoration:underline;text-underline-offset:2px}
+.vseo{padding-top:8px}
+.vseo h2.vseoh{font-weight:900;font-size:clamp(24px,3vw,34px);margin:0 0 8px}
+body[data-page=versions] .main{grid-template-rows:auto auto auto;align-content:start}
