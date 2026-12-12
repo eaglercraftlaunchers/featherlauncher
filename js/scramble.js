@@ -1,9 +1,10 @@
 /* Home page title "unscramble" intro (FEATHERLAUNCHER and its tagline only).
    The real words are always in the HTML (search engines and screen readers get them as-is);
    this only swaps letters for random ones for under half a second, then puts the real ones back.
-   Skipped for reduced motion, performance (lite) mode, and crawlers. */
+   Only in the OLED theme. Skipped for reduced motion, performance (lite) mode, and crawlers. */
 (() => {
   const doc = document.documentElement;
+  if (doc.getAttribute("data-theme") !== "oled") return;   /* OLED theme only */
   if (matchMedia("(prefers-reduced-motion: reduce)").matches || doc.classList.contains("lite")
     || /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent)) return;
   const main = document.querySelector(".hh"); if (!main) return;
