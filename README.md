@@ -2,7 +2,7 @@
 
 **Every Eaglercraft version in one launcher.** Pick any version, from the newest update back to Indev, and play it straight in your browser. No downloads, no installs. It works on Chromebooks, laptops, computers anything that has a browser.
 
-**Play now:** [eaglercraftlaunchers.github.io/featherlauncher](https://eaglercraftlaunchers.github.io/featherlauncher) · [featherlauncher.vercel.app](https://featherlauncher.vercel.app)
+**Play now:** [featherlauncher.vercel.app](https://featherlauncher.vercel.app) · [eaglercraftlaunchers.github.io/featherlauncher](https://eaglercraftlaunchers.github.io/featherlauncher)
 
 ![FeatherLauncher home page](screenshots/home.png)
 
