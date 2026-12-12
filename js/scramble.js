@@ -1,6 +1,6 @@
 /* Home page title "unscramble" intro (FEATHERLAUNCHER and its tagline only).
    The real words are always in the HTML (search engines and screen readers get them as-is);
-   this only swaps letters for random ones for under a second, then puts the real ones back.
+   this only swaps letters for random ones for under half a second, then puts the real ones back.
    Skipped for reduced motion, performance (lite) mode, and crawlers. */
 (() => {
   const doc = document.documentElement;
@@ -31,10 +31,10 @@
     const now = performance.now(), h = el.getBoundingClientRect().height;
     for (const n of nodes){
       const text = n.data, len = text.length;
-      /* each letter settles somewhere in 0.15s to 0.85s, loosely left to right */
+      /* each letter settles somewhere in 0.08s to 0.43s, loosely left to right */
       const at = [];
       let shown = "";
-      for (let i = 0; i < len; i++){ at.push(now + 150 + (i / len) * 400 + Math.random() * 300); shown += junk(text[i]); }
+      for (let i = 0; i < len; i++){ at.push(now + 75 + (i / len) * 200 + Math.random() * 150); shown += junk(text[i]); }
       n.data = shown;           /* scrambled straight away, so the real words don't flash first */
       live.push({n, text, at, shown});
     }
@@ -42,12 +42,12 @@
        line until the real text is back (it fit before, so nothing else on the page moves) */
     if (el.getBoundingClientRect().height > h + 1){
       el.style.whiteSpace = "nowrap";
-      setTimeout(() => el.style.whiteSpace = "", 1000);
+      setTimeout(() => el.style.whiteSpace = "", 500);
     }
     if (!raf) raf = requestAnimationFrame(tick);
   }
   function tick(now){
-    const reroll = now - t0 > 45;   /* new random letters about 20 times a second */
+    const reroll = now - t0 > 30;   /* new random letters about 30 times a second */
     if (reroll) t0 = now;
     for (let k = live.length - 1; k >= 0; k--){
       const a = live[k];
