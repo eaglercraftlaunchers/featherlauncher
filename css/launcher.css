@@ -1035,3 +1035,7 @@ html[data-theme="oled"] .gb-quit{background:var(--mint);color:var(--mintink)}
 html[data-theme="oled"] .gb-quit:hover{background:var(--mint2);color:var(--mintink)}
 @media (max-width:900px){.gb-btn span{display:none}.gb-btn{width:42px;padding:0;justify-content:center}.gb-quit{width:auto;padding:0 14px}.gb-quit span{display:inline}}
 @media (max-width:560px){.gb-me{margin-right:0}.gb-acts{width:100%;justify-content:space-between}.gb-keys{grid-template-columns:1fr}}
+.gb-menu button.sure{background:#ff5a6a1f;color:#ff8f9a}
+.gb-menu button.sure svg{color:#ff8f9a}
+.gb-menu button:disabled{opacity:.6;cursor:default}
+.gb-menu button[hidden]{display:none}

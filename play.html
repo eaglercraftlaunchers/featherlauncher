@@ -51,6 +51,7 @@
           <button type="button" id="gCopy"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1"/></svg>Copy game link</button>
           <a href="skins.html"><svg viewBox="0 0 24 24"><path d="M8.5 3h7l5.5 3.2-2 4.3-2.5-1.2V21h-9V9.3L5 10.5 3 6.2z"/></svg>Name and skin</a>
           <a href="settings.html"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</a>
+          <button type="button" id="gClear"><svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg><span>Clear game cache</span></button>
           <button type="button" id="gReport" data-report=""><svg viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>Report a problem</button>
         </div>
       </div>
@@ -62,7 +63,7 @@
 <script src="js/launcher.js?v=44"></script>
 <script src="js/dropdown.js?v=1"></script>
 <script src="js/client-sizes.js"></script>
-<script src="js/gameload.js"></script>
+<script src="js/gameload.js?v=2"></script>
 <script>
 {
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
@@ -117,6 +118,26 @@ if (!hit){
   }
   $("#gFull").addEventListener("click", () => { const f = wrap.querySelector("iframe") || wrap; (f.requestFullscreen ? f.requestFullscreen() : Promise.reject()).catch(() => toast("Fullscreen isn't available here")); });
   $("#gReload").addEventListener("click", () => location.reload());
+  /* Clear game cache: asks once (the label changes), then removes this client's saved game files and restarts it.
+     Worlds, settings and the profile aren't touched. */
+  const clr = $("#gClear"), clrLabel = clr.querySelector("span");
+  if (!b.local) clr.hidden = true;
+  clr.addEventListener("click", async e => {
+    e.stopPropagation();
+    if (!clr.classList.contains("sure")){
+      clr.classList.add("sure"); clrLabel.textContent = "Click again to clear";
+      clearTimeout(clr.t); clr.t = setTimeout(() => { clr.classList.remove("sure"); clrLabel.textContent = "Clear game cache"; }, 4000);
+      return;
+    }
+    clearTimeout(clr.t); clr.disabled = true; clrLabel.textContent = "Clearing...";
+    try {
+      const n = await L_clearGameCache(b.local);
+      toast(n ? "Game cache cleared. Restarting..." : "Nothing saved for this game. Restarting...");
+      setTimeout(() => location.reload(), 900);
+    } catch (err) {
+      toast("Couldn't clear the game cache"); clr.disabled = false; clr.classList.remove("sure"); clrLabel.textContent = "Clear game cache";
+    }
+  });
   $("#gCopy").addEventListener("click", () => {
     const url = new URL(location.href); url.search = ""; url.hash = buildSlug(v, b);
     (navigator.clipboard ? navigator.clipboard.writeText(url.href) : Promise.reject()).then(() => toast("Link copied"), () => toast("Couldn't copy the link"));
@@ -149,7 +170,7 @@ addEventListener("storage", e => { if (e.key === "eag.name" || e.key === "eag.sk
 
 /* ---------- control bar: Controls and More pop-ups ---------- */
 const pops = {gKeys: $("#gKeysPop"), gMore: $("#gMorePop")};
-function closePops(){ for (const [id, pop] of Object.entries(pops)){ pop.hidden = true; $("#" + id).setAttribute("aria-expanded", "false"); } }
+function closePops(){ const c = $("#gClear"); if (c && c.classList.contains("sure") && !c.disabled){ c.classList.remove("sure"); c.querySelector("span").textContent = "Clear game cache"; } for (const [id, pop] of Object.entries(pops)){ pop.hidden = true; $("#" + id).setAttribute("aria-expanded", "false"); } }
 function fillKeys(){
   const G = window.FGame;
   if (!G){ $("#gKeyList").innerHTML = '<p class="gb-note">Key binds are still loading.</p>'; return; }
