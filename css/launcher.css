@@ -1001,9 +1001,9 @@ html[data-theme="oled"] .gsRow input[type=range]{accent-color:var(--mint)}
 .gb-me{display:flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:999px;background:#2a2a2e;border:1px solid transparent;color:var(--ink);text-decoration:none;margin-right:auto;transition:background .15s,border-color .15s}
 .gb-me:hover{background:#333338;border-color:#ffffff1a}
 .gb-me canvas{width:30px;height:30px;border-radius:8px;image-rendering:pixelated;background:#0f0c15}
-.gb-me span{display:flex;flex-direction:column;line-height:1.1}
-.gb-me small{color:var(--mute);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
-.gb-me b{font-weight:700;font-size:14px}
+.gb-me span{display:flex;flex-direction:column;line-height:1.15}
+.gb-me small{color:var(--mute);font-size:11px;font-weight:600;letter-spacing:.01em}
+.gb-me b{font-weight:700;font-size:16.5px}
 .gb-me.on canvas{box-shadow:0 0 0 2px var(--acc2)}
 .gb-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .gb-btn{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 14px;border-radius:13px;border:0;background:transparent;color:#cfc8de;font:600 14px Outfit,system-ui,sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
