@@ -4,4 +4,4 @@ Allow: /
 Disallow: /clients/
 Disallow: /api/
 
-Sitemap: https://featherlauncher.pages.dev/sitemap.xml
+Sitemap: https://featherlauncher.chaitya-maddukuri.workers.dev/sitemap.xml
