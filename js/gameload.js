@@ -166,8 +166,14 @@
       note = document.createElement("div");
       note.className = "gwarn"; note.dataset.kind = kind; note.setAttribute("role", "alert");
       const head = kind === "error" ? esc(opt.name) + (rec.crashed ? " crashed" : " stopped with an error") : esc(opt.name) + " looks stuck";
-      const body = kind === "error" ? `<code>${esc(clip(rec.err, 160))}</code>` : "Nothing has happened for a minute while it starts. It may still finish, or it may not work on this device.";
-      const alt = opt.alt ? `<a class="btn play sm" href="${esc(opt.alt.href)}">Try the ${esc(opt.alt.label)} build</a>` : "";
+      /* out of memory: the biggest versions (26.x is one 77 MB page holding a 110 MB game) need more memory than Firefox
+         gets on some computers, while Chrome and Edge on the same computer run them (problem report, Dec 19) */
+      const oom = kind === "error" && /out of memory/i.test(rec.err), firefox = /Firefox\//.test(navigator.userAgent);
+      const tip = !oom ? "" : firefox ? "This version needs more memory than Firefox can get on this computer. It usually works in Chrome or Edge."
+        : "This computer ran out of memory for this version. Close other tabs and press Reload, or try a smaller version.";
+      const body = kind === "error" ? (tip ? esc(tip) : "") + `<code>${esc(clip(rec.err, 160))}</code>` : "Nothing has happened for a minute while it starts. It may still finish, or it may not work on this device.";
+      const alt = opt.alt ? `<a class="btn play sm" href="${esc(opt.alt.href)}">Try the ${esc(opt.alt.label)} build</a>`
+        : oom && opt.play ? `<a class="btn play sm" href="${esc(opt.play)}" target="_blank" rel="noopener">Play on eaglercraft.com</a>` : "";
       note.innerHTML = `<strong>${head}</strong><p>${body}</p><div class="gw-acts">${alt}<button class="btn ghost sm" type="button" data-gw="report">Report it</button><button class="btn ghost sm" type="button" data-gw="close">${kind === "error" ? "Close" : "Keep waiting"}</button></div>`;
       if (!window.L_report) note.querySelector('[data-gw="report"]').hidden = true;
       note.addEventListener("click", e => {
