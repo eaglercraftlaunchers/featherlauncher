@@ -9,7 +9,7 @@
    - The Official Modpacks are asked for as clients/_modpacks/<path>: they come from GitHub's raw file server,
      which sends them as plain text, so they're handed back as web pages.
    Bump VERSION to drop the saved launcher files (saved games are kept). */
-const VERSION = "24";
+const VERSION = "25";
 const SHELL = "feather-shell-v" + VERSION, GAMES = "feather-games-v1";
 const EXTRAS = "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/";
 /* keep in step with window.VERSIONS1 / VERSIONS2 in js/clients.js */
@@ -23,7 +23,7 @@ const CORE = ["./", "index.html", "versions.html", "installations.html", "client
   "js/topservers.js", "js/servers-page.js", "js/hylex.js", "js/plays.js", "js/friends.js", "js/chat.js", "js/chatfilter.js", "js/skins.js", "js/gamesettings.js", "js/worlds.js", "js/worlds-cloud.js", "js/extras.js", "css/extras.css", "js/account.js", "js/account-config.js", "js/move.js",
   "data/servers.json", "data/hylex-mods.json",
   "fonts/outfit-latin.woff2", "fonts/silkscreen-400.woff2", "fonts/silkscreen-700.woff2",
-  "images/logo.png", "images/favicon.png", "images/pill-icon.png", "images/feather-hero.svg", "images/home-bg.png", "images/bg/classic-soft.jpg",
+  "images/logo.png", "images/favicon.png", "images/pill-icon.png", "images/feather-hero.svg", "images/feather-hero.png", "images/home-bg.png", "images/bg/classic-soft.jpg",
   "images/app/icon-192.png", "images/app/icon-512.png"];
 
 self.addEventListener("install", e => {
