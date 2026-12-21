@@ -427,6 +427,14 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
   .hfeather{width:clamp(170px,32vw,280px)}
 }
 @media (max-width:600px){.hfeather{width:clamp(180px,60vw,280px)}}
+/* big screens: keep the hero the same size and spacing as on a laptop instead of stretching it edge to edge,
+   so the text and feather stay a balanced pair in the middle; the tagline stays on one line */
+@media (min-width:1300px){
+  .hhero{grid-template-columns:minmax(0,640px) minmax(0,440px);justify-content:center;column-gap:clamp(60px,7vw,140px)}
+  .hh{font-size:48px}
+  .hh .hh-sub{white-space:nowrap}
+  .hfeather{width:440px}
+}
 /* ---------- Servers page (servers.html) ---------- */
 .spage .hsechead{margin-bottom:16px}
 .spage .hsechead a{color:var(--acc2)}
