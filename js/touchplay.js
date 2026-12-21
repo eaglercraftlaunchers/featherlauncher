@@ -8,14 +8,14 @@
    In menus the buttons step aside and a tap clicks, like a mouse.
    Phones and tablets have no pointer lock, so the game is told it has one (inside its own frame only) while the
    controls are on: that's what lets a drag turn the camera.
-   Some versions have their own touch controls (EaglercraftX 1.8.8, 26.x and clients built on them): there the
+   Some versions have their own touch controls or phone mode (EaglercraftX 1.8.8, 1.12.2, 26.x and clients built on them): there the
    launcher's controls start off. The Touch button in the bar under the game turns them on or off for each version,
    and the choice is remembered on this device.
    Uses the key binds from the launcher's Game settings (window.FGame), so a changed key still works. */
 (function () {
   const TOUCH = (navigator.maxTouchPoints || 0) > 0 || matchMedia("(pointer:coarse)").matches;
   /* builds that bring their own touch controls (start with ours off) */
-  const NATIVE = /(^|\/)(1\.8\.8-(js|wasm)|26\.\d[^/]*|dylan-26[^/]*|modern-[^/]*)\//i;
+  const NATIVE = /(^|\/)(1\.8\.8-(js|wasm)|1\.12\.2-(js|wasm)|26\.\d[^/]*|dylan-26[^/]*|modern-[^/]*)\//i;
   const PREF = "featherapp.touch.";
 
   /* key name from Game settings ("key.keyboard.left.shift") -> KeyboardEvent code / key / keyCode */
