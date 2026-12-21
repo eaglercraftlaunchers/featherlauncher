@@ -103,6 +103,19 @@ service cloud.firestore {
       allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow list, write: if isAdmin();
     }
+    // audit/<id> = {by, byName, act, target, note, t}: a log of every admin action on admin.html, written in the same
+    // commit as the action. Only admins read it or add to it, and nobody can change or delete an entry.
+    match /audit/{id} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() && id.matches('[A-Za-z0-9]{12,30}')
+        && request.resource.data.keys().hasOnly(['by', 'byName', 'act', 'target', 'note', 't'])
+        && request.resource.data.by == request.auth.uid
+        && request.resource.data.byName is string && request.resource.data.byName.size() <= 40
+        && request.resource.data.act in ['ban', 'unban', 'done', 'delete']
+        && request.resource.data.target is string && request.resource.data.target.size() <= 80
+        && request.resource.data.note is string && request.resource.data.note.size() <= 200
+        && request.resource.data.t == request.time;
+    }
     // admins/<uid>: made by hand in the Firebase console, never from the site. Someone can only check their own.
     match /admins/{uid} {
       allow get: if signedIn() && request.auth.uid == uid;

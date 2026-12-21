@@ -20,7 +20,48 @@
 .agate p{color:var(--mute);margin:0 auto 14px;max-width:54ch}
 .agate ol{text-align:left;max-width:54ch;margin:0 auto 14px;color:#d4cee0;line-height:1.6}
 .agate code,.rep code{background:#0f0c15;border:1px solid var(--line);border-radius:8px;padding:2px 7px;font-size:14px;overflow-wrap:anywhere}
-.seg.atabs{margin:0 0 16px;max-width:640px}
+/* sidebar + content, like eaglercraft.com/admin */
+.adm{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:start}
+.anav{position:sticky;top:14px;padding:10px;display:grid;gap:2px}
+.anav button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 12px;border:0;border-radius:12px;background:none;color:#d4cee0;font:500 15px Outfit,sans-serif;text-align:left;cursor:pointer}
+.anav button:hover{background:#ffffff0d}
+.anav button[aria-current=true]{background:#ffffff17;color:#fff;font-weight:700}
+.anav svg{width:17px;height:17px;flex:none;opacity:.85}
+.anav .bd{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:#ef4444;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.anav .bd:empty{display:none}
+.anav hr{border:0;border-top:1px solid var(--line);margin:8px 4px}
+.ahead{display:flex;align-items:center;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.ahead h2{margin:0;font-size:20px;font-weight:700;display:flex;align-items:center;gap:8px}
+.ahead .btn{margin-left:auto}
+.btn.red{background:#ef4444;color:#fff}
+.btn.red:hover{background:#f05a5a}
+.cnt{min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:#ef4444;color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center}
+.qrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:15px;min-width:0}
+.qrow:first-child{border-top:0}
+.qrow .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%}
+.qrow .why{color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
+.qrow time{color:var(--mute);font-size:13px;white-space:nowrap;margin-left:auto}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));padding:0;overflow:hidden}
+.tile{padding:16px 16px;box-shadow:-1px 0 0 var(--line),0 -1px 0 var(--line)}
+.tile small{display:block;color:var(--mute);font-size:13px;margin:0 0 6px}
+.tile b{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.tile .chg{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:7px;font-size:12px;font-weight:700;vertical-align:5px;background:#16a34a;color:#fff}
+.tile .chg.down{background:#dc2626}
+.tile .chg.flat{background:#2a2238}
+.tile em{display:block;font-style:normal;color:var(--mute);font-size:12.5px;margin-top:4px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.chart .ahead b{margin-left:auto;font-size:22px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:180px;padding:0 0 4px;border-bottom:1px solid var(--line)}
+.bars i{flex:1;min-width:2px;background:#0ea5e9;border-radius:3px 3px 0 0;position:relative}
+.bars i:hover{background:#38bdf8}
+.bars i.z{background:#ffffff14;height:2px!important}
+.bars i:hover::after{content:attr(data-t);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#0f0c15;border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:600 12px Outfit,sans-serif;font-style:normal;color:#fff;white-space:nowrap;z-index:2;pointer-events:none}
+.bx{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-top:6px}
+.hbars{display:grid;gap:7px}
+.hb{display:grid;grid-template-columns:minmax(0,175px) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.hb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb i{display:block;height:14px;border-radius:4px;background:#0ea5e9}
+.hb b{font-weight:700;font-size:13px}
 .rep{border-top:1px solid var(--line);padding:16px 0}
 .rep:first-of-type{border-top:0}
 .rep h3{margin:0 0 4px;font-size:18px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -35,7 +76,20 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
 .rep .abtns{display:flex;gap:8px;flex-wrap:wrap}
 .tag.open{background:#ef4444;color:#fff}
 .tag.done{background:#2a2238}
+.tag.kind{background:#3a3248}
 .aempty{color:var(--mute);margin:6px 0 0}
+.alog{width:100%;border-collapse:collapse;font-size:14px}
+.alog td{padding:9px 8px;border-top:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere}
+.alog tr:first-child td{border-top:0}
+.alog td:first-child{color:var(--mute);white-space:nowrap;width:1%}
+.alog small{color:var(--mute)}
+@media (max-width:860px){
+  .adm{grid-template-columns:1fr}
+  .anav{position:static;display:flex;overflow-x:auto;gap:4px;padding:8px}
+  .anav button{width:auto;white-space:nowrap;flex:none}
+  .anav hr{display:none}
+  .hb{grid-template-columns:minmax(0,110px) minmax(0,1fr) auto}
+}
 </style>
 </head>
 <body data-page="admin" data-bg="images/home-bg.png">
@@ -43,21 +97,44 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
   <div class="main">
     <section class="page">
       <h1 class="h">Admin</h1>
-      <p class="lead" id="aLead">Chat reports, problem reports and chat bans. Only the launcher owner can open this.</p>
+      <p class="lead" id="aLead">Reports, bans, play stats and a log of every admin action. Only the launcher owner can open this.</p>
       <div class="panel agate" id="gate">
         <h2 id="gateT">Loading...</h2>
         <div id="gateP"></div>
         <button class="btn play sm" type="button" id="gateIn" hidden>Sign in with Google</button>
       </div>
-      <div id="aMain" hidden>
-        <div class="seg atabs" role="tablist" aria-label="Show">
-          <button type="button" role="tab" data-tab="chat" aria-pressed="true">Chat reports <span id="nChat"></span></button>
-          <button type="button" role="tab" data-tab="problems" aria-pressed="false">Problem reports <span id="nProb"></span></button>
-          <button type="button" role="tab" data-tab="bans" aria-pressed="false">Chat bans <span id="nBan"></span></button>
+      <div class="adm" id="aMain" hidden>
+        <nav class="panel anav" aria-label="Admin sections">
+          <button type="button" data-tab="overview" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</button>
+          <button type="button" data-tab="chat" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V4h12l-1.5 4L16 12H4"/></svg>Chat reports <span class="bd" id="nChat"></span></button>
+          <button type="button" data-tab="problems" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Problem reports <span class="bd" id="nProb"></span></button>
+          <button type="button" data-tab="bans" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Chat bans</button>
+          <hr>
+          <button type="button" data-tab="plays" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Plays</button>
+          <button type="button" data-tab="audit" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Audit log</button>
+        </nav>
+        <div>
+          <div id="tab-overview">
+            <div class="panel">
+              <div class="ahead"><h2><span class="cnt" id="oOpenN">0</span> Open reports</h2><button class="btn red sm" type="button" data-go="chat">Review queue ›</button></div>
+              <div id="oQueue"><p class="aempty">Loading...</p></div>
+            </div>
+            <div class="panel tiles" id="oTiles"></div>
+            <div class="charts">
+              <div class="panel chart"><div class="ahead"><h2>Reports per day</h2><b id="oRepT"></b></div><div id="oRepC"></div></div>
+              <div class="panel chart"><div class="ahead"><h2>Most played versions</h2><b id="oPlayT"></b></div><div id="oPlayC"></div></div>
+            </div>
+            <div class="panel">
+              <div class="ahead"><h2>Recent staff activity</h2><button class="btn ghost sm" type="button" data-go="audit">Full audit log ›</button></div>
+              <div id="oAudit"></div>
+            </div>
+          </div>
+          <div class="panel" id="tab-chat" hidden><div id="chatList"><p class="aempty">Loading...</p></div></div>
+          <div class="panel" id="tab-problems" hidden><div id="probList"><p class="aempty">Loading...</p></div></div>
+          <div class="panel" id="tab-bans" hidden><div id="banList"><p class="aempty">Loading...</p></div></div>
+          <div class="panel" id="tab-plays" hidden><div class="ahead"><h2>Plays by version</h2><b id="pTot" style="margin-left:auto"></b></div><div id="playList"></div><p class="aempty" style="font-size:13px">Counted since December 6, 2026, once per browser tab. The public version is on the <a href="stats.html">Stats page</a>.</p></div>
+          <div class="panel" id="tab-audit" hidden><div class="ahead"><h2>Audit log</h2></div><div id="auditList"></div></div>
         </div>
-        <div class="panel" id="tab-chat"><div id="chatList"><p class="aempty">Loading...</p></div></div>
-        <div class="panel" id="tab-problems" hidden><div id="probList"><p class="aempty">Loading...</p></div></div>
-        <div class="panel" id="tab-bans" hidden><div id="banList"><p class="aempty">Loading...</p></div></div>
       </div>
       <p class="madeby">Made by <a href="https://eaglercraftlaunchers.github.io" target="_blank" rel="noopener">Imm0rtalP0tat0</a></p>
     </section>
@@ -70,20 +147,35 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
 <script>
 /* Admin page: only works for someone with a document admins/<uid> in Firestore (made by hand in the Firebase
    console). firestore.rules decides what this page can read, so anyone else who opens it just sees "not allowed".
-   Shows chat reports (with the reported chat), problem reports, and lets the owner ban someone from sending chat messages. */
+   Laid out like eaglercraft.com/admin: a sidebar, and an Overview with the open reports, stat tiles, charts and
+   recent admin actions. Only shows things FeatherLauncher really keeps:
+   - chatreports, reports (problem reports), bans: as before
+   - plays/<build> = {n, v, b}: launch counts (js/plays.js), the same data as stats.html
+   - audit/<id> = {by, byName, act, target, note, t}: every ban, unban, "mark done" and delete made here is
+     written in the same commit as the change itself, so the log can't miss one. Nobody can edit or delete it. */
 {
-const {$, $$, esc, toast} = window.L;
+const {$, $$, esc, toast, byId} = window.L;
 const F = () => window.EAG_FRIENDS, A = () => F().api, C = () => window.EAG_CHAT;
-let s = null, reports = [], problems = [], bans = [];
+const DAY = 864e5;
+let s = null, reports = [], problems = [], bans = [], plays = [], audit = [];
 const when = t => t ? new Date(t).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}) : "";
+const ago = t => {
+  const m = Math.round((Date.now() - new Date(t)) / 6e4);
+  if (m < 1) return "just now"; if (m < 60) return m + (m === 1 ? " minute ago" : " minutes ago");
+  const h = Math.round(m / 60); if (h < 24) return h + (h === 1 ? " hour ago" : " hours ago");
+  const d = Math.round(h / 24); return d + (d === 1 ? " day ago" : " days ago");
+};
+const ms = t => t ? +new Date(t) : 0;
+const num = n => Number(n || 0).toLocaleString();
+const verName = p => { const v = byId(p.v); return (v ? v.name : p.v || "Unknown") + (p.b && !(v && String(v.name).includes(p.b)) ? " " + p.b : ""); };
 
 function gate(title, html, signIn){
   $("#gate").hidden = false; $("#aMain").hidden = true;
   $("#gateT").textContent = title; $("#gateP").innerHTML = html || ""; $("#gateIn").hidden = !signIn;
 }
-async function list(col, order){
+async function list(col, order, limit){
   const res = await A().call(s, A().base() + ":runQuery", "POST", {structuredQuery: {from: [{collectionId: col}],
-    orderBy: order ? [{field: {fieldPath: order}, direction: "DESCENDING"}] : undefined, limit: 200}});
+    orderBy: order ? [{field: {fieldPath: order}, direction: "DESCENDING"}] : undefined, limit: limit || 200}});
   return (res || []).filter(r => r.document).map(r => C().row(r.document));
 }
 async function start(){
@@ -106,11 +198,86 @@ async function load(){
   try {
     [reports, problems, bans] = await Promise.all([list("chatreports", "t"), list("reports", "t"), list("bans", "")]);
   } catch (e) { console.warn("[admin]", e); toast(e.code === "permission-denied" ? "Blocked by the rules. Publish the newest firestore.rules." : "Couldn't load. Try again."); return; }
+  /* these two are newer, so an old copy of the rules only hides them instead of breaking the page */
+  [plays, audit] = await Promise.all([
+    list("plays", "n", 500).catch(e => (console.warn("[admin] plays", e), null)),
+    list("audit", "t", 300).catch(e => (console.warn("[admin] audit", e), null))]);
   draw();
 }
+
+/* ---- Overview ---- */
+function tile(label, value, chg, sub){
+  let c = "";
+  if (chg != null){ const cls = chg > 0 ? "" : chg < 0 ? "down" : "flat"; c = `<span class="chg ${cls}">${chg > 0 ? "↗ +" : chg < 0 ? "↘ " : ""}${num(chg)}</span>`; }
+  return `<div class="tile"><small>${esc(label)}</small><b>${esc(value)}</b>${c}${sub ? `<em>${esc(sub)}</em>` : ""}</div>`;
+}
+const within = (arr, from, to) => arr.filter(x => ms(x.t) >= from && ms(x.t) < to).length;
+function drawOverview(){
+  const now = Date.now(), wk = now - 7 * DAY, wk2 = now - 14 * DAY;
+  const open = reports.filter(r => r.status !== "done");
+  /* the queue: open chat reports and problem reports, newest first */
+  const q = open.map(r => ({k: "Chat", nm: r.aboutName || "Player", why: r.reason || "", t: r.t, go: "chat"}))
+    .concat(problems.map(p => ({k: "Problem", nm: p.kind || "Problem", why: (p.text || "").slice(0, 120), t: p.t, go: "problems"})))
+    .sort((a, b) => ms(b.t) - ms(a.t));
+  $("#oOpenN").textContent = q.length;
+  $("#oQueue").innerHTML = q.length ? q.slice(0, 5).map(x => `<div class="qrow"><span class="tag kind">${x.k}</span><span class="nm">${esc(x.nm)}</span><span class="why">${esc(x.why)}</span><time>${esc(ago(x.t))}</time></div>`).join("")
+    : `<p class="aempty">Nothing to review.</p>`;
+  const allRep = reports.concat(problems);
+  const total = plays ? plays.reduce((a, p) => a + (+p.n || 0), 0) : null;
+  const acts = audit ? within(audit, wk, now + 1) : null;
+  $("#oTiles").innerHTML = [
+    tile("Open chat reports", num(open.length), null, `${num(reports.length - open.length)} done`),
+    tile("Problem reports", num(problems.length), within(problems, wk, now + 1) - within(problems, wk2, wk), "vs last week"),
+    tile("Reports (7d)", num(within(allRep, wk, now + 1)), within(allRep, wk, now + 1) - within(allRep, wk2, wk)),
+    tile("Chat bans", num(bans.length), within(bans, wk, now + 1) || null, "added this week"),
+    tile("Total plays", total == null ? "–" : num(total), null, plays ? `${num(plays.length)} versions played` : "rules not published"),
+    tile("Admin actions (7d)", acts == null ? "–" : num(acts), null, audit ? "" : "rules not published")].join("");
+
+  /* reports per day, last 30 days */
+  const days = 30, start = new Date(); start.setHours(0, 0, 0, 0); const t0 = +start - (days - 1) * DAY;
+  const per = Array(days).fill(0);
+  for (const r of allRep){ const i = Math.floor((ms(r.t) - t0) / DAY); if (i >= 0 && i < days) per[i]++; }
+  const top = Math.max(1, ...per), lab = i => new Date(t0 + i * DAY).toLocaleDateString([], {month: "short", day: "numeric"});
+  $("#oRepT").textContent = num(per.reduce((a, b) => a + b, 0));
+  $("#oRepC").innerHTML = `<div class="bars">${per.map((n, i) => `<i class="${n ? "" : "z"}" style="height:${(n / top * 100).toFixed(1)}%" data-t="${esc(lab(i))}: ${n}"></i>`).join("")}</div>
+    <div class="bx"><span>${esc(lab(0))}</span><span>${esc(lab(15))}</span><span>Today</span></div>`;
+
+  /* most played versions */
+  if (!plays){ $("#oPlayT").textContent = ""; $("#oPlayC").innerHTML = `<p class="aempty">Couldn't read play counts.</p>`; }
+  else {
+    const p = plays.slice().sort((a, b) => b.n - a.n).slice(0, 8), pt = Math.max(1, p[0] ? +p[0].n : 1);
+    $("#oPlayT").textContent = num(total);
+    $("#oPlayC").innerHTML = p.length ? `<div class="hbars">${p.map(x => `<div class="hb"><span title="${esc(verName(x))}">${esc(verName(x))}</span><i style="width:${(x.n / pt * 100).toFixed(1)}%"></i><b>${num(x.n)}</b></div>`).join("")}</div>` : `<p class="aempty">No plays yet.</p>`;
+  }
+  $("#oAudit").innerHTML = auditTable(audit, 5);
+}
+
+/* ---- Audit log ---- */
+const ACT = {ban: t => `banned ${t} from chat`, unban: t => `unbanned ${t}`, done: t => `marked the ${t} done`, delete: t => `deleted the ${t}`};
+function auditTable(rows, n){
+  if (!rows) return `<p class="aempty">The audit log needs the newest firestore.rules (Firestore Database &gt; Rules).</p>`;
+  if (!rows.length) return `<p class="aempty">No admin actions yet. Bans, unbans, "mark done" and deletes show up here.</p>`;
+  return `<table class="alog">${rows.slice(0, n || rows.length).map(a => `<tr><td>${esc(when(a.t))}</td><td><b>${esc(a.byName || "Admin")}</b> ${(ACT[a.act] || (t => esc(a.act) + " " + t))(`<b>${esc(a.target || "")}</b>`)}${a.note ? ` <small>· ${esc(a.note)}</small>` : ""}</td></tr>`).join("")}</table>`;
+}
+const rid = () => Array.from(crypto.getRandomValues(new Uint8Array(20)), n => "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"[n % 62]).join("");
+function logWrite(act, target, note){
+  const u = window.EAG_ACCOUNT.user || {}, str = A().str;
+  return {update: {name: A().doc("audit", rid()), fields: {by: str(s.uid), byName: str((u.name || u.email || "Admin").slice(0, 40)),
+    act: str(act), target: str(String(target || "").slice(0, 80)), note: str(String(note || "").slice(0, 200))}},
+    updateTransforms: [{fieldPath: "t", setToServerValue: "REQUEST_TIME"}], currentDocument: {exists: false}};
+}
+/* the change and its log entry go in one commit; if the audit rules aren't published yet, do the change alone */
+async function act(change, act, target, note){
+  try { await A().commit(s, [change, logWrite(act, target, note)]); }
+  catch (e) {
+    if (e.code !== "permission-denied" || audit) throw e;
+    await A().commit(s, [change]);
+  }
+}
+
 function draw(){
   const open = reports.filter(r => r.status !== "done");
-  $("#nChat").textContent = open.length ? `(${open.length})` : ""; $("#nProb").textContent = problems.length ? `(${problems.length})` : ""; $("#nBan").textContent = bans.length ? `(${bans.length})` : "";
+  $("#nChat").textContent = open.length || ""; $("#nProb").textContent = problems.length || "";
   const banned = new Set(bans.map(b => b.id));
   const sorted = open.concat(reports.filter(r => r.status === "done"));
   $("#chatList").innerHTML = sorted.length ? sorted.map(r => `<div class="rep" data-id="${esc(r.id)}">
@@ -131,18 +298,32 @@ function draw(){
   $("#banList").innerHTML = bans.length ? bans.map(b => `<div class="rep"><h3>${esc(b.name || "Player")}</h3>
       <p class="meta">Account <code>${esc(b.id)}</code> · ${esc(when(b.t))}${b.why ? " · " + esc(b.why) : ""}</p>
       <div class="abtns"><button class="btn ghost sm" type="button" data-unban="${esc(b.id)}">Unban</button></div></div>`).join("") : `<p class="aempty">Nobody is banned from chat.</p>`;
+  if (!plays) $("#playList").innerHTML = `<p class="aempty">Couldn't read play counts.</p>`;
+  else {
+    const p = plays.slice().sort((a, b) => b.n - a.n), pt = Math.max(1, p[0] ? +p[0].n : 1);
+    $("#pTot").textContent = num(p.reduce((a, x) => a + (+x.n || 0), 0)) + " plays";
+    $("#playList").innerHTML = p.length ? `<div class="hbars">${p.map(x => `<div class="hb"><span title="${esc(verName(x))}">${esc(verName(x))}</span><i style="width:${(x.n / pt * 100).toFixed(1)}%"></i><b>${num(x.n)}</b></div>`).join("")}</div>` : `<p class="aempty">No plays yet.</p>`;
+  }
+  $("#auditList").innerHTML = auditTable(audit);
+  drawOverview();
 }
 function msgsHtml(list, title){
   if (!list.length) return `<small>${esc(title)}</small><small>No messages.</small>`;
   return `<small>${esc(title)}</small>` + list.map(m => `<div><small>${esc(when(m.t))}</small><b class="${m.them ? "them" : ""}">${esc(m.name || "Player")}:</b> ${esc(m.text)}</div>`).join("");
 }
-$$(".atabs [data-tab]").forEach(b => b.addEventListener("click", () => {
-  $$(".atabs [data-tab]").forEach(x => x.setAttribute("aria-pressed", x === b));
-  ["chat", "problems", "bans"].forEach(t => $("#tab-" + t).hidden = t !== b.dataset.tab);
-}));
+const TABS = ["overview", "chat", "problems", "bans", "plays", "audit"];
+function show(tab){
+  if (!TABS.includes(tab)) tab = "overview";
+  $$(".anav [data-tab]").forEach(x => x.setAttribute("aria-current", x.dataset.tab === tab));
+  TABS.forEach(t => $("#tab-" + t).hidden = t !== tab);
+  if (location.hash.slice(1) !== tab) history.replaceState(null, "", tab === "overview" ? location.pathname + location.search : "#" + tab);
+}
+$$(".anav [data-tab]").forEach(b => b.addEventListener("click", () => { show(b.dataset.tab); window.scrollTo({top: 0, behavior: "smooth"}); }));
+show(location.hash.slice(1));
 document.addEventListener("click", async e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.id === "gateIn") return window.EAG_ACCOUNT.signIn();
+  if (b.dataset.go) return show(b.dataset.go);
   if (!s) return;
   const rep = id => reports.find(r => r.id === id);
   try {
@@ -155,15 +336,24 @@ document.addEventListener("click", async e => {
     if (b.dataset.ban){
       const r = rep(b.dataset.ban);
       if (!confirm(`Ban ${r.aboutName || "this player"} from sending chat messages? They can still play and read chats.`)) return;
-      await A().call(s, A().doc("bans", r.about), "PATCH", {fields: {name: A().str(r.aboutName || ""), why: A().str(r.reason || ""), t: {timestampValue: new Date().toISOString()}}});
+      await act({update: {name: A().doc("bans", r.about), fields: {name: A().str(r.aboutName || ""), why: A().str(r.reason || ""), t: {timestampValue: new Date().toISOString()}}}},
+        "ban", r.aboutName || r.about, r.reason);
       toast("Banned from chat");
     } else if (b.dataset.unban){
-      await A().call(s, A().doc("bans", b.dataset.unban), "DELETE"); toast("Unbanned");
+      const who = (bans.find(x => x.id === b.dataset.unban) || {}).name || b.dataset.unban;
+      await act({delete: A().doc("bans", b.dataset.unban)}, "unban", who, "");
+      toast("Unbanned");
     } else if (b.dataset.done){
-      await A().call(s, A().doc("chatreports", b.dataset.done) + "?updateMask.fieldPaths=status", "PATCH", {fields: {status: A().str("done")}}); toast("Marked done");
+      const r = rep(b.dataset.done);
+      await act({update: {name: A().doc("chatreports", b.dataset.done), fields: {status: A().str("done")}}, updateMask: {fieldPaths: ["status"]}},
+        "done", "report on " + (r.aboutName || "Player"), r.reason);
+      toast("Marked done");
     } else if (b.dataset.del){
       if (!confirm("Delete this report for good?")) return;
-      await A().call(s, `${A().base()}/${b.dataset.del}`, "DELETE"); toast("Deleted");
+      const [col, id] = b.dataset.del.split("/");
+      const what = col === "chatreports" ? "chat report on " + ((rep(id) || {}).aboutName || "Player") : "problem report " + ((problems.find(p => p.id === id) || {}).kind || "");
+      await act({delete: A().doc(col, id)}, "delete", what, "");
+      toast("Deleted");
     } else return;
   } catch (err) { console.warn("[admin]", err); toast("That didn't work: " + (err.code || err.message)); b.disabled = false; return; }
   load();
