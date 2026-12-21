@@ -21,6 +21,11 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2026-12-21-touch", title: "Play on phones and tablets", items: [
+    "The launcher now fits phones and tablets, with a bottom bar on phones and bigger buttons for fingers.",
+    "Games get on-screen controls on a touch screen: a stick to walk, drag to look, tap to hit, hold to break, and buttons to jump, sneak, place, open your inventory and chat.",
+    "Turn your phone sideways for the best view. The Touch button under the game turns the controls on or off."
+  ]},
   {id: "2026-12-19-aero", title: "Modpacks and Aero 1.21.1", items: [
     "Official Modpacks is now called Modpacks, with two parts: Official modpacks and Unofficial modpacks.",
     "New unofficial modpack: Aero 1.21.1, Minecraft 1.21.1 with Create Aeronautics airships, Big Cannons and 15 more Create mods.",

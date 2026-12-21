@@ -60,7 +60,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17121f">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=56">
+<link rel="stylesheet" href="css/launcher.css?v=57">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="home" data-bg="images/home-bg.png">
@@ -121,7 +121,7 @@
 </div>
 <script src="js/clients.js"></script>
 <script src="js/servers.js"></script>
-<script src="js/launcher.js?v=45"></script>
+<script src="js/launcher.js?v=46"></script>
 <script src="js/dropdown.js?v=1"></script>
 <script src="js/scramble.js?v=4" defer></script>
 <script>
@@ -189,7 +189,7 @@ function tile(it, rec){
 function renderMine(){
   const f = favs.all(), r = recent.all().slice(0, 6);
   $("#favRow").innerHTML = f.length ? f.map(x => tile(x)).join("")
-    : `<p class="mempty2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg>Nothing pinned yet. Star a version on <a href="versions.html">All versions</a> or a server in <a href="discover.html#servers">Discover</a>.</p>`;
+    : `<p class="mempty2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9z"/></svg><span>Nothing pinned yet. Star a version on <a href="versions.html">All versions</a> or a server in <a href="discover.html#servers">Discover</a>.</span></p>`;
   $("#recRow").innerHTML = r.length ? r.map(x => tile(x, true)).join("") : `<p class="mempty2">Games and servers you play show up here.</p>`;
   $("#recClear").hidden = !r.length;
   requestAnimationFrame(() => $$("#hmine [data-art]").forEach(c => paint(c, byId(c.dataset.art).scene, 4)));

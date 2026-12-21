@@ -15,6 +15,7 @@
 - **WASM or JS.** WASM is faster on recent Chrome, Edge and Firefox. JS works on more browsers.
 - **Servers page.** Shows the top Eaglercraft servers, ranked live by player count, with a one-click Join that asks which version to join with.
 - **Google sign-in.** Sign in and your settings (player name, profile picture, Home version and more) follow you to every device where you sign in.
+- **Phones and tablets.** The launcher fits small screens, with a bottom bar on phones and bigger buttons on tablets. While playing on a touch screen, on-screen controls (`js/touchplay.js`) give a move stick, drag to look, tap to hit, hold to break, plus jump, sneak, place, inventory, chat, hotbar and a keyboard button for typing. Versions with their own touch controls (EaglercraftX 1.8.8, 26.x) start with them off, and the Touch button under the game turns them on or off for each version.
 - **Install as an app.** Install app (top bar) adds FeatherLauncher to your device as an app that opens in its own window. Versions you've played are saved and work offline (`manifest.webmanifest`, `sw.js`).
 - **Pinned and recently played.** Star any version or server to pin it to Home, next to the games you played last (synced when signed in).
 - **Search everything.** Press Ctrl K (or the search button in the sidebar) to find versions, clients, servers, mods and pages.

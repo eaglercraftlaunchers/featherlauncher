@@ -14,7 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17121f">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=56">
+<link rel="stylesheet" href="css/launcher.css?v=57">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="play" data-bg="images/home-bg.png">
@@ -37,6 +37,7 @@
         </a>
         <div class="gb-acts">
           <button class="gb-btn" type="button" id="gFull" title="Fullscreen (Esc to leave)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Fullscreen</span></button>
+          <button class="gb-btn" type="button" id="gTouch" aria-pressed="false" title="On-screen touch controls" hidden><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><circle cx="17" cy="8" r="2.2"/><circle cx="19" cy="15" r="2.2"/></svg><span>Touch</span></button>
           <button class="gb-btn" type="button" id="gKeys" aria-haspopup="true" aria-expanded="false" title="Your key binds"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="12" rx="3"/><path d="M6.5 10h1M10 10h1M13.5 10h1M17 10h.5M7.5 14h9"/></svg><span>Controls</span></button>
           <button class="gb-btn" type="button" id="gReload" title="Restart the game"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.35-5.65M20 4v5h-5"/></svg><span>Reload</span></button>
           <button class="gb-btn gb-only" type="button" id="gMore" aria-haspopup="true" aria-expanded="false" aria-label="More options" title="More"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg></button>
@@ -60,10 +61,11 @@
 </div>
 <script src="js/clients.js"></script>
 <script src="js/plays.js?v=4"></script>
-<script src="js/launcher.js?v=45"></script>
+<script src="js/launcher.js?v=46"></script>
 <script src="js/dropdown.js?v=1"></script>
 <script src="js/client-sizes.js"></script>
 <script src="js/gameload.js?v=4"></script>
+<script src="js/touchplay.js?v=1"></script>
 <script>
 {
 const {$, $$, esc, slug, buildSlug, findBuild, playHref, list, byId, bySlug, state, store, build, paint, setBg, setStatus, launch, toast, renderUser, ICON, groups} = window.L;
@@ -100,6 +102,8 @@ if (!hit){
     const jsB = other ? v.builds.find(x => x !== b && x.local && !x.isolated && (x.ver || "") === (b.ver || "") && (x.label || "").toUpperCase() === other) : null;
     const alt = jsB ? {label: other, href: "play.html" + (join ? "?join=" + encodeURIComponent(join) : "") + "#" + buildSlug(v, jsB)} : null;
     const frame = L_mountGame(wrap, {name: v.name, sub: L.bName(b), src, id: buildSlug(v, b), versionId: v.id, alt});
+    /* phones and tablets: on-screen controls over the game (js/touchplay.js) */
+    L_touchPlay(wrap, frame, {id: v.id, src: b.local, button: $("#gTouch")});
     $("#gNew").href = "launch.html" + (join ? "?join=" + encodeURIComponent(join) : "") + "#" + buildSlug(v, b);
     /* Keep keyboard focus in the game. The game blocks the browser's normal "click to focus",
        so a click on it could leave keys going to this page while the mouse still worked. */
@@ -121,7 +125,7 @@ if (!hit){
     wrap.innerHTML = `<div class="panel" style="margin:20px"><h2>Not installed here yet</h2><p>This build's game files haven't been added to the launcher, so it plays on eaglercraft.com for now.</p><p style="margin-top:14px"><a class="btn play sm" href="${esc(b.play)}" target="_blank" rel="noopener">${ICON.play}Play on eaglercraft.com</a></p></div>`;
     $("#gNew").href = b.play; gameOff();
   }
-  $("#gFull").addEventListener("click", () => { const f = wrap.querySelector("iframe") || wrap; (f.requestFullscreen ? f.requestFullscreen() : Promise.reject()).catch(() => toast("Fullscreen isn't available here")); });
+  $("#gFull").addEventListener("click", () => { if (window.L_isTouch) return L_touchFull(wrap); const f = wrap.querySelector("iframe") || wrap; (f.requestFullscreen ? f.requestFullscreen() : Promise.reject()).catch(() => toast("Fullscreen isn't available here")); });
   $("#gReload").addEventListener("click", () => location.reload());
   /* Clear game cache: asks once (the label changes), then removes this client's saved game files and restarts it.
      Worlds, settings and the profile aren't touched. */
