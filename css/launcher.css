@@ -427,13 +427,17 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
   .hfeather{width:clamp(170px,32vw,280px)}
 }
 @media (max-width:600px){.hfeather{width:clamp(180px,60vw,280px)}}
-/* big screens: keep the hero the same size and spacing as on a laptop instead of stretching it edge to edge,
-   so the text and feather stay a balanced pair in the middle; the tagline stays on one line */
+/* big screens: hero stays on the sides (text left, feather right) and grows with the window,
+   with a bigger title and tagline so the text side balances the feather */
 @media (min-width:1300px){
-  .hhero{grid-template-columns:minmax(0,640px) minmax(0,440px);justify-content:center;column-gap:clamp(60px,7vw,140px)}
-  .hh{font-size:48px}
-  .hh .hh-sub{white-space:nowrap}
-  .hfeather{width:440px}
+  .hhero > :first-child{max-width:min(980px,100%)}
+  .hh{font-size:clamp(48px,4.4vw,88px);line-height:1.1}
+  .hh .hh-sub{font-size:.6em;line-height:1.25;margin-top:.35em}
+  .hp{font-size:clamp(18px,1.25vw,23px);max-width:58ch}
+  .hplay{min-height:clamp(62px,3.6vw,76px);font-size:clamp(20px,1.15vw,26px);padding:0 clamp(28px,1.8vw,38px) 0 clamp(22px,1.4vw,30px)}
+  .hlink{font-size:clamp(16px,1vw,20px)}
+  .hnote{font-size:clamp(14px,.85vw,17px)}
+  .hfeather{width:clamp(400px,30vw,600px)}
 }
 /* ---------- Servers page (servers.html) ---------- */
 .spage .hsechead{margin-bottom:16px}
