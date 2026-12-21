@@ -134,7 +134,7 @@ window.VERSIONS = [
    desc:"Village & Pillage: new villages, pillagers, raids and the bell.",
    scene:{sky:"#9ad0f0",sky2:"#4a86c8",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:119},
    builds:[{label:"",play:"",local:window.VERSIONS1 + "1.14.4-wasm/index.html",dl:""}]},
-  {id:"1.13.2", pop:18, title:"1.13.2", name:"EaglercraftX 1.13.2", group:"vanilla", credit:"Beacon Launcher",
+  {id:"1.13.2", image:"images/1-13-2.webp", pop:18, title:"1.13.2", name:"EaglercraftX 1.13.2", group:"vanilla", credit:"Beacon Launcher",
    desc:"Update Aquatic: coral reefs, shipwrecks, dolphins, tridents and swimming.",
    scene:{sky:"#3ac0d0",sky2:"#0e3a6a",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:126},
    builds:[{label:"",play:"",local:window.VERSIONS1 + "1.13.2-wasm/index.html",dl:""}]},
