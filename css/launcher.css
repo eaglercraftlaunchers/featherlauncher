@@ -415,6 +415,18 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
   .hhero{grid-template-columns:minmax(0,max-content) max-content;justify-content:center;column-gap:16px}
   .hstack{justify-self:start;width:calc(var(--cw) * 2.43);margin-left:0;margin-right:0;max-width:none}
 }
+/* hero like the first FeatherLauncher: text pinned to the left (in line with the top bar), the chunky 3D feather
+   centred in the space on the right. Side by side from tablet width up; phones stack text over feather. */
+@media (min-width:601px){
+  .hhero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);justify-content:stretch;column-gap:clamp(16px,4vw,60px)}
+  .hhero > :first-child{max-width:720px}
+  .hfeather{justify-self:center}
+}
+@media (min-width:601px) and (max-width:860px){
+  .hh{font-size:clamp(24px,4.4vw,34px)}
+  .hfeather{width:clamp(170px,32vw,280px)}
+}
+@media (max-width:600px){.hfeather{width:clamp(180px,60vw,280px)}}
 /* ---------- Servers page (servers.html) ---------- */
 .spage .hsechead{margin-bottom:16px}
 .spage .hsechead a{color:var(--acc2)}
@@ -484,7 +496,7 @@ body[data-page=home] .main{grid-template-rows:auto auto auto auto;align-content:
 .hf-ring{position:absolute;inset:14%;border-radius:50%;border:2px solid #ffffff14;animation:hfSpin 40s linear infinite}
 .hf-ring.r2{inset:2%;border-style:dashed;border-color:#ffffff0f;animation-duration:70s;animation-direction:reverse}
 .hf-p{position:absolute;left:var(--x);top:var(--y);width:8px;height:8px;background:#e6ddff;box-shadow:0 0 10px #b4a0ff;opacity:0;animation:hfSpark 6.5s ease-in-out infinite;animation-delay:var(--d)}
-@keyframes hfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+@keyframes hfFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-16px) rotate(3deg)}}
 @keyframes hfGlow{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
 @keyframes hfSpin{to{transform:rotate(360deg)}}
 @keyframes hfSpark{0%,100%{opacity:0;transform:translateY(6px) scale(.6)}40%,60%{opacity:.9;transform:translateY(-8px) scale(1)}}
