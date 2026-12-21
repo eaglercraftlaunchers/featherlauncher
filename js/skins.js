@@ -98,7 +98,10 @@
     {ns: "_eaglercraft_1.12", gz: true, label: "Eaglercraft 1.12.2 and its clients"},
     /* 26.4 has its own name so it doesn't read the 1.8.8 clients' settings (it crashed on them). It plays as the
        name in "<ns>.username" (base64), so the launcher's name is written there and into the profile too. */
-    {ns: "_eaglercraft26", gz: false, user: true, label: "Eaglercraft 26.4"}
+    {ns: "_eaglercraft26", gz: false, user: true, label: "Eaglercraft 26.4"},
+    /* 1.21.11 (WASM and JS) keeps its own profile; it makes up a random name until one is saved, so the
+       launcher's name is always written into it (name: true). */
+    {ns: "_eaglercraft_1.21", gz: true, name: true, label: "Eaglercraft 1.21.11"}
   ];
   async function readProfile(ns) {
     const s = localStorage.getItem(ns + ".p");
@@ -124,8 +127,9 @@
     if (i < 0) { list.v.push(entry); i = list.v.length - 1; } else list.v[i] = entry;
     m.set("presetSkin", {t: 3, v: -1});
     m.set("customSkin", {t: 3, v: i});
-    if (username && (t.user || !m.get("username") || !m.get("username").v)) m.set("username", {t: 8, v: username});
+    if (username && (t.user || t.name || !m.get("username") || !m.get("username").v)) m.set("username", {t: 8, v: username});
     if (username && t.user) localStorage.setItem(t.ns + ".username", toB64(new TextEncoder().encode(username)));
+    if (username && t.name) localStorage.setItem("featherapp.name" + t.ns, username);
     let bytes = writeNBT(root);
     if (prof ? prof.gz : t.gz) bytes = await gzip(bytes);
     localStorage.setItem(t.ns + ".p", toB64(bytes));
@@ -162,15 +166,23 @@
     for (const t of only || TARGETS) { try { await applyTo(t, {data, slim: rec.slim}, user); } catch (e) { console.warn("[skins]", t.ns, e); } }
     if (!only) localStorage.setItem(APPLIED, String(rec.at));
   }
-  /* clients that play as "<ns>.username" (26.4) follow the launcher's name whenever it changes */
+  /* clients that play as "<ns>.username" (26.4), or that take the launcher's name (1.21.11), follow it whenever it changes */
   async function syncNames() {
     const user = launcherName();
     if (!user) return;
     const b64 = toB64(new TextEncoder().encode(user));
     for (const t of TARGETS) {
-      if (!t.user || localStorage.getItem(t.ns + ".username") === b64) continue;
-      localStorage.setItem(t.ns + ".username", b64);
+      if (t.user) {
+        if (localStorage.getItem(t.ns + ".username") === b64) continue;
+        localStorage.setItem(t.ns + ".username", b64);
+      } else {
+        /* only when the launcher's name changes, so a name typed in the game stays until then */
+        if (!t.name || localStorage.getItem("featherapp.name" + t.ns) === user) continue;
+        localStorage.setItem("featherapp.name" + t.ns, user);
+      }
       let prof = null; try { prof = await readProfile(t.ns); } catch (e) {}
+      /* 1.21.11 without a profile yet: start one, or it picks a random name */
+      if (!prof && t.name && localStorage.getItem(t.ns + ".p") === null) prof = {root: newRoot(user), gz: t.gz};
       if (!prof) continue;
       prof.root.v.set("username", {t: 8, v: user});
       let bytes = writeNBT(prof.root);
