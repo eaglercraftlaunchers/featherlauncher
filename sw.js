@@ -19,7 +19,7 @@ const V2 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/";
 const MODPACKS = "https://raw.githubusercontent.com/BeaconLauncher/BeaconLauncher.github.io/b6ee4b09a233fa46d6ea21c7f105f6c0fbc60893/mc/modpacks/";
 const CORE = ["./", "index.html", "versions.html", "installations.html", "client.html", "play.html", "launch.html", "discover.html", "settings.html", "about.html",
   "stats.html", "friends.html", "skins.html", "worlds.html", "servers.html", "mods.html", "modpacks.html", "texturepacks.html", "manifest.webmanifest",
-  "css/launcher.css", "js/clients.js", "js/launcher.js", "js/dropdown.js", "js/client-sizes.js", "js/gameload.js", "js/offline.js", "js/servers.js",
+  "css/launcher.css", "js/clients.js", "js/launcher.js", "js/dropdown.js", "js/client-sizes.js", "js/gameload.js", "js/touchplay.js", "js/offline.js", "js/servers.js",
   "js/topservers.js", "js/servers-page.js", "js/hylex.js", "js/plays.js", "js/friends.js", "js/chat.js", "js/chatfilter.js", "js/skins.js", "js/gamesettings.js", "js/worlds.js", "js/worlds-cloud.js", "js/extras.js", "css/extras.css", "js/account.js", "js/account-config.js", "js/move.js",
   "data/servers.json", "data/hylex-mods.json",
   "fonts/outfit-latin.woff2", "fonts/silkscreen-400.woff2", "fonts/silkscreen-700.woff2",
