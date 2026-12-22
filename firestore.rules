@@ -21,6 +21,19 @@ service cloud.firestore {
     // each signed-in person can only read and write their own settings
     match /users/{uid} {
       allow read, write: if request.auth != null && request.auth.uid == uid;
+      // the owner can list accounts to count them on admin.html (it only asks for the IDs and dates, not the settings)
+      allow list: if isAdmin();
+    }
+    // signups/<uid> = {app, via, t}: which launcher the account was made in (recordSignup in js/account.js, here and in
+    // Nexus), how, and when. Written once by the account itself; only the owner can list them, for admin.html.
+    match /signups/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list: if isAdmin();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['app', 'via', 't'])
+        && request.resource.data.app in ['feather', 'nexus']
+        && request.resource.data.via in ['google', 'email']
+        && request.resource.data.t is timestamp && request.resource.data.t < request.time + duration.value(5, 'm');
     }
     // Friends (js/friends.js, friends.html). profiles/<uid> is written only by its owner. Someone can read it
     // only if the owner added them to "friends", so a status is shown only to people the owner added.
