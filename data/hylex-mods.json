@@ -1,7 +1,34 @@
 {
- "source": "https://hylex.hbmc.net/",
- "updated": "2026-12-06T12:09:01.409Z",
+ "sources": [
+  "https://hylex.space/",
+  "https://hylex.hbmc.net/"
+ ],
+ "updated": "2026-12-22T15:16:32.988Z",
  "mods": [
+  {
+   "name": "Farmers Delight",
+   "image": "https://hylex.space/farmersdelight.png",
+   "date": "2026-12-21",
+   "download": "https://drive.usercontent.google.com/download?id=1YtWL1iH3L4ywqxYi6pylRQEROzeyyNH6&export=download&authuser=0&confirm=t&uuid=10ffbb9b-1a09-42c2-8316-8366cf29dea9&at=AHZVoIPohAOrzE7yn4aPjwIzlplH:1797899931126",
+   "description": "Farmers Delight adds an expansion to survival by adding new foods, blocks, and just adds new ways to cook foods in Minecraft with tons of variety.",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "Mutant More",
+   "image": "https://hylex.space/mutantmore.png",
+   "date": "2026-12-21",
+   "download": "https://drive.usercontent.google.com/download?id=15RovLeRtMInwrb8RNx1oA9Z7aeW6IiK0&export=download&authuser=0&confirm=t&uuid=e9ef4344-7d83-4bb8-a2b9-552270848a0b&at=AHZVoIOvM7MjRiMlRRhTepsCZcMv:1797899860288",
+   "description": "Mutant More adds tons of mutant mobs into the game",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "Biomes O Plenty",
+   "image": "https://hylex.space/biomesoplenty.png",
+   "date": "2026-12-21",
+   "download": "https://drive.usercontent.google.com/download?id=1wCNjD5428pJ43N_f7_so0TqmvuEprUyU&export=download&authuser=0&confirm=t&uuid=4c92862c-0857-4836-b2e4-a832c5f05e8f&at=AHZVoIPcNl16tzndDeewXRdp1OWR:1797899967715",
+   "description": "Adds tons of new biomes and blocks to expand survival experience with over 51 new biomes.",
+   "site": "https://hylex.space/"
+  },
   {
    "id": "emerald",
    "name": "Emerald and Ruby Armor",
@@ -10,7 +37,8 @@
    "image": "https://hylex.hbmc.net/assets/rubys.png",
    "download": "https://drive.usercontent.google.com/download?id=13g_TKc_TU3mTJMdok1kdYbaeeOvb61cm&export=download&authuser=0",
    "category": "Client Mod",
-   "date": "2026-09-03"
+   "date": "2026-09-03",
+   "site": "https://hylex.hbmc.net/"
   },
   {
    "id": "herobrine",
@@ -20,7 +48,8 @@
    "image": "https://hylex.hbmc.net/assets/herobrine.png",
    "download": "https://drive.usercontent.google.com/download?id=1_vnTzDnZj01MPcZjhmaV7egeKa7CRfar&export=download&authuser=0&confirm=t&uuid=61705208-16bf-40c6-b723-7aefc9bb717b&at=AFYLz4OIYtIMKseJlQMSwaoxaGG2:1788122221855",
    "category": "Client Mod",
-   "date": "2026-08-30"
+   "date": "2026-08-30",
+   "site": "https://hylex.hbmc.net/"
   },
   {
    "id": "tbs",
@@ -30,7 +59,8 @@
    "image": "https://hylex.hbmc.net/assets/mm2.png",
    "download": "https://drive.usercontent.google.com/u/0/uc?id=1GUtMP5_Ji4-oiB1YoV6vx0edu3nn19Uq&export=download",
    "category": "Client Mod",
-   "date": "2026-08-15"
+   "date": "2026-08-15",
+   "site": "https://hylex.hbmc.net/"
   },
   {
    "id": "famf",
@@ -40,7 +70,8 @@
    "image": "https://hylex.hbmc.net/assets/deer.png",
    "download": "https://drive.usercontent.google.com/u/0/uc?id=1_fGBDeRS3JgIgMZUdczHOmR4e_tZvnSK&export=download",
    "category": "Client Mod",
-   "date": "2026-08-19"
+   "date": "2026-08-19",
+   "site": "https://hylex.hbmc.net/"
   },
   {
    "id": "wool",
@@ -50,7 +81,8 @@
    "image": "https://hylex.hbmc.net/assets/wool.png",
    "download": "https://drive.usercontent.google.com/download?id=1zpAQyfrhut3SE5MnYANtGf1IV0tfxuck&export=download&authuser=0&confirm=t&uuid=7e122e5f-c423-4c47-aaf5-c39e9729f426&at=AMrWOn1xoy7_m6gIZbABTq4jjnzO:1788911798569",
    "category": "Client Mod",
-   "date": "2026-09-08"
+   "date": "2026-09-08",
+   "site": "https://hylex.hbmc.net/"
   },
   {
    "id": "playime",
@@ -60,7 +92,8 @@
    "image": "https://hylex.hbmc.net/assets/clock.png",
    "download": "https://drive.usercontent.google.com/u/0/uc?id=1AFdZHdY3-HtZ6Ezzloc-CYH_MyfKJDGI&export=download",
    "category": "Client Mod",
-   "date": "2026-08-20"
+   "date": "2026-08-20",
+   "site": "https://hylex.hbmc.net/"
   },
   {
    "id": "furnace",
@@ -70,7 +103,8 @@
    "image": "https://hylex.hbmc.net/assets/furnace.png",
    "download": "https://drive.usercontent.google.com/download?id=1WcH4-BXwJ6wLXMoYx7CTi4868aTAU6tp&export=download&authuser=0&confirm=t&uuid=bab05271-f6de-4400-bff2-ac32c12f9ac8&at=AFYLz4OavBGewwqZKZKY9XBWnoOQ:1788113539759",
    "category": "Client Mod",
-   "date": "2026-08-30"
+   "date": "2026-08-30",
+   "site": "https://hylex.hbmc.net/"
   },
   {
    "id": "randomitem",
@@ -80,7 +114,8 @@
    "image": "https://hylex.hbmc.net/assets/randomitems.png",
    "download": "https://drive.usercontent.google.com/download?id=13Sv-vGGAVPQWUEq77_0f-7XE08Emoqcs&export=download&authuser=0&confirm=t&uuid=8ff8e14f-9a5c-4c1e-80be-61a1dea4eaf1&at=AFYLz4NEuK9OrDUSEFMwvK-LUEim:1787795933332",
    "category": "Client Mod",
-   "date": "2026-08-26"
+   "date": "2026-08-26",
+   "site": "https://hylex.hbmc.net/"
   }
  ]
 }

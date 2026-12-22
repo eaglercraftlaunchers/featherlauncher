@@ -1,4 +1,4 @@
-# Refreshes data/hylex-mods.json, the backup copy of Hylex's mod list (the Mods page reads hylex.hbmc.net live
+# Refreshes data/hylex-mods.json, the backup copy of Hylex's mod lists (the Mods page reads hylex.space and hylex.hbmc.net live
 # and only uses this when that fails). Runs every 6 hours; run it by hand from the Actions tab with "Run workflow".
 name: Update Hylex mods
 on:
