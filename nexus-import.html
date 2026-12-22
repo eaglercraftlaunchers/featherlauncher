@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Send to Eaglercraft Nexus · FeatherLauncher</title>
+<style>
+  html,body{margin:0;height:100%;background:#0b0b0d;color:#e9e6ee;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{min-height:100%;display:grid;place-items:center;padding:24px;box-sizing:border-box;text-align:center}
+  h1{font-size:20px;margin:0 0 10px}
+  p{margin:0;color:#a9a3b1;max-width:420px}
+  .spin{width:34px;height:34px;margin:0 auto 18px;border-radius:50%;border:3px solid #2a2530;border-top-color:#9d4fe0;animation:s 1s linear infinite}
+  .done .spin{display:none}
+  @keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<!-- Eaglercraft Nexus (eaglercraftlaunchers.github.io/eaglercraftnexus/) opens this page in a small window when a player
+     chooses "Import from Feather". Browsers keep each site's saved data apart, so Nexus can't read what FeatherLauncher
+     saved here; this page reads it and hands it to the Nexus window that opened it, and to nothing else (the message
+     is addressed to Nexus's site only). Nothing here is changed or deleted. What is sent:
+       - username ("eag.name") and skin ("eag.skin")
+       - recently played and favourite versions ("eag.recent", "eag.favs")
+       - each game's own settings, server list and relays ("<namespace>.g", ".s", ".r" in localStorage)
+       - every singleplayer world on this site, packed by js/worlds.js the same way as a world backup
+     Downloaded game files are not sent: Nexus downloads its own copies. -->
+<main><div><div class="spin"></div><h1>Sending your Feather data to Eaglercraft Nexus</h1><p id="msg">Getting things ready…</p></div></main>
+<script src="js/skins.js?v=3"></script>
+<script src="js/worlds.js?v=1"></script>
+<script>
+(function () {
+  const NEXUS = "https://eaglercraftlaunchers.github.io";
+  const msg = t => { document.getElementById("msg").textContent = t; };
+  const finish = t => { document.body.classList.add("done"); msg(t); };
+  if (!window.opener) return finish("Open this from Eaglercraft Nexus: Settings, then Import from Feather.");
+
+  let started = false;
+  addEventListener("message", async e => {
+    if (e.origin !== NEXUS || !e.data || e.data.type !== "nexus-import-hello" || started) return;
+    started = true;
+    const tell = d => { try { e.source.postMessage(d, NEXUS); } catch (err) {} };
+    try {
+      const data = await gather(t => { msg(t); tell({type: "feather-export-progress", text: t}); });
+      tell(Object.assign({type: "feather-export"}, data));
+      finish("Done. Finish the import in Nexus. This window closes by itself.");
+      setTimeout(() => window.close(), 1200);
+    } catch (err) {
+      tell({type: "feather-export-error", error: String(err && err.message || err)});
+      finish("Something went wrong: " + (err && err.message || err));
+    }
+  });
+  /* say hello until Nexus answers (it may still be loading its listener) */
+  let tries = 0;
+  const ping = () => { if (started || tries++ > 40) return; try { window.opener.postMessage({type: "feather-export-ready"}, NEXUS); } catch (e) {} setTimeout(ping, 250); };
+  ping();
+
+  async function gather(step) {
+    const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+    const json = k => { try { return JSON.parse(get(k)); } catch (e) { return null; } };
+    const keys = {};
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (/^_eaglercraft[\w.-]*\.[gsr]$/.test(k)) keys[k] = localStorage.getItem(k);
+      }
+    } catch (e) {}
+    step("Looking for worlds…");
+    const worlds = [];
+    if (window.FWorlds) {
+      let list = [];
+      try { list = await FWorlds.list(); } catch (e) { console.warn("[nexus-import]", e); }
+      for (let i = 0; i < list.length; i++) {
+        step("Packing world " + (i + 1) + " of " + list.length + ": " + list[i].name);
+        try { const pk = await FWorlds.pack(list[i]); worlds.push({blob: pk.blob, meta: pk.meta}); }
+        catch (e) { console.warn("[nexus-import]", list[i].name, e); }
+      }
+    }
+    return {v: 1, at: Date.now(), name: get("eag.name") || "", skin: json("eag.skin"),
+      recent: json("eag.recent") || [], favs: json("eag.favs") || [], keys, worlds};
+  }
+})();
+</script>
+</body>
+</html>
