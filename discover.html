@@ -55,7 +55,7 @@
         <label class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span class="sr">Search mods</span><input id="mq" type="search" placeholder="Search mods by name, author..." autocomplete="off"></label>
         <label class="vsort"><span class="sr">Sort</span><select id="msort"><option value="new">Recently updated</option><option value="name">Name A to Z</option><option value="site">Hylex's order</option></select></label>
       </div>
-      <p class="mcredit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><span>All of these mods are made by their authors and published on <a href="https://hylex.hbmc.net/" target="_blank" rel="noopener">hylex.hbmc.net</a> by the Hylex Clients team. FeatherLauncher only lists them: downloads go to Hylex's own links. Need help installing, or made a mod? Ask in the <a href="https://discord.gg/kzGPAuY6GQ" target="_blank" rel="noopener">Hylex Discord</a> or <a href="https://forms.gle/wnMVx46mTPR687C4A" target="_blank" rel="noopener">upload it to Hylex</a>.</span></p>
+      <p class="mcredit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z"/><path d="m9 12 2 2 4-4"/></svg><span>All of these mods are made by their authors and published on <a href="https://hylex.space/" target="_blank" rel="noopener">hylex.space</a> and <a href="https://hylex.hbmc.net/" target="_blank" rel="noopener">hylex.hbmc.net</a> by the Hylex Clients team. FeatherLauncher only lists them: downloads go to Hylex's own links. Need help installing, or made a mod? Ask in the <a href="https://discord.gg/kzGPAuY6GQ" target="_blank" rel="noopener">Hylex Discord</a> or <a href="https://forms.gle/wnMVx46mTPR687C4A" target="_blank" rel="noopener">upload it to Hylex</a>.</span></p>
       <p class="snote" id="msnote" role="status">Loading mods from Hylex...</p>
       <div class="mgrid" id="mmgrid"></div>
       </div>
@@ -115,7 +115,7 @@
 <script src="js/dropdown.js?v=1"></script>
 <script src="js/client-sizes.js"></script>
 <script src="js/topservers.js"></script>
-<script src="js/hylex.js"></script>
+<script src="js/hylex.js?v=2"></script>
 <script src="js/eaglerinth.js"></script>
 <script>
 {
@@ -133,35 +133,30 @@ function render(){
     <div class="mart">${m.image ? `<img src="${esc(m.image)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:${esc(JSON.stringify(m.name.charAt(0)))}}))">` : `<span>${esc(m.name.charAt(0))}</span>`}
       ${m.date && isNew(m.date) ? `<span class="mver">NEW</span>` : ""}</div>
     <div class="mbody"><h3>${esc(m.name)}</h3>
-      ${m.author ? `<div class="mby">by ${esc(m.author)} · on <a href="${esc(HYLEX.SITE)}" target="_blank" rel="noopener">Hylex</a></div>` : ""}
+      <div class="mby">${m.author ? `by ${esc(m.author)} · on` : "On"} <a href="${esc(m.site)}" target="_blank" rel="noopener">${esc(HYLEX.host(m.site))}</a></div>
       ${m.description ? `<p>${esc(m.description)}</p>` : ""}
       <div class="schips">${m.category ? `<span class="schip" data-count>${esc(m.category)}</span>` : ""}${m.date ? `<span class="schip">Updated ${esc(day(m.date))}</span>` : ""}</div>
       <div class="sacts">${m.download ? `<a class="sjoin" href="${esc(m.download)}" target="_blank" rel="noopener noreferrer" data-name="${esc(m.name)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>GET</a>` : ""}
-        <a class="sdet slink" href="${esc(HYLEX.SITE)}" target="_blank" rel="noopener">On Hylex</a></div>
+        <a class="sdet slink" href="${esc(m.site)}" target="_blank" rel="noopener">On Hylex</a></div>
     </div></article>`).join("");
   if (!shown.length) $("#mmgrid").innerHTML = mods.length ? `<p class="snote">No mods match that.</p>`
-    : `<div class="mempty"><h3>No mods yet</h3><p>Hylex hasn't listed any mods right now. Check back soon.</p><div class="sacts"><a class="sdet" href="https://hylex.hbmc.net/" target="_blank" rel="noopener">Visit Hylex</a></div></div>`;
+    : `<div class="mempty"><h3>No mods yet</h3><p>Hylex hasn't listed any mods right now. Check back soon.</p><div class="sacts"><a class="sdet" href="https://hylex.space/" target="_blank" rel="noopener">Visit Hylex</a></div></div>`;
 }
 
 async function load(fresh){
   $("#msnote").textContent = "Loading mods from Hylex...";
-  try {
-    const r = await fetch(HYLEX.SITE, {cache: fresh ? "reload" : "default"});
+  let saved = null;
+  const got = await HYLEX.load(async site => {
+    const r = await fetch(site, {cache: fresh ? "reload" : "default"});
     if (!r.ok) throw new Error(r.status);
-    const live = HYLEX.parse(await r.text());
-    if (!live.length) throw new Error("empty");
-    mods = live;
-    $("#msnote").textContent = `${mods.length} mod${mods.length === 1 ? "" : "s"}, live from hylex.hbmc.net.`;
-  } catch (e) {
-    try {
-      const d = await (await fetch("data/hylex-mods.json", {cache: "no-cache"})).json();
-      mods = d.mods || [];
-      $("#msnote").textContent = `Couldn't reach Hylex right now, so this is a saved copy from ${new Date(d.updated).toLocaleDateString()}. Press Refresh to try again.`;
-    } catch (e2) {
-      mods = [];
-      $("#msnote").textContent = "Couldn't reach Hylex right now. Press Refresh to try again.";
-    }
-  }
+    return r.text();
+  }, async () => { saved = await (await fetch("data/hylex-mods.json", {cache: "no-cache"})).json(); return saved.mods || []; });
+  mods = got.mods;
+  const names = l => l.map(HYLEX.host).join(" and "), live = HYLEX.SITES.filter(s => !got.failed.includes(s));
+  const count = `${mods.length} mod${mods.length === 1 ? "" : "s"}`;
+  $("#msnote").textContent = !got.failed.length ? `${count}, live from ${names(live)}.`
+    : !mods.length ? "Couldn't reach Hylex right now. Press Refresh to try again."
+    : `${count}${live.length ? `, live from ${names(live)}` : ""}. Couldn't reach ${names(got.failed)} right now${saved ? `, so those are a saved copy from ${new Date(saved.updated).toLocaleDateString()}` : ""}. Press Refresh to try again.`;
   render();
 }
 $("#mq").addEventListener("input", render);
@@ -378,7 +373,7 @@ $("#egrid").addEventListener("click", async e => {
 {
 /* Mods, Texture packs and Servers as tabs. discover.html#mods, #texture-packs and #servers open a tab directly. */
 const $ = s => document.querySelector(s);
-const SUB = {mods: 'Eaglercraft mods, live from <a href="https://hylex.hbmc.net/" target="_blank" rel="noopener">Hylex</a> and <a href="https://www.eaglerinth.xyz" target="_blank" rel="noopener">Eaglerinth</a>.',
+const SUB = {mods: 'Eaglercraft mods, live from <a href="https://hylex.space/" target="_blank" rel="noopener">Hylex</a> and <a href="https://www.eaglerinth.xyz" target="_blank" rel="noopener">Eaglerinth</a>.',
   servers: 'Top Eaglercraft servers, ranked by <a href="https://topeaglerservers.com" target="_blank" rel="noopener">TopEaglerServers</a>. Join opens them in any client that can join.',
   "texture-packs": 'Texture packs that work in Eaglercraft, live from <a href="https://modrinth.com/resourcepacks" target="_blank" rel="noopener">Modrinth</a>. Every pack belongs to its creator.'};
 let cur = null, packsDone = false, serversDone = false;

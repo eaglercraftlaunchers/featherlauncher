@@ -21,6 +21,10 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2026-12-22-hylex", title: "New Hylex mods", items: [
+    "New mods from Hylex's new site, hylex.space: Farmers Delight, Mutant More and Biomes O Plenty.",
+    "Find them under Discover, then Mods. The list loads live, so new Hylex mods show up by themselves."
+  ]},
   {id: "2026-12-21-touch", title: "Play on phones and tablets", items: [
     "The launcher now fits phones and tablets, with a bottom bar on phones and bigger buttons for fingers.",
     "Games get on-screen controls on a touch screen: a stick to walk, drag to look, tap to hit, hold to break, and buttons to jump, sneak, place, open your inventory and chat.",
