@@ -7,6 +7,7 @@
 (function (root) {
   /* newest site first: if both list a mod with the same name, the first one wins */
   const SITES = ["https://hylex.space/", "https://hylex.hbmc.net/"];
+  const GAME_FILE = "HTML game file", MOD_FILE = ".jar";
   function parse(html, site){
     const m = /const\s+mods\s*=\s*\[([\s\S]*?)\]\s*;/.exec(html);
     if (!m) return [];
@@ -18,6 +19,10 @@
       if (!mod.name) continue;
       if (mod.desc && !mod.description) mod.description = mod.desc; // hylex.space calls it desc
       delete mod.desc;
+      /* Hylex's "Client Mod" means the download is a whole game (one HTML file) with the mod already in it */
+      if (/^client mod$/i.test(mod.category || "")) mod.category = GAME_FILE;
+      /* hylex.space gives its mods no label; they are plain mod files */
+      if (!mod.category && site === "https://hylex.space/") mod.category = MOD_FILE;
       for (const k of ["image", "download"]) if (mod[k]) try {
         const u = new URL(mod[k], site);
         if (!/^https?:$/.test(u.protocol)) throw 0;
@@ -42,5 +47,5 @@
     const mods = lists.flat().filter(m => { const k = m.name.trim().toLowerCase(); return !seen.has(k) && seen.add(k); });
     return {mods, failed};
   }
-  root.HYLEX = {SITES, SITE: SITES[0], parse, load, host: s => new URL(s).host};
+  root.HYLEX = {GAME_FILE, MOD_FILE, SITES, SITE: SITES[0], parse, load, host: s => new URL(s).host};
 })(typeof window !== "undefined" ? window : globalThis);
