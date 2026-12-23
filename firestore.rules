@@ -118,10 +118,12 @@ service cloud.firestore {
     }
     // audit/<id> = {by, byName, act, target, note, t}: a log of every admin action on admin.html, written in the same
     // commit as the action. Only admins read it or add to it, and nobody can change or delete an entry.
+    // Entries made on Nexus's admin page also have app: 'nexus'.
     match /audit/{id} {
       allow read: if isAdmin();
       allow create: if isAdmin() && id.matches('[A-Za-z0-9]{12,30}')
-        && request.resource.data.keys().hasOnly(['by', 'byName', 'act', 'target', 'note', 't'])
+        && request.resource.data.keys().hasOnly(['by', 'byName', 'act', 'target', 'note', 't', 'app'])
+        && request.resource.data.get('app', 'nexus') == 'nexus'
         && request.resource.data.by == request.auth.uid
         && request.resource.data.byName is string && request.resource.data.byName.size() <= 40
         && request.resource.data.act in ['ban', 'unban', 'done', 'delete']
@@ -150,6 +152,29 @@ service cloud.firestore {
     // Anyone can read the counts. Writes can only start a count at 1 or add exactly 1 to it.
     match /plays/{build} {
       allow read: if true;
+      allow create: if build.matches('[a-z0-9-]{1,60}')
+        && request.resource.data.keys().hasOnly(['n', 'v', 'b'])
+        && request.resource.data.n == 1
+        && request.resource.data.v is string && request.resource.data.v.size() <= 40
+        && request.resource.data.b is string && request.resource.data.b.size() <= 40;
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(['n'])
+        && request.resource.data.n == resource.data.n + 1;
+    }
+    // Eaglercraft Nexus's own problem reports and play counter (js/feedback.js in the eaglercraftnexus repo), kept apart
+    // from Feather's. Same checks as reports and plays above, except that only the owner can read the counts.
+    match /nexusreports/{id} {
+      allow read, delete: if isAdmin();
+      allow create: if id.matches('[a-z0-9]{8,24}')
+        && request.resource.data.keys().hasOnly(['v', 'b', 'kind', 'text', 'info', 't'])
+        && request.resource.data.v is string && request.resource.data.v.size() <= 40
+        && request.resource.data.b is string && request.resource.data.b.size() <= 40
+        && request.resource.data.kind is string && request.resource.data.kind.size() <= 60
+        && request.resource.data.text is string && request.resource.data.text.size() >= 15 && request.resource.data.text.size() <= 1200
+        && request.resource.data.info is string && request.resource.data.info.size() <= 600
+        && request.resource.data.t == request.time;
+    }
+    match /nexusplays/{build} {
+      allow read: if isAdmin();
       allow create: if build.matches('[a-z0-9-]{1,60}')
         && request.resource.data.keys().hasOnly(['n', 'v', 'b'])
         && request.resource.data.n == 1
