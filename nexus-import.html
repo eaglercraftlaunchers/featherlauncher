@@ -8,52 +8,130 @@
 <style>
   html,body{margin:0;height:100%;background:#0b0b0d;color:#e9e6ee;font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
   main{min-height:100%;display:grid;place-items:center;padding:24px;box-sizing:border-box;text-align:center}
+  main>div{width:min(380px,100%)}
   h1{font-size:20px;margin:0 0 10px}
-  p{margin:0;color:#a9a3b1;max-width:420px}
+  p{margin:0 0 12px;color:#a9a3b1}
+  b{color:#e9e6ee}
   .spin{width:34px;height:34px;margin:0 auto 18px;border-radius:50%;border:3px solid #2a2530;border-top-color:#9d4fe0;animation:s 1s linear infinite}
-  .done .spin{display:none}
+  .done .spin,.ask .spin{display:none}
   @keyframes s{to{transform:rotate(360deg)}}
+  form{display:flex;flex-direction:column;gap:10px;margin-top:6px;text-align:left}
+  input{height:42px;border-radius:9px;border:1px solid #2f2a35;background:#151418;color:#e9e6ee;padding:0 12px;font:inherit}
+  input[readonly]{color:#a9a3b1}
+  button{height:42px;border-radius:9px;border:1px solid #9b5be6;background:linear-gradient(180deg,#8f45dc,#7232bf);color:#fff;font:600 15px system-ui,sans-serif;cursor:pointer}
+  button.plain{background:#17161a;border-color:#2f2a35;color:#e9e6ee}
+  button:disabled{opacity:.6;cursor:default}
+  .err{color:#ff8e8e;min-height:1.4em;margin:0}
 </style>
 </head>
 <body>
 <!-- Eaglercraft Nexus (eaglercraftlaunchers.github.io/eaglercraftnexus/) opens this page in a small window when a player
      chooses "Import from Feather". Browsers keep each site's saved data apart, so Nexus can't read what FeatherLauncher
      saved here; this page reads it and hands it to the Nexus window that opened it, and to nothing else (the message
-     is addressed to Nexus's site only). Nothing here is changed or deleted. What is sent:
+     is addressed to Nexus's site only). Nothing here is changed or deleted.
+
+     Only to the same person: Nexus says which account it's signed in to, and the data is sent only when FeatherLauncher
+     in this browser is signed in to that same account (same Firebase project, so the account ids match). Otherwise this
+     page asks the player to sign in here with that account: Google for a Google account, or the email and password for
+     an account made in Nexus with email (FeatherLauncher itself only offers Google, but the account is the same one).
+
+     What is sent:
        - username ("eag.name") and skin ("eag.skin")
        - recently played and favourite versions ("eag.recent", "eag.favs")
        - each game's own settings, server list and relays ("<namespace>.g", ".s", ".r" in localStorage)
        - every singleplayer world on this site, packed by js/worlds.js the same way as a world backup
      Downloaded game files are not sent: Nexus downloads its own copies. -->
-<main><div><div class="spin"></div><h1>Sending your Feather data to Eaglercraft Nexus</h1><p id="msg">Getting things ready…</p></div></main>
+<main><div id="box"><div class="spin"></div><h1>Sending your Feather data to Eaglercraft Nexus</h1><p id="msg">Getting things ready…</p></div></main>
 <script src="js/skins.js?v=3"></script>
 <script src="js/worlds.js?v=1"></script>
 <script>
 (function () {
   const NEXUS = "https://eaglercraftlaunchers.github.io";
-  const msg = t => { document.getElementById("msg").textContent = t; };
-  const finish = t => { document.body.classList.add("done"); msg(t); };
+  const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
+  const CFG = {apiKey: "AIzaSyADEYd26wKDZPGBy0tG_KyStpOYIokHWH8", authDomain: "featherlauncher-30f99.firebaseapp.com", projectId: "featherlauncher-30f99",
+    appId: "1:514294551128:web:35f931fd64bcbe3684b02d", sameSiteAuth: ["featherlauncher.pages.dev", "featherlauncher.eaglercraftlaunchers.workers.dev", "featherlauncher.vercel.app"]};
+  const WHY = {
+    "auth/invalid-credential": "Wrong password.", "auth/wrong-password": "Wrong password.", "auth/missing-password": "Type your password.",
+    "auth/too-many-requests": "Too many tries. Wait a minute and try again.", "auth/user-not-found": "There's no account with that email.",
+    "auth/popup-blocked": "Your browser blocked the Google window. Allow pop-ups for this site and try again.",
+    "auth/popup-closed-by-user": "The Google window was closed before you signed in.", "auth/cancelled-popup-request": "The Google window was closed before you signed in.",
+    "auth/network-request-failed": "Couldn't reach the account server. Check your internet, or turn off your ad blocker for this site."
+  };
+  const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const box = document.getElementById("box");
+  const msg = t => { const m = document.getElementById("msg"); if (m) m.textContent = t; };
+  const finish = t => { document.body.className = "done"; box.innerHTML = `<div class="spin"></div><h1>Eaglercraft Nexus import</h1><p id="msg"></p>`; msg(t); };
   if (!window.opener) return finish("Open this from Eaglercraft Nexus: Settings, then Import from Feather.");
 
-  let started = false;
-  addEventListener("message", async e => {
+  let started = false, nexus = null, tell = () => {};
+  addEventListener("message", e => {
     if (e.origin !== NEXUS || !e.data || e.data.type !== "nexus-import-hello" || started) return;
     started = true;
-    const tell = d => { try { e.source.postMessage(d, NEXUS); } catch (err) {} };
-    try {
-      const data = await gather(t => { msg(t); tell({type: "feather-export-progress", text: t}); });
-      tell(Object.assign({type: "feather-export"}, data));
-      finish("Done. Finish the import in Nexus. This window closes by itself.");
-      setTimeout(() => window.close(), 1200);
-    } catch (err) {
-      tell({type: "feather-export-error", error: String(err && err.message || err)});
-      finish("Something went wrong: " + (err && err.message || err));
-    }
+    tell = d => { try { e.source.postMessage(d, NEXUS); } catch (err) {} };
+    nexus = {uid: String(e.data.uid || ""), email: String(e.data.email || ""), via: e.data.via === "email" ? "email" : "Google"};
+    if (!nexus.uid) { tell({type: "feather-export-denied", reason: "nexus-signed-out"}); return finish("Sign in to Nexus first, then import again."); }
+    check().catch(fail);
   });
   /* say hello until Nexus answers (it may still be loading its listener) */
   let tries = 0;
   const ping = () => { if (started || tries++ > 40) return; try { window.opener.postMessage({type: "feather-export-ready"}, NEXUS); } catch (e) {} setTimeout(ping, 250); };
   ping();
+
+  /* ---------- the account check ---------- */
+  let A = null, auth = null;
+  async function check() {
+    msg("Checking which account Feather is signed in to…");
+    if (!auth) {
+      const [{initializeApp}, mod] = await Promise.all(["app", "auth"].map(m => import(SDK + "firebase-" + m + ".js")));
+      A = mod;
+      const conf = Object.assign({}, CFG);
+      if (CFG.sameSiteAuth.includes(location.hostname)) conf.authDomain = location.host;
+      auth = A.getAuth(initializeApp(conf));
+      await auth.authStateReady();
+    }
+    const u = auth.currentUser;
+    if (u && u.uid === nexus.uid) return send();
+    tell({type: "feather-export-waiting", text: "Sign in to Feather in the small window with the same account you use in Nexus."});
+    signInForm(u);
+  }
+  function signInForm(other) {
+    document.body.className = "ask";
+    const who = nexus.email ? `<b>${esc(nexus.email)}</b>` : "the account you use in Nexus";
+    box.innerHTML = `<h1>Sign in to Feather to import</h1>
+      <p>${other ? `Feather is signed in to a different account${other.email ? " (" + esc(other.email) + ")" : ""}. ` : "Feather isn't signed in. "}Your Feather data goes to Nexus only when both are signed in to the same account: ${who}.</p>
+      ${nexus.via === "email"
+        ? `<form id="f"><input type="email" value="${esc(nexus.email)}" readonly aria-label="Email"><input type="password" id="pw" placeholder="Your Nexus password" autocomplete="current-password" aria-label="Password"><p class="err" id="err"></p><button id="go">Sign in and import</button></form>`
+        : `<form id="f"><p class="err" id="err"></p><button id="go">Sign in with Google</button></form>`}
+      <p style="margin-top:14px;font-size:13px">This signs you in to Feather in this browser too.</p>`;
+    const err = t => { document.getElementById("err").textContent = t || ""; };
+    const go = document.getElementById("go");
+    if (nexus.via === "email") setTimeout(() => document.getElementById("pw").focus(), 30);
+    document.getElementById("f").onsubmit = async ev => {
+      ev.preventDefault(); err(""); go.disabled = true;
+      try {
+        if (auth.currentUser && auth.currentUser.uid !== nexus.uid) await A.signOut(auth);
+        if (nexus.via === "email") await A.signInWithEmailAndPassword(auth, nexus.email, document.getElementById("pw").value);
+        else { const p = new A.GoogleAuthProvider(); p.setCustomParameters(nexus.email ? {prompt: "select_account", login_hint: nexus.email} : {prompt: "select_account"}); await A.signInWithPopup(auth, p); }
+        if (auth.currentUser && auth.currentUser.uid === nexus.uid) return send();
+        err("That's a different account from the one you use in Nexus" + (nexus.email ? " (" + nexus.email + ")" : "") + ". Try again with that one.");
+      } catch (e) { console.warn("[nexus-import]", e); err(WHY[e && e.code] || "Sign-in didn't work" + (e && e.code ? " (" + e.code + ")" : "") + ". Try again."); }
+      go.disabled = false;
+    };
+  }
+
+  /* ---------- sending ---------- */
+  async function send() {
+    document.body.className = "";
+    box.innerHTML = `<div class="spin"></div><h1>Sending your Feather data to Eaglercraft Nexus</h1><p id="msg">Getting things ready…</p>`;
+    const data = await gather(t => { msg(t); tell({type: "feather-export-progress", text: t}); });
+    tell(Object.assign({type: "feather-export", uid: auth.currentUser.uid}, data));
+    finish("Done. Finish the import in Nexus. This window closes by itself.");
+    setTimeout(() => window.close(), 1200);
+  }
+  function fail(err) {
+    tell({type: "feather-export-error", error: String(err && err.message || err)});
+    finish("Something went wrong: " + (err && err.message || err) + ". If you use an ad blocker, turn it off for this site and try again.");
+  }
 
   async function gather(step) {
     const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -76,7 +154,7 @@
         catch (e) { console.warn("[nexus-import]", list[i].name, e); }
       }
     }
-    return {v: 1, at: Date.now(), name: get("eag.name") || "", skin: json("eag.skin"),
+    return {v: 2, at: Date.now(), name: get("eag.name") || "", skin: json("eag.skin"),
       recent: json("eag.recent") || [], favs: json("eag.favs") || [], keys, worlds};
   }
 })();

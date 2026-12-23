@@ -52,10 +52,10 @@ async function start() {
   /* Firestore through its plain web address (REST) instead of the Firestore library: it's smaller and
      ad blockers / privacy extensions don't block it (some block the library's live connection). */
   const DOC = uid => `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/(default)/documents/users/${uid}`;
-  async function api(method, uid, body) {
+  async function api(method, uid, body, query) {
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 12000);
     try {
-      const r = await fetch(DOC(uid), {method, signal: ctl.signal, headers: {"Authorization": "Bearer " + await auth.currentUser.getIdToken(), "Content-Type": "application/json"}, body: body && JSON.stringify(body)});
+      const r = await fetch(DOC(uid) + (query || ""), {method, signal: ctl.signal, headers: {"Authorization": "Bearer " + await auth.currentUser.getIdToken(), "Content-Type": "application/json"}, body: body && JSON.stringify(body)});
       if (r.status === 404) return null;
       if (!r.ok) throw Object.assign(new Error("HTTP " + r.status), {code: r.status === 403 ? "permission-denied" : "http-" + r.status});
       return r.json();
@@ -63,8 +63,12 @@ async function start() {
     finally { clearTimeout(t); }
   }
   const getCloud = async uid => { const d = await api("GET", uid); if (!d || !d.fields) return null;
-    return {settings: d.fields.settings ? d.fields.settings.stringValue : "{}", updated: +(d.fields.updated && (d.fields.updated.integerValue || d.fields.updated.doubleValue) || 0)}; };
-  const putCloud = (uid, settings, updated) => api("PATCH", uid, {fields: {settings: {stringValue: settings}, updated: {integerValue: String(updated)}}});
+    return {settings: d.fields.settings ? d.fields.settings.stringValue : "{}", updated: +(d.fields.updated && (d.fields.updated.integerValue || d.fields.updated.doubleValue) || 0), feather: !!d.fields.feather}; };
+  /* updateMask: only these fields change, so the "feather" mark below (and anything Nexus adds) stays */
+  const putCloud = (uid, settings, updated) => api("PATCH", uid, {fields: {settings: {stringValue: settings}, updated: {integerValue: String(updated)}}}, "?updateMask.fieldPaths=settings&updateMask.fieldPaths=updated");
+  /* users/<uid>.feather = when this account was last used on FeatherLauncher. Eaglercraft Nexus shares these accounts and
+     reads it to offer "Moving over from FeatherLauncher? Import now" only to people who used Feather. Written whenever it's missing. */
+  const markFeather = uid => api("PATCH", uid, {fields: {feather: {integerValue: String(Date.now())}}}, "?updateMask.fieldPaths=feather").catch(e => console.warn("[account] feather mark", e));
 
   /* every settings write in this tab marks the device as having changes to upload */
   const mine = k => typeof k === "string" && k.startsWith(PREFIX);
@@ -91,6 +95,7 @@ async function start() {
   }
   async function sync(user, justSignedIn) {
     const cloud = await getCloud(user.uid);
+    if (!cloud || !cloud.feather) markFeather(user.uid);
     const otherAccount = ls.getItem(UID) !== user.uid;
     raw.set.call(ls, UID, user.uid);
     if (!cloud) return push();                                   /* first sign-in ever: this device's settings become the account's */
