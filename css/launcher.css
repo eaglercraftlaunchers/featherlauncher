@@ -1099,7 +1099,9 @@ a,button,.ibtn,.btn,[role=button]{-webkit-tap-highlight-color:transparent;touch-
   .user>span:first-child{min-width:0}
   .user b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
   /* one row of evenly spaced buttons that always fits the screen */
-  .rail{padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:0;justify-content:space-around;border-top:1px solid var(--line)}
+  /* fixed to the bottom of the screen: a sticky bar never sticks inside .app, which hides its overflow */
+  .rail{position:fixed;left:0;right:0;bottom:0;z-index:30;padding:4px 4px calc(4px + env(safe-area-inset-bottom));gap:0;justify-content:space-around;border-top:1px solid var(--line)}
+  .app{padding-bottom:calc(57px + env(safe-area-inset-bottom))}
   .rail .navg,.rail .rgroup:not(.bottom){display:contents}
   .rail .ibtn{flex:none;width:min(56px,calc((100vw - 16px) / 9));height:48px;border-radius:16px;position:relative}
   .rail .ibtn svg{width:22px;height:22px}
