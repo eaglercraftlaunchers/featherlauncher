@@ -102,7 +102,7 @@
       ${nexus.via === "email"
         ? `<form id="f"><input type="email" value="${esc(nexus.email)}" readonly aria-label="Email"><input type="password" id="pw" placeholder="Your Nexus password" autocomplete="current-password" aria-label="Password"><p class="err" id="err"></p><button id="go">Sign in and import</button></form>`
         : `<form id="f"><p class="err" id="err"></p><button id="go">Sign in with Google</button></form>`}
-      <p style="margin-top:14px;font-size:13px">This signs you in to Feather in this browser too.</p>`;
+      <p style="margin-top:14px;font-size:13px">This signs you in to Feather in this browser too. Your username, skin and recent versions come from your account anyway; signing in here adds the worlds and game settings saved in this browser. Don't need those? Close this window.</p>`;
     const err = t => { document.getElementById("err").textContent = t || ""; };
     const go = document.getElementById("go");
     if (nexus.via === "email") setTimeout(() => document.getElementById("pw").focus(), 30);
