@@ -68,7 +68,10 @@ async function start() {
   const putCloud = (uid, settings, updated) => api("PATCH", uid, {fields: {settings: {stringValue: settings}, updated: {integerValue: String(updated)}}}, "?updateMask.fieldPaths=settings&updateMask.fieldPaths=updated");
   /* users/<uid>.feather = when this account was last used on FeatherLauncher. Eaglercraft Nexus shares these accounts and
      reads it to offer "Moving over from FeatherLauncher? Import now" only to people who used Feather. Written whenever it's missing. */
-  const markFeather = uid => api("PATCH", uid, {fields: {feather: {integerValue: String(Date.now())}}}, "?updateMask.fieldPaths=feather").catch(e => console.warn("[account] feather mark", e));
+  /* users/<uid>.app = the launcher this account was first used in, written only when the account has no document yet.
+     Feather's admin.html counts it when there's no signups label (recordSignup below). */
+  const markFeather = (uid, first) => api("PATCH", uid, {fields: Object.assign({feather: {integerValue: String(Date.now())}}, first ? {app: {stringValue: "feather"}} : {})},
+    "?updateMask.fieldPaths=feather" + (first ? "&updateMask.fieldPaths=app" : "")).catch(e => console.warn("[account] feather mark", e));
 
   /* every settings write in this tab marks the device as having changes to upload */
   const mine = k => typeof k === "string" && k.startsWith(PREFIX);
@@ -95,7 +98,7 @@ async function start() {
   }
   async function sync(user, justSignedIn) {
     const cloud = await getCloud(user.uid);
-    if (!cloud || !cloud.feather) markFeather(user.uid);
+    if (!cloud || !cloud.feather) markFeather(user.uid, !cloud);
     const otherAccount = ls.getItem(UID) !== user.uid;
     raw.set.call(ls, UID, user.uid);
     if (!cloud) return push();                                   /* first sign-in ever: this device's settings become the account's */
@@ -120,7 +123,8 @@ async function start() {
     const made = Date.parse(user.metadata.creationTime), last = Date.parse(user.metadata.lastSignInTime);
     const via = user.providerData.some(p => p.providerId === "password") ? "email" : "google";
     /* remembered until it's saved, in case this first try fails */
-    if (justSignedIn && last - made < 10000) raw.set.call(ls, MADE_IN, user.uid + " " + APP);
+    if (justSignedIn && !(last - made > 60000))   /* "not later", so a missing last sign-in time counts as new */
+      raw.set.call(ls, MADE_IN, user.uid + " " + APP);
     const [who, where] = (ls.getItem(MADE_IN) || "").split(" ");
     const app = made < NEXUS_START ? "feather" : via === "email" ? "nexus" : who === user.uid ? where : "";
     if (!app) return;
