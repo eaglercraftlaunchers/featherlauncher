@@ -135,7 +135,7 @@ function render(){
     <div class="mbody"><h3>${esc(m.name)}</h3>
       <div class="mby">${m.author ? `by ${esc(m.author)} · on` : "On"} <a href="${esc(m.site)}" target="_blank" rel="noopener">${esc(HYLEX.host(m.site))}</a></div>
       ${m.description ? `<p>${esc(m.description)}</p>` : ""}
-      <div class="schips">${m.category ? `<span class="schip" data-count${m.category === HYLEX.GAME_FILE ? ` title="The whole game with the mod already in it. Open the file in your browser to play."` : m.category === HYLEX.MOD_FILE ? ` title="Only the mod file, not a game."` : ""}>${esc(m.category)}</span>` : ""}${m.date ? `<span class="schip">Updated ${esc(day(m.date))}</span>` : ""}</div>
+      <div class="schips" style="flex-direction:column;align-items:flex-start">${m.category ? `<span class="schip" data-count${m.category === HYLEX.GAME_FILE ? ` title="The whole game with the mod already in it. Open the file in your browser to play."` : m.category === HYLEX.MOD_FILE ? ` title="Only the mod file, not a game."` : ""}>${esc(m.category)}</span>` : ""}${m.date ? `<span class="schip">Updated ${esc(day(m.date))}</span>` : ""}</div>
       <div class="sacts">${m.download ? `<a class="sjoin" href="${esc(m.download)}" target="_blank" rel="noopener noreferrer" data-name="${esc(m.name)}"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 3h2v10l3.5-3.5 1.4 1.4L12 16.8l-5.9-5.9 1.4-1.4L11 13zM4 19h16v2H4z"/></svg>GET</a>` : ""}
         <a class="sdet slink" href="${esc(m.site)}" target="_blank" rel="noopener">On Hylex</a></div>
     </div></article>`).join("");
