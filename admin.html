@@ -221,6 +221,9 @@ async function load(){
 
 /* ---- Accounts ---- */
 const NEXUS_START = Date.parse("2026-12-21T16:19:07Z");   /* when Nexus got accounts; every older one was made in Feather */
+/* accounts made with email (so in Nexus) before labels were added, by the start of their ID, as seen in the Firebase
+   console on Dec 22, 2026. Nothing saved about them says so, and they only label themselves when that person comes back. */
+const EMAIL_BEFORE_LABELS = ["FD85756b", "2hG4"];
 /* every document of a collection, 1,000 at a time; with idsOnly the contents aren't downloaded */
 async function listAll(col, idsOnly){
   const out = []; let last = "";
@@ -240,7 +243,11 @@ async function loadAccounts(){
   try {
     const [users, signups] = await Promise.all([listAll("users", true), listAll("signups")]);
     const all = new Map();
-    for (const u of users){ const t = ms(u.createTime); all.set(u.name.split("/").pop(), {app: t < NEXUS_START ? "feather" : "unsure", via: "", t}); }
+    for (const u of users){
+      const t = ms(u.createTime), id = u.name.split("/").pop();
+      const mailed = t >= NEXUS_START && EMAIL_BEFORE_LABELS.some(x => id.startsWith(x));
+      all.set(id, {app: t < NEXUS_START ? "feather" : mailed ? "nexus" : "unsure", via: mailed ? "email" : "", t});
+    }
     for (const d of signups){ const x = C().row(d); all.set(x.id, {app: x.app, via: x.via, t: ms(x.t)}); }
     accounts = [...all].map(([id, a]) => Object.assign({id}, a)).sort((a, b) => b.t - a.t);
   } catch (e) { console.warn("[admin] accounts", e); accounts = null; accountsWhy = e.code === "permission-denied" ? "Counting accounts needs the newest firestore.rules (Firestore Database > Rules)." : "Couldn't load accounts. Reload to try again."; }
