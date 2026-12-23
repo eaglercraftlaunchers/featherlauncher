@@ -63,12 +63,23 @@ async function start() {
     finally { clearTimeout(t); }
   }
   const getCloud = async uid => { const d = await api("GET", uid); if (!d || !d.fields) return null;
-    return {settings: d.fields.settings ? d.fields.settings.stringValue : "{}", updated: +(d.fields.updated && (d.fields.updated.integerValue || d.fields.updated.doubleValue) || 0), feather: !!d.fields.feather}; };
+    return {settings: d.fields.settings ? d.fields.settings.stringValue : "{}", updated: +(d.fields.updated && (d.fields.updated.integerValue || d.fields.updated.doubleValue) || 0), feather: !!d.fields.feather, email: d.fields.email ? d.fields.email.stringValue : ""}; };
   /* updateMask: only these fields change, so the "feather" mark below (and anything Nexus adds) stays */
   const putCloud = (uid, settings, updated) => api("PATCH", uid, {fields: {settings: {stringValue: settings}, updated: {integerValue: String(updated)}}}, "?updateMask.fieldPaths=settings&updateMask.fieldPaths=updated");
-  /* users/<uid>.feather = when this account was last used on FeatherLauncher. Eaglercraft Nexus shares these accounts and
-     reads it to offer "Moving over from FeatherLauncher? Import now" only to people who used Feather. Written whenever it's missing. */
-  const markFeather = uid => api("PATCH", uid, {fields: {feather: {integerValue: String(Date.now())}}}, "?updateMask.fieldPaths=feather").catch(e => console.warn("[account] feather mark", e));
+  /* What admin.html needs to know about an account, kept on users/<uid>, which only its owner and the admin can read:
+     - feather: when it was first used here (Nexus saves its own, so an account used on both shows as one)
+     - app: the launcher it was first used in, only when the account has no document yet
+     - email: so the admin can tell accounts apart
+     Nexus also reads the feather mark, to offer "Moving over from FeatherLauncher? Import now" only to people who used Feather.
+     Only what's missing or changed is written. */
+  const mark = (user, cloud) => {
+    const f = {};
+    if (!cloud || !cloud.feather) f.feather = {integerValue: String(Date.now())};
+    if (!cloud) f.app = {stringValue: "feather"};
+    if (user.email && (!cloud || cloud.email !== user.email)) f.email = {stringValue: user.email};
+    const q = Object.keys(f).map(k => "updateMask.fieldPaths=" + k).join("&");
+    return q && api("PATCH", user.uid, {fields: f}, "?" + q).catch(e => console.warn("[account] marks", e));
+  };
 
   /* every settings write in this tab marks the device as having changes to upload */
   const mine = k => typeof k === "string" && k.startsWith(PREFIX);
@@ -95,7 +106,7 @@ async function start() {
   }
   async function sync(user, justSignedIn) {
     const cloud = await getCloud(user.uid);
-    if (!cloud || !cloud.feather) markFeather(user.uid);
+    mark(user, cloud);
     const otherAccount = ls.getItem(UID) !== user.uid;
     raw.set.call(ls, UID, user.uid);
     if (!cloud) return push();                                   /* first sign-in ever: this device's settings become the account's */
@@ -120,7 +131,8 @@ async function start() {
     const made = Date.parse(user.metadata.creationTime), last = Date.parse(user.metadata.lastSignInTime);
     const via = user.providerData.some(p => p.providerId === "password") ? "email" : "google";
     /* remembered until it's saved, in case this first try fails */
-    if (justSignedIn && last - made < 10000) raw.set.call(ls, MADE_IN, user.uid + " " + APP);
+    if (justSignedIn && !(last - made > 60000))   /* "not later", so a missing last sign-in time counts as new */
+      raw.set.call(ls, MADE_IN, user.uid + " " + APP);
     const [who, where] = (ls.getItem(MADE_IN) || "").split(" ");
     const app = made < NEXUS_START ? "feather" : via === "email" ? "nexus" : who === user.uid ? where : "";
     if (!app) return;

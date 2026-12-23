@@ -52,6 +52,9 @@
 .tiles.inset .aempty{padding:14px 16px;margin:0}
 .tag.feather{background:#0369a1;color:#fff}
 .tag.nexus{background:#7c3aed;color:#fff}
+.tag.same{background:#16a34a;color:#fff}
+.tnote{margin:12px 0 0;color:var(--mute);font-size:13px}
+.tnote:first-child{margin:0 0 14px}
 .tag.unsure{background:#3a3248}
 .tile em{display:block;font-style:normal;color:var(--mute);font-size:12.5px;margin-top:4px}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
@@ -88,11 +91,15 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
 .alog tr:first-child td{border-top:0}
 .alog td:first-child{color:var(--mute);white-space:nowrap;width:1%}
 .alog small{color:var(--mute)}
+.alog .tag{display:inline-block;white-space:nowrap}
 @media (max-width:860px){
   .adm{grid-template-columns:1fr}
   .anav{position:static;display:flex;overflow-x:auto;gap:4px;padding:8px}
   .anav button{width:auto;white-space:nowrap;flex:none}
   .anav hr{display:none}
+  #accList tr{display:block;padding:10px 0;border-top:1px solid var(--line)}
+  #accList tr:first-child{border-top:0}
+  #accList td{display:block;width:auto;padding:2px 0;border:0}
   .hb{grid-template-columns:minmax(0,110px) minmax(0,1fr) auto}
 }
 </style>
@@ -125,7 +132,7 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
               <div class="ahead"><h2><span class="cnt" id="oOpenN">0</span> Open reports</h2><button class="btn red sm" type="button" data-go="chat">Review queue ›</button></div>
               <div id="oQueue"><p class="aempty">Loading...</p></div>
             </div>
-            <div class="panel"><div class="ahead"><h2>Accounts made</h2><button class="btn ghost sm" type="button" data-go="accounts">See accounts ›</button></div><div class="tiles inset" id="oAcc"><p class="aempty">Loading...</p></div></div>
+            <div class="panel"><div class="ahead"><h2>Accounts made</h2><button class="btn ghost sm" type="button" data-go="accounts">See accounts ›</button></div><div class="tiles inset" id="oAcc"><p class="aempty">Loading...</p></div><p class="tnote" hidden></p></div>
             <div class="panel tiles" id="oTiles"></div>
             <div class="charts">
               <div class="panel chart"><div class="ahead"><h2>Reports per day</h2><b id="oRepT"></b></div><div id="oRepC"></div></div>
@@ -141,8 +148,8 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
           <div class="panel" id="tab-bans" hidden><div id="banList"><p class="aempty">Loading...</p></div></div>
           <div id="tab-accounts" hidden>
             <div class="panel tiles" id="accTiles"><p class="aempty" style="padding:16px">Loading...</p></div>
-            <div class="panel"><div class="ahead"><h2>Newest accounts</h2></div><div id="accList"></div>
-              <p class="aempty" style="font-size:13px">Feather and Nexus share the same accounts, so each one is counted once, where it was made. "Not sure" means it was made after Nexus got accounts (December 21, 2026) but before labels were added. Email ones move to Nexus the next time that person opens a launcher. To see whose account it is, search its ID in the Firebase console (Authentication &gt; Users).</p></div>
+            <div class="panel"><p class="tnote" hidden></p><div class="ahead"><h2>Newest accounts</h2></div><div id="accList"></div>
+              <p class="aempty" style="font-size:13px">Feather and Nexus share the same accounts. One used on both has the "Same account" tag and counts in Feather and in Nexus, but only once in All accounts. The tag shows up the next time that person opens the other launcher signed in. "Not sure" means it was made between December 21 and 23, 2026, after Nexus got accounts but before every account was labelled. Email ones move to Nexus the next time that person opens a launcher. An email shows up the next time that person opens a launcher signed in. Until then, search the ID in the Firebase console (Authentication &gt; Users).</p></div>
           </div>
           <div class="panel" id="tab-plays" hidden><div class="ahead"><h2>Plays by version</h2><b id="pTot" style="margin-left:auto"></b></div><div id="playList"></div><p class="aempty" style="font-size:13px">Counted since December 6, 2026, once per browser tab. The public version is on the <a href="stats.html">Stats page</a>.</p></div>
           <div class="panel" id="tab-audit" hidden><div class="ahead"><h2>Audit log</h2></div><div id="auditList"></div></div>
@@ -153,7 +160,7 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=47"></script>
+<script src="js/launcher.js?v=48"></script>
 <script src="js/chatfilter.js?v=1"></script>
 <script src="js/chat.js?v=1"></script>
 <script>
@@ -164,7 +171,7 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
    - chatreports, reports (problem reports), bans: as before
    - plays/<build> = {n, v, b}: launch counts (js/plays.js), the same data as stats.html
    - signups/<uid> = {app, via, t}: the launcher each account was made in (js/account.js here and in Nexus)
-     and the IDs and dates of users/<uid>, for accounts from before that label existed
+     and the IDs, dates and launcher marks (app, feather, nexus) and email of users/<uid>, for accounts without that label
    - audit/<id> = {by, byName, act, target, note, t}: every ban, unban, "mark done" and delete made here is
      written in the same commit as the change itself, so the log can't miss one. Nobody can edit or delete it. */
 {
@@ -221,15 +228,16 @@ async function load(){
 
 /* ---- Accounts ---- */
 const NEXUS_START = Date.parse("2026-12-21T16:19:07Z");   /* when Nexus got accounts; every older one was made in Feather */
+const FEATHER_MARKS = Date.parse("2026-12-23T07:00:00Z");   /* Feather writes users/<uid>.feather (js/account.js) since then */
 /* accounts made with email (so in Nexus) before labels were added, by the start of their ID, as seen in the Firebase
    console on Dec 22, 2026. Nothing saved about them says so, and they only label themselves when that person comes back. */
 const EMAIL_BEFORE_LABELS = ["FD85756b", "2hG4"];
-/* every document of a collection, 1,000 at a time; with idsOnly the contents aren't downloaded */
-async function listAll(col, idsOnly){
+/* every document of a collection, 1,000 at a time; with fields, only those are downloaded */
+async function listAll(col, fields){
   const out = []; let last = "";
   for (;;){
     const res = await A().call(s, A().base() + ":runQuery", "POST", {structuredQuery: {from: [{collectionId: col}],
-      select: idsOnly ? {fields: [{fieldPath: "__name__"}]} : undefined,
+      select: fields ? {fields: fields.map(fieldPath => ({fieldPath}))} : undefined,
       orderBy: [{field: {fieldPath: "__name__"}, direction: "ASCENDING"}],
       startAt: last ? {values: [{referenceValue: last}], before: false} : undefined, limit: 1000}});
     const docs = (res || []).filter(r => r.document).map(r => r.document);
@@ -241,15 +249,21 @@ async function listAll(col, idsOnly){
 /* read once per visit, not after every admin action like the rest, because it reads one document per account */
 async function loadAccounts(){
   try {
-    const [users, signups] = await Promise.all([listAll("users", true), listAll("signups")]);
+    const [users, signups] = await Promise.all([listAll("users", ["app", "feather", "nexus", "email"]), listAll("signups")]);
     const all = new Map();
     for (const u of users){
-      const t = ms(u.createTime), id = u.name.split("/").pop();
-      const mailed = t >= NEXUS_START && EMAIL_BEFORE_LABELS.some(x => id.startsWith(x));
-      all.set(id, {app: t < NEXUS_START ? "feather" : mailed ? "nexus" : "unsure", via: mailed ? "email" : "", t});
+      const t = ms(u.createTime), x = C().row(u), mailed = t >= NEXUS_START && EMAIL_BEFORE_LABELS.some(p => x.id.startsWith(p));
+      /* since FEATHER_MARKS, Feather marks an account the moment it's first used there, so no mark by then means Nexus */
+      const app = t < NEXUS_START ? "feather" : mailed ? "nexus" : APPS[x.app] ? x.app
+        : t >= FEATHER_MARKS ? (+x.feather && +x.feather < t + 5 * 6e4 ? "feather" : "nexus") : "unsure";
+      all.set(x.id, {app, via: mailed ? "email" : "", t, email: x.email || "", on: {feather: !!x.feather, nexus: !!x.nexus}});
     }
-    for (const d of signups){ const x = C().row(d); all.set(x.id, {app: x.app, via: x.via, t: ms(x.t)}); }
-    accounts = [...all].map(([id, a]) => Object.assign({id}, a)).sort((a, b) => b.t - a.t);
+    for (const d of signups){ const x = C().row(d); all.set(x.id, Object.assign({on: {}, email: ""}, all.get(x.id), {app: x.app, via: x.via, t: ms(x.t)})); }
+    /* on: every launcher the account is used on, the one it was made in included. "Not sure" only if there's none. */
+    accounts = [...all].map(([id, a]) => {
+      const on = ["feather", "nexus"].filter(k => a.app === k || a.on[k]);
+      return {id, app: a.app, via: a.via, t: a.t, email: a.email, on: on.length ? on : ["unsure"], both: on.length > 1};
+    }).sort((a, b) => b.t - a.t);
   } catch (e) { console.warn("[admin] accounts", e); accounts = null; accountsWhy = e.code === "permission-denied" ? "Counting accounts needs the newest firestore.rules (Firestore Database > Rules)." : "Couldn't load accounts. Reload to try again."; }
   drawAccounts();
 }
@@ -260,11 +274,12 @@ function drawAccounts(){
     const p = `<p class="aempty">${esc(accountsWhy)}</p>`;
     $("#oAcc").innerHTML = p; $("#accTiles").innerHTML = `<div class="tile">${p}</div>`; $("#accList").innerHTML = p; return;
   }
-  const wk = Date.now() - 7 * DAY, n = app => accounts.filter(a => !app || a.app === app);
+  const wk = Date.now() - 7 * DAY, n = app => accounts.filter(a => !app || a.on.includes(app)), both = accounts.filter(a => a.both).length;
   const t = (label, app) => { const l = n(app); return tile(label, num(l.length), null, num(l.filter(a => a.t >= wk).length) + " in the last 7 days"); };
   $("#oAcc").innerHTML = $("#accTiles").innerHTML = t("Feather accounts", "feather") + t("Nexus accounts", "nexus")
     + (n("unsure").length ? t("Not sure", "unsure") : "") + t("All accounts");
-  $("#accList").innerHTML = accounts.length ? `<table class="alog">${accounts.slice(0, 100).map(a => `<tr><td>${esc(when(a.t))}</td><td><span class="tag ${esc(a.app)}">${esc(APPS[a.app] || a.app)}</span>${a.via ? ` <small>with ${esc(VIA[a.via] || a.via)}</small>` : ""}</td><td><small>${esc(a.id)}</small></td></tr>`).join("")}</table>`
+  $$(".tnote").forEach(p => { p.hidden = !both; p.textContent = `${both === 1 ? "1 account is" : num(both) + " accounts are"} used on both launchers. Each counts in Feather and in Nexus, but only once in All accounts.`; });
+  $("#accList").innerHTML = accounts.length ? `<table class="alog">${accounts.slice(0, 100).map(a => `<tr><td>${esc(when(a.t))}</td><td>${a.on.map(k => `<span class="tag ${k}">${APPS[k]}</span>`).join(" ")}${a.both ? ` <span class="tag same">Same account</span>` : ""}${a.both && APPS[a.app] && a.app !== "unsure" ? ` <small>made in ${APPS[a.app]}</small>` : ""}${a.via ? ` <small>with ${esc(VIA[a.via] || a.via)}</small>` : ""}</td><td>${a.email ? esc(a.email) + "<br>" : ""}<small>${esc(a.id)}</small></td></tr>`).join("")}</table>`
     + (accounts.length > 100 ? `<p class="aempty" style="font-size:13px">Showing the newest 100 of ${num(accounts.length)}.</p>` : "") : `<p class="aempty">No accounts yet.</p>`;
 }
 
