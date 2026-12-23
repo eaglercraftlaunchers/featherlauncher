@@ -103,6 +103,31 @@ async function start() {
     }
   }
 
+  /* Which launcher an account was made in, for the counts on Feather's admin.html: signups/<uid> = {app, via, t},
+     written once and never changed. Feather and Nexus share these accounts, so js/account.js in the eaglercraftnexus repo has the same function.
+     - made before Nexus had accounts: Feather
+     - email and password: Nexus (Feather only has Google)
+     - made by the sign-in that just happened here: this launcher
+     - anything else can't be known, so nothing is written and the admin page counts it as "Not sure" */
+  const APP = "feather", NEXUS_START = Date.parse("2026-12-21T16:19:07Z"), MADE = "eagsync.made", MADE_IN = "eagsync.madein";
+  async function recordSignup(user, justSignedIn) {
+    if (ls.getItem(MADE) === user.uid) return;
+    const made = Date.parse(user.metadata.creationTime), last = Date.parse(user.metadata.lastSignInTime);
+    const via = user.providerData.some(p => p.providerId === "password") ? "email" : "google";
+    /* remembered until it's saved, in case this first try fails */
+    if (justSignedIn && last - made < 10000) raw.set.call(ls, MADE_IN, user.uid + " " + APP);
+    const [who, where] = (ls.getItem(MADE_IN) || "").split(" ");
+    const app = made < NEXUS_START ? "feather" : via === "email" ? "nexus" : who === user.uid ? where : "";
+    if (!app) return;
+    const url = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/(default)/documents/signups`;
+    const headers = {"Authorization": "Bearer " + await user.getIdToken(), "Content-Type": "application/json"};
+    let r = await fetch(url + "/" + user.uid, {headers});
+    if (r.status === 404) r = await fetch(url + "?documentId=" + user.uid, {method: "POST", headers, body: JSON.stringify({fields: {
+      app: {stringValue: app}, via: {stringValue: via}, t: {timestampValue: new Date(made).toISOString()}}})});
+    if (!r.ok && r.status !== 409) throw new Error("HTTP " + r.status);   /* 409: another tab just saved it */
+    raw.set.call(ls, MADE, user.uid); raw.del.call(ls, MADE_IN);
+  }
+
   let signingIn = false;
   /* always show Google's account picker, so a different account can be chosen after signing out */
   const provider = () => { const p = new A.GoogleAuthProvider(); p.setCustomParameters({prompt: "select_account"}); return p; };
@@ -199,6 +224,7 @@ async function start() {
     if (L) L.renderUser();
     emit();
     if (user) {
+      recordSignup(user, fresh).catch(e => console.warn("[account] sign-up record", e));
       /* offline (or the connection dropped): play on with the settings saved in this browser, and sync once back online */
       const later = () => addEventListener("online", () => { if (acct.user && acct.user.uid === user.uid) sync(user, fresh).catch(e => console.warn("[account] sync failed", e)); }, {once: true});
       if (navigator.onLine === false) { later(); return; }

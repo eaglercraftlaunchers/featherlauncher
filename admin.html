@@ -48,6 +48,11 @@
 .tile .chg{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:7px;font-size:12px;font-weight:700;vertical-align:5px;background:#16a34a;color:#fff}
 .tile .chg.down{background:#dc2626}
 .tile .chg.flat{background:#2a2238}
+.tiles.inset{border:1px solid var(--line);border-radius:14px}
+.tiles.inset .aempty{padding:14px 16px;margin:0}
+.tag.feather{background:#0369a1;color:#fff}
+.tag.nexus{background:#7c3aed;color:#fff}
+.tag.unsure{background:#3a3248}
 .tile em{display:block;font-style:normal;color:var(--mute);font-size:12.5px;margin-top:4px}
 .charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
 .chart .ahead b{margin-left:auto;font-size:22px}
@@ -97,7 +102,7 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
   <div class="main">
     <section class="page">
       <h1 class="h">Admin</h1>
-      <p class="lead" id="aLead">Reports, bans, play stats and a log of every admin action. Only the launcher owner can open this.</p>
+      <p class="lead" id="aLead">Reports, bans, accounts, play stats and a log of every admin action. Only the launcher owner can open this.</p>
       <div class="panel agate" id="gate">
         <h2 id="gateT">Loading...</h2>
         <div id="gateP"></div>
@@ -110,6 +115,7 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
           <button type="button" data-tab="problems" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Problem reports <span class="bd" id="nProb"></span></button>
           <button type="button" data-tab="bans" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Chat bans</button>
           <hr>
+          <button type="button" data-tab="accounts" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M16 4.5a4 4 0 0 1 0 7M18.5 15c2.2.9 3.5 3 3.5 6"/></svg>Accounts</button>
           <button type="button" data-tab="plays" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Plays</button>
           <button type="button" data-tab="audit" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Audit log</button>
         </nav>
@@ -119,6 +125,7 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
               <div class="ahead"><h2><span class="cnt" id="oOpenN">0</span> Open reports</h2><button class="btn red sm" type="button" data-go="chat">Review queue ›</button></div>
               <div id="oQueue"><p class="aempty">Loading...</p></div>
             </div>
+            <div class="panel"><div class="ahead"><h2>Accounts made</h2><button class="btn ghost sm" type="button" data-go="accounts">See accounts ›</button></div><div class="tiles inset" id="oAcc"><p class="aempty">Loading...</p></div></div>
             <div class="panel tiles" id="oTiles"></div>
             <div class="charts">
               <div class="panel chart"><div class="ahead"><h2>Reports per day</h2><b id="oRepT"></b></div><div id="oRepC"></div></div>
@@ -132,6 +139,11 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
           <div class="panel" id="tab-chat" hidden><div id="chatList"><p class="aempty">Loading...</p></div></div>
           <div class="panel" id="tab-problems" hidden><div id="probList"><p class="aempty">Loading...</p></div></div>
           <div class="panel" id="tab-bans" hidden><div id="banList"><p class="aempty">Loading...</p></div></div>
+          <div id="tab-accounts" hidden>
+            <div class="panel tiles" id="accTiles"><p class="aempty" style="padding:16px">Loading...</p></div>
+            <div class="panel"><div class="ahead"><h2>Newest accounts</h2></div><div id="accList"></div>
+              <p class="aempty" style="font-size:13px">Feather and Nexus share the same accounts, so each one is counted once, where it was made. "Not sure" means it was made after Nexus got accounts (December 21, 2026) but before labels were added. Email ones move to Nexus the next time that person opens a launcher. To see whose account it is, search its ID in the Firebase console (Authentication &gt; Users).</p></div>
+          </div>
           <div class="panel" id="tab-plays" hidden><div class="ahead"><h2>Plays by version</h2><b id="pTot" style="margin-left:auto"></b></div><div id="playList"></div><p class="aempty" style="font-size:13px">Counted since December 6, 2026, once per browser tab. The public version is on the <a href="stats.html">Stats page</a>.</p></div>
           <div class="panel" id="tab-audit" hidden><div class="ahead"><h2>Audit log</h2></div><div id="auditList"></div></div>
         </div>
@@ -141,7 +153,7 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=46"></script>
+<script src="js/launcher.js?v=47"></script>
 <script src="js/chatfilter.js?v=1"></script>
 <script src="js/chat.js?v=1"></script>
 <script>
@@ -151,13 +163,15 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
    recent admin actions. Only shows things FeatherLauncher really keeps:
    - chatreports, reports (problem reports), bans: as before
    - plays/<build> = {n, v, b}: launch counts (js/plays.js), the same data as stats.html
+   - signups/<uid> = {app, via, t}: the launcher each account was made in (js/account.js here and in Nexus)
+     and the IDs and dates of users/<uid>, for accounts from before that label existed
    - audit/<id> = {by, byName, act, target, note, t}: every ban, unban, "mark done" and delete made here is
      written in the same commit as the change itself, so the log can't miss one. Nobody can edit or delete it. */
 {
 const {$, $$, esc, toast, byId} = window.L;
 const F = () => window.EAG_FRIENDS, A = () => F().api, C = () => window.EAG_CHAT;
 const DAY = 864e5;
-let s = null, reports = [], problems = [], bans = [], plays = [], audit = [];
+let s = null, reports = [], problems = [], bans = [], plays = [], audit = [], accounts;   /* accounts: undefined while loading, null if it couldn't load */
 const when = t => t ? new Date(t).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}) : "";
 const ago = t => {
   const m = Math.round((Date.now() - new Date(t)) / 6e4);
@@ -192,7 +206,7 @@ async function start(){
     <li>Add a document with this ID (your account ID), and no fields: <code>${esc(s.uid)}</code></li><li>Reload this page.</li></ol>
     <p>Also publish the newest <code>firestore.rules</code> (Firestore Database &gt; Rules).</p>`);
   $("#gate").hidden = true; $("#aMain").hidden = false;
-  load();
+  load(); loadAccounts();
 }
 async function load(){
   try {
@@ -203,6 +217,48 @@ async function load(){
     list("plays", "n", 500).catch(e => (console.warn("[admin] plays", e), null)),
     list("audit", "t", 300).catch(e => (console.warn("[admin] audit", e), null))]);
   draw();
+}
+
+/* ---- Accounts ---- */
+const NEXUS_START = Date.parse("2026-12-21T16:19:07Z");   /* when Nexus got accounts; every older one was made in Feather */
+/* every document of a collection, 1,000 at a time; with idsOnly the contents aren't downloaded */
+async function listAll(col, idsOnly){
+  const out = []; let last = "";
+  for (;;){
+    const res = await A().call(s, A().base() + ":runQuery", "POST", {structuredQuery: {from: [{collectionId: col}],
+      select: idsOnly ? {fields: [{fieldPath: "__name__"}]} : undefined,
+      orderBy: [{field: {fieldPath: "__name__"}, direction: "ASCENDING"}],
+      startAt: last ? {values: [{referenceValue: last}], before: false} : undefined, limit: 1000}});
+    const docs = (res || []).filter(r => r.document).map(r => r.document);
+    out.push(...docs);
+    if (docs.length < 1000) return out;
+    last = docs[docs.length - 1].name;
+  }
+}
+/* read once per visit, not after every admin action like the rest, because it reads one document per account */
+async function loadAccounts(){
+  try {
+    const [users, signups] = await Promise.all([listAll("users", true), listAll("signups")]);
+    const all = new Map();
+    for (const u of users){ const t = ms(u.createTime); all.set(u.name.split("/").pop(), {app: t < NEXUS_START ? "feather" : "unsure", via: "", t}); }
+    for (const d of signups){ const x = C().row(d); all.set(x.id, {app: x.app, via: x.via, t: ms(x.t)}); }
+    accounts = [...all].map(([id, a]) => Object.assign({id}, a)).sort((a, b) => b.t - a.t);
+  } catch (e) { console.warn("[admin] accounts", e); accounts = null; accountsWhy = e.code === "permission-denied" ? "Counting accounts needs the newest firestore.rules (Firestore Database > Rules)." : "Couldn't load accounts. Reload to try again."; }
+  drawAccounts();
+}
+let accountsWhy = "";
+const APPS = {feather: "Feather", nexus: "Nexus", unsure: "Not sure"}, VIA = {google: "Google", email: "Email"};
+function drawAccounts(){
+  if (!accounts){
+    const p = `<p class="aempty">${esc(accountsWhy)}</p>`;
+    $("#oAcc").innerHTML = p; $("#accTiles").innerHTML = `<div class="tile">${p}</div>`; $("#accList").innerHTML = p; return;
+  }
+  const wk = Date.now() - 7 * DAY, n = app => accounts.filter(a => !app || a.app === app);
+  const t = (label, app) => { const l = n(app); return tile(label, num(l.length), null, num(l.filter(a => a.t >= wk).length) + " in the last 7 days"); };
+  $("#oAcc").innerHTML = $("#accTiles").innerHTML = t("Feather accounts", "feather") + t("Nexus accounts", "nexus")
+    + (n("unsure").length ? t("Not sure", "unsure") : "") + t("All accounts");
+  $("#accList").innerHTML = accounts.length ? `<table class="alog">${accounts.slice(0, 100).map(a => `<tr><td>${esc(when(a.t))}</td><td><span class="tag ${esc(a.app)}">${esc(APPS[a.app] || a.app)}</span>${a.via ? ` <small>with ${esc(VIA[a.via] || a.via)}</small>` : ""}</td><td><small>${esc(a.id)}</small></td></tr>`).join("")}</table>`
+    + (accounts.length > 100 ? `<p class="aempty" style="font-size:13px">Showing the newest 100 of ${num(accounts.length)}.</p>` : "") : `<p class="aempty">No accounts yet.</p>`;
 }
 
 /* ---- Overview ---- */
@@ -311,7 +367,7 @@ function msgsHtml(list, title){
   if (!list.length) return `<small>${esc(title)}</small><small>No messages.</small>`;
   return `<small>${esc(title)}</small>` + list.map(m => `<div><small>${esc(when(m.t))}</small><b class="${m.them ? "them" : ""}">${esc(m.name || "Player")}:</b> ${esc(m.text)}</div>`).join("");
 }
-const TABS = ["overview", "chat", "problems", "bans", "plays", "audit"];
+const TABS = ["overview", "chat", "problems", "bans", "accounts", "plays", "audit"];
 function show(tab){
   if (!TABS.includes(tab)) tab = "overview";
   $$(".anav [data-tab]").forEach(x => x.setAttribute("aria-current", x.dataset.tab === tab));

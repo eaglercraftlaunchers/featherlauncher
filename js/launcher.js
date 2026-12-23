@@ -371,7 +371,7 @@ renderUser(); setBg(state.home.scene); setStatus(state.home, build(state.home));
 document.documentElement.classList.remove("boot");
 $("#railOut").addEventListener("click", () => window.EAG_ACCOUNT && window.EAG_ACCOUNT.signOut());
 /* Google sign-in + settings sync (does nothing until js/account-config.js is filled in) */
-{ const sc = document.createElement("script"); sc.type = "module"; sc.src = "js/account.js?v=16"; document.head.appendChild(sc); }
+{ const sc = document.createElement("script"); sc.type = "module"; sc.src = "js/account.js?v=17"; document.head.appendChild(sc); }
 /* the app: saves the launcher and the games you play so they work offline (sw.js), and the "Install app" button */
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) navigator.serviceWorker.register("sw.js").catch(e => console.warn("[app]", e));
 let installPrompt = null;
