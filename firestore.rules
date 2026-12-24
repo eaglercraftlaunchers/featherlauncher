@@ -191,12 +191,15 @@ service cloud.firestore {
       allow delete: if signedIn() && resource.data.uid == request.auth.uid
         && getAfter(at('nexusprofiles', request.auth.uid)).data.name.lower() != n;
     }
-    // nexusprofiles/<uid> = {name, face (a tiny picture of the skin's face), friends (uids this person added)}.
+    // nexusprofiles/<uid> = {name, face (a tiny picture of the skin's face), friends (uids this person added),
+    // bio and pronouns (both optional, typed by the player)}.
     // Someone can read it only if its owner added them.
     match /nexusprofiles/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || request.auth.uid in resource.data.friends);
       allow create, update: if signedIn() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'face', 'friends'])
+        && request.resource.data.keys().hasOnly(['name', 'face', 'friends', 'bio', 'pronouns'])
+        && request.resource.data.get('bio', '') is string && request.resource.data.get('bio', '').size() <= 190
+        && request.resource.data.get('pronouns', '') is string && request.resource.data.get('pronouns', '').size() <= 40
         && request.resource.data.name is string && request.resource.data.name.matches('[A-Za-z0-9_]{3,16}')
         && request.resource.data.face is string && request.resource.data.face.size() <= 2000
         && request.resource.data.face.matches('(data:image/png;base64,[A-Za-z0-9+/=]+)?')
