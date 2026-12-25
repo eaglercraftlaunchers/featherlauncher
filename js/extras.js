@@ -21,6 +21,11 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2026-12-25-hylex-clients", title: "New Hylex clients", items: [
+    "Opus Client 26.2: its own title screen, a mod list, smooth zoom and a movable HUD. It plays as your launcher username and skin.",
+    "Modpack Version 2 - Christmas takes the place of Modpack Version 1. Find both on the Versions page, under Hylex.",
+    "Chromium Client is now a smaller download."
+  ]},
   {id: "2026-12-22-hylex", title: "New Hylex mods", items: [
     "New mods from Hylex's new site, hylex.space: Farmers Delight, Mutant More and Biomes O Plenty.",
     "Find them under Discover, then Mods. The list loads live, so new Hylex mods show up by themselves."

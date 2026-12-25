@@ -247,14 +247,20 @@ window.VERSIONS = [
   /* ---------- Hylex clients (edition "hylex"): Minecraft mods ported to Eaglercraft, from st4rf1re.space.
      Their files are on the second site, https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/
      Add a new release at the top of this block with edition:"hylex" and the same credit/site. ---------- */
-  {id:"enhanced", image:"images/enhanced.webp", banner:"images/enhanced-banner.webp", pop:1, title:"Enhanced", name:"Enhanced Client", group:"modded", edition:"hylex", tag:"New",
+  /* Opus Client 26.2: a gzipped page in 3 parts (scripts/split-big-client-gz.py). It has its own profile name
+     (_eaglercraftOpus, see TARGETS in js/skins.js) so it always plays as the launcher's username and skin. */
+  {id:"opus", image:"images/opus.webp", banner:"images/opus-banner.webp", pop:1, title:"Opus", name:"Opus Client", group:"modded", edition:"hylex", tag:"New",
+   desc:"An Eaglercraft 26.2 client with its own title screen, a searchable mod list, smooth zoom and a HUD you can move around. WASM only and big (138 MB), so use a recent Chrome, Edge or Firefox on a computer.", credit:"Hylex Clients", site:"https://st4rf1re.space/",
+   scene:{sky:"#f0956a",sky2:"#2a1a3a",grass:"#5aa84a",dirt:"#7a4a30",stone:"#767a8a",leaf:"#2d6d34",sun:"#ffe0b0",seed:61},
+   builds:[{ver:"26.2",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/opus-26.2/index.html",dl:""}]},
+  {id:"enhanced", image:"images/enhanced.webp", banner:"images/enhanced-banner.webp", pop:2, title:"Enhanced", name:"Enhanced Client", group:"modded", edition:"hylex", tag:"New",
    desc:"Eaglercraft 1.14.4 but better!", credit:"Hylex Clients", site:"https://st4rf1re.space/",
    scene:{sky:"#7f8cff",sky2:"#1c1f4a",grass:"#5aa84a",dirt:"#7a4a30",stone:"#767a8a",leaf:"#2d6d34",sun:"#e9ecff",seed:41},
    builds:[{ver:"1.14.4",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/enhanced-1.14.4-wasm/index.html",dl:""}]},
-  {id:"modpackv1", image:"images/modpackv1.webp", banner:"images/modpackv1-banner.webp", pop:2, title:"Modpack V1", name:"Modpack Version 1", group:"modded", edition:"hylex",
-   desc:"The Eaglercraft 1.14.4 Modpack Version 1, packed with mods ported from Minecraft.", credit:"Hylex Clients", site:"https://st4rf1re.space/",
-   scene:{sky:"#6fc0a0",sky2:"#123a3a",grass:"#5aa84a",dirt:"#7a4a30",stone:"#767a8a",leaf:"#2d6d34",sun:"#eafff4",seed:52},
-   builds:[{ver:"1.14.4",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/modpack-1.14.4-wasm/index.html",dl:""}]},
+  {id:"modpackv2", image:"images/modpackv2.webp", banner:"images/modpackv2-banner.webp", pop:1, title:"Modpack V2", name:"Modpack Version 2 - Christmas", group:"modded", edition:"hylex", tag:"New",
+   desc:"The Christmas version of the Eaglercraft 1.14.4 modpack, packed with mods ported from Minecraft. Takes your launcher username; set its skin inside the game.", credit:"Hylex Clients", site:"https://st4rf1re.space/",
+   scene:{sky:"#d86a6a",sky2:"#3a1016",grass:"#e8f2f5",dirt:"#7a4a30",stone:"#767a8a",leaf:"#2d6d34",sun:"#fff4e6",seed:52},
+   builds:[{ver:"1.14.4",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/modpack2-1.14.4-wasm/index.html",dl:""}]},
   {id:"festivecraft", image:"images/festivecraft.webp", banner:"images/festivecraft-banner.webp", pop:3, title:"FestiveCraft", name:"Halloween FestiveCraft", group:"modded", edition:"hylex",
    desc:"A spooky Halloween Eaglercraft 1.8.8 client.", credit:"Hylex Clients", site:"https://st4rf1re.space/",
    scene:{sky:"#ff8a3a",sky2:"#2a0f20",grass:"#5a7a2a",dirt:"#5a3020",stone:"#5a5058",leaf:"#3a4a1a",sun:"#ffd36b",seed:31},

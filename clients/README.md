@@ -66,7 +66,7 @@ Every hosted client gets a "Download offline" button. Single-file clients downlo
 
 Big clients live in [eaglercraftlaunchers/featherlauncher-clientextras](https://github.com/eaglercraftlaunchers/featherlauncher-clientextras)
 (served at https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/) because this site is close to the 1 GB limit:
-EaglercraftX 1.20.6 (WASM, in the Java list), Enhanced Client 1.14.4, Modpack Version 1 (1.14.4) and Halloween FestiveCraft 1.8.8, all by Hylex Clients (st4rf1re.space), and Chromium Client 26.2 (Launcher, Standard, Shaders). They have their own "Hylex" list on the Versions page (edition "hylex"; see EDITIONS in js/clients.js).
+EaglercraftX 1.20.6 (WASM, in the Java list), Opus Client 26.2, Enhanced Client 1.14.4, Modpack Version 2 - Christmas (1.14.4) and Halloween FestiveCraft 1.8.8, all by Hylex Clients (st4rf1re.space), and Chromium Client 26.2 (Launcher, Standard, Shaders). They have their own "Hylex" list on the Versions page (edition "hylex"; see EDITIONS in js/clients.js).
 Their `local` in js/clients.js is the full URL. Their sizes and asset parts are listed in REMOTE in scripts/update-sizes.py.
 
 **Game settings** (mouse, video, sound, keybinds) need nothing per client: js/gamesettings.js finds every options file

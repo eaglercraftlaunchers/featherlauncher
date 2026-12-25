@@ -68,7 +68,8 @@ p{margin:0 0 18px;color:#a9b8cc;font-size:14px}
   }).then(function (page) {
     st.textContent = "Opening the game…";
     var url = URL.createObjectURL(new Blob([page], { type: "text/html;charset=utf-8" }));
-    location.replace(url + location.hash);
+    /* the opened page has no ?query of its own, so ?joinServer=... is handed on after the # */
+    location.replace(url + (location.search ? "#" + location.search.slice(1) : location.hash));
   }).catch(function (e) {
     st.className = "err";
     st.textContent = "Couldn't download the game files (" + e.message + "). Check your connection and reload.";
