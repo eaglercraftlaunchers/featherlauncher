@@ -3,33 +3,172 @@
   "https://hylex.space/",
   "https://hylex.hbmc.net/"
  ],
- "updated": "2026-12-23T02:15:44.208Z",
+ "updated": "2026-12-26T06:12:45.781Z",
  "mods": [
   {
    "name": "Farmers Delight",
+   "category": "Food",
    "image": "https://hylex.space/farmersdelight.png",
    "date": "2026-12-21",
-   "download": "https://drive.usercontent.google.com/download?id=1YtWL1iH3L4ywqxYi6pylRQEROzeyyNH6&export=download&authuser=0&confirm=t&uuid=10ffbb9b-1a09-42c2-8316-8366cf29dea9&at=AHZVoIPohAOrzE7yn4aPjwIzlplH:1797899931126",
+   "download": "https://drive.usercontent.google.com/download?id=1YtWL1iH3L4ywqxYi6pylRQEROzeyyNH6&export=download&confirm=t",
    "description": "Farmers Delight adds an expansion to survival by adding new foods, blocks, and just adds new ways to cook foods in Minecraft with tons of variety.",
-   "category": ".jar",
    "site": "https://hylex.space/"
   },
   {
    "name": "Mutant More",
+   "category": "Mobs",
    "image": "https://hylex.space/mutantmore.png",
    "date": "2026-12-21",
-   "download": "https://drive.usercontent.google.com/download?id=15RovLeRtMInwrb8RNx1oA9Z7aeW6IiK0&export=download&authuser=0&confirm=t&uuid=e9ef4344-7d83-4bb8-a2b9-552270848a0b&at=AHZVoIOvM7MjRiMlRRhTepsCZcMv:1797899860288",
+   "download": "https://drive.usercontent.google.com/download?id=15RovLeRtMInwrb8RNx1oA9Z7aeW6IiK0&export=download&confirm=t",
    "description": "Mutant More adds tons of mutant mobs into the game",
-   "category": ".jar",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "Artifacts",
+   "category": "World",
+   "image": "https://hylex.space/artifacts.png",
+   "date": "2026-12-25",
+   "download": "https://drive.usercontent.google.com/download?id=1SDvJ5VtH2KiLX5fVX1kqTe6aEWKwNnEs&export=download&confirm=t",
+   "description": "Adds various treasure items that can be found through exploration",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "The Cave Dweller",
+   "category": "Mobs",
+   "image": "https://hylex.space/cavedweller.png",
+   "date": "2026-12-25",
+   "download": "https://drive.usercontent.google.com/download?id=1sEEAQmvnCow7H6CXPQNzwgWOOns_rspn&export=download&confirm=t",
+   "description": "Adds a horrifying monster, and some extra cave sounds.",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "Nulls Christmas Decor",
+   "category": "World",
+   "image": "https://hylex.space/nullsdecor.png",
+   "date": "2026-12-25",
+   "download": "https://drive.usercontent.google.com/download?id=10Nr_VQRg4wdKmzsal1eVG9UGafZC3Jnz&export=download&confirm=t",
+   "description": "Christmas decorations with dyeable lights, ornamented trees, animated toys, working rocking chairs, and a gift-wrapping table for real player gifts.",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "Christmas Delight",
+   "category": "Food",
+   "requires": "Farmers Delight",
+   "image": "https://hylex.space/christmasdelight.png",
+   "date": "2026-12-25",
+   "download": "https://drive.usercontent.google.com/download?id=1N8zwqb80fJaOYfq5AqMQQ2sR4g_mVie2&export=download&confirm=t",
+   "description": "Adds christmas foods to farmers delight",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "Crabbers Delight",
+   "category": "Food",
+   "requires": "Farmers Delight",
+   "image": "https://hylex.space/crabbersdelight.png",
+   "date": "2026-12-25",
+   "download": "https://drive.usercontent.google.com/download?id=1cWOYFS5elGtk8L6aY0Yvo2PTvfGcDhu7&export=download&confirm=t",
+   "description": "Crabber's Delight is an addon for the popular food mod, Farmer's Delight",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "Emerald Armor Mod",
+   "category": "Gear",
+   "image": "https://hylex.space/emeraldarmor.png",
+   "date": "2026-12-25",
+   "download": "https://drive.usercontent.google.com/download?id=1HWEMb30J-Rn2rxSmEHstm2jrQJymRijy&export=download&confirm=t",
+   "description": "The Mod adds Emerald Armor and tools",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "Enders Delight",
+   "category": "Food",
+   "requires": "Farmers Delight",
+   "image": "https://hylex.space/endersdelight.png",
+   "date": "2026-12-25",
+   "download": "https://drive.usercontent.google.com/download?id=19QnaOowb-AuVa8hOkfRDzIWlajAm0NGI&export=download&confirm=t",
+   "description": "🍇A Farmer's Delight which add ender themed food",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "Epic Knights",
+   "category": "Gear",
+   "image": "https://hylex.space/epicknights.png",
+   "date": "2026-12-25",
+   "download": "https://drive.usercontent.google.com/download?id=1vEY6knmpMXpNY-LJBI614BySmZVe7Aax&export=download&confirm=t",
+   "description": "Adds medieval armor and weapons",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "Many More Ores",
+   "category": "Gear",
+   "image": "https://hylex.space/manymoreores.png",
+   "date": "2026-12-25",
+   "download": "https://drive.usercontent.google.com/download?id=1MF9j-pR-MUBycnM-taxQqdzJjJwKTAmS&export=download&confirm=t",
+   "description": "Adds 14 ores and recipes (Swords, Armors, Tools and Blocks)",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "My Nethers Delight",
+   "category": "Food",
+   "requires": "Farmers Delight",
+   "image": "https://hylex.space/nethersdelight.png",
+   "date": "2026-12-25",
+   "download": "https://drive.usercontent.google.com/download?id=1iTGF3LS_2mluoiQt8ObKDfKoQd1mIKiH&export=download&confirm=t",
+   "description": "New Nether addon for Farmer's Delight",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "Origins Mod",
+   "category": "Gameplay",
+   "image": "https://hylex.space/origins.png",
+   "date": "2026-12-25",
+   "download": "https://drive.usercontent.google.com/download?id=1f5rIL-Fc4YytbPr4O-x8dyHna3zj1XGj&export=download&confirm=t",
+   "description": "Players choose an Origin at the beginning of the game to gain benefits and drawbacks",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "Ruby Tools",
+   "category": "Gear",
+   "image": "https://hylex.space/rubytools.png",
+   "date": "2026-12-25",
+   "download": "https://drive.usercontent.google.com/download?id=1IBrqVvEpfDR3eKb_3QeKZAm6DCNP2aex&export=download&confirm=t",
+   "description": "A mod that lets you craft ruby armor and tools using rubies",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "Useful Slime",
+   "category": "Gear",
+   "image": "https://hylex.space/usefulslime.png",
+   "date": "2026-12-25",
+   "download": "https://drive.usercontent.google.com/download?id=1m7opENebnvEJ-M05eE95CYYkSf7G00hG&export=download&confirm=t",
+   "description": "Adds slime armor and items with cool abilities",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "Villager Names",
+   "category": "Mobs",
+   "image": "https://hylex.space/villagernames.png",
+   "date": "2026-12-25",
+   "download": "https://drive.usercontent.google.com/download?id=1cgy7x0lGt8B95aPM4XIXr0zKS_72p6ZE&export=download&confirm=t",
+   "description": "🧑‍🌾 Gives all villager entities a default or custom name to liven up the world.",
+   "site": "https://hylex.space/"
+  },
+  {
+   "name": "Xp Tome",
+   "category": "Gameplay",
+   "image": "https://hylex.space/xptome.png",
+   "date": "2026-12-25",
+   "download": "https://drive.usercontent.google.com/download?id=1JX-A6pK92mZAqoYZi2JZB0kKZOL1Rzir&export=download&confirm=t",
+   "description": "Adds a book that can store an amount of XP.",
    "site": "https://hylex.space/"
   },
   {
    "name": "Biomes O Plenty",
+   "category": "World",
    "image": "https://hylex.space/biomesoplenty.png",
    "date": "2026-12-21",
-   "download": "https://drive.usercontent.google.com/download?id=1wCNjD5428pJ43N_f7_so0TqmvuEprUyU&export=download&authuser=0&confirm=t&uuid=4c92862c-0857-4836-b2e4-a832c5f05e8f&at=AHZVoIPcNl16tzndDeewXRdp1OWR:1797899967715",
+   "download": "https://drive.usercontent.google.com/download?id=1wCNjD5428pJ43N_f7_so0TqmvuEprUyU&export=download&confirm=t",
    "description": "Adds tons of new biomes and blocks to expand survival experience with over 51 new biomes.",
-   "category": ".jar",
    "site": "https://hylex.space/"
   },
   {
