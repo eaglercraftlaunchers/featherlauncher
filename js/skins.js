@@ -101,7 +101,9 @@
     {ns: "_eaglercraft26", gz: false, user: true, label: "Eaglercraft 26.4"},
     /* 1.21.11 (WASM and JS) keeps its own profile; it makes up a random name until one is saved, so the
        launcher's name is always written into it (name: true). */
-    {ns: "_eaglercraft_1.21", gz: true, name: true, label: "Eaglercraft 1.21.11"}
+    {ns: "_eaglercraft_1.21", gz: true, name: true, label: "Eaglercraft 1.21.11"},
+    /* Opus Client 26.2 has its own name (localStorageNamespace in its page) so it always follows the launcher's name */
+    {ns: "_eaglercraftOpus", gz: false, name: true, label: "Opus Client"}
   ];
   async function readProfile(ns) {
     const s = localStorage.getItem(ns + ".p");

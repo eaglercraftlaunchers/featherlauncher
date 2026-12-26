@@ -15,15 +15,17 @@ EXTRAS = "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/"
 REMOTE = {
     EXTRAS + "1.20.6-wasm/index.html": {"join": True, "size": 55586111},
     EXTRAS + "enhanced-1.14.4-wasm/index.html": {"join": True, "size": 91156584},
-    EXTRAS + "modpack-1.14.4-wasm/index.html": {"join": True, "size": 19922 + 146956719, "epw": ["assets.epw.0", "assets.epw.1"]},
+    EXTRAS + "modpack2-1.14.4-wasm/index.html": {"join": True, "size": 22098 + 147389799, "epw": ["assets.epw.0", "assets.epw.1"]},
+    # a gzipped page in 3 parts (scripts/split-big-client-gz.py)
+    EXTRAS + "opus-26.2/index.html": {"join": True, "size": 3521 + 138345698, "files": {"parts": [f"opus-{k}.bin" for k in range(3)], "gz": True}},
     EXTRAS + "festivecraft-1.8.8-wasm/index.html": {"join": True, "size": 15070455 + 114327204, "epw": ["assets.epw.0", "assets.epw.1"]},
     EXTRAS + "chromium-26.2/Chromium%20Launcher.html": {"size": 2394677, "files": {"zip": [
         "Chromium Launcher.html",
-        {"name": "Chromium-Client-vanilla.html", "parts": [f"Chromium-Client-vanilla.html.{k}" for k in range(5)]},
-        {"name": "Chromium-Client-shaders.html", "parts": [f"Chromium-Client-shaders.html.{k}" for k in range(4)]},
+        {"name": "Chromium-Client-vanilla.html", "head": "Chromium-Client-vanilla.html.0", "parts": [f"Chromium-Client-vanilla-{k}.bin" for k in range(4)], "gz": True},
+        {"name": "Chromium-Client-shaders.html", "head": "Chromium-Client-shaders.html.0", "parts": [f"Chromium-Client-shaders-{k}.bin" for k in range(3)], "gz": True},
         "chromium-packs.js", "presets-info.js", "READ ME.txt"]}},
-    EXTRAS + "chromium-26.2/Chromium-Client-vanilla.html": {"join": True, "size": 2515, "files": {"parts": [f"Chromium-Client-vanilla.html.{k}" for k in range(5)]}},
-    EXTRAS + "chromium-26.2/Chromium-Client-shaders.html": {"join": True, "size": 2481, "files": {"parts": [f"Chromium-Client-shaders.html.{k}" for k in range(4)]}},
+    EXTRAS + "chromium-26.2/Chromium-Client-vanilla.html": {"join": True, "size": 2908, "files": {"head": "Chromium-Client-vanilla.html.0", "parts": [f"Chromium-Client-vanilla-{k}.bin" for k in range(4)], "gz": True}},
+    EXTRAS + "chromium-26.2/Chromium-Client-shaders.html": {"join": True, "size": 2875, "files": {"head": "Chromium-Client-shaders.html.0", "parts": [f"Chromium-Client-shaders-{k}.bin" for k in range(3)], "gz": True}},
 }
 
 # Eaglercraft Official Modpacks, played from the Beacon Launcher repo on GitHub (window.MODPACKS in js/clients.js).
