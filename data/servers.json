@@ -1,6 +1,6 @@
 {
  "source": "https://topeaglerservers.com",
- "updated": "2026-12-26T07:46:29.377Z",
+ "updated": "2026-12-26T14:42:51.289Z",
  "sitePages": 184,
  "servers": [
   {
@@ -8,7 +8,7 @@
    "id": "071ed973",
    "name": "BagelSMP",
    "address": "wss://top.bagelsmp.com",
-   "players": 1056,
+   "players": 1363,
    "online": true,
    "tags": [
     "Economy",
@@ -24,7 +24,7 @@
    "id": "5d4c13a4",
    "name": "KrypticMC",
    "address": "wss://krypticmc.net",
-   "players": 38,
+   "players": 47,
    "online": true,
    "tags": [
     "PvP",
@@ -43,7 +43,7 @@
    "id": "20be26e6",
    "name": "Voidsent MC",
    "address": "wss://mc.voidsent.net",
-   "players": 87,
+   "players": 125,
    "online": true,
    "tags": [
     "PvP",
@@ -61,7 +61,7 @@
    "id": "bdcadc88",
    "name": "Radiant Network",
    "address": "wss://mc.radiantnet.club",
-   "players": 65,
+   "players": 87,
    "online": true,
    "tags": [
     "PvP",
@@ -78,7 +78,7 @@
    "id": "1355cf9d",
    "name": "ArchyverseV",
    "address": "wss://mc.archyverse.org",
-   "players": 34,
+   "players": 32,
    "online": true,
    "tags": [
     "PvP",
@@ -96,7 +96,7 @@
    "id": "3f68e5e6",
    "name": "Vanilla Network",
    "address": "wss://vanillamc.org",
-   "players": 30,
+   "players": 37,
    "online": true,
    "tags": [
     "PvP",
@@ -114,7 +114,7 @@
    "id": "33c4d166",
    "name": "StrengthNetwork",
    "address": "wss://strengthnetwork.org",
-   "players": 16,
+   "players": 13,
    "online": true,
    "tags": [
     "PvP",
@@ -131,7 +131,7 @@
    "id": "09139ddc",
    "name": "SmileySMP",
    "address": "wss://smileysmp.joe.dj",
-   "players": 65,
+   "players": 64,
    "online": true,
    "tags": [
     "Economy",
@@ -147,7 +147,7 @@
    "id": "ac4764ef",
    "name": "GG SMP",
    "address": "wss://ggsmp.net",
-   "players": 32,
+   "players": 13,
    "online": true,
    "tags": [
     "Economy",
@@ -163,7 +163,7 @@
    "id": "c4b2092c",
    "name": "CarrotCraft Network",
    "address": "wss://eagler.carrot-craft.org",
-   "players": 49,
+   "players": 58,
    "online": true,
    "tags": [
     "PvP",
@@ -199,7 +199,7 @@
    "id": "45b6e976",
    "name": "SkeletonMC",
    "address": "wss://eagler.skeletonmc.com",
-   "players": 26,
+   "players": 34,
    "online": true,
    "tags": [
     "PvP",
@@ -216,7 +216,7 @@
    "id": "2fd704c0",
    "name": "NicholasSMP",
    "address": "wss://play.nicholasgp.lol",
-   "players": 0,
+   "players": 5,
    "online": true,
    "tags": [
     "PvP",
@@ -235,7 +235,7 @@
    "id": "d0cad180",
    "name": "FKAS Survival",
    "address": "wss://fkas.online",
-   "players": 18,
+   "players": 21,
    "online": true,
    "tags": [
     "PvP",
@@ -254,7 +254,7 @@
    "id": "de398445",
    "name": "Kaisen MC Season 2",
    "address": "wss://play-Kaisenlol.eagler.host",
-   "players": 0,
+   "players": 5,
    "online": true,
    "tags": [
     "PvP",
@@ -271,7 +271,7 @@
    "id": "ef5afead",
    "name": "GalacticPVP",
    "address": "wss://galacticpvp.eagler.host",
-   "players": 7,
+   "players": 4,
    "online": true,
    "tags": [
     "PvP",
@@ -287,28 +287,10 @@
   },
   {
    "rank": 17,
-   "id": "d219b234",
-   "name": "xenaMC",
-   "address": "wss://xena.wtf",
-   "players": 14,
-   "online": true,
-   "tags": [
-    "PvP",
-    "Economy",
-    "Minigames",
-    "Survival"
-   ],
-   "icon": "https://storage.topeaglerservers.com/icons/d219b234.avif?v=1768694950",
-   "banner": "https://storage.topeaglerservers.com/banners/d219b234.avif?v=1792012460",
-   "desc": "xenaMC, chill eaglercraft server run by a genuinely goated owner. comes with survival, kitpvp, mini games, and a discord full of players. cross compatible w/ 1.8 - 1.21. give it a shot!!",
-   "url": "https://topeaglerservers.com/server/d219b234/xenaMC"
-  },
-  {
-   "rank": 18,
    "id": "43daefdc",
    "name": "BunSMP",
    "address": "wss://bunsmp.com",
-   "players": 4,
+   "players": 3,
    "online": true,
    "tags": [
     "PvP",
@@ -322,11 +304,29 @@
    "url": "https://topeaglerservers.com/server/43daefdc/BunSMP"
   },
   {
+   "rank": 18,
+   "id": "d219b234",
+   "name": "xenaMC",
+   "address": "wss://xena.wtf",
+   "players": 30,
+   "online": true,
+   "tags": [
+    "PvP",
+    "Economy",
+    "Minigames",
+    "Survival"
+   ],
+   "icon": "https://storage.topeaglerservers.com/icons/d219b234.avif?v=1768694950",
+   "banner": "https://storage.topeaglerservers.com/banners/d219b234.avif?v=1792012460",
+   "desc": "xenaMC, chill eaglercraft server run by a genuinely goated owner. comes with survival, kitpvp, mini games, and a discord full of players. cross compatible w/ 1.8 - 1.21. give it a shot!!",
+   "url": "https://topeaglerservers.com/server/d219b234/xenaMC"
+  },
+  {
    "rank": 19,
    "id": "aae92dcb",
    "name": "UNSTABLE SMP",
    "address": "wss://play.unstable-world.me",
-   "players": 65,
+   "players": 70,
    "online": true,
    "tags": [
     "PvP",
@@ -345,7 +345,7 @@
    "id": "7877873c",
    "name": "FreshYogurt Network",
    "address": "wss://eaglermc.freshyogurt.org",
-   "players": 4,
+   "players": 7,
    "online": true,
    "tags": [
     "PvP",
@@ -363,7 +363,7 @@
    "id": "dc8b073e",
    "name": "WanderwoodSMP",
    "address": "wss://wanderwoodsmp.com",
-   "players": 15,
+   "players": 7,
    "online": true,
    "tags": [
     "PvP",
@@ -382,8 +382,8 @@
    "id": "9e8a7eb8",
    "name": "nulls World",
    "address": "wss://nullsworld.net",
-   "players": 20,
-   "online": true,
+   "players": 0,
+   "online": false,
    "tags": [
     "PvP",
     "Economy",
@@ -401,7 +401,7 @@
    "id": "7521666e",
    "name": "FYRE NETWORK",
    "address": "wss://eagler.imcalledfyre.com",
-   "players": 4,
+   "players": 0,
    "online": true,
    "tags": [
     "PvP",
@@ -419,7 +419,7 @@
    "id": "7a005893",
    "name": "SME MC",
    "address": "wss://play.sme-mc.us",
-   "players": 25,
+   "players": 22,
    "online": true,
    "tags": [
     "PvP",
@@ -438,7 +438,7 @@
    "id": "ddf498a5",
    "name": "GoofySMP",
    "address": "wss://play.goofysmp.com",
-   "players": 5,
+   "players": 10,
    "online": true,
    "tags": [
     "PvP",
@@ -509,7 +509,7 @@
    "id": "bfcfc961",
    "name": "Encrypted SMP",
    "address": "wss://eagler.encryptedsmp.com",
-   "players": 0,
+   "players": 2,
    "online": true,
    "tags": [
     "PvP",
@@ -527,7 +527,7 @@
    "id": "abae2143",
    "name": "Chrom MC",
    "address": "wss://justafish.eagler.host",
-   "players": 0,
+   "players": 1,
    "online": true,
    "tags": [
     "PvP",
@@ -562,7 +562,7 @@
    "id": "416c74c7",
    "name": "TotalFreedom",
    "address": "wss://eagler.totalfreedom.tf",
-   "players": 7,
+   "players": 10,
    "online": true,
    "tags": [
     "Creative"
@@ -578,7 +578,7 @@
    "name": "ChillSurvival",
    "address": "wss://chillsurvival.eagler.host",
    "players": 0,
-   "online": false,
+   "online": true,
    "tags": [
     "PvP",
     "Economy",
@@ -611,7 +611,7 @@
    "id": "d2ebae26",
    "name": "Pixel Craft",
    "address": "wss://pcsmp.net",
-   "players": 30,
+   "players": 34,
    "online": true,
    "tags": [
     "PvP",
@@ -630,7 +630,7 @@
    "id": "e01868b2",
    "name": "Survival",
    "address": "wss://plain-survival1.eagler.host",
-   "players": 2,
+   "players": 3,
    "online": true,
    "tags": [
     "Survival",
@@ -662,7 +662,7 @@
    "id": "92ed1924",
    "name": "ReServer",
    "address": "wss://reserver.eagler.host",
-   "players": 1,
+   "players": 0,
    "online": true,
    "tags": [
     "PvP",
@@ -679,7 +679,7 @@
    "id": "489e9494",
    "name": "ElysiumNetwork",
    "address": "wss://web.elysiumnet.xyz",
-   "players": 8,
+   "players": 10,
    "online": true,
    "tags": [
     "PvP",
@@ -799,7 +799,7 @@
    "id": "4fbd79c6",
    "name": "Donut SMPP IS NOW DONE",
    "address": "wss://donutSMPP.eagler.host",
-   "players": 1,
+   "players": 2,
    "online": true,
    "tags": [
     "PvP",
@@ -834,7 +834,7 @@
    "id": "680918ac",
    "name": "TuffNET",
    "address": "wss://tuff.ws",
-   "players": 32,
+   "players": 31,
    "online": true,
    "tags": [
     "Economy",
@@ -905,7 +905,7 @@
    "id": "1d307c3c",
    "name": "Youth Center Smp",
    "address": "wss://youthcentersmp.eagler.host",
-   "players": 0,
+   "players": 1,
    "online": true,
    "tags": [
     "PvP",
@@ -923,7 +923,7 @@
    "id": "27ce9292",
    "name": "zorikland",
    "address": "wss://Zorikland.eagler.host",
-   "players": 0,
+   "players": 2,
    "online": true,
    "tags": [
     "PvP",
@@ -989,7 +989,7 @@
    "id": "ff079f0c",
    "name": "fern3 survival",
    "address": "wss://fern3-survival.eagler.host",
-   "players": 1,
+   "players": 0,
    "online": true,
    "tags": [
     "Economy",
@@ -1125,7 +1125,7 @@
    "id": "b7cc441e",
    "name": "Zentic",
    "address": "wss://zentic.cc",
-   "players": 25,
+   "players": 41,
    "online": true,
    "tags": [
     "PvP",
@@ -1159,7 +1159,7 @@
    "id": "945f8dfc",
    "name": "cornsmp",
    "address": "wss://cornsmp.eagler.host",
-   "players": 1,
+   "players": 3,
    "online": true,
    "tags": [
     "PvP",
@@ -1195,7 +1195,7 @@
    "id": "5c96b404",
    "name": "Mercury MC",
    "address": "wss://mercurymc.net",
-   "players": 10,
+   "players": 13,
    "online": true,
    "tags": [
     "PvP",
@@ -1212,7 +1212,7 @@
    "id": "5929b85f",
    "name": "BoltPVP",
    "address": "wss://Boltpvp.therealsteve3.com",
-   "players": 0,
+   "players": 3,
    "online": true,
    "tags": [
     "PvP",
@@ -1294,7 +1294,7 @@
    "id": "cadbd897",
    "name": "Duckcraft PvP",
    "address": "wss://PvP.duckcraft.top",
-   "players": 16,
+   "players": 11,
    "online": true,
    "tags": [
     "PvP",
@@ -1311,7 +1311,7 @@
    "id": "c30d30e7",
    "name": "UnseenSMP",
    "address": "wss://unseensmp.com",
-   "players": 67,
+   "players": 100,
    "online": true,
    "tags": [
     "PvP",
@@ -1399,7 +1399,7 @@
    "name": "cold kingdom",
    "address": "wss://Cold-Kingdom.eagler.host",
    "players": 0,
-   "online": false,
+   "online": true,
    "tags": [
     "PvP",
     "Economy",
@@ -1415,7 +1415,7 @@
    "id": "0609f8e6",
    "name": "readsmp",
    "address": "wss://readsmp.eagler.host",
-   "players": 0,
+   "players": 1,
    "online": true,
    "tags": [
     "PvP",
@@ -1466,7 +1466,7 @@
    "id": "c5da0fd1",
    "name": "Clever-Teaching",
    "address": "wss://clever-teaching.com",
-   "players": 38,
+   "players": 60,
    "online": true,
    "tags": [
     "PvP",
@@ -1484,7 +1484,7 @@
    "id": "43f3a4da",
    "name": "YartHvH",
    "address": "wss://yarthvh.bond",
-   "players": 4,
+   "players": 0,
    "online": true,
    "tags": [
     "PvP"
@@ -1499,7 +1499,7 @@
    "id": "3b3468bd",
    "name": "VanillaMC",
    "address": "wss://vanillamc.me",
-   "players": 33,
+   "players": 28,
    "online": true,
    "tags": [
     "PvP",
@@ -1603,7 +1603,7 @@
    "id": "02f39b84",
    "name": "EaglercraftXServer",
    "address": "wss://BagleSMP.com",
-   "players": 1045,
+   "players": 1331,
    "online": true,
    "tags": [
     "PvP",
@@ -1636,6 +1636,22 @@
   },
   {
    "rank": 95,
+   "id": "9e2e3563",
+   "name": "warabimoti",
+   "address": "wss://warabimoti.eagler.host",
+   "players": 0,
+   "online": false,
+   "tags": [
+    "PvP",
+    "Minigames"
+   ],
+   "icon": "https://storage.topeaglerservers.com/icons/9e2e3563-0f3eed25.avif?v=1797731316",
+   "banner": "https://storage.topeaglerservers.com/banners/9e2e3563.avif?v=1797739251",
+   "desc": "This is the Warabi Network.",
+   "url": "https://topeaglerservers.com/server/9e2e3563/warabimoti"
+  },
+  {
+   "rank": 96,
    "id": "4252e900",
    "name": "moneymcnow",
    "address": "wss://moneymcnow.eagler.host",
@@ -1654,7 +1670,7 @@
    "url": "https://topeaglerservers.com/server/4252e900/moneymcnow"
   },
   {
-   "rank": 96,
+   "rank": 97,
    "id": "410fc4fe",
    "name": "Pie SMP",
    "address": "wss://piesmp.ca",
@@ -1670,11 +1686,11 @@
    "url": "https://topeaglerservers.com/server/410fc4fe/Pie-SMP"
   },
   {
-   "rank": 97,
+   "rank": 98,
    "id": "2e94ff73",
    "name": "Bedwetter",
    "address": "wss://bedwetr.bytommy.uk",
-   "players": 6,
+   "players": 4,
    "online": true,
    "tags": [
     "PvP",
@@ -1687,11 +1703,11 @@
    "url": "https://topeaglerservers.com/server/2e94ff73/Bedwetter"
   },
   {
-   "rank": 98,
+   "rank": 99,
    "id": "effb2a66",
    "name": "Thunder Network",
    "address": "wss://play.thundernetwork.store",
-   "players": 2,
+   "players": 1,
    "online": true,
    "tags": [
     "Economy",
@@ -1705,7 +1721,7 @@
    "url": "https://topeaglerservers.com/server/effb2a66/Thunder-Network"
   },
   {
-   "rank": 99,
+   "rank": 100,
    "id": "bbf57ac0",
    "name": "Roste SMP",
    "address": "wss://play.rostesmp.com",
@@ -1720,22 +1736,6 @@
    "banner": "https://storage.topeaglerservers.com/banners/bbf57ac0.avif?v=1781049988",
    "desc": "we the ppl of ClashSMP, in order to form a perfect server. Establish justice, insure domestic tranquility, provide for the common defense, promote ClashSMP and secure the pride and ego to ourselves.",
    "url": "https://topeaglerservers.com/server/bbf57ac0/Roste-SMP"
-  },
-  {
-   "rank": 100,
-   "id": "9e2e3563",
-   "name": "warabimoti",
-   "address": "wss://warabimoti.eagler.host",
-   "players": 0,
-   "online": true,
-   "tags": [
-    "PvP",
-    "Minigames"
-   ],
-   "icon": "https://storage.topeaglerservers.com/icons/9e2e3563-0f3eed25.avif?v=1797731316",
-   "banner": "https://storage.topeaglerservers.com/banners/9e2e3563.avif?v=1797739251",
-   "desc": "This is the Warabi Network.",
-   "url": "https://topeaglerservers.com/server/9e2e3563/warabimoti"
   }
  ]
 }
