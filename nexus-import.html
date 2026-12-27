@@ -25,10 +25,10 @@
 </style>
 </head>
 <body>
-<!-- Eaglercraft Nexus (eaglercraftlaunchers.github.io/eaglercraftnexus/) opens this page in a small window when a player
+<!-- Eaglercraft Nexus (eaglercraftnexus.pages.dev) opens this page in a small window when a player
      chooses "Import from Feather". Browsers keep each site's saved data apart, so Nexus can't read what FeatherLauncher
      saved here; this page reads it and hands it to the Nexus window that opened it, and to nothing else (the message
-     is addressed to Nexus's site only). Nothing here is changed or deleted.
+     is addressed to Nexus's sites only). Nothing here is changed or deleted.
 
      Only to the same person: Nexus says which account it's signed in to, and the data is sent only when FeatherLauncher
      in this browser is signed in to that same account (same Firebase project, so the account ids match). Otherwise this
@@ -46,7 +46,9 @@
 <script src="js/worlds.js?v=1"></script>
 <script>
 (function () {
-  const NEXUS = "https://eaglercraftlaunchers.github.io";
+  /* Nexus's own address, and its old one (still in use). NEXUS becomes the one that answered. */
+  const SITES = ["https://eaglercraftnexus.pages.dev", "https://eaglercraftlaunchers.github.io"];
+  let NEXUS = "";
   const SDK = "https://www.gstatic.com/firebasejs/13.4.0/";
   const CFG = {apiKey: "AIzaSyADEYd26wKDZPGBy0tG_KyStpOYIokHWH8", authDomain: "featherlauncher-30f99.firebaseapp.com", projectId: "featherlauncher-30f99",
     appId: "1:514294551128:web:35f931fd64bcbe3684b02d", sameSiteAuth: ["featherlauncher.pages.dev", "featherlauncher.eaglercraftlaunchers.workers.dev", "featherlauncher.vercel.app"]};
@@ -65,8 +67,8 @@
 
   let started = false, nexus = null, tell = () => {};
   addEventListener("message", e => {
-    if (e.origin !== NEXUS || !e.data || e.data.type !== "nexus-import-hello" || started) return;
-    started = true;
+    if (!SITES.includes(e.origin) || e.source !== window.opener || !e.data || e.data.type !== "nexus-import-hello" || started) return;
+    started = true; NEXUS = e.origin;
     tell = d => { try { e.source.postMessage(d, NEXUS); } catch (err) {} };
     nexus = {uid: String(e.data.uid || ""), email: String(e.data.email || ""), via: e.data.via === "email" ? "email" : "Google"};
     if (!nexus.uid) { tell({type: "feather-export-denied", reason: "nexus-signed-out"}); return finish("Sign in to Nexus first, then import again."); }
@@ -74,7 +76,7 @@
   });
   /* say hello until Nexus answers (it may still be loading its listener) */
   let tries = 0;
-  const ping = () => { if (started || tries++ > 40) return; try { window.opener.postMessage({type: "feather-export-ready"}, NEXUS); } catch (e) {} setTimeout(ping, 250); };
+  const ping = () => { if (started || tries++ > 40) return; for (const to of SITES) try { window.opener.postMessage({type: "feather-export-ready"}, to); } catch (e) {} setTimeout(ping, 250); };
   ping();
 
   /* ---------- the account check ---------- */
