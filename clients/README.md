@@ -39,6 +39,9 @@ Builds with an empty `local` keep linking to eaglercraft.com.
 `python3 scripts/add-profile-sync-114.py path/to/index.html` on each new one so it starts with the launcher username.
 They never save custom skins, so the Skins page skin can't reach them.
 
+**Shadow Client 1.8.8** drew every custom skin solid black. `python3 scripts/fix-shadow-skins.py clients/shadow-1.8.8-js/index.html` fixes that;
+run it again if the client's file is replaced.
+
 **Precision Client** keeps its profiles in `_eaglercraftX.pc` instead of `.p`. Run `python3 scripts/add-profile-sync-pc.py` on clients like it
 so they start with the launcher username (their custom skins live elsewhere, so the skin can't follow).
 
