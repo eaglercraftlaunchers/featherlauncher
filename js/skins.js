@@ -95,8 +95,10 @@
   /* Where clients keep their profile on this site. gz: the format a fresh profile is written in. */
   const TARGETS = [
     /* shared by every 1.8.8 client (Reflex, Resent, ...) and most 26.x ones: a new launcher name reaches them all (name: true).
-       26.x saves it plain, which 1.8.8 can't read (it makes up a new player); 26.x reads both, so it's always kept gzipped (pack: true) */
-    {ns: "_eaglercraftX", gz: true, name: true, pack: true, label: "EaglercraftX 1.8.8, Eaglercraft 26.x and their clients"},
+       26.x saves it plain, which 1.8.8 can't read (it makes up a new player); 26.x reads both, so it's always kept gzipped (pack: true).
+       26.2, 26.3 and Chromium start the game as "<ns>.username", or a random name without it, so the launcher's name
+       goes there too (session: true) */
+    {ns: "_eaglercraftX", gz: true, name: true, pack: true, session: true, label: "EaglercraftX 1.8.8, Eaglercraft 26.x and their clients"},
     {ns: "_eaglercraft_1.12", gz: true, label: "Eaglercraft 1.12.2 and its clients"},
     /* 26.4 has its own name so it doesn't read the 1.8.8 clients' settings (it crashed on them). It plays as the
        name in "<ns>.username" (base64), so the launcher's name is written there and into the profile too. */
@@ -182,6 +184,11 @@
     if (!user) return;
     const b64 = toB64(new TextEncoder().encode(user));
     for (const t of TARGETS) {
+      /* like the name in the profile: only when it changes, so a name typed in the game stays until then */
+      if (t.session && localStorage.getItem("featherapp.session" + t.ns) !== user) {
+        localStorage.setItem(t.ns + ".username", b64);
+        localStorage.setItem("featherapp.session" + t.ns, user);
+      }
       if (t.user) {
         if (localStorage.getItem(t.ns + ".username") === b64) continue;
         localStorage.setItem(t.ns + ".username", b64);
