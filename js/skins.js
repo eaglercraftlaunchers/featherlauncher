@@ -94,7 +94,9 @@
   /* ---------- profiles ---------- */
   /* Where clients keep their profile on this site. gz: the format a fresh profile is written in. */
   const TARGETS = [
-    {ns: "_eaglercraftX", gz: true, label: "EaglercraftX 1.8.8, Eaglercraft 26.x and their clients"},
+    /* shared by every 1.8.8 client (Reflex, Resent, ...) and most 26.x ones: a new launcher name reaches them all (name: true).
+       26.x saves it plain, which 1.8.8 can't read (it makes up a new player); 26.x reads both, so it's always kept gzipped (pack: true) */
+    {ns: "_eaglercraftX", gz: true, name: true, pack: true, label: "EaglercraftX 1.8.8, Eaglercraft 26.x and their clients"},
     {ns: "_eaglercraft_1.12", gz: true, label: "Eaglercraft 1.12.2 and its clients"},
     /* 26.4 has its own name so it doesn't read the 1.8.8 clients' settings (it crashed on them). It plays as the
        name in "<ns>.username" (base64), so the launcher's name is written there and into the profile too. */
@@ -133,7 +135,7 @@
     if (username && t.user) localStorage.setItem(t.ns + ".username", toB64(new TextEncoder().encode(username)));
     if (username && t.name) localStorage.setItem("featherapp.name" + t.ns, username);
     let bytes = writeNBT(root);
-    if (prof ? prof.gz : t.gz) bytes = await gzip(bytes);
+    if (prof && !t.pack ? prof.gz : t.gz) bytes = await gzip(bytes);
     localStorage.setItem(t.ns + ".p", toB64(bytes));
   }
   /* takes the FeatherLauncher skin back out of one client family's profile */
@@ -149,7 +151,7 @@
     if (pre === -1 && cur === i) { m.set("presetSkin", {t: 3, v: 0}); m.set("customSkin", {t: 3, v: -1}); }
     else if (cur > i) m.set("customSkin", {t: 3, v: cur - 1});
     let bytes = writeNBT(prof.root);
-    if (prof.gz) bytes = await gzip(bytes);
+    if (prof.gz || t.pack) bytes = await gzip(bytes);
     localStorage.setItem(t.ns + ".p", toB64(bytes));
   }
 
@@ -170,6 +172,12 @@
   }
   /* clients that play as "<ns>.username" (26.4), or that take the launcher's name (1.21.11), follow it whenever it changes */
   async function syncNames() {
+    for (const t of TARGETS) if (t.pack) {
+      try {
+        const prof = await readProfile(t.ns);
+        if (prof && !prof.gz) localStorage.setItem(t.ns + ".p", toB64(await gzip(writeNBT(prof.root))));
+      } catch (e) { console.warn("[skins]", t.ns, e); }
+    }
     const user = launcherName();
     if (!user) return;
     const b64 = toB64(new TextEncoder().encode(user));
@@ -188,7 +196,7 @@
       if (!prof) continue;
       prof.root.v.set("username", {t: 8, v: user});
       let bytes = writeNBT(prof.root);
-      if (prof.gz) bytes = await gzip(bytes);
+      if (prof.gz || t.pack) bytes = await gzip(bytes);
       localStorage.setItem(t.ns + ".p", toB64(bytes));
     }
   }
