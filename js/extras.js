@@ -21,6 +21,10 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2026-12-28-chromium-versions", title: "More Chromium versions", items: [
+    "Chromium Client now has 26.3, 1.16.1, 1.12.2 and 1.8.8 (WASM and JS). Pick a version on its card.",
+    "They all play as your launcher username and skin. Thanks to the Chromium Client team for letting us host them. Visit them at chromiumclient.com."
+  ]},
   {id: "2026-12-28-chromium-fix", title: "Chromium crash fixed", items: [
     "Chromium Client no longer crashes at 58% on computers with smaller graphics limits.",
     "Standard and Shaders are now Chromium's newer builds from 9 November, and Standard is about half the download."

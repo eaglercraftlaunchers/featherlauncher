@@ -27,6 +27,12 @@ REMOTE = {
         "chromium-packs.js", "presets-info.js", "READ ME.txt"]}},
     EXTRAS + "chromium-26.2/Chromium-Client-vanilla.html": {"join": True, "size": 2860, "files": {"head": "Chromium-Client-vanilla.html.0", "parts": [f"Chromium-Client-vanilla-20261109-{k}.bin" for k in range(2)], "gz": True}},
     EXTRAS + "chromium-26.2/Chromium-Client-shaders.html": {"join": True, "size": 2860, "files": {"head": "Chromium-Client-shaders.html.0", "parts": [f"Chromium-Client-shaders-20261109-{k}.bin" for k in range(2)], "gz": True}},
+    # Chromium's other versions: scripts/prepare-chromium-versions.py, then split-big-client-gz.py
+    EXTRAS + "chromium-26.3-wasm/index.html": {"size": 3518 + 75465025, "files": {"parts": [f"chromium-{k}.bin" for k in range(2)], "gz": True}},
+    EXTRAS + "chromium-1.16.1-wasm/index.html": {"join": True, "size": 3522 + 71785298, "files": {"parts": [f"chromium-{k}.bin" for k in range(2)], "gz": True}},
+    EXTRAS + "chromium-1.12.2-js/index.html": {"join": True, "size": 3504 + 20065104, "files": {"parts": [f"chromium-{k}.bin" for k in range(1)], "gz": True}},
+    EXTRAS + "chromium-1.8.8-wasm/index.html": {"join": True, "size": 3502 + 13492612, "files": {"parts": [f"chromium-{k}.bin" for k in range(1)], "gz": True}},
+    EXTRAS + "chromium-1.8.8-js/index.html": {"join": True, "size": 3502 + 12905544, "files": {"parts": [f"chromium-{k}.bin" for k in range(1)], "gz": True}},
 }
 
 # Eaglercraft Official Modpacks, played from the Beacon Launcher repo on GitHub (window.MODPACKS in js/clients.js).

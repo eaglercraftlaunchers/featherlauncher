@@ -33,6 +33,11 @@ window.CLIENT_SIZES = {
  "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium%20Launcher.html": 2394677,
  "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-vanilla.html": 2860,
  "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-shaders.html": 2860,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.3-wasm/index.html": 75468543,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.16.1-wasm/index.html": 71788820,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.12.2-js/index.html": 20068608,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.8.8-wasm/index.html": 13496114,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.8.8-js/index.html": 12909046,
  "https://raw.githubusercontent.com/BeaconLauncher/BeaconLauncher.github.io/b6ee4b09a233fa46d6ea21c7f105f6c0fbc60893/mc/modpacks/ultimate-wasm/index.html": 61200294,
  "https://raw.githubusercontent.com/BeaconLauncher/BeaconLauncher.github.io/b6ee4b09a233fa46d6ea21c7f105f6c0fbc60893/mc/modpacks/ultimate/index.html": 77243682,
  "https://raw.githubusercontent.com/BeaconLauncher/BeaconLauncher.github.io/b6ee4b09a233fa46d6ea21c7f105f6c0fbc60893/mc/modpacks/explore-wasm/index.html": 54620230,
@@ -223,6 +228,38 @@ window.CLIENT_FILES = {
   ],
   "gz": true
  },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.3-wasm/index.html": {
+  "parts": [
+   "chromium-0.bin",
+   "chromium-1.bin"
+  ],
+  "gz": true
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.16.1-wasm/index.html": {
+  "parts": [
+   "chromium-0.bin",
+   "chromium-1.bin"
+  ],
+  "gz": true
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.12.2-js/index.html": {
+  "parts": [
+   "chromium-0.bin"
+  ],
+  "gz": true
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.8.8-wasm/index.html": {
+  "parts": [
+   "chromium-0.bin"
+  ],
+  "gz": true
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.8.8-js/index.html": {
+  "parts": [
+   "chromium-0.bin"
+  ],
+  "gz": true
+ },
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/oneclient-26.2/index.html": {
   "parts": [
    "parts/oneclient-0.txt",
@@ -264,6 +301,10 @@ window.CLIENT_JOIN = [
  "clients/tuff-1.12.2-wasm/index.html",
  "clients/tuff-beta-1.12.2-wasm/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/1.20.6-wasm/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.12.2-js/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.16.1-wasm/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.8.8-js/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.8.8-wasm/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-shaders.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-vanilla.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/enhanced-1.14.4-wasm/index.html",
