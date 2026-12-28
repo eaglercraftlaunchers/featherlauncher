@@ -20,7 +20,7 @@ window.CLIENT_SIZES = {
  "clients/indev/index.html": 1145570,
  "clients/modern-1.12.2-wasm/index.html": 4532,
  "clients/pixel-1.12.2-wasm/index.html": 26494544,
- "clients/reflex-1.8.8-wasm/index.html": 25988000,
+ "clients/reflex-1.8.8-wasm/index.html": 18741262,
  "clients/resent-1.8.8-wasm/index.html": 16153391,
  "clients/shadow-1.8.8-js/index.html": 74262213,
  "clients/tuff-1.12.2-wasm/index.html": 33998416,

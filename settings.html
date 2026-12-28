@@ -100,7 +100,7 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=48"></script>
+<script src="js/launcher.js?v=49"></script>
 <script src="js/dropdown.js?v=1"></script>
 <script>
 {
@@ -188,6 +188,8 @@ document.addEventListener("eag-account", renderBgPick);
 renderBgPick();
 $("#nameIn").value = state.name;
 $("#nameIn").addEventListener("input", e => { state.name = e.target.value.trim() || "Player"; store.set("eag.name", state.name); renderUser(); });
+/* done typing: put the new name into the game profiles right away (js/skins.js) */
+$("#nameIn").addEventListener("change", () => { if (window.FSkins) FSkins.syncNames(); });
 document.addEventListener("click", e => {
   const t = e.target.closest("button"); if (!t) return;
   render();

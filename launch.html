@@ -32,7 +32,7 @@
   const buildSlug = (v, b) => slug(v.id + (b.ver ? "-" + b.ver : "") + (b.label ? "-" + b.label : "")).toLowerCase();
   const want = location.hash.slice(1);
   let hit = null;
-  for (const v of window.VERSIONS) for (const b of v.builds) if (!hit && b.local && buildSlug(v, b) === want) hit = {v, b};
+  for (const v of window.VERSIONS) for (const b of v.builds) if (!hit && b.local && (buildSlug(v, b) === want || (b.was && b.was === want))) hit = {v, b};
   if (!hit){ location.replace("versions.html"); return; }
   const {v, b} = hit;
   /* Bedrock and other builds that need their own tab can't run in a frame: go straight to the game */
