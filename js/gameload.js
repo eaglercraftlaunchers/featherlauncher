@@ -237,7 +237,18 @@
         /* clients whose assets are split into parts (CLIENT_FILES[src].epw) download those too, so the game finds them cached */
         const page = opt.src.split("?")[0], extra = ((window.CLIENT_FILES || {})[page] || {}).epw || [];
         let got = 0;
-        for (const url of [page, ...extra.map(p => page.replace(/[^/]*$/, "") + p)]) {
+        /* the app's saved copy (sw.js) of a game that has since been updated here: Cloudflare doesn't send an ETag for every
+           page, so sw.js can't always tell. A size that isn't the current one means it's old, so get the new one. */
+        const stale = async () => {
+          if (!sw() || !total || got === total || !/^clients\/[^_]/.test(page)) return false;
+          /* HEAD goes past the saved copy: keep that one if the site can't be reached */
+          if (!(await fetch(page, {method: "HEAD", cache: "no-store"}).catch(() => ({}))).ok) return false;
+          let old = false;
+          for (const name of await caches.keys())
+            if (name.startsWith("feather-games-") && await (await caches.open(name)).delete(new URL(page, location.href).href)) old = true;
+          return old;
+        };
+        const download = async url => {
           const res = await fetch(url);
           if (!res.ok || !res.body) throw 0;
           const reader = res.body.getReader();
@@ -249,7 +260,9 @@
             if (total){ fill.style.width = Math.min(100, got / total * 100).toFixed(1) + "%"; text.textContent = `Downloading ${mb(got)} of ${mb(total)}`; }
             else text.textContent = `Downloading ${mb(got)}`;
           }
-        }
+        };
+        for (const url of [page, ...extra.map(p => page.replace(/[^/]*$/, "") + p)]) await download(url);
+        if (await stale()) { got = 0; await download(page); }
       } catch (e) { kept.length = 0; }
       /* bring the game's own settings up to date with the shared ones (js/gamesettings.js) before it starts */
       try { await Promise.race([window.FGame ? window.FGame.sync() : Promise.resolve(), new Promise(ok => setTimeout(ok, 4000))]); } catch (e) {}
