@@ -134,6 +134,8 @@ window.CLIENT_SIZES = {
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/indev-20100214/index.html": 17537354,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/rd-132211-offline/index.html": 986103,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/rd-132328-offline/index.html": 996367,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/chromium-26.2-rust/index.html": 92493227,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/chromium-26.2-live-mods/index.html": 72094641,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/oneclient-26.2/index.html": 146402802,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/aero-1.21.1/index.html": 109634440
 };
@@ -257,6 +259,20 @@ window.CLIENT_FILES = {
  "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.8.8-js/index.html": {
   "parts": [
    "chromium-0.bin"
+  ],
+  "gz": true
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/chromium-26.2-rust/index.html": {
+  "parts": [
+   "chromium-0.bin",
+   "chromium-1.bin"
+  ],
+  "gz": true
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/chromium-26.2-live-mods/index.html": {
+  "parts": [
+   "chromium-0.bin",
+   "chromium-1.bin"
   ],
   "gz": true
  },
@@ -384,5 +400,7 @@ window.CLIENT_JOIN = [
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/rd-132211-offline/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/rd-132328-offline/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/shadownetwork-1.12.2/index.html",
- "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/stratus-1.12.2/index.html"
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/stratus-1.12.2/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/chromium-26.2-live-mods/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/chromium-26.2-rust/index.html"
 ];

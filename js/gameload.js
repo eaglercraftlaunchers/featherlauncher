@@ -21,11 +21,12 @@
      plain text: the service worker hands them back as clients/_modpacks/... web pages, and without it the downloaded
      page is shown from memory (a blob: link) instead */
   const MODPACKS = window.MODPACKS || "\u0000";
-  /* the older versions on the third and fourth sites (window.VERSIONS1 / VERSIONS2) go through the app like the second site */
-  const V1 = window.VERSIONS1 || "\u0000", V2 = window.VERSIONS2 || "\u0000";
+  /* the versions on the third, fourth and fifth sites (window.VERSIONS1 / VERSIONS2 / VERSIONS3) go through the app like the second site */
+  const V1 = window.VERSIONS1 || "\u0000", V2 = window.VERSIONS2 || "\u0000", V3 = window.VERSIONS3 || "\u0000";
   const sw = () => navigator.serviceWorker && navigator.serviceWorker.controller;
   const viaApp = u => !sw() ? u : u.startsWith(EXTRAS) ? "clients/_extras/" + u.slice(EXTRAS.length)
     : u.startsWith(V1) ? "clients/_v1/" + u.slice(V1.length) : u.startsWith(V2) ? "clients/_v2/" + u.slice(V2.length)
+    : u.startsWith(V3) ? "clients/_v3/" + u.slice(V3.length)
     : u.startsWith(MODPACKS) ? "clients/_modpacks/" + u.slice(MODPACKS.length) : u;
   /* the shared game settings: also on pages that don't load launcher.js (launch.html) */
   if (!window.FGame && document.currentScript) { const sc = document.createElement("script"); sc.src = document.currentScript.src.replace(/gameload\.js.*$/, "gamesettings.js?v=1"); document.head.appendChild(sc); }
@@ -37,7 +38,7 @@
     const page = new URL(viaApp(src.split("?")[0]), location.href).href;
     const dir = page.slice(0, page.lastIndexOf("/") + 1);
     /* only a client's own folder, never a shared one like clients/ or clients/_extras/ */
-    const own = /\/clients\/(?:_(?:extras|v1|v2|modpacks)\/)?[^/]+\//.test(new URL(dir).pathname);
+    const own = /\/clients\/(?:_(?:extras|v1|v2|v3|modpacks)\/)?[^/]+\//.test(new URL(dir).pathname);
     const parts = new Set([page, ...(((window.CLIENT_FILES || {})[src.split("?")[0]] || {}).epw || []).map(u => new URL(viaApp(u), location.href).href)]);
     let n = 0;
     for (const name of await caches.keys()) {
