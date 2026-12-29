@@ -9,7 +9,7 @@
    - The Official Modpacks are asked for as clients/_modpacks/<path>: they come from GitHub's raw file server,
      which sends them as plain text, so they're handed back as web pages.
    Bump VERSION to drop the saved launcher files (saved games are kept). */
-const VERSION = "27";
+const VERSION = "29";
 const SHELL = "feather-shell-v" + VERSION, GAMES = "feather-games-v1";
 const EXTRAS = "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/";
 /* keep in step with window.VERSIONS1 / VERSIONS2 in js/clients.js */
@@ -34,16 +34,17 @@ self.addEventListener("activate", e => {
     .then(dropOld).then(() => self.clients.claim()));
 });
 
-/* game files that are gone from the second site: Modpack Version 1 (now Version 2) and Chromium's pages from before they
-   were gzipped. Their saved copies are never used again, so give the space (up to 600 MB) back. */
+/* game files that are gone from the second site: Modpack Version 1 (now Version 2) and Chromium's builds from before
+   9 Nov 2026 (they crashed at 58% on some graphics cards). Dropping them gives the space (up to 600 MB) back, and makes
+   the next play get the new Chromium straight away. */
 async function dropOld(){
   const c = await caches.open(GAMES).catch(() => null);
   if (!c) return;
-  const keys = await c.keys(), old = keys.filter(r => /\/_extras\/(modpack-1\.14\.4-wasm\/|chromium-26\.2\/Chromium-Client-(vanilla|shaders)\.html\.[1-4]$)/.test(r.url));
+  const keys = await c.keys(), old = keys.filter(r => /\/_extras\/(modpack-1\.14\.4-wasm\/|chromium-26\.2\/Chromium-Client-(vanilla|shaders)(\.html\.[1-4]|-\d\.bin)$)/.test(r.url));
   for (const r of old){
     await c.delete(r);
     /* the page that would ask for those pieces */
-    if (r.url.includes("/chromium-26.2/")) await c.delete(r.url.replace(/\.[1-4]$/, ""));
+    if (r.url.includes("/chromium-26.2/")) await c.delete(r.url.replace(/(\.html\.[1-4]|-\d\.bin)$/, ".html"));
   }
 }
 

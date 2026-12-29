@@ -309,12 +309,18 @@ window.VERSIONS = [
    scene:{sky:"#8fb8ff",sky2:"#1d2f66",grass:"#4fa83a",dirt:"#7a4a30",stone:"#7a7f88",leaf:"#2c6d27",sun:"#fff6d8",seed:92},
    builds:[{ver:"26.3",label:"WASM",play:"",local:"clients/dylan-26.3/index.html",dl:""}]},
   {id:"chromium", image:"images/chromium.webp", banner:"images/chromium-banner.webp", pop:11, title:"Chromium", name:"Chromium Client", group:"modded", edition:"modded",
-   desc:"A modded Eaglercraft client that brings Minecraft 26.2 to your browser, with mods built in. The Launcher lets you pick mods like Sodium and Iris shaders; Standard and Shaders start the game straight away.",
+   desc:"A modded Eaglercraft client that brings Minecraft 26.2 to your browser, with mods built in. The Launcher lets you pick mods like Sodium and Iris shaders; Standard and Shaders start the game straight away. Chromium's own 26.3, 1.16.1, 1.12.2 and 1.8.8 are here too. Pick a version on the card.",
    scene:{sky:"#4aa8ff",sky2:"#0f3a7a",grass:"#4fb34a",dirt:"#7f5236",stone:"#7a8494",leaf:"#2b7d3a",sun:"#fff7c8",seed:88},
    site:"https://chromiumclient.com/",
    builds:[{ver:"26.2 · Launcher",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium%20Launcher.html",dl:""},
            {ver:"26.2 · Standard",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-vanilla.html",dl:""},
-           {ver:"26.2 · Shaders",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-shaders.html",dl:""}]},
+           {ver:"26.2 · Shaders",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.2/Chromium-Client-shaders.html",dl:""},
+           /* made with scripts/prepare-chromium-versions.py; names and skins: TARGETS and syncChromium263 in js/skins.js */
+           {ver:"26.3",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-26.3-wasm/index.html",dl:""},
+           {ver:"1.16.1",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.16.1-wasm/index.html",dl:""},
+           {ver:"1.12.2",label:"JS",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.12.2-js/index.html",dl:""},
+           {ver:"1.8.8",label:"WASM",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.8.8-wasm/index.html",dl:""},
+           {ver:"1.8.8",label:"JS",play:"",local:"https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/chromium-1.8.8-js/index.html",dl:""}]},
   /* OneClient 26.2 (unofficial port) by the Chromium Client team, hosted with their permission on the
      versions1 site (140 MB, so the page is stored in parts and joined in the browser) */
   {id:"oneclient", image:"images/oneclient.webp", banner:"images/oneclient-banner.webp", pop:24, title:"OneClient", name:"OneClient 26.2 (unofficial port)", group:"modded", edition:"ported", tag:"New",
