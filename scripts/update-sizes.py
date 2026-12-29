@@ -52,6 +52,11 @@ for _site, _builds in ((VERSIONS1, {"26.4-wasm": (81970241, True), "eaglerforge-
     for _name, (_size, _join) in _builds.items():
         REMOTE[_site + _name + "/index.html"] = {"size": _size, "join": _join}
 
+# Chromium 26.2 Rust and Live Mods on the versions3 site: scripts/prepare-chromium-versions.py, then split-big-client-gz.py
+VERSIONS3 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/"
+REMOTE[VERSIONS3 + "chromium-26.2-rust/index.html"] = {"join": True, "size": 3528 + 92489699, "files": {"parts": [f"chromium-{k}.bin" for k in range(2)], "gz": True}}
+REMOTE[VERSIONS3 + "chromium-26.2-live-mods/index.html"] = {"join": True, "size": 3545 + 72091096, "files": {"parts": [f"chromium-{k}.bin" for k in range(2)], "gz": True}}
+
 # OneClient 26.2 on the versions1 site: a 140 MB page stored in parts/ (made by scripts/split-big-client.py)
 REMOTE[VERSIONS1 + "oneclient-26.2/index.html"] = {"size": 146402802, "files": {"parts": [f"parts/oneclient-{k}.txt" for k in range(5)]}}
 # Aero 1.21.1: a gzipped page in 3 parts (scripts/split-big-client-gz.py); the loading screen counts the small index.html only

@@ -10,7 +10,7 @@ so "Download offline" (js/offline.js) unpacks it too.
 
     python3 scripts/split-big-client-gz.py path/to/Big-Client.html <folder>/ <name> "<title>"
 """
-import gzip, json, os, sys
+import gzip, json, os, re, sys
 
 TEMPLATE = r'''<!DOCTYPE html>
 <html lang="en" style="width:100%;height:100%;background:#0d1117">
@@ -67,7 +67,7 @@ p{margin:0 0 18px;color:#a9b8cc;font-size:14px}
     return new Response(new Blob(out).stream().pipeThrough(new DecompressionStream("gzip"))).blob();
   }).then(function (page) {
     st.textContent = "Opening the game…";
-    var url = URL.createObjectURL(new Blob([page], { type: "text/html;charset=utf-8" }));
+    var url = URL.createObjectURL(new Blob([page], { type: "text/html;charset=__CHARSET__" }));
     /* the opened page has no ?query of its own, so ?joinServer=... is handed on after the # */
     location.replace(url + (location.search ? "#" + location.search.slice(1) : location.hash));
   }).catch(function (e) {
@@ -83,7 +83,11 @@ CHUNK = 45 * 1024 * 1024
 
 def main():
     src, folder, name, title = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
-    data = gzip.compress(open(src, "rb").read(), compresslevel=9, mtime=0)
+    page = open(src, "rb").read()
+    # some pages keep binary data as windows-1252 text and break when opened as UTF-8
+    charset = re.search(rb'<meta charset="?([\w-]+)', page[:4096], re.I)
+    charset = charset.group(1).decode().lower() if charset else "utf-8"
+    data = gzip.compress(page, compresslevel=9, mtime=0)
     os.makedirs(folder, exist_ok=True)
     names = []
     for n, i in enumerate(range(0, len(data), CHUNK)):
@@ -91,7 +95,7 @@ def main():
         open(os.path.join(folder, fn), "wb").write(data[i:i + CHUNK])
         names.append(fn)
     esc = title.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    html = TEMPLATE.replace("__PARTS__", json.dumps(names)).replace("__SIZE__", str(len(data))).replace("__TITLE__", esc)
+    html = TEMPLATE.replace("__PARTS__", json.dumps(names)).replace("__SIZE__", str(len(data))).replace("__TITLE__", esc).replace("__CHARSET__", charset)
     open(os.path.join(folder, "index.html"), "w", encoding="utf-8").write(html)
     print(f"{folder}: {len(names)} parts, {len(data) / 1048576:.0f} MB gzipped, index.html {len(html.encode())} bytes")
 

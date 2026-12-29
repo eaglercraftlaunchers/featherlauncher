@@ -5,16 +5,17 @@
    - Games (clients/...): saved the first time they're played, then started from the saved copy,
      so a version you've played works without the internet. A quick check (ETag) fetches a new copy when a game is updated.
    - Clients on the second site are asked for as clients/_extras/<path> (see js/gameload.js) so they're saved too,
-     and the older versions on the third and fourth sites as clients/_v1/<path> and clients/_v2/<path>.
+     and the ones on the third, fourth and fifth sites as clients/_v1/<path>, clients/_v2/<path> and clients/_v3/<path>.
    - The Official Modpacks are asked for as clients/_modpacks/<path>: they come from GitHub's raw file server,
      which sends them as plain text, so they're handed back as web pages.
    Bump VERSION to drop the saved launcher files (saved games are kept). */
-const VERSION = "29";
+const VERSION = "30";
 const SHELL = "feather-shell-v" + VERSION, GAMES = "feather-games-v1";
 const EXTRAS = "https://eaglercraftlaunchers.github.io/featherlauncher-clientextras/";
-/* keep in step with window.VERSIONS1 / VERSIONS2 in js/clients.js */
+/* keep in step with window.VERSIONS1 / VERSIONS2 / VERSIONS3 in js/clients.js */
 const V1 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/";
 const V2 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/";
+const V3 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/";
 /* keep in step with window.MODPACKS in js/clients.js */
 const MODPACKS = "https://raw.githubusercontent.com/BeaconLauncher/BeaconLauncher.github.io/b6ee4b09a233fa46d6ea21c7f105f6c0fbc60893/mc/modpacks/";
 const CORE = ["./", "index.html", "versions.html", "installations.html", "client.html", "play.html", "launch.html", "discover.html", "settings.html", "about.html",
@@ -61,6 +62,7 @@ self.addEventListener("fetch", e => {
   if (path.startsWith("clients/_extras/")) e.respondWith(game(req, EXTRAS + path.slice("clients/_extras/".length) + url.search));
   else if (path.startsWith("clients/_v1/")) e.respondWith(game(req, V1 + path.slice("clients/_v1/".length) + url.search));
   else if (path.startsWith("clients/_v2/")) e.respondWith(game(req, V2 + path.slice("clients/_v2/".length) + url.search));
+  else if (path.startsWith("clients/_v3/")) e.respondWith(game(req, V3 + path.slice("clients/_v3/".length) + url.search));
   else if (path.startsWith("clients/_modpacks/")) e.respondWith(game(req, MODPACKS + path.slice("clients/_modpacks/".length)));
   else if (path.startsWith("clients/")) e.respondWith(game(req, req.url));
   else e.respondWith(shell(req));
