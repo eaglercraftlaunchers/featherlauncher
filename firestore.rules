@@ -209,23 +209,43 @@ service cloud.firestore {
         && (resource == null || resource.data.name.lower() == request.resource.data.name.lower()
           || !existsAfter(at('nexusnames', resource.data.name.lower())));
     }
-    // nexusinbox/<uid> = {unread: {<friend uid>: time}, sent: {<uid>: username}, hidden: {<uid>: username}}.
-    // Only the owner reads it. A friend can only set their own "unread" entry, to the current time, once a second at most.
+    // nexusinbox/<uid> = {unread: {<friend uid>: time}, sent: {<uid>: username}, hidden: {<uid>: username},
+    // invites: {<friend uid>: time}}. Only the owner reads it. A friend can only set their own "unread" entry (they sent a
+    // message) and "invites" entry (they asked this player to come and play), to the current time: once a second at most
+    // for messages, every 10 seconds for invites.
+    function ownPing(field, old, wait) {
+      return request.resource.data.get(field, {}) == old
+        || (request.resource.data[field].diff(old).affectedKeys().hasOnly([request.auth.uid])
+          && request.resource.data[field][request.auth.uid] == request.time
+          && request.time > old.get(request.auth.uid, timestamp.value(0)) + duration.value(wait, 's'));
+    }
     match /nexusinbox/{uid} {
       allow get, delete: if signedIn() && request.auth.uid == uid;
       allow create, update: if signedIn() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['unread', 'sent', 'hidden'])
+        && request.resource.data.keys().hasOnly(['unread', 'sent', 'hidden', 'invites'])
         && request.resource.data.get('unread', {}) is map && request.resource.data.get('sent', {}) is map
-        && request.resource.data.get('hidden', {}) is map;
+        && request.resource.data.get('hidden', {}) is map && request.resource.data.get('invites', {}) is map;
       allow create: if signedIn() && request.auth.uid != uid && notNexusBanned() && nexusFriends(request.auth.uid, uid)
-        && request.resource.data.keys().hasOnly(['unread'])
-        && request.resource.data.unread.keys().hasOnly([request.auth.uid])
-        && request.resource.data.unread[request.auth.uid] == request.time;
+        && request.resource.data.keys().hasOnly(['unread', 'invites'])
+        && ownPing('unread', {}, 1) && ownPing('invites', {}, 10);
       allow update: if signedIn() && request.auth.uid != uid && notNexusBanned() && nexusFriends(request.auth.uid, uid)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['unread'])
-        && request.resource.data.unread.diff(resource.data.get('unread', {})).affectedKeys().hasOnly([request.auth.uid])
-        && request.resource.data.unread[request.auth.uid] == request.time
-        && request.time > resource.data.get('unread', {}).get(request.auth.uid, timestamp.value(0)) + duration.value(1, 's');
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['unread', 'invites'])
+        && ownPing('unread', resource.data.get('unread', {}), 1) && ownPing('invites', resource.data.get('invites', {}), 10);
+    }
+    // nexusactivity/<uid>: whether this player is online and what they're playing (js/activity.js in the eaglercraftnexus
+    // repo). Written only by its owner, who lists in "to" the friends that can read it. Nobody else can.
+    match /nexusactivity/{uid} {
+      function text(field, most) { return request.resource.data.get(field, '') is string && request.resource.data.get(field, '').size() <= most; }
+      function address(field) { return text(field, 200) && request.resource.data.get(field, '').matches('(wss?://[^ ]+)?'); }
+      allow read: if signedIn() && (request.auth.uid == uid || request.auth.uid in resource.data.to);
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['to', 'game', 'build', 'at', 'addr', 'world', 'relay', 'code', 't'])
+        && request.resource.data.to is list && request.resource.data.to.size() <= 300
+        && text('game', 40) && text('build', 40) && text('world', 60) && text('code', 40)
+        && request.resource.data.get('at', '') in ['', 'menu', 'server', 'world', 'guest']
+        && address('addr') && address('relay')
+        && request.resource.data.t == request.time;
+      allow delete: if signedIn() && request.auth.uid == uid;
     }
     // nexuschats/<cid>/msgs/<id> = {by, text, t}: same rules as chats above
     match /nexuschats/{cid}/msgs/{mid} {
