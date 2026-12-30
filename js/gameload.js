@@ -24,12 +24,35 @@
   /* the versions on the third, fourth and fifth sites (window.VERSIONS1 / VERSIONS2 / VERSIONS3) go through the app like the second site */
   const V1 = window.VERSIONS1 || "\u0000", V2 = window.VERSIONS2 || "\u0000", V3 = window.VERSIONS3 || "\u0000";
   const sw = () => navigator.serviceWorker && navigator.serviceWorker.controller;
-  const viaApp = u => !sw() ? u : u.startsWith(EXTRAS) ? "clients/_extras/" + u.slice(EXTRAS.length)
+  /* A game opened from github.io itself has separate storage there: no launcher name or skin, and worlds made in it don't
+     show up in the launcher. So it always goes through this site's address: by the service worker, or, when that isn't
+     running (a very first visit, a private window), by the site's server code (worker/handler.js, on Cloudflare only). */
+  const PASS = /\.(?:pages|workers)\.dev$/.test(location.hostname);
+  let up = false;
+  const viaApp = u => !sw() && !up && (!PASS || u.startsWith(MODPACKS)) ? u : u.startsWith(EXTRAS) ? "clients/_extras/" + u.slice(EXTRAS.length)
     : u.startsWith(V1) ? "clients/_v1/" + u.slice(V1.length) : u.startsWith(V2) ? "clients/_v2/" + u.slice(V2.length)
     : u.startsWith(V3) ? "clients/_v3/" + u.slice(V3.length)
     : u.startsWith(MODPACKS) ? "clients/_modpacks/" + u.slice(MODPACKS.length) : u;
+  /* gives the service worker a moment to start before a game from another site is opened */
+  async function appUp() {
+    if (sw() || !navigator.serviceWorker) return;
+    try {
+      const reg = await navigator.serviceWorker.register("sw.js");
+      /* already installed, but this page was opened around it (Shift + reload): it still answers for the game's frame */
+      if (!reg.active) await Promise.race([navigator.serviceWorker.ready, new Promise((ok, no) => setTimeout(no, 8000))]);
+      up = true;
+      /* wait until this page uses it too, or the game would be downloaded twice (here, then in the frame) */
+      if (!sw()) await new Promise(ok => { navigator.serviceWorker.addEventListener("controllerchange", ok, {once: true}); setTimeout(ok, 1500); });
+    } catch (e) {}
+  }
   /* the shared game settings: also on pages that don't load launcher.js (launch.html) */
   if (!window.FGame && document.currentScript) { const sc = document.createElement("script"); sc.src = document.currentScript.src.replace(/gameload\.js.*$/, "gamesettings.js?v=1"); document.head.appendChild(sc); }
+  /* the launcher's name and skin (js/skins.js) too: launcher.js adds it on the other pages */
+  if (!window.L && !window.FSkins && document.currentScript) { const sc = document.createElement("script"); sc.src = document.currentScript.src.replace(/gameload\.js.*$/, "skins.js?v=9"); document.head.appendChild(sc); }
+  async function skinsReady() {
+    for (let i = 0; i < 40 && !window.FSkins; i++) await new Promise(ok => setTimeout(ok, 100));
+    if (window.FSkins) await FSkins.ready;
+  }
   /* "Clear game cache" (play.html's ... menu): drops this client's downloaded game files from the app's saved
      copy (sw.js, feather-games-v1), so the next start downloads them fresh. Worlds, settings and the profile live in
      the browser's own storage (IndexedDB / localStorage) and are left alone. Resolves with how many files were removed. */
@@ -192,7 +215,6 @@
   window.L_mountGame = function (wrap, opt) {
     const sizes = window.CLIENT_SIZES || {};
     const total = sizes[opt.src.split("?")[0]] || 0;
-    opt = Object.assign({}, opt, {src: viaApp(opt.src)});
     const box = document.createElement("div");
     box.className = "gload";
     box.setAttribute("role", "status");
@@ -214,7 +236,8 @@
     wrap.insertBefore(frame, box);
 
     /* a page GitHub sends as plain text: keep what's downloaded and show it from memory */
-    const asText = opt.src.startsWith(MODPACKS), kept = [];
+    const kept = [];
+    let asText = false, src = opt.src;
     let shown = false;
     const start = () => {
       if (shown) return; shown = true;
@@ -228,16 +251,18 @@
         if (!kept.length){ text.textContent = "Couldn't download the game. Check your connection and try again."; bar.classList.add("busy"); return; }
         frame.src = URL.createObjectURL(new Blob(kept, {type: "text/html"}));
         kept.length = 0;
-      } else frame.src = opt.src;
+      } else frame.src = src;
     };
 
     watchGame(frame, wrap, opt);
 
     /* download the page first so the bar can show real progress; the iframe then reads it from the cache */
     (async () => {
+      if (/^https?:/.test(src)) { await appUp(); src = viaApp(src); }
+      asText = src.startsWith(MODPACKS);
       try {
         /* clients whose assets are split into parts (CLIENT_FILES[src].epw) download those too, so the game finds them cached */
-        const page = opt.src.split("?")[0], extra = ((window.CLIENT_FILES || {})[page] || {}).epw || [];
+        const page = src.split("?")[0], extra = ((window.CLIENT_FILES || {})[page] || {}).epw || [];
         let got = 0;
         /* the app's saved copy (sw.js) of a game that has since been updated here: Cloudflare doesn't send an ETag for every
            page, so sw.js can't always tell. A size that isn't the current one means it's old, so get the new one. */
@@ -266,8 +291,8 @@
         for (const url of [page, ...extra.map(p => page.replace(/[^/]*$/, "") + p)]) await download(url);
         if (await stale()) { got = 0; await download(page); }
       } catch (e) { kept.length = 0; }
-      /* bring the game's own settings up to date with the shared ones (js/gamesettings.js) before it starts */
-      try { await Promise.race([window.FGame ? window.FGame.sync() : Promise.resolve(), new Promise(ok => setTimeout(ok, 4000))]); } catch (e) {}
+      /* bring the game's own settings, name and skin up to date with the shared ones (js/gamesettings.js, js/skins.js) before it starts */
+      try { await Promise.race([Promise.all([window.FGame ? window.FGame.sync() : 0, skinsReady()]), new Promise(ok => setTimeout(ok, 4000))]); } catch (e) {}
       start();
     })();
     return frame;

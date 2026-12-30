@@ -255,7 +255,7 @@ const NO_SKINS = ["indev", "b1.3", "b1.7.3", "a1.2.6"];
 const own = (v, b) => v.id === "1.5.2" ? "Eaglercraft 1.5.2" : v.edition === "bedrock" ? v.name : /^1\.14/.test(b.ver || "") ? `${v.name} ${b.ver}` : "";
 const works = [], away = [], others = [], none = [];
 const add = (arr, txt, v) => { if (!arr.some(x => x.txt === txt)) arr.push({txt, v}); };
-const elsewhere = u => { try { const o = new URL(u, location.href).origin; return o !== location.origin && !(navigator.serviceWorker && navigator.serviceWorker.controller); } catch (e) { return false; } };
+const elsewhere = u => { try { const o = new URL(u, location.href).origin; return o !== location.origin && !/\.(?:pages|workers)\.dev$/.test(location.hostname) && !(navigator.serviceWorker && navigator.serviceWorker.controller); } catch (e) { return false; } };
 for (const v of list) {
   if (NO_SKINS.includes(v.id)) { add(none, v.name, v); continue; }
   for (const b of v.builds) {
