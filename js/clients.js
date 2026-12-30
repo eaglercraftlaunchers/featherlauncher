@@ -124,7 +124,7 @@ window.VERSIONS = [
    builds:[{label:"WASM",play:"",local:window.VERSIONS1 + "1.19.4-wasm/index.html",dl:""},
            {label:"JS",play:"",local:window.VERSIONS2 + "1.19.4/index.html",dl:""}]},
   /* about 200 MB each, gzipped in parts (scripts/prepare-1-18-2.py, then split-big-client-gz.py) */
-  {id:"1.18.2", image:"images/1-18-2.webp", catalog:true, pop:14, title:"1.18.2", name:"Eaglercraft 1.18.2", group:"vanilla", tag:"New",
+  {id:"1.18.2", image:"images/1-18-2.webp", banner:"images/1-18-2-banner.webp", catalog:true, pop:14, title:"1.18.2", name:"Eaglercraft 1.18.2", group:"vanilla", tag:"New",
    desc:"Caves & Cliffs: taller mountains, giant caves, goats, axolotls and copper. A big download, about 200 MB.",
    scene:{sky:"#f08a5a",sky2:"#34466e",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffe3a1",seed:101},
    builds:[{label:"WASM",play:"",local:window.VERSIONS3 + "1.18.2-wasm/index.html",dl:""},
