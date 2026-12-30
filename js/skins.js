@@ -106,6 +106,8 @@
     /* 1.21.11 (WASM and JS) keeps its own profile; it makes up a random name until one is saved, so the
        launcher's name is always written into it (name: true). */
     {ns: "_eaglercraft_1.21", gz: true, name: true, label: "Eaglercraft 1.21.11"},
+    /* 1.18.2 (WASM and JS) keeps its own profile the same way as 1.21.11. Checked in both. */
+    {ns: "_eaglercraft_1.18", gz: true, name: true, label: "Eaglercraft 1.18.2"},
     /* Opus Client 26.2 has its own name (localStorageNamespace in its page) so it always follows the launcher's name */
     {ns: "_eaglercraftOpus", gz: false, name: true, label: "Opus Client"},
     /* Chromium's other versions keep their own profiles (26.3 keeps files instead, see syncChromium263) */
