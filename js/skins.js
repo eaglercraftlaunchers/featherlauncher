@@ -108,6 +108,9 @@
     {ns: "_eaglercraft_1.21", gz: true, name: true, label: "Eaglercraft 1.21.11"},
     /* 1.18.2 (WASM and JS) keeps its own profile the same way as 1.21.11. Checked in both. */
     {ns: "_eaglercraft_1.18", gz: true, name: true, label: "Eaglercraft 1.18.2"},
+    /* 1.19.4 U1 (WASM and JS) saves its skin and cape lists as a compound {count, "0", "1", ...} instead of a list
+       (counted: true), and makes up a random name until one is saved. Checked in both. */
+    {ns: "_net_norshare_eaglercraft_1.19.4_", gz: true, counted: true, name: true, label: "EaglercraftX 1.19.4"},
     /* Opus Client 26.2 has its own name (localStorageNamespace in its page) so it always follows the launcher's name */
     {ns: "_eaglercraftOpus", gz: false, name: true, label: "Opus Client"},
     /* Chromium's other versions keep their own profiles (26.3 keeps files instead, see syncChromium263) */
@@ -115,6 +118,9 @@
     {ns: "_chromium_onetwelve", gz: true, name: true, label: "Chromium 1.12.2"},
     {ns: "_chromium_1161", gz: true, name: true, session: true, label: "Chromium 1.16.1"}
   ];
+  /* skin/cape lists: a plain NBT list, or 1.19.4's {count, "0", "1", ...} */
+  const listOf = v => !v ? [] : v.t === 9 ? v.v : v.t === 10 ? Array.from({length: Math.max(0, +(v.v.get("count") || {v: 0}).v)}, (_, i) => v.v.get(String(i))).filter(Boolean) : [];
+  const listTag = (items, counted) => counted ? {t: 10, v: new Map([["count", {t: 3, v: items.length}], ...items.map((x, i) => [String(i), x])])} : {t: 9, et: 10, v: items};
   async function readProfile(ns) {
     const s = localStorage.getItem(ns + ".p");
     if (!s) return null;
@@ -122,21 +128,21 @@
     if (b[0] === 0x1f && b[1] === 0x8b) { b = await gunzip(b); gz = true; }
     return {root: readNBT(b), gz};
   }
-  function newRoot(username) {
+  function newRoot(username, counted) {
     return {t: 10, v: new Map([["presetSkin", {t: 3, v: 0}], ["customSkin", {t: 3, v: -1}], ["presetCape", {t: 3, v: 0}], ["customCape", {t: 3, v: -1}],
-      ["username", {t: 8, v: username}], ["skins", {t: 9, et: 10, v: []}], ["capes", {t: 9, et: 10, v: []}]])};
+      ["username", {t: 8, v: username}], ["skins", listTag([], counted)], ["capes", listTag([], counted)]])};
   }
   /* puts the skin into one client family's profile, keeping its username, other skins and capes */
   async function applyTo(t, skin, username) {
     let prof = null;
     try { prof = await readProfile(t.ns); } catch (e) { prof = null; }
-    const root = prof ? prof.root : newRoot(username || "");
+    const root = prof ? prof.root : newRoot(username || "", t.counted);
     const m = root.v;
-    let list = m.get("skins");
-    if (!list || list.t !== 9) { list = {t: 9, et: 10, v: []}; m.set("skins", list); }
-    let i = list.v.findIndex(s => s.t === 10 && s.v.get("name") && s.v.get("name").v === SKIN_NAME);
+    const items = listOf(m.get("skins"));
+    let i = items.findIndex(s => s.t === 10 && s.v.get("name") && s.v.get("name").v === SKIN_NAME);
     const entry = {t: 10, v: new Map([["name", {t: 8, v: SKIN_NAME}], ["data", {t: 7, v: skin.data}], ["model", {t: 1, v: skin.slim ? 1 : 0}]])};
-    if (i < 0) { list.v.push(entry); i = list.v.length - 1; } else list.v[i] = entry;
+    if (i < 0) { items.push(entry); i = items.length - 1; } else items[i] = entry;
+    m.set("skins", listTag(items, t.counted));
     m.set("presetSkin", {t: 3, v: -1});
     m.set("customSkin", {t: 3, v: i});
     if (username && (t.user || t.name || !m.get("username") || !m.get("username").v)) m.set("username", {t: 8, v: username});
@@ -151,10 +157,12 @@
     let prof; try { prof = await readProfile(t.ns); } catch (e) { return; }
     if (!prof) return;
     const m = prof.root.v, list = m.get("skins");
-    if (!list || list.t !== 9) return;
-    const i = list.v.findIndex(s => s.t === 10 && s.v.get("name") && s.v.get("name").v === SKIN_NAME);
+    if (!list) return;
+    const items = listOf(list);
+    const i = items.findIndex(s => s.t === 10 && s.v.get("name") && s.v.get("name").v === SKIN_NAME);
     if (i < 0) return;
-    list.v.splice(i, 1);
+    items.splice(i, 1);
+    m.set("skins", listTag(items, list.t === 10));
     const cur = m.get("customSkin") ? m.get("customSkin").v : -1, pre = m.get("presetSkin") ? m.get("presetSkin").v : 0;
     if (pre === -1 && cur === i) { m.set("presetSkin", {t: 3, v: 0}); m.set("customSkin", {t: 3, v: -1}); }
     else if (cur > i) m.set("customSkin", {t: 3, v: cur - 1});
@@ -206,7 +214,7 @@
       }
       let prof = null; try { prof = await readProfile(t.ns); } catch (e) {}
       /* 1.21.11 without a profile yet: start one, or it picks a random name */
-      if (!prof && t.name && localStorage.getItem(t.ns + ".p") === null) prof = {root: newRoot(user), gz: t.gz};
+      if (!prof && t.name && localStorage.getItem(t.ns + ".p") === null) prof = {root: newRoot(user, t.counted), gz: t.gz};
       if (!prof) continue;
       prof.root.v.set("username", {t: 8, v: user});
       let bytes = writeNBT(prof.root);

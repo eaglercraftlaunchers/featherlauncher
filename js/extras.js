@@ -21,6 +21,10 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2026-12-30-1.19.4-u1", title: "1.19.4 updated to U1", items: [
+    "Eaglercraft 1.19.4 is now the U1 update, in WASM and JS. Your 1.19.4 worlds are still there.",
+    "It now plays as your launcher username and Skins page skin."
+  ]},
   {id: "2026-12-30-1.18.2", title: "Eaglercraft 1.18.2", items: [
     "New version: Eaglercraft 1.18.2, Caves & Cliffs, in WASM and JS. Add it from the Installations page (the + Installations button on the Versions page).",
     "It plays as your launcher username and Skins page skin. It's big (about 200 MB), so the first start takes a while."

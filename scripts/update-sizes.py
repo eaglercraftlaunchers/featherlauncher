@@ -61,6 +61,10 @@ REMOTE[VERSIONS3 + "chromium-26.2-live-mods/index.html"] = {"join": True, "size"
 REMOTE[VERSIONS3 + "1.18.2-wasm/index.html"] = {"join": True, "size": 3563 + 200454596, "files": {"parts": [f"game-{k}.bin" for k in range(5)], "gz": True}}
 REMOTE[VERSIONS3 + "1.18.2-js/index.html"] = {"join": True, "size": 3563 + 218233585, "files": {"parts": [f"game-{k}.bin" for k in range(5)], "gz": True}}
 
+# Eaglercraft 1.19.4 U1 on the versions3 site: scripts/prepare-1-19-4.py (the JS one is then packed with split-big-client-gz.py)
+REMOTE[VERSIONS3 + "1.19.4-u1-wasm/index.html"] = {"join": True, "size": 83942150}
+REMOTE[VERSIONS3 + "1.19.4-u1-js/index.html"] = {"join": True, "size": 3520 + 60602389, "files": {"parts": [f"game-{k}.bin" for k in range(2)], "gz": True}}
+
 # OneClient 26.2 on the versions1 site: a 140 MB page stored in parts/ (made by scripts/split-big-client.py)
 REMOTE[VERSIONS1 + "oneclient-26.2/index.html"] = {"size": 146402802, "files": {"parts": [f"parts/oneclient-{k}.txt" for k in range(5)]}}
 # Aero 1.21.1: a gzipped page in 3 parts (scripts/split-big-client-gz.py); the loading screen counts the small index.html only

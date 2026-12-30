@@ -52,7 +52,7 @@ window.MODPACKS = "https://raw.githubusercontent.com/BeaconLauncher/BeaconLaunch
    (keep in step with sw.js and js/gameload.js) */
 window.VERSIONS1 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/";
 window.VERSIONS2 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/";
-/* the fifth site (GitHub repo featherlauncher-versions3): Chromium 26.2 Rust and Live Mods, and 1.18.2 */
+/* the fifth site (GitHub repo featherlauncher-versions3): Chromium 26.2 Rust and Live Mods, 1.18.2 and 1.19.4 */
 window.VERSIONS3 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/";
 window.VERSIONS = [
   {id:"26.4", image:"images/26-4.webp?v=2", pop:3, title:"26.4", name:"Eaglercraft 26.4", group:"vanilla", tag:"Newest",
@@ -118,11 +118,12 @@ window.VERSIONS = [
    desc:"An earlier 26.x update, with copper golems, shelves and the copper age blocks.",
    scene:{sky:"#f0a060",sky2:"#7a3a2a",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:91},
    builds:[{label:"WASM",play:"",local:window.VERSIONS1 + "26.1.2-wasm/index.html",dl:""}]},
+  /* update U1 (scripts/prepare-1-19-4.py). Worlds from the first 1.19.4 build open in it. */
   {id:"1.19.4", image:"images/1-19-4.webp", pop:14, title:"1.19.4", name:"EaglercraftX 1.19.4", group:"vanilla", credit:"Beacon Launcher",
    desc:"The Wild Update: deep dark, the warden, mangrove swamps, frogs and allays.",
    scene:{sky:"#5a7a9a",sky2:"#1e2a3a",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:98},
-   builds:[{label:"WASM",play:"",local:window.VERSIONS1 + "1.19.4-wasm/index.html",dl:""},
-           {label:"JS",play:"",local:window.VERSIONS2 + "1.19.4/index.html",dl:""}]},
+   builds:[{label:"WASM",play:"",local:window.VERSIONS3 + "1.19.4-u1-wasm/index.html",dl:""},
+           {label:"JS",play:"",local:window.VERSIONS3 + "1.19.4-u1-js/index.html",dl:""}]},
   /* about 200 MB each, gzipped in parts (scripts/prepare-1-18-2.py, then split-big-client-gz.py) */
   {id:"1.18.2", image:"images/1-18-2.webp", banner:"images/1-18-2-banner.webp", catalog:true, pop:14, title:"1.18.2", name:"Eaglercraft 1.18.2", group:"vanilla", tag:"New",
    desc:"Caves & Cliffs: taller mountains, giant caves, goats, axolotls and copper. A big download, about 200 MB.",
