@@ -21,6 +21,10 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2026-12-30-1.18.2", title: "Eaglercraft 1.18.2", items: [
+    "New version: Eaglercraft 1.18.2, Caves & Cliffs, in WASM and JS. Add it from the Installations page (the + Installations button on the Versions page).",
+    "It plays as your launcher username and Skins page skin. It's big (about 200 MB), so the first start takes a while."
+  ]},
   {id: "2026-12-28-chromium-versions", title: "More Chromium versions", items: [
     "Chromium Client now has 26.3, 26.2 Rust, 26.2 Live Mods, 1.16.1, 1.12.2 and 1.8.8 (WASM and JS). Pick a version on its card.",
     "They all play as your launcher username and skin. Thanks to the Chromium Client team for letting us host them. Visit them at chromiumclient.com."

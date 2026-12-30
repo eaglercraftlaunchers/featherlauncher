@@ -136,6 +136,8 @@ window.CLIENT_SIZES = {
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/rd-132328-offline/index.html": 996367,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/chromium-26.2-rust/index.html": 92493227,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/chromium-26.2-live-mods/index.html": 72094641,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.18.2-wasm/index.html": 200458159,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.18.2-js/index.html": 218237148,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/oneclient-26.2/index.html": 146402802,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/aero-1.21.1/index.html": 109634440
 };
@@ -276,6 +278,26 @@ window.CLIENT_FILES = {
   ],
   "gz": true
  },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.18.2-wasm/index.html": {
+  "parts": [
+   "game-0.bin",
+   "game-1.bin",
+   "game-2.bin",
+   "game-3.bin",
+   "game-4.bin"
+  ],
+  "gz": true
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.18.2-js/index.html": {
+  "parts": [
+   "game-0.bin",
+   "game-1.bin",
+   "game-2.bin",
+   "game-3.bin",
+   "game-4.bin"
+  ],
+  "gz": true
+ },
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/oneclient-26.2/index.html": {
   "parts": [
    "parts/oneclient-0.txt",
@@ -401,6 +423,8 @@ window.CLIENT_JOIN = [
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/rd-132328-offline/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/shadownetwork-1.12.2/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/stratus-1.12.2/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.18.2-js/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.18.2-wasm/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/chromium-26.2-live-mods/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/chromium-26.2-rust/index.html"
 ];

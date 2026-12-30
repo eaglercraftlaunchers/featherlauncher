@@ -52,7 +52,7 @@ window.MODPACKS = "https://raw.githubusercontent.com/BeaconLauncher/BeaconLaunch
    (keep in step with sw.js and js/gameload.js) */
 window.VERSIONS1 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/";
 window.VERSIONS2 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/";
-/* the fifth site (GitHub repo featherlauncher-versions3): Chromium 26.2 Rust and Live Mods */
+/* the fifth site (GitHub repo featherlauncher-versions3): Chromium 26.2 Rust and Live Mods, and 1.18.2 */
 window.VERSIONS3 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/";
 window.VERSIONS = [
   {id:"26.4", image:"images/26-4.webp?v=2", pop:3, title:"26.4", name:"Eaglercraft 26.4", group:"vanilla", tag:"Newest",
@@ -123,6 +123,12 @@ window.VERSIONS = [
    scene:{sky:"#5a7a9a",sky2:"#1e2a3a",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:98},
    builds:[{label:"WASM",play:"",local:window.VERSIONS1 + "1.19.4-wasm/index.html",dl:""},
            {label:"JS",play:"",local:window.VERSIONS2 + "1.19.4/index.html",dl:""}]},
+  /* about 200 MB each, gzipped in parts (scripts/prepare-1-18-2.py, then split-big-client-gz.py) */
+  {id:"1.18.2", image:"images/1-18-2.webp", catalog:true, pop:14, title:"1.18.2", name:"Eaglercraft 1.18.2", group:"vanilla", tag:"New",
+   desc:"Caves & Cliffs: taller mountains, giant caves, goats, axolotls and copper. A big download, about 200 MB.",
+   scene:{sky:"#f08a5a",sky2:"#34466e",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffe3a1",seed:101},
+   builds:[{label:"WASM",play:"",local:window.VERSIONS3 + "1.18.2-wasm/index.html",dl:""},
+           {label:"JS",play:"",local:window.VERSIONS3 + "1.18.2-js/index.html",dl:""}]},
   {id:"1.16.5", image:"images/1-16-5.webp", pop:15, title:"1.16.5", name:"EaglercraftX 1.16.5", group:"vanilla", credit:"Beacon Launcher",
    desc:"The Nether Update: new biomes, piglins, netherite and respawn anchors.",
    scene:{sky:"#c0503a",sky2:"#3a0e0e",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:105},

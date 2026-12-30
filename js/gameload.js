@@ -78,7 +78,8 @@
   const INFO = /\[(?:[^\]\/]*\/)?(?:INFO|WARN|DEBUG)\]/;
   /* the client's own step markers (e.g. 1.21.11's "[MC-INIT] phase 3") go to console.error but aren't errors,
      and some ERROR lines are only a report about the device ("32-bit HDR linear filter support: false") */
-  const NOT_ERR = /^\[(?:MC-INIT|MC-CLINIT-\d+|MAIN)\]|Failed to read \/assets\/minecraft\/lang\/deprecated\.json|Failed to load resource|Permissions policy violation|GL Driver Message|Autofocus|support: (?:true|false)$|Error saving option/i;
+  /* and 1.18.2 JS warns that getCallerClass "is not supported" on every start */
+  const NOT_ERR = /^\[(?:MC-INIT|MC-CLINIT-\d+|MAIN)\]|sun\.reflect\.Reflection\.getCallerClass|Failed to read \/assets\/minecraft\/lang\/deprecated\.json|Failed to load resource|Permissions policy violation|GL Driver Message|Autofocus|support: (?:true|false)$|Error saving option/i;
   const isErr = (kind, text) => !NOT_ERR.test(text) && (kind === "throw" || kind === "reject" || (!INFO.test(text) && ERR.test(text)));
   const clip = (s, n) => { s = String(s == null ? "" : s).replace(/\s+/g, " ").trim(); return s.length > n ? s.slice(0, n - 1) + "…" : s; };
   const fmtArg = a => {
