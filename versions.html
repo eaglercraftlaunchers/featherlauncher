@@ -27,7 +27,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17121f">
 <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
-<link rel="stylesheet" href="css/launcher.css?v=60">
+<link rel="stylesheet" href="css/launcher.css?v=61">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{var n=navigator,pf=localStorage.getItem("featherapp.perf")||"auto";if(pf==="on"||pf==="auto"&&(localStorage.getItem("featherapp.slow")==="1"||n.deviceMemory&&n.deviceMemory<=4||n.hardwareConcurrency&&n.hardwareConcurrency<=2||n.connection&&n.connection.saveData))document.documentElement.classList.add("lite")}catch(e){}try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 </head>
 <body data-page="versions" data-bg="images/home-bg.png">
@@ -58,7 +58,7 @@
               <div><dt>Offline</dt><dd id="fOff"></dd></div>
             </dl>
             <div class="ffield" id="verRow" hidden><label class="flab" for="ver">Game version</label><div class="dselect"><select id="ver"></select></div></div>
-            <div class="ffield"><span class="flab" id="rtLab">Runtime</span><div class="fseg" id="rtSeg" role="radiogroup" aria-labelledby="rtLab"></div></div>
+            <div class="ffield"><span class="flab" id="rtLab">Runtime</span><div class="fseg" id="rtSeg" role="radiogroup" aria-labelledby="rtLab" aria-describedby="rtHint"></div><p class="fhint" id="rtHint" hidden></p></div>
             <div class="ffield"><span class="flab" id="modeLab">Opens in</span><div class="fseg" id="modeSeg" role="radiogroup" aria-labelledby="modeLab">
               <button type="button" role="radio" data-mode="tab">New tab</button><button type="button" role="radio" data-mode="page">This window</button></div></div>
             <div class="fspace" aria-hidden="true"></div>
@@ -192,7 +192,9 @@ function renderCards(){
 }
 /* names on the Runtime buttons; a version's only regular build has no label */
 const rtName = b => ({WASM: "WebAssembly", JS: "JavaScript"})[b.label] || b.label || "Standard";
-const RT_SUB = {WASM: "fastest", JS: "works everywhere", Eaglerfast: "for slower devices"};
+/* the small label says when to pick each one; the line under the buttons says a bit more about the picked one */
+const RT_SUB = {JS: "if that fails", Eaglerfast: "for slow devices"};
+const RT_HINT = {JS: "Pick this if WebAssembly won't start.", Eaglerfast: "Made for slow devices. Only works online."};
 function renderPanel(fade){
   const v = sel, b = build(v);
   $("#dTitle").textContent = v.name;
@@ -205,8 +207,10 @@ function renderPanel(fade){
   const bs = buildsOf(v), one = bs.length < 2, vs = vers(v);
   $("#verRow").hidden = vs.length < 2;
   $("#ver").innerHTML = vs.map(x => `<option value="${esc(x)}"${soon(v, x) ? ' data-hint="Coming soon"' : ""}${x === verOf(v) ? " selected" : ""}>${esc(x)}</option>`).join("");
+  $("#rtHint").hidden = one; $("#rtHint").textContent = RT_HINT[b.label] || "Try this one first. It needs an up-to-date browser.";
+  $("#rtSeg").classList.toggle("three", bs.length > 2);
   $("#rtSeg").innerHTML = one ? '<button type="button" role="radio" aria-checked="true" disabled>Standard</button>'
-    : bs.map(x => `<button type="button" role="radio" data-rt="${esc(x.label || "WASM")}" aria-checked="${x === b}">${rtName(x)}<small>${RT_SUB[x.label] || "the original"}</small></button>`).join("");
+    : bs.map(x => `<button type="button" role="radio" data-rt="${esc(x.label || "WASM")}" aria-checked="${x === b}">${rtName(x)}<small>${RT_SUB[x.label] || "try this first"}</small></button>`).join("");
   $$("#modeSeg [data-mode]").forEach(x => x.setAttribute("aria-checked", x.dataset.mode === state.mode));
   const edSecs = (EDS.find(x => x.id === (v.edition || "java")) || {}).sections, sec = edSecs && (edSecs.find(x => x.id === v.section) || edSecs[0]);
   $("#dKick").textContent = sec ? sec.title.replace(/s$/, "") : ED_NAME[v.edition || "java"] + (["java", "bedrock"].includes(v.edition || "java") ? " edition" : " client");
