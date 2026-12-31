@@ -699,6 +699,8 @@ html.boot .main>section,html.boot .main>footer{animation:none}
 .fcard.va .ffacts{background:#2a2a2e;border:0}.fcard.va .ffacts div+div{border-left:1px solid #ffffff12}
 .fcard.va .fseg{background:#2a2a2e;border:0;border-radius:999px}
 .fcard.va .fseg button{border-radius:999px}
+/* three choices (WebAssembly, JavaScript, Eaglerfast): equal widths, one line each */
+.fseg.three button{flex:1 1 0;min-width:0;padding:7px 4px;font-size:12.5px;white-space:nowrap}
 .fcard.va .fseg button[aria-checked="true"]{background:#4c8b2b;color:#fff}
 .fcard.va .fseg button[aria-checked="true"] small{color:#e3f5d8}
 .fcard.va .fplay{border-radius:999px;background:#4c8b2b;box-shadow:inset 0 -4px 0 #2f5d17;padding-left:10px}
