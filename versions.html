@@ -192,9 +192,9 @@ function renderCards(){
 }
 /* names on the Runtime buttons; a version's only regular build has no label */
 const rtName = b => ({WASM: "WebAssembly", JS: "JavaScript"})[b.label] || b.label || "Standard";
-/* the small label says when to pick each one; the line under the buttons says a bit more about the picked one */
-const RT_SUB = {JS: "if that fails", Eaglerfast: "for slow devices"};
-const RT_HINT = {JS: "Pick this if WebAssembly won't start.", Eaglerfast: "Made for slow devices. Only works online."};
+/* the small label on each button; the line under the buttons says a bit more about the picked one */
+const RT_SUB = {JS: "most browsers", Eaglerfast: "fastest build"};
+const RT_HINT = {JS: "Pick this if WebAssembly won't start.", Eaglerfast: "Good for slow devices. Only works online."};
 function renderPanel(fade){
   const v = sel, b = build(v);
   $("#dTitle").textContent = v.name;
@@ -207,10 +207,10 @@ function renderPanel(fade){
   const bs = buildsOf(v), one = bs.length < 2, vs = vers(v);
   $("#verRow").hidden = vs.length < 2;
   $("#ver").innerHTML = vs.map(x => `<option value="${esc(x)}"${soon(v, x) ? ' data-hint="Coming soon"' : ""}${x === verOf(v) ? " selected" : ""}>${esc(x)}</option>`).join("");
-  $("#rtHint").hidden = one; $("#rtHint").textContent = RT_HINT[b.label] || "Try this one first. It needs an up-to-date browser.";
+  $("#rtHint").hidden = one; $("#rtHint").textContent = RT_HINT[b.label] || "For up-to-date Chrome, Edge and Firefox.";
   $("#rtSeg").classList.toggle("three", bs.length > 2);
   $("#rtSeg").innerHTML = one ? '<button type="button" role="radio" aria-checked="true" disabled>Standard</button>'
-    : bs.map(x => `<button type="button" role="radio" data-rt="${esc(x.label || "WASM")}" aria-checked="${x === b}">${rtName(x)}<small>${RT_SUB[x.label] || "try this first"}</small></button>`).join("");
+    : bs.map(x => `<button type="button" role="radio" data-rt="${esc(x.label || "WASM")}" aria-checked="${x === b}">${rtName(x)}<small>${RT_SUB[x.label] || "newer browsers"}</small></button>`).join("");
   $$("#modeSeg [data-mode]").forEach(x => x.setAttribute("aria-checked", x.dataset.mode === state.mode));
   const edSecs = (EDS.find(x => x.id === (v.edition || "java")) || {}).sections, sec = edSecs && (edSecs.find(x => x.id === v.section) || edSecs[0]);
   $("#dKick").textContent = sec ? sec.title.replace(/s$/, "") : ED_NAME[v.edition || "java"] + (["java", "bedrock"].includes(v.edition || "java") ? " edition" : " client");
