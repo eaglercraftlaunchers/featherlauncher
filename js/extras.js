@@ -25,6 +25,10 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2026-12-31-eaglerfast", title: "Eaglerfast for 1.8.8, 1.12.2 and 26.4", items: [
+    "Slow device? Pick Eaglerfast under Runtime on the 1.8.8, 1.12.2 or 26.4 card for a faster version of the game.",
+    "It's made by EaglerFast and runs from eaglerfast.com, so set your name and skin inside the game. It keeps its own worlds."
+  ]},
   {id: "2026-12-31-suggestions", title: "Suggestions button", items: [
     "Got an idea? Press Suggestions at the top of any page to ask for a client, a version or a new feature.",
     "No account needed. It goes straight to the FeatherLauncher team."

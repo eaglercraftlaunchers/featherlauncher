@@ -24,6 +24,9 @@
             local: path to the game's HTML inside this site (e.g. "clients/1.8.8-wasm/index.html").
             When local is set, Play opens play.html and runs the game inside the launcher.
             When it is "", Play goes to the play URL on eaglercraft.com.
+            note, credit, site: shown on the info card while that build is picked (Eaglerfast).
+            ownProfile: true for a build that can't get the launcher's name, skin, key binds or touch controls.
+            noDl: true for a build that can't be downloaded.
    ============================================================ */
 window.GROUPS = [
   {id:"vanilla", title:"Vanilla clients", blurb:"Every vanilla client from eaglercraft.com."},
@@ -54,11 +57,16 @@ window.VERSIONS1 = "https://eaglercraftlaunchers.github.io/featherlauncher-versi
 window.VERSIONS2 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/";
 /* the fifth site (GitHub repo featherlauncher-versions3): Chromium 26.2 Rust and Live Mods, 1.18.2 and 1.19.4 */
 window.VERSIONS3 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/";
+/* Eaglerfast (eaglerfast.com): a faster remake of 1.8.8, 1.12.2 and 26.4, offered as a third choice next to WASM and JS.
+   Its makers only offer it as an embed, so clients/eaglerfast-<version>/index.html is a small page that shows theirs. */
+const EAGLERFAST = {ownProfile:true, noDl:true, credit:"EaglerFast", site:"https://eaglerfast.com/",
+  note:"Eaglerfast is a faster version for slower devices. It runs from eaglerfast.com, so set your name and skin inside the game. It keeps its own worlds too."};
 window.VERSIONS = [
   {id:"26.4", image:"images/26-4.webp?v=2", pop:3, title:"26.4", name:"Eaglercraft 26.4", group:"vanilla", tag:"Newest",
    desc:"The newest Eaglercraft update, with the latest blocks, mobs and features, right in your browser. WASM only, so use a recent Chrome, Edge or Firefox.",
    scene:{sky:"#e85b8a",sky2:"#3a1e5a",grass:"#6aa83a",dirt:"#7a4a2c",stone:"#6e6478",leaf:"#3f7a2a",sun:"#ffd0a0",seed:11},
-   builds:[{label:"",play:"",local:window.VERSIONS1 + "26.4-wasm/index.html",dl:""}]},
+   builds:[{label:"",play:"",local:window.VERSIONS1 + "26.4-wasm/index.html",dl:""},
+           {label:"Eaglerfast",play:"",local:"clients/eaglerfast-26.4/index.html",dl:"",...EAGLERFAST}]},
   {id:"26.3", image:"images/26-3.webp", pop:3, title:"26.3", name:"Eaglercraft 26.3", group:"vanilla", tag:"New",
    desc:"The previous big update on eaglercraft.com, with the newest blocks, mobs and features, right in your browser.",
    scene:{sky:"#e8743b",sky2:"#5a1e1e",grass:"#7a9a3a",dirt:"#7a3d24",stone:"#6e5a58",leaf:"#4a6b22",sun:"#ffcf6b",seed:9},
@@ -81,12 +89,14 @@ window.VERSIONS = [
    desc:"The World of Color update. Concrete, glazed terracotta, parrots and the recipe book.",
    scene:{sky:"#7cc4f0",sky2:"#3f6fb5",grass:"#5fb33c",dirt:"#8a5a34",stone:"#8a8f98",leaf:"#2f7d2a",sun:"#fff6c8",seed:12},
    builds:[{label:"WASM",play:"https://eaglercraft.com/play?version=1.12.2-wasm",local:"clients/1.12.2-wasm/index.html",dl:"https://cdn.eaglercraft.net/objects/dl/1.12.2/eaglercraft1-12-wasm-62da5f39.zip"},
-           {label:"JS",play:"https://eaglercraft.com/play?version=1.12.2",local:"clients/1.12.2-js/index.html",dl:"https://cdn.eaglercraft.net/objects/dl/1.12.2/eaglercraft1-12-62da5f39.zip"}]},
+           {label:"JS",play:"https://eaglercraft.com/play?version=1.12.2",local:"clients/1.12.2-js/index.html",dl:"https://cdn.eaglercraft.net/objects/dl/1.12.2/eaglercraft1-12-62da5f39.zip"},
+           {label:"Eaglerfast",play:"",local:"clients/eaglerfast-1.12.2/index.html",dl:"",...EAGLERFAST}]},
   {id:"1.8.8", image:"images/1-8-8.webp", pop:1, title:"1.8.8", name:"EaglercraftX 1.8.8", group:"vanilla", tag:"Popular",
    desc:"The favourite for servers and PvP. Classic combat, singleplayer worlds and playing with friends.",
    scene:{sky:"#9ad3f5",sky2:"#4a86c8",grass:"#5aa83a",dirt:"#8a5a34",stone:"#8a8f98",leaf:"#33802a",sun:"#ffffff",seed:3},
    builds:[{label:"WASM",play:"https://eaglercraft.com/play?version=1.8.8-wasm",local:"clients/1.8.8-wasm/index.html",dl:"https://cdn.eaglercraft.net/objects/dl/1.8.8/eaglercraft1-8-wasm-62da5f39.zip"},
-           {label:"JS",play:"https://eaglercraft.com/play?version=1.8.8",local:"clients/1.8.8-js/index.html",dl:"https://cdn.eaglercraft.net/objects/dl/1.8.8/eaglercraft1-8-62da5f39.zip"}]},
+           {label:"JS",play:"https://eaglercraft.com/play?version=1.8.8",local:"clients/1.8.8-js/index.html",dl:"https://cdn.eaglercraft.net/objects/dl/1.8.8/eaglercraft1-8-62da5f39.zip"},
+           {label:"Eaglerfast",play:"",local:"clients/eaglerfast-1.8.8/index.html",dl:"",...EAGLERFAST}]},
   {id:"1.5.2", image:"images/1-5-2.webp", pop:7, title:"1.5.2", name:"Eaglercraft 1.5.2", group:"vanilla",
    desc:"The original Eaglercraft, the version that started it all. Simple, light and runs on almost anything.",
    scene:{sky:"#3b4a7a",sky2:"#141a33",grass:"#4f8f34",dirt:"#6e4a2e",stone:"#6c6f78",leaf:"#2a6324",sun:"#e8ecff",seed:21},

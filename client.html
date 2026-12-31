@@ -40,7 +40,7 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=53"></script>
+<script src="js/launcher.js?v=54"></script>
 <script src="js/dropdown.js?v=1"></script>
 <script src="js/client-sizes.js"></script>
 <script src="js/offline.js"></script>
@@ -56,7 +56,7 @@ function render(){
   $("#cCredit").innerHTML = (v.credit || v.site ? `${v.credit ? "By " + esc(v.credit) : ""}${v.credit && v.site ? " · " : ""}${v.site ? `<a href="${esc(v.site)}" target="_blank" rel="noopener">${esc(v.site.replace(/^https?:\/\/|\/$/g, ""))}</a>` : ""}` : ""); $("#cCredit").hidden = !(v.credit || v.site);
   $("#cBuilds").innerHTML = `<h2>${v.builds.length > 1 ? "Builds" : "Play"}</h2>` + v.builds.map(b => `
     <div class="brow">
-      <div class="bn">${b.ver ? esc(b.ver) + " " : ""}${b.label ? esc(b.label) + " build" : b.ver ? "build" : "Standard build"}<small>${b.label === "WASM" ? "Faster on recent Chrome, Edge and Firefox" : b.label === "JS" ? "Works on more browsers and older devices" : "Runs in any modern browser"}</small></div>
+      <div class="bn">${b.ver ? esc(b.ver) + " " : ""}${b.label ? esc(b.label) + " build" : b.ver ? "build" : "Standard build"}<small>${b.label === "WASM" ? "Faster on recent Chrome, Edge and Firefox" : b.label === "JS" ? "Works on more browsers and older devices" : esc(b.note || "Runs in any modern browser")}${b.site ? ` <a href="${esc(b.site)}" target="_blank" rel="noopener">By ${esc(b.credit)}</a>` : ""}</small></div>
       <a class="btn play sm" href="${esc(playHref(v, b))}" target="_blank" rel="noopener" data-launch="${v.builds.indexOf(b)}">${ICON.play}Play</a>
       ${b.local || !b.play ? "" : `<button class="btn ghost sm" type="button" data-here="${v.builds.indexOf(b)}">Play here</button>`}
       ${L_offline.can(b) ? `<button class="btn ghost sm" type="button" data-dl="${v.builds.indexOf(b)}">${L_offline.isZip && L_offline.isZip(b) ? "Download offline (zip)" : "Download offline"}</button>` : '<span class="missing">Online only</span>'}

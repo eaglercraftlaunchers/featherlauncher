@@ -127,7 +127,7 @@ body[data-page="skins"] .page{margin-inline:auto;width:100%;max-width:1100px}
 </div>
 <script src="js/clients.js"></script>
 <script src="js/skins.js?v=9"></script>
-<script src="js/launcher.js?v=53"></script>
+<script src="js/launcher.js?v=54"></script>
 <script src="js/dropdown.js?v=1"></script>
 <script>
 {
@@ -265,7 +265,8 @@ for (const v of list) {
     /* "Astra 2 · 1.8.8" -> "Astra Client 2" */
     const nm = !multi ? v.name : ver.startsWith(" " + v.title + " ") ? v.name + ver.slice(v.title.length + 1) : v.name + ver;
     const o = own(v, b);
-    if (o) add(others, o, v);
+    if (b.ownProfile) add(others, b.label + " " + v.title, v);
+    else if (o) add(others, o, v);
     else if (!b.local) add(away, nm, v);
     else if (elsewhere(b.local)) add(away, nm, v);
     else add(works, nm, v);

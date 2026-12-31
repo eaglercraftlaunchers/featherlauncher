@@ -61,7 +61,7 @@
 </div>
 <script src="js/clients.js"></script>
 <script src="js/plays.js?v=4"></script>
-<script src="js/launcher.js?v=53"></script>
+<script src="js/launcher.js?v=54"></script>
 <script src="js/dropdown.js?v=1"></script>
 <script src="js/client-sizes.js"></script>
 <script src="js/gameload.js?v=8"></script>
@@ -103,7 +103,9 @@ if (!hit){
     const alt = jsB ? {label: other, href: "play.html" + (join ? "?join=" + encodeURIComponent(join) : "") + "#" + buildSlug(v, jsB)} : null;
     const frame = L_mountGame(wrap, {name: v.name, sub: L.bName(b), src, id: buildSlug(v, b), versionId: v.id, alt});
     /* phones and tablets: on-screen controls over the game (js/touchplay.js) */
-    L_touchPlay(wrap, frame, {id: v.id, src: b.local, button: $("#gTouch")});
+    /* a build with its own profile (Eaglerfast) runs on its makers' site: the launcher's touch controls, key binds, name and skin can't reach it */
+    if (b.ownProfile) $("#gKeys").hidden = $("#gMe").hidden = true;
+    else L_touchPlay(wrap, frame, {id: v.id, src: b.local, button: $("#gTouch")});
     $("#gNew").href = "launch.html" + (join ? "?join=" + encodeURIComponent(join) : "") + "#" + buildSlug(v, b);
     /* Keep keyboard focus in the game. The game blocks the browser's normal "click to focus",
        so a click on it could leave keys going to this page while the mouse still worked. */
@@ -130,7 +132,7 @@ if (!hit){
   /* Clear game cache: asks once (the label changes), then removes this client's saved game files and restarts it.
      Worlds, settings and the profile aren't touched. */
   const clr = $("#gClear"), clrLabel = clr.querySelector("span");
-  if (!b.local) clr.hidden = true;
+  if (!b.local || b.ownProfile) clr.hidden = true;
   clr.addEventListener("click", async e => {
     e.stopPropagation();
     if (!clr.classList.contains("sure")){

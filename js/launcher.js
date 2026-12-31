@@ -15,7 +15,7 @@ const bySlug = s => list.find(v => slug(v.id) === s);
 const state = {
   /* the Home version (what Play Now launches) only changes in Settings or with "Show on Home"; 26.3 by default */
   home: byId(store.get("eag.home")) || list[0],
-  pref: store.get("eag.build") === "JS" ? "JS" : "WASM",
+  pref: ["JS", "Eaglerfast"].includes(store.get("eag.build")) ? store.get("eag.build") : "WASM",
   mode: store.get("eag.mode") === "page" ? "page" : "tab",
   name: store.get("eag.name") || "Player",
   last: store.get("eag.last") || "",
@@ -396,7 +396,7 @@ if ($("#instApp")) $("#instApp").addEventListener("click", async () => {
   else slow("Use the install icon in the address bar, or the browser menu's Install option. If your browser has neither, open the site in Chrome or Edge");
 });
 /* search (Ctrl K), What's new, Report a problem and Suggestions: js/extras.js */
-{ const sc = document.createElement("script"); sc.src = "js/extras.js?v=16"; document.head.appendChild(sc); }
+{ const sc = document.createElement("script"); sc.src = "js/extras.js?v=17"; document.head.appendChild(sc); }
 /* play counter (js/plays.js) */
 if (!window.L_countPlay) { const sc = document.createElement("script"); sc.src = "js/plays.js?v=4"; document.head.appendChild(sc); }
 /* friends and online status (js/friends.js) */
