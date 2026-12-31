@@ -121,7 +121,7 @@
 </div>
 <script src="js/clients.js"></script>
 <script src="js/servers.js"></script>
-<script src="js/launcher.js?v=53"></script>
+<script src="js/launcher.js?v=54"></script>
 <script src="js/dropdown.js?v=1"></script>
 <script src="js/scramble.js?v=4" defer></script>
 <script>
@@ -207,7 +207,7 @@ document.addEventListener("click", e => {
 });
 /* ---------- popular servers ---------- */
 const SERVERS = window.SERVERS || [];
-const joinURL = sv => { const v = byId(sv.version) || list[0]; return build(v).play + (build(v).play.includes("?") ? "&" : "?") + "joinServer=" + encodeURIComponent(sv.address); };
+const joinURL = sv => { const v = byId(sv.version) || list[0]; const p = (build(v).play ? build(v) : v.builds.find(b => b.play) || build(v)).play; return p + (p.includes("?") ? "&" : "?") + "joinServer=" + encodeURIComponent(sv.address); };
 function renderServers(){
   $("#sgrid").innerHTML = SERVERS.map((sv, i) => {
     const v = byId(sv.version);

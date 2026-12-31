@@ -49,7 +49,7 @@
   const alt = jsB ? {label: other, href: "launch.html" + (join ? "?join=" + encodeURIComponent(join) : "") + "#" + buildSlug(v, jsB)} : null;
   const frame = L_mountGame(wrap, {name: v.name, sub: [b.ver, b.label].filter(Boolean).join(" "), src, id: buildSlug(v, b), versionId: v.id, alt});
   /* phones and tablets: on-screen controls over the game (js/touchplay.js) */
-  L_touchPlay(wrap, frame, {id: v.id, src: b.local});
+  if (!b.ownProfile) L_touchPlay(wrap, frame, {id: v.id, src: b.local});   /* Eaglerfast has its own, on its makers' site */
   /* keep the keyboard on the game */
   const focusGame = () => { try { frame.contentWindow.focus(); } catch (e) { frame.focus(); } };
   frame.addEventListener("load", () => {

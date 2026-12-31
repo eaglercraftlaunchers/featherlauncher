@@ -83,7 +83,7 @@
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=53"></script>
+<script src="js/launcher.js?v=54"></script>
 <script src="js/dropdown.js?v=1"></script>
 <script src="js/client-sizes.js"></script>
 <script src="js/offline.js"></script>
@@ -190,18 +190,23 @@ function renderCards(){
   $("#gcards").innerHTML = html;
   requestAnimationFrame(() => $$("#gcards [data-art]").forEach(c => paint(c, byId(c.dataset.art).scene, 5)));
 }
+/* names on the Runtime buttons; a version's only regular build has no label */
+const rtName = b => ({WASM: "WebAssembly", JS: "JavaScript"})[b.label] || b.label || "Standard";
+const RT_SUB = {WASM: "fastest", JS: "works everywhere", Eaglerfast: "for slower devices"};
 function renderPanel(fade){
   const v = sel, b = build(v);
   $("#dTitle").textContent = v.name;
-  $("#dDesc").textContent = v.desc;
-  $("#dCredit").innerHTML = (v.credit || v.site ? `${v.credit ? "By " + esc(v.credit) : ""}${v.credit && v.site ? " · " : ""}${v.site ? `<a href="${esc(v.site)}" target="_blank" rel="noopener">${esc(v.site.replace(/^https?:\/\/|\/$/g, ""))}</a>` : ""}` : ""); $("#dCredit").hidden = !(v.credit || v.site);
+  $("#dDesc").textContent = b.note || v.desc;
+  /* a build with its own maker (Eaglerfast) shows that maker and its note while it's picked */
+  const by = b.credit || b.site ? b : v;
+  $("#dCredit").innerHTML = creditHTML(by); $("#dCredit").hidden = !(by.credit || by.site);
   $("#dTag").textContent = tagOf(v) || ""; $("#dTag").hidden = !tagOf(v);
   $("#dFav").innerHTML = L.starBtn({k: "v", id: v.id});
   const bs = buildsOf(v), one = bs.length < 2, vs = vers(v);
   $("#verRow").hidden = vs.length < 2;
   $("#ver").innerHTML = vs.map(x => `<option value="${esc(x)}"${soon(v, x) ? ' data-hint="Coming soon"' : ""}${x === verOf(v) ? " selected" : ""}>${esc(x)}</option>`).join("");
   $("#rtSeg").innerHTML = one ? '<button type="button" role="radio" aria-checked="true" disabled>Standard</button>'
-    : bs.map(x => `<button type="button" role="radio" data-rt="${esc(x.label)}" aria-checked="${x === b}">${x.label === "WASM" ? "WebAssembly" : "JavaScript"}<small>${x.label === "WASM" ? "fastest" : "works everywhere"}</small></button>`).join("");
+    : bs.map(x => `<button type="button" role="radio" data-rt="${esc(x.label || "WASM")}" aria-checked="${x === b}">${rtName(x)}<small>${RT_SUB[x.label] || "the original"}</small></button>`).join("");
   $$("#modeSeg [data-mode]").forEach(x => x.setAttribute("aria-checked", x.dataset.mode === state.mode));
   const edSecs = (EDS.find(x => x.id === (v.edition || "java")) || {}).sections, sec = edSecs && (edSecs.find(x => x.id === v.section) || edSecs[0]);
   $("#dKick").textContent = sec ? sec.title.replace(/s$/, "") : ED_NAME[v.edition || "java"] + (["java", "bedrock"].includes(v.edition || "java") ? " edition" : " client");
@@ -209,7 +214,7 @@ function renderPanel(fade){
   $("#fBuilds").textContent = v.builds.length;
   $("#fOff").textContent = L_offline.can(b) ? "Download" : "Online only";
   $("#dDl").hidden = !L_offline.can(b);
-  $("#fPlaySub").textContent = v.title.replace(/^BETA/, "Beta").replace(/^ALPHA/, "Alpha") + (one ? "" : " · " + (b.label === "WASM" ? "WebAssembly" : "JavaScript"));
+  $("#fPlaySub").textContent = v.title.replace(/^BETA/, "Beta").replace(/^ALPHA/, "Alpha") + (one ? "" : " · " + rtName(b));
   $("#dCopy").hidden = !b.play;
   $("#dRm").hidden = !v.catalog;
   $("#launch").href = playHref(v, b);
