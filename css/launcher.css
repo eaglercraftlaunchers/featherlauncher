@@ -1161,7 +1161,8 @@ html [data-soap-read]{transition:none!important}
 .soapcv{position:absolute;z-index:-1;pointer-events:none;max-width:none;margin:0}
 html:not(.soap) .soapcv{display:none}
 html.soap .rail .ibtn{color:var(--ink)}
-html.soap .rail .ibtn svg{filter:drop-shadow(0 1px 2px #000c)}
+html.soap .fav:not([aria-pressed=true]){color:#fff}
+html.soap .fav svg,html.soap .rail .ibtn svg{filter:drop-shadow(0 1px 2px #000c)}
 @media (min-width:721px){
   html.soap .rail .rgroup{background:none;border:0;box-shadow:none;padding:0;gap:8px}
 }

@@ -35,25 +35,26 @@ void main(){
   float bevel=min(m,26.),d=clamp(1.+sd/bevel,0.,1.);     /* 0 in the clear middle, 1 at the edge */
   vec2 nrm=max(k.x,k.y)>0.?normalize(max(k,0.)+1e-4):(k.x>k.y?vec2(1,0):vec2(0,1));
   nrm*=vec2(p.x<0.?-1.:1.,p.y<0.?-1.:1.);
-  float nz=sqrt(max(0.,1.-d*d)),rim=pow(1.-nz,1.25);
+  float nz=sqrt(max(0.,1.-d*d)),rim=pow(1.-nz,2.4);
   /* film thickness in nm: runs thinner at the top, stirred by slow swirls */
   float wide=clamp(max(hs.x,hs.y)/m-1.,0.,1.);   /* longer buttons get longer, calmer swirls */
-  vec2 q=p/min(m,30.),s=q*mix(vec2(1.5),vec2(.55,.8),wide)+seed;
+  vec2 q=p/min(m,30.),s=q*mix(vec2(1.),vec2(.35,.55),wide)+seed;
   s+=1.3*vec2(fbm(s+t*.13),fbm(s.yx-t*.11+4.));
-  float th=500.-170.*clamp(q.y,-1.,1.)+430.*(fbm(s+vec2(t*.07,-t*.05))-.5);
+  float th=500.-170.*clamp(q.y,-1.,1.)+300.*(fbm(s+vec2(t*.07,-t*.05))-.5);
   float path=2.*1.33*th*sqrt(1.-(1.-nz*nz)/1.77);
   vec3 film=.5-.5*cos(6.2832*path/vec3(640.,540.,450.));
-  film=clamp(mix(vec3(dot(film,vec3(.33))),film,1.15)*.86+.16,0.,1.);
-  /* clear middle (or the button's own color) so the words stay readable; the film gathers at the rim */
-  float al=mix(.42,.94,tint.a);
-  vec3 c=mix(vec3(.05,.04,.08),tint.rgb,tint.a)*al+film*mix(.10,.05,tint.a)*(1.-.4*tint.a);
-  al+=(1.-al)*.65*rim;
-  c=mix(c,film*.92+tint.rgb*tint.a*.25,rim*mix(.88,.75,tint.a));
-  /* light: a soft window arc at the top left, its small reflection at the bottom right */
+  film=clamp(mix(vec3(dot(film,vec3(.33))),film,.95)*.40+.58,0.,1.);   /* pale, like a clean bubble rather than oil */
+  /* clear middle (or the button's own color) so the words stay readable; the film is a thin pale edge */
+  float al=mix(.24,.94,tint.a);
+  vec3 c=mix(vec3(.10,.09,.14),tint.rgb,tint.a)*al+film*(.06+.12*smoothstep(.35,1.,d))*(1.-.4*tint.a);
+  float edge=clamp(rim*.45+.40*smoothstep(1.-2.2/bevel,1.,d),0.,1.)*mix(.85,.75,tint.a);
+  al+=(1.-al)*edge;
+  c=mix(c,film,edge);
+  /* light: a soft streak at the top left corner, its smaller reflection at the bottom right */
   float dir=dot(nrm,normalize(vec2(-.6,.8)));
-  float arc=smoothstep(.5,1.,dir);arc*=arc*smoothstep(.66,.8,d)*(1.-smoothstep(.84,.94,d));
-  float low=smoothstep(.86,1.,-dir)*smoothstep(.74,.84,d)*(1.-smoothstep(.86,.94,d));
-  c+=arc*.75+low*.35;
+  float arc=smoothstep(.82,1.,dir)*smoothstep(.62,.76,d)*(1.-smoothstep(.80,.92,d));
+  float low=smoothstep(.86,1.,-dir)*smoothstep(.70,.80,d)*(1.-smoothstep(.82,.92,d));
+  c+=arc*.8+low*.5;
   al=clamp(max(al,max(max(c.r,c.g),c.b)),0.,1.);
   gl_FragColor=vec4(min(c,vec3(al)),al)*mask;
 }`;
