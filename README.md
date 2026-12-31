@@ -18,7 +18,7 @@
 - **Phones and tablets.** The launcher fits small screens, with a bottom bar on phones and bigger buttons on tablets. While playing on a touch screen, on-screen controls (`js/touchplay.js`) give a move stick, drag to look, tap to hit, hold to break, plus jump, sneak, place, inventory, chat, hotbar and a keyboard button for typing. Versions with their own touch controls (EaglercraftX 1.8.8, 1.12.2, 26.x) start with them off, and the Touch button under the game turns them on or off for each version.
 - **Install as an app.** Install app (top bar) adds FeatherLauncher to your device as an app that opens in its own window. Versions you've played are saved and work offline (`manifest.webmanifest`, `sw.js`).
 - **Pinned and recently played.** Star any version or server to pin it to Home, next to the games you played last (synced when signed in).
-- **Soap bubble buttons.** Every button is a soap bubble that drifts and jiggles (`js/soap.js`). Performance mode, or a device with no graphics chip, gets the normal buttons.
+- **Soap bubble buttons.** Every button is a soap bubble that drifts and jiggles (`js/soap.js`), drawn with Bubble UI from reactdrops.dev (`js/soap-bubble.js`, its license is in the file). Performance mode, or a device with no graphics chip, gets the normal buttons.
 - **Search everything.** Press Ctrl K (or the search button in the sidebar) to find versions, clients, servers, mods and pages.
 - **What's new.** A short changelog pops up once after each update. Add entries at the top of `NEWS` in `js/extras.js`.
 - **Report a problem.** On a client's page, while playing, or from About. Sends an anonymous report (no account) to Firestore `reports`, read in the Firebase console; falls back to a pre-filled GitHub issue.

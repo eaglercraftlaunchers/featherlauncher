@@ -26,7 +26,7 @@ const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, t
 
 const NEWS = [
   {id: "2026-12-31-soap", title: "Soap bubble buttons", items: [
-    "Buttons are now soap bubbles with drifting colors. They jiggle when you point at them or press them.",
+    "Buttons are now clear soap bubbles with a soft rainbow edge. They jiggle when you point at them or press them.",
     "Want the plain buttons back? Turn on Performance mode in Settings. Slower devices get the plain ones by themselves."
   ]},
   {id: "2026-12-31-wispcraft", title: "Wispcraft 1.21.11", items: [

@@ -1158,9 +1158,13 @@ a,button,.ibtn,.btn,[role=button]{-webkit-tap-highlight-color:transparent;touch-
 html.soap [data-soap]{background:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;isolation:isolate}
 html.soap [data-soap=s]{position:relative}
 html [data-soap-read]{transition:none!important}
-.soapcv{position:absolute;z-index:-1;pointer-events:none;max-width:none;margin:0}
+.soapcv{position:absolute;inset:-12px;width:calc(100% + 24px);height:calc(100% + 24px);z-index:-1;pointer-events:none;max-width:none;margin:0}
+/* a plain see-through button for the moment before its bubble is first drawn */
+html.soap [data-soap]:not([data-soap-ready]){background:var(--soap)!important}
 html:not(.soap) .soapcv{display:none}
 html.soap .rail .ibtn{color:var(--ink)}
+html.soap .dtabs button[aria-pressed=true]{color:#fff!important}
+html.soap[data-theme="oled"] .dtabs button[aria-pressed=true]{color:var(--mintink)!important}
 html.soap .fav:not([aria-pressed=true]){color:#fff}
 html.soap .fav svg,html.soap .rail .ibtn svg{filter:drop-shadow(0 1px 2px #000c)}
 @media (min-width:721px){
