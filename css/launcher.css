@@ -1152,6 +1152,20 @@ a,button,.ibtn,.btn,[role=button]{-webkit-tap-highlight-color:transparent;touch-
   .rgroup{background:var(--pill);border:1px solid var(--line);box-shadow:0 8px 24px #0005}
 }
 
+/* ---------- soap bubble buttons (js/soap.js) ----------
+   html.soap is only there while the bubbles are drawn, so Performance mode gets the normal buttons above.
+   data-soap: s = the button had no position of its own, p = it did */
+html.soap [data-soap]{background:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;isolation:isolate}
+html.soap [data-soap=s]{position:relative}
+html [data-soap-read]{transition:none!important}
+.soapcv{position:absolute;z-index:-1;pointer-events:none;max-width:none;margin:0}
+html:not(.soap) .soapcv{display:none}
+html.soap .rail .ibtn{color:var(--ink)}
+html.soap .rail .ibtn svg{filter:drop-shadow(0 1px 2px #000c)}
+@media (min-width:721px){
+  html.soap .rail .rgroup{background:none;border:0;box-shadow:none;padding:0;gap:8px}
+}
+
 /* ---------- playing on a touch screen (play.html, js/touchplay.js) ---------- */
 /* phones held sideways: the game gets the whole screen height, the launcher's bars step aside */
 @media (max-height:560px) and (pointer:coarse){

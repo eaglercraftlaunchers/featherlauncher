@@ -25,6 +25,10 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2026-12-31-soap", title: "Soap bubble buttons", items: [
+    "Buttons are now soap bubbles with drifting colors. They jiggle when you point at them or press them.",
+    "Want the plain buttons back? Turn on Performance mode in Settings. Slower devices get the plain ones by themselves."
+  ]},
   {id: "2026-12-31-wispcraft", title: "Wispcraft 1.21.11", items: [
     "New client: Eaglercraft 1.21.11 with HeroBot (bots you can script, press ] in a world), AppleSkin, zoom (hold C) and Wispcraft. Add it from the Installations page.",
     "Wispcraft lets you join Java servers with a Microsoft account. That's optional: worlds and Eaglercraft servers work without signing in.",
