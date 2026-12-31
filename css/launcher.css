@@ -1145,6 +1145,13 @@ a,button,.ibtn,.btn,[role=button]{-webkit-tap-highlight-color:transparent;touch-
 /* the side bar clears a notch on the left of a phone held sideways */
 @media (min-width:721px){.rail{padding-left:env(safe-area-inset-left)}.main{padding-right:max(clamp(18px,4vw,72px),env(safe-area-inset-right))}}
 
+/* no bar behind the side buttons: each group floats over the page background, styled like the top bar's pills.
+   Phones keep their solid bottom bar, because the page scrolls underneath it */
+@media (min-width:721px){
+  .rail,html[data-theme="oled"] .rail{background:none;border:0}
+  .rgroup{background:var(--pill);border:1px solid var(--line);box-shadow:0 8px 24px #0005}
+}
+
 /* ---------- playing on a touch screen (play.html, js/touchplay.js) ---------- */
 /* phones held sideways: the game gets the whole screen height, the launcher's bars step aside */
 @media (max-height:560px) and (pointer:coarse){
