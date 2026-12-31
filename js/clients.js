@@ -457,7 +457,11 @@ window.VERSIONS = [
   {id:"eaglet", image:"images/eaglet.webp", banner:"images/eaglet-banner.webp", pop:37, title:"Eaglet", name:"Eaglet", group:"modded", edition:"modded", tag:"New", catalog:true,
    desc:"Eaglet, a tiny 1.8.8 WASM build that loads fast.",
    scene:{sky:"#f0b060",sky2:"#1a1006",grass:"#4fa83a",dirt:"#7a4a30",stone:"#6e6a62",leaf:"#2c6d27",sun:"#fff6e0",seed:105},
-   builds:[{ver:"1.8.8",label:"WASM",play:"",local:window.VERSIONS2 + "eaglet-1.8.8/index.html",dl:""}]}
+   builds:[{ver:"1.8.8",label:"WASM",play:"",local:window.VERSIONS2 + "eaglet-1.8.8/index.html",dl:""}]},
+  {id:"wispcraft", image:"images/wispcraft.webp", banner:"images/wispcraft-banner.webp", pop:38, title:"Wispcraft", name:"Wispcraft 1.21.11", group:"modded", edition:"modded", tag:"New", catalog:true,
+   desc:"Eaglercraft 1.21.11 with extra mods: HeroBot (bots you can script), AppleSkin, zoom (hold C), and Wispcraft for joining Java servers. It opens your 1.21.11 worlds too.",
+   scene:{sky:"#6fb7d8",sky2:"#07141c",grass:"#4fa83a",dirt:"#7a4a30",stone:"#5e6a70",leaf:"#2c6d27",sun:"#f0fbff",seed:106},
+   builds:[{ver:"1.21.11",label:"WASM",play:"",local:window.VERSIONS3 + "wispcraft-1.21.11-wasm/index.html",dl:""}]}
 ];
 /* Where an isolated build (one that needs its own tab, like Bedrock) opens. On Cloudflare (functions/[[path]].js) and
    Vercel (vercel.json), the site forwards the
