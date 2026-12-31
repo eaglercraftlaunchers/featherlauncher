@@ -106,6 +106,8 @@
     /* 1.21.11 (WASM and JS) keeps its own profile; it makes up a random name until one is saved, so the
        launcher's name is always written into it (name: true). */
     {ns: "_eaglercraft_1.21", gz: true, name: true, label: "Eaglercraft 1.21.11"},
+    /* Wispcraft 1.21.11 has its own name (localStorageNamespace in its page), so it can't upset the plain 1.21.11's settings */
+    {ns: "_eaglercraft_1.21_wispcraft", gz: true, name: true, label: "Wispcraft 1.21.11"},
     /* 1.18.2 (WASM and JS) keeps its own profile the same way as 1.21.11. Checked in both. */
     {ns: "_eaglercraft_1.18", gz: true, name: true, label: "Eaglercraft 1.18.2"},
     /* 1.19.4 U1 (WASM and JS) saves its skin and cape lists as a compound {count, "0", "1", ...} instead of a list
