@@ -1,5 +1,5 @@
 /* extras.css (stars, search, What's new) loads with this file, so a new page can show on its very first frame */
-@import url(extras.css?v=4);
+@import url(extras.css?v=5);
 /* fonts are served from this site and preloaded on every page, so Home's pixel headings never swap fonts mid-transition */
 @font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:block;src:url(../fonts/outfit-latin.woff2) format("woff2")}
 @font-face{font-family:Silkscreen;font-style:normal;font-weight:400;font-display:block;src:url(../fonts/silkscreen-400.woff2) format("woff2")}
@@ -926,6 +926,12 @@ html[data-theme="oled"] .inst::after,html[data-theme="oled"] .inst::before{backg
 /* lift the top bar only while its bubble shows, so the bubble covers the page but the sidebar bubbles stay on top otherwise */
 .top{position:relative}
 .top:has(.inst:hover,.inst:focus-visible){z-index:25}
+/* keep the top bar on one line as the window gets narrower, always leaving Suggestions readable: first the build count
+   goes (Home shows it too), then Search (always in the sidebar), then Install app shrinks to its icon, then the status */
+@media (max-width:1599px){.top>.pill:first-child{display:none}}
+@media (max-width:1399px){.top .sbtn{display:none}}
+@media (min-width:721px) and (max-width:1099px){#instApp div{display:none}#instApp{padding:17px}}
+@media (min-width:721px) and (max-width:859px){.top>.status{display:none}.user{margin-left:auto}}
 /* phones: just the icon, so the top bar stays on one line */
 @media(max-width:720px){.inst div{display:none}.inst{padding:12px}}
 @media (prefers-reduced-motion:reduce){.inst::after,.inst::before{transition:none}}
