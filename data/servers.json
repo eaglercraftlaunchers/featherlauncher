@@ -1,14 +1,14 @@
 {
  "source": "https://topeaglerservers.com",
- "updated": "2026-12-30T19:06:15.111Z",
- "sitePages": 183,
+ "updated": "2026-12-31T00:36:14.864Z",
+ "sitePages": 180,
  "servers": [
   {
    "rank": 1,
    "id": "071ed973",
    "name": "BagelSMP",
    "address": "wss://top.bagelsmp.com",
-   "players": 1893,
+   "players": 1465,
    "online": true,
    "tags": [
     "Economy",
@@ -27,14 +27,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:09:59.802Z"
+   "versionsAt": "2026-12-31T00:36:11.578Z"
   },
   {
    "rank": 2,
    "id": "5d4c13a4",
    "name": "KrypticMC",
    "address": "wss://krypticmc.net",
-   "players": 57,
+   "players": 47,
    "online": true,
    "tags": [
     "PvP",
@@ -56,14 +56,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.080Z"
+   "versionsAt": "2026-12-31T00:36:11.864Z"
   },
   {
    "rank": 3,
    "id": "bdcadc88",
    "name": "Radiant Network",
    "address": "wss://mc.radiantnet.club",
-   "players": 106,
+   "players": 90,
    "online": true,
    "tags": [
     "PvP",
@@ -83,14 +83,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.060Z"
+   "versionsAt": "2026-12-31T00:36:11.874Z"
   },
   {
    "rank": 4,
    "id": "20be26e6",
    "name": "Voidsent MC",
    "address": "wss://mc.voidsent.net",
-   "players": 256,
+   "players": 228,
    "online": true,
    "tags": [
     "PvP",
@@ -115,14 +115,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.072Z"
+   "versionsAt": "2026-12-31T00:36:11.822Z"
   },
   {
    "rank": 5,
    "id": "1355cf9d",
    "name": "The Archyverse",
    "address": "wss://mc.archyverse.org",
-   "players": 63,
+   "players": 2,
    "online": true,
    "tags": [
     "PvP",
@@ -142,15 +142,15 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:09:59.915Z"
+   "versionsAt": "2026-12-31T00:36:11.690Z"
   },
   {
    "rank": 6,
    "id": "33c4d166",
    "name": "StrengthNetwork",
    "address": "wss://strengthnetwork.org",
-   "players": 0,
-   "online": false,
+   "players": 28,
+   "online": true,
    "tags": [
     "PvP",
     "Economy",
@@ -161,14 +161,14 @@
    "desc": "Fight players, build your team, and sell loot to dominate the economy! Crossplay & cracked friendly. Vote daily for a FREE 24h Voter Rank! StrengthSMP Plugin Added!",
    "url": "https://topeaglerservers.com/server/33c4d166/StrengthNetwork",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:00.133Z"
+   "versionsAt": "2026-12-31T00:36:11.787Z"
   },
   {
    "rank": 7,
    "id": "3f68e5e6",
    "name": "Vanilla Network",
    "address": "wss://vanillamc.org",
-   "players": 38,
+   "players": 43,
    "online": true,
    "tags": [
     "PvP",
@@ -181,14 +181,14 @@
    "desc": "VanillaMC is an epic Eaglercraft server with 1.8 Factions PvP & 1.21 Survival! We have custom Enchantments, KoTH, Coinflip, Blackjack, a player-driven economy & more!",
    "url": "https://topeaglerservers.com/server/3f68e5e6/Vanilla-Network",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:00.024Z"
+   "versionsAt": "2026-12-31T00:36:11.882Z"
   },
   {
    "rank": 8,
    "id": "09139ddc",
    "name": "SmileySMP",
    "address": "wss://smileysmp.joe.dj",
-   "players": 69,
+   "players": 43,
    "online": true,
    "tags": [
     "Economy",
@@ -207,14 +207,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.164Z"
+   "versionsAt": "2026-12-31T00:36:11.935Z"
   },
   {
    "rank": 9,
    "id": "2e268d01",
    "name": "ShadowflareSMP Throwing Disc Upd",
    "address": "wss://shadowflare.pages.dev",
-   "players": 37,
+   "players": 16,
    "online": true,
    "tags": [
     "PvP",
@@ -234,14 +234,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.196Z"
+   "versionsAt": "2026-12-31T00:36:11.983Z"
   },
   {
    "rank": 10,
    "id": "ac4764ef",
    "name": "GG SMP",
    "address": "wss://ggsmp.net",
-   "players": 22,
+   "players": 41,
    "online": true,
    "tags": [
     "Economy",
@@ -264,14 +264,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.208Z"
+   "versionsAt": "2026-12-31T00:36:11.997Z"
   },
   {
    "rank": 11,
    "id": "c4b2092c",
    "name": "CarrotCraft Network",
    "address": "wss://eagler.carrot-craft.org",
-   "players": 105,
+   "players": 72,
    "online": true,
    "tags": [
     "PvP",
@@ -291,7 +291,7 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.248Z"
+   "versionsAt": "2026-12-31T00:36:11.977Z"
   },
   {
    "rank": 12,
@@ -312,14 +312,14 @@
    "desc": "",
    "url": "https://topeaglerservers.com/server/cab81a20/HeartSMP-Lifesteal-and-Creative",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:00.283Z"
+   "versionsAt": "2026-12-31T00:36:12.047Z"
   },
   {
    "rank": 13,
    "id": "45b6e976",
    "name": "SkeletonMC",
    "address": "wss://eagler.skeletonmc.com",
-   "players": 33,
+   "players": 17,
    "online": true,
    "tags": [
     "PvP",
@@ -339,14 +339,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.320Z"
+   "versionsAt": "2026-12-31T00:36:12.079Z"
   },
   {
    "rank": 14,
    "id": "2fd704c0",
    "name": "NicholasSMP",
    "address": "wss://play.nicholasgp.lol",
-   "players": 3,
+   "players": 6,
    "online": true,
    "tags": [
     "PvP",
@@ -368,14 +368,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.328Z"
+   "versionsAt": "2026-12-31T00:36:12.104Z"
   },
   {
    "rank": 15,
    "id": "d0cad180",
    "name": "FKAS Survival",
    "address": "wss://fkas.online",
-   "players": 39,
+   "players": 26,
    "online": true,
    "tags": [
     "PvP",
@@ -389,14 +389,14 @@
    "desc": "A simple survival server with 2 game modes: Lifesteal - Classic Economy with jobs and shop. No claims Chaos - No claims, Open pvp anywhere, Griefing is key",
    "url": "https://topeaglerservers.com/server/d0cad180/FKAS-Survival",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:00.362Z"
+   "versionsAt": "2026-12-31T00:36:12.116Z"
   },
   {
    "rank": 16,
    "id": "d219b234",
    "name": "xenaMC",
    "address": "wss://xena.wtf",
-   "players": 40,
+   "players": 44,
    "online": true,
    "tags": [
     "PvP",
@@ -417,14 +417,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.428Z"
+   "versionsAt": "2026-12-31T00:36:12.154Z"
   },
   {
    "rank": 17,
    "id": "de398445",
    "name": "Kaisen MC Season 2",
    "address": "wss://play-Kaisenlol.eagler.host",
-   "players": 1,
+   "players": 7,
    "online": true,
    "tags": [
     "PvP",
@@ -444,7 +444,7 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.405Z"
+   "versionsAt": "2026-12-31T00:36:12.169Z"
   },
   {
    "rank": 18,
@@ -473,14 +473,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.440Z"
+   "versionsAt": "2026-12-31T00:36:12.223Z"
   },
   {
    "rank": 19,
    "id": "43daefdc",
    "name": "BunSMP",
    "address": "wss://bunsmp.com",
-   "players": 2,
+   "players": 4,
    "online": true,
    "tags": [
     "PvP",
@@ -501,14 +501,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.485Z"
+   "versionsAt": "2026-12-31T00:36:12.237Z"
   },
   {
    "rank": 20,
    "id": "aae92dcb",
    "name": "UNSTABLE SMP",
    "address": "wss://play.unstable-world.me",
-   "players": 139,
+   "players": 136,
    "online": true,
    "tags": [
     "PvP",
@@ -530,14 +530,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.522Z"
+   "versionsAt": "2026-12-31T00:36:12.270Z"
   },
   {
    "rank": 21,
    "id": "7877873c",
    "name": "FreshYogurt Network",
    "address": "wss://eaglermc.freshyogurt.org",
-   "players": 15,
+   "players": 17,
    "online": true,
    "tags": [
     "PvP",
@@ -550,14 +550,14 @@
    "desc": "A server with lots of minigames and a big survival server.",
    "url": "https://topeaglerservers.com/server/7877873c/FreshYogurt-Network",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:00.556Z"
+   "versionsAt": "2026-12-31T00:36:12.282Z"
   },
   {
    "rank": 22,
    "id": "dc8b073e",
    "name": "WanderwoodSMP",
    "address": "wss://wanderwoodsmp.com",
-   "players": 44,
+   "players": 47,
    "online": true,
    "tags": [
     "PvP",
@@ -579,14 +579,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.562Z"
+   "versionsAt": "2026-12-31T00:36:12.342Z"
   },
   {
    "rank": 23,
    "id": "9e8a7eb8",
    "name": "nulls World",
    "address": "wss://nullsworld.net",
-   "players": 28,
+   "players": 24,
    "online": true,
    "tags": [
     "PvP",
@@ -600,14 +600,14 @@
    "desc": "Tired of servers that all feel like the same, burnt out, corporate slop? Come try null's World- a fully fledged network that still feels like the 2 week Minecraft server with your friends.",
    "url": "https://topeaglerservers.com/server/9e8a7eb8/nulls-World",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:00.596Z"
+   "versionsAt": "2026-12-31T00:36:12.361Z"
   },
   {
    "rank": 24,
    "id": "7521666e",
    "name": "FYRE NETWORK",
    "address": "wss://eagler.imcalledfyre.com",
-   "players": 7,
+   "players": 8,
    "online": true,
    "tags": [
     "PvP",
@@ -620,14 +620,14 @@
    "desc": "Fyre Network [NEW] [ADMIN ABUSE] [2X LUCKY🍀] [🎃HALLOWEEN UPDATE🎃] [CODE] [NEW CHARACTERS] [😱JUMPSCARE ALL😱] [BETA] [☢️NUKE ALL☢️] [👁️SIX EYES👁️] [🌟2X XP🌟] [🌱GROWS OFFLINE] [🔫 67 GUN🔫]",
    "url": "https://topeaglerservers.com/server/7521666e/FYRE-NETWORK",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:00.662Z"
+   "versionsAt": "2026-12-31T00:36:12.372Z"
   },
   {
    "rank": 25,
    "id": "7a005893",
    "name": "SME MC",
    "address": "wss://play.sme-mc.us",
-   "players": 30,
+   "players": 44,
    "online": true,
    "tags": [
     "PvP",
@@ -641,14 +641,14 @@
    "desc": "Packed with unique ways to play: Casual, PVP, SMP, OneBlock, BedWars, Duels, Creative! Constant upgrades for smooth and fun gameplay!",
    "url": "https://topeaglerservers.com/server/7a005893/SME-MC",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:00.743Z"
+   "versionsAt": "2026-12-31T00:36:12.380Z"
   },
   {
    "rank": 26,
    "id": "ddf498a5",
    "name": "GoofySMP",
    "address": "wss://play.goofysmp.com",
-   "players": 15,
+   "players": 11,
    "online": true,
    "tags": [
     "PvP",
@@ -661,7 +661,7 @@
    "desc": "Economy SMP with shops, auction house, crates and spawners.",
    "url": "https://topeaglerservers.com/server/ddf498a5/GoofySMP",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:00.684Z"
+   "versionsAt": "2026-12-31T00:36:12.452Z"
   },
   {
    "rank": 27,
@@ -688,14 +688,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.717Z"
+   "versionsAt": "2026-12-31T00:36:12.468Z"
   },
   {
    "rank": 28,
    "id": "416c74c7",
    "name": "TotalFreedom",
    "address": "wss://eagler.totalfreedom.tf",
-   "players": 15,
+   "players": 7,
    "online": true,
    "tags": [
     "Creative"
@@ -705,14 +705,14 @@
    "desc": "Unrestricted freedom since 2010",
    "url": "https://topeaglerservers.com/server/416c74c7/TotalFreedom",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:00.941Z"
+   "versionsAt": "2026-12-31T00:36:12.482Z"
   },
   {
    "rank": 29,
    "id": "ea50b964",
    "name": "Jonarchy 8b4t ANARCHY",
    "address": "wss://8b4t.org",
-   "players": 15,
+   "players": 9,
    "online": true,
    "tags": [
     "PvP",
@@ -734,10 +734,30 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.790Z"
+   "versionsAt": "2026-12-31T00:36:12.476Z"
   },
   {
    "rank": 30,
+   "id": "bfcfc961",
+   "name": "Encrypted SMP",
+   "address": "wss://eagler.encryptedsmp.com",
+   "players": 3,
+   "online": true,
+   "tags": [
+    "PvP",
+    "Economy",
+    "Minigames",
+    "Survival"
+   ],
+   "icon": "https://storage.topeaglerservers.com/icons/bfcfc961-16d56598.avif?v=1787704162",
+   "banner": "",
+   "desc": "⚠️ ENCRYPTED SMP ⚠️ Something is wrong with this world. Not everything is generated naturally… and not everything is meant to be found. Welcome to Encrypted SMP https://discord.gg/eVxHpkrsBN",
+   "url": "https://topeaglerservers.com/server/bfcfc961/Encrypted-SMP",
+   "versions": null,
+   "versionsAt": "2026-12-31T00:36:12.575Z"
+  },
+  {
+   "rank": 31,
    "id": "8220e4c7",
    "name": "chukai SMP",
    "address": "wss://chukai-v2.eagler.host",
@@ -753,27 +773,7 @@
    "desc": "This is a survival server. It has features like custom enchantments and a shop, making it easy for beginners. There's also a ranking system. Please come join us!",
    "url": "https://topeaglerservers.com/server/8220e4c7/chukai-SMP",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:00.825Z"
-  },
-  {
-   "rank": 31,
-   "id": "bfcfc961",
-   "name": "Encrypted SMP",
-   "address": "wss://eagler.encryptedsmp.com",
-   "players": 2,
-   "online": true,
-   "tags": [
-    "PvP",
-    "Economy",
-    "Minigames",
-    "Survival"
-   ],
-   "icon": "https://storage.topeaglerservers.com/icons/bfcfc961-16d56598.avif?v=1787704162",
-   "banner": "",
-   "desc": "⚠️ ENCRYPTED SMP ⚠️ Something is wrong with this world. Not everything is generated naturally… and not everything is meant to be found. Welcome to Encrypted SMP https://discord.gg/eVxHpkrsBN",
-   "url": "https://topeaglerservers.com/server/bfcfc961/Encrypted-SMP",
-   "versions": null,
-   "versionsAt": "2026-12-29T23:10:00.804Z"
+   "versionsAt": "2026-12-31T00:36:12.592Z"
   },
   {
    "rank": 32,
@@ -781,7 +781,7 @@
    "name": "Chrom MC",
    "address": "wss://justafish.eagler.host",
    "players": 0,
-   "online": false,
+   "online": true,
    "tags": [
     "PvP",
     "Economy",
@@ -792,7 +792,7 @@
    "desc": "Just a fish you know. This server is about fishing and might get sued by Fisch later on idk yet. FISH NOW!",
    "url": "https://topeaglerservers.com/server/abae2143/Chrom-MC",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:00.878Z"
+   "versionsAt": "2026-12-31T00:36:12.567Z"
   },
   {
    "rank": 33,
@@ -812,26 +812,26 @@
    "desc": "Be the strongest victor and gain wealth and power. Also get exclusive rewards and items by giving them to the owner Imagineliving for op gear. Master slimefun and may the odds be ever in your favor…",
    "url": "https://topeaglerservers.com/server/e91814e0/HungerGamesMC",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:00.899Z"
+   "versionsAt": "2026-12-31T00:36:12.586Z"
   },
   {
    "rank": 34,
    "id": "d42bcc37",
    "name": "ChillSurvival",
    "address": "wss://chillsurvival.eagler.host",
-   "players": 6,
-   "online": true,
+   "players": 0,
+   "online": false,
    "tags": [
     "PvP",
     "Economy",
     "Survival"
    ],
-   "icon": "https://storage.topeaglerservers.com/icons/d42bcc37-64f0b91c.avif?v=1798461281",
+   "icon": "https://storage.topeaglerservers.com/icons/d42bcc37-64f0b91c.avif?v=1798667875",
    "banner": "",
    "desc": "🌿 Looking for a chill and relaxing survival server? This server is for you! 🌿 Welcome to Chill Survival — a place where you can enjoy a peaceful survival experience and meet other players.",
    "url": "https://topeaglerservers.com/server/d42bcc37/ChillSurvival",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:00.918Z"
+   "versionsAt": "2026-12-31T00:36:12.664Z"
   },
   {
    "rank": 35,
@@ -858,14 +858,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:00.988Z"
+   "versionsAt": "2026-12-31T00:36:12.695Z"
   },
   {
    "rank": 36,
    "id": "d2ebae26",
    "name": "Pixel Craft",
    "address": "wss://pcsmp.net",
-   "players": 48,
+   "players": 55,
    "online": true,
    "tags": [
     "PvP",
@@ -887,14 +887,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:01.015Z"
+   "versionsAt": "2026-12-31T00:36:12.723Z"
   },
   {
    "rank": 37,
    "id": "489e9494",
    "name": "ElysiumNetwork",
    "address": "wss://web.elysiumnet.xyz",
-   "players": 29,
+   "players": 28,
    "online": true,
    "tags": [
     "PvP",
@@ -907,14 +907,14 @@
    "desc": "ElysiumNetwork is a modern Eaglercraft PvP/Survival network with a clean community, active moderation, and smooth gameplay. Join to play, compete, practice, build, and connect with other players!",
    "url": "https://topeaglerservers.com/server/489e9494/ElysiumNetwork",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.043Z"
+   "versionsAt": "2026-12-31T00:36:12.686Z"
   },
   {
    "rank": 38,
    "id": "e01868b2",
    "name": "Survival",
    "address": "wss://plain-survival1.eagler.host",
-   "players": 3,
+   "players": 1,
    "online": true,
    "tags": [
     "Survival",
@@ -933,14 +933,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:01.069Z"
+   "versionsAt": "2026-12-31T00:36:12.755Z"
   },
   {
    "rank": 39,
    "id": "4fbd79c6",
    "name": "Donut SMPP UPDATE SOON",
    "address": "wss://donutSMPP.eagler.host",
-   "players": 3,
+   "players": 1,
    "online": true,
    "tags": [
     "PvP",
@@ -952,14 +952,34 @@
    "desc": "DonutSMP is a fun and welcoming Minecraft survival multiplayer (SMP) server where players can explore, build, survive, and create unforgettable adventures together. Whether you're a casual player or a",
    "url": "https://topeaglerservers.com/server/4fbd79c6/Donut-SMPP-UPDATE-SOON",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.118Z"
+   "versionsAt": "2026-12-31T00:36:12.811Z"
   },
   {
    "rank": 40,
+   "id": "96cbf95c",
+   "name": "WysternCraft",
+   "address": "wss://play.wysterncraft.xyz",
+   "players": 0,
+   "online": false,
+   "tags": [
+    "PvP",
+    "Economy",
+    "Survival",
+    "Lifesteal"
+   ],
+   "icon": "https://storage.topeaglerservers.com/icons/96cbf95c-c7f5d755.avif?v=1795104506",
+   "banner": "",
+   "desc": "Skyblock server but with Pets, 300 Custom Enchants, Magic Casting, 3000+ Custom Items, Mayors, Questing, Custom Brewing, Fishing and way too much stuff",
+   "url": "https://topeaglerservers.com/server/96cbf95c/WysternCraft",
+   "versions": null,
+   "versionsAt": "2026-12-30T03:40:00.194Z"
+  },
+  {
+   "rank": 41,
    "id": "aec2c755",
    "name": "Mineapple",
    "address": "wss://eagler.mineapple.org",
-   "players": 2,
+   "players": 1,
    "online": true,
    "tags": [
     "PvP",
@@ -979,15 +999,15 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:01.131Z"
+   "versionsAt": "2026-12-31T00:36:12.829Z"
   },
   {
-   "rank": 41,
+   "rank": 42,
    "id": "24ccb2a0",
    "name": "1B2T",
    "address": "wss://mc.1b2t.xyz",
-   "players": 0,
-   "online": false,
+   "players": 11,
+   "online": true,
    "tags": [
     "PvP",
     "Survival",
@@ -1006,27 +1026,7 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:01.184Z"
-  },
-  {
-   "rank": 42,
-   "id": "96cbf95c",
-   "name": "WysternCraft",
-   "address": "wss://play.wysterncraft.xyz",
-   "players": 19,
-   "online": true,
-   "tags": [
-    "PvP",
-    "Economy",
-    "Survival",
-    "Lifesteal"
-   ],
-   "icon": "https://storage.topeaglerservers.com/icons/96cbf95c-c7f5d755.avif?v=1795104506",
-   "banner": "",
-   "desc": "Skyblock server but with Pets, 300 Custom Enchants, Magic Casting, 3000+ Custom Items, Mayors, Questing, Custom Brewing, Fishing and way too much stuff",
-   "url": "https://topeaglerservers.com/server/96cbf95c/WysternCraft",
-   "versions": null,
-   "versionsAt": "2026-12-30T03:40:00.194Z"
+   "versionsAt": "2026-12-31T00:36:12.837Z"
   },
   {
    "rank": 43,
@@ -1045,7 +1045,7 @@
    "desc": "This is ReServer, a minecraft server where you can chill, grind, gear, and play with no limits! We have many custom-coded weapons such as Spear, Mace, Nebula Bow, and Flame Strike. Plus Plugins!",
    "url": "https://topeaglerservers.com/server/92ed1924/ReServer",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.165Z"
+   "versionsAt": "2026-12-31T00:36:12.845Z"
   },
   {
    "rank": 44,
@@ -1071,7 +1071,7 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:01.240Z"
+   "versionsAt": "2026-12-31T00:36:12.905Z"
   },
   {
    "rank": 45,
@@ -1090,14 +1090,14 @@
    "desc": "--Online on Saturday and Sunday only.-- Blood Moon, Dungeon . Hidden Treasures. Over 30+ custom enchants to claim. But what we don't have is players. New : Races (7 different ones), claims,dungeon.",
    "url": "https://topeaglerservers.com/server/2b39bf93/TigerMC",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.288Z"
+   "versionsAt": "2026-12-31T00:36:12.942Z"
   },
   {
    "rank": 46,
    "id": "21cade60",
    "name": "VOIDFORGE",
    "address": "wss://ws.voidforge.fun",
-   "players": 0,
+   "players": 1,
    "online": true,
    "tags": [
     "PvP",
@@ -1111,37 +1111,10 @@
    "desc": "VoidForge 3.0 is a Minecraft server built around multiple game modes, powerful equipment, vehicles, and custom battles.",
    "url": "https://topeaglerservers.com/server/21cade60/VOIDFORGE",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.312Z"
+   "versionsAt": "2026-12-31T00:36:12.949Z"
   },
   {
    "rank": 47,
-   "id": "7204440f",
-   "name": "Clans SMP",
-   "address": "wss://Clans.eagler.host",
-   "players": 0,
-   "online": true,
-   "tags": [
-    "PvP",
-    "Economy",
-    "Survival"
-   ],
-   "icon": "https://storage.topeaglerservers.com/icons/7204440f-639fe6bb.avif?v=1794576971",
-   "banner": "https://storage.topeaglerservers.com/banners/7204440f.avif?v=1788516172",
-   "desc": "Clans is about battles between other clans build your empire with people you trust land become king rise to the top gain power",
-   "url": "https://topeaglerservers.com/server/7204440f/Clans-SMP",
-   "versions": {
-    "text": "1.12.2",
-    "ranges": [
-     [
-      "1.12.2",
-      "1.12.2"
-     ]
-    ]
-   },
-   "versionsAt": "2026-12-29T23:10:01.333Z"
-  },
-  {
-   "rank": 48,
    "id": "7b6ebcd3",
    "name": "CommunistMC",
    "address": "wss://cmc.tf",
@@ -1166,7 +1139,34 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:01.380Z"
+   "versionsAt": "2026-12-31T00:36:12.936Z"
+  },
+  {
+   "rank": 48,
+   "id": "7204440f",
+   "name": "Clans SMP",
+   "address": "wss://Clans.eagler.host",
+   "players": 0,
+   "online": false,
+   "tags": [
+    "PvP",
+    "Economy",
+    "Survival"
+   ],
+   "icon": "https://storage.topeaglerservers.com/icons/7204440f-639fe6bb.avif?v=1794576971",
+   "banner": "https://storage.topeaglerservers.com/banners/7204440f.avif?v=1788516172",
+   "desc": "Clans is about battles between other clans build your empire with people you trust land become king rise to the top gain power",
+   "url": "https://topeaglerservers.com/server/7204440f/Clans-SMP",
+   "versions": {
+    "text": "1.12.2",
+    "ranges": [
+     [
+      "1.12.2",
+      "1.12.2"
+     ]
+    ]
+   },
+   "versionsAt": "2026-12-31T00:36:12.998Z"
   },
   {
    "rank": 49,
@@ -1193,7 +1193,7 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:01.398Z"
+   "versionsAt": "2026-12-31T00:36:13.026Z"
   },
   {
    "rank": 50,
@@ -1213,14 +1213,14 @@
    "desc": "The BEST eaglercraft and cracked server to exist! Lifesteal only for now but will expand to other game modes. inspired by kryptic Made by TimeBlazedDragon.",
    "url": "https://topeaglerservers.com/server/53d31118/Determination-MC",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.444Z"
+   "versionsAt": "2026-12-31T00:36:13.065Z"
   },
   {
    "rank": 51,
    "id": "680918ac",
    "name": "TuffNET",
    "address": "wss://tuff.ws",
-   "players": 48,
+   "players": 60,
    "online": true,
    "tags": [
     "Economy",
@@ -1231,14 +1231,14 @@
    "desc": "anarchy ob. skyblock.. vanilla 1.12. rpg",
    "url": "https://topeaglerservers.com/server/680918ac/TuffNET",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.430Z"
+   "versionsAt": "2026-12-31T00:36:13.057Z"
   },
   {
    "rank": 52,
    "id": "27ce9292",
    "name": "zorikland",
    "address": "wss://Zorikland.eagler.host",
-   "players": 1,
+   "players": 4,
    "online": true,
    "tags": [
     "PvP",
@@ -1257,7 +1257,7 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:01.506Z"
+   "versionsAt": "2026-12-31T00:36:13.103Z"
   },
   {
    "rank": 53,
@@ -1277,7 +1277,7 @@
    "desc": "All cheats aloud lifesteal smp No bots /trade /tpa",
    "url": "https://topeaglerservers.com/server/732fb7e3/2b2t-revived",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.502Z"
+   "versionsAt": "2026-12-31T00:36:13.115Z"
   },
   {
    "rank": 54,
@@ -1298,7 +1298,7 @@
    "desc": "",
    "url": "https://topeaglerservers.com/server/49334aac/modsmp",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.551Z"
+   "versionsAt": "2026-12-31T00:36:13.165Z"
   },
   {
    "rank": 55,
@@ -1318,7 +1318,7 @@
    "desc": "This is the Youth Center SMP. We have lots of game modes: Bedwars, Oneblock, Pillar of Fortune, Kitpvp, and more! I worked very hard on this server, so you should join. IT SO FUN!",
    "url": "https://topeaglerservers.com/server/1d307c3c/Youth-Center-Smp",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.556Z"
+   "versionsAt": "2026-12-31T00:36:13.173Z"
   },
   {
    "rank": 56,
@@ -1326,7 +1326,7 @@
    "name": "artic smp",
    "address": "wss://Artic-smp.eagler.host",
    "players": 0,
-   "online": false,
+   "online": true,
    "tags": [
     "PvP",
     "Economy",
@@ -1337,7 +1337,7 @@
    "desc": "No cheats Economy based server /sell /auction /rtp /kits",
    "url": "https://topeaglerservers.com/server/aaf18f45/artic-smp",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.607Z"
+   "versionsAt": "2026-12-31T00:36:13.193Z"
   },
   {
    "rank": 57,
@@ -1357,7 +1357,7 @@
    "desc": "Welcome to VoidEbula, where the server to survival, build your own civilazation. And server every newest version same as Java",
    "url": "https://topeaglerservers.com/server/1d00d334/VoidEbulaSMP",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.629Z"
+   "versionsAt": "2026-12-31T00:36:13.205Z"
   },
   {
    "rank": 58,
@@ -1374,14 +1374,14 @@
    "desc": "This server is for my school and me and my friends. I built this server for fun!",
    "url": "https://topeaglerservers.com/server/ffe61365/Collage-SMP",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.672Z"
+   "versionsAt": "2026-12-31T00:36:13.272Z"
   },
   {
    "rank": 59,
    "id": "b15291eb",
    "name": "spectral",
    "address": "wss://spectral.eagler.host",
-   "players": 0,
+   "players": 2,
    "online": true,
    "tags": [
     "PvP",
@@ -1401,7 +1401,7 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:01.707Z"
+   "versionsAt": "2026-12-31T00:36:13.292Z"
   },
   {
    "rank": 60,
@@ -1420,7 +1420,7 @@
    "desc": "DONUTT SMP rtp and more And You're Allowed explore When you died when rtp teleported you",
    "url": "https://topeaglerservers.com/server/9767e78f/donuttsmp",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.666Z"
+   "versionsAt": "2026-12-31T00:36:13.305Z"
   },
   {
    "rank": 61,
@@ -1438,14 +1438,14 @@
    "desc": "A fun server with a great environment with fun event regularly.",
    "url": "https://topeaglerservers.com/server/4556eaab/Always-Offline",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.827Z"
+   "versionsAt": "2026-12-31T00:36:13.299Z"
   },
   {
    "rank": 62,
    "id": "0903b76d",
    "name": "PoptartSMP",
    "address": "wss://POPTART.eagler.host",
-   "players": 1,
+   "players": 2,
    "online": true,
    "tags": [
     "Economy",
@@ -1456,7 +1456,7 @@
    "desc": "a survival server with an economy, mods, and a great community. made by CRYT,",
    "url": "https://topeaglerservers.com/server/0903b76d/PoptartSMP",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.734Z"
+   "versionsAt": "2026-12-31T00:36:13.377Z"
   },
   {
    "rank": 63,
@@ -1475,7 +1475,7 @@
    "desc": "a survival server with shop and fun",
    "url": "https://topeaglerservers.com/server/ff079f0c/fern3-survival",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.782Z"
+   "versionsAt": "2026-12-31T00:36:13.397Z"
   },
   {
    "rank": 64,
@@ -1494,7 +1494,7 @@
    "desc": "",
    "url": "https://topeaglerservers.com/server/945f8dfc/cornsmp",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.787Z"
+   "versionsAt": "2026-12-31T00:36:13.389Z"
   },
   {
    "rank": 65,
@@ -1513,7 +1513,7 @@
    "desc": "⚔️ Vanguard SMP ⚔️ | Minecraft Economy Survival. Alliances, Raiding and Griefing, Its all allowed. We have balanced crates, Fair ranks, And no P2W. Join today and get started!!",
    "url": "https://topeaglerservers.com/server/7c21b61c/VanguardSMP",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.899Z"
+   "versionsAt": "2026-12-31T00:36:13.412Z"
   },
   {
    "rank": 66,
@@ -1532,7 +1532,7 @@
    "desc": "exp is the most important thing in this server, how? Go find out. we have mace, wind charges, and spear for 1.12/eagler users! join now!",
    "url": "https://topeaglerservers.com/server/338df276/Unbound-SMP",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.847Z"
+   "versionsAt": "2026-12-31T00:36:13.484Z"
   },
   {
    "rank": 67,
@@ -1552,7 +1552,7 @@
    "desc": "Sreeyan’s server peaked 18 players at onw time",
    "url": "https://topeaglerservers.com/server/88cbec36/thegoatedserver",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.923Z"
+   "versionsAt": "2026-12-31T00:36:13.478Z"
   },
   {
    "rank": 68,
@@ -1581,14 +1581,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:01.946Z"
+   "versionsAt": "2026-12-31T00:36:13.526Z"
   },
   {
    "rank": 69,
    "id": "5c96b404",
    "name": "Mercury MC",
    "address": "wss://mercurymc.net",
-   "players": 13,
+   "players": 15,
    "online": true,
    "tags": [
     "PvP",
@@ -1600,7 +1600,7 @@
    "desc": "Mercurymc.net is a popular minecraft server which supports both EaglerCraftX and standard Java allowing it to have a varied range of players.",
    "url": "https://topeaglerservers.com/server/5c96b404/Mercury-MC",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:01.969Z"
+   "versionsAt": "2026-12-31T00:36:13.519Z"
   },
   {
    "rank": 70,
@@ -1618,14 +1618,14 @@
    "desc": "A Unstable SMP Kit FFA server with spear mace and wind charges!!!",
    "url": "https://topeaglerservers.com/server/04a3f0b2/UnstableFFA",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.010Z"
+   "versionsAt": "2026-12-31T00:36:13.567Z"
   },
   {
    "rank": 71,
    "id": "b7cc441e",
    "name": "Zentic",
    "address": "wss://zentic.cc",
-   "players": 63,
+   "players": 58,
    "online": true,
    "tags": [
     "PvP",
@@ -1648,14 +1648,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:02.030Z"
+   "versionsAt": "2026-12-31T00:36:13.605Z"
   },
   {
    "rank": 72,
    "id": "6597d34b",
    "name": "cold kingdom",
    "address": "wss://Cold-Kingdom.eagler.host",
-   "players": 0,
+   "players": 1,
    "online": true,
    "tags": [
     "PvP",
@@ -1667,7 +1667,7 @@
    "desc": "",
    "url": "https://topeaglerservers.com/server/6597d34b/cold-kingdom",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.248Z"
+   "versionsAt": "2026-12-31T00:36:13.667Z"
   },
   {
    "rank": 73,
@@ -1685,14 +1685,14 @@
    "desc": "A calm, fun world, where you could build everything and anything! Have fun!~",
    "url": "https://topeaglerservers.com/server/5955cf64/HangOut",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.062Z"
+   "versionsAt": "2026-12-31T00:36:13.654Z"
   },
   {
    "rank": 74,
    "id": "5929b85f",
    "name": "BoltPVP",
    "address": "wss://Boltpvp.therealsteve3.com",
-   "players": 1,
+   "players": 0,
    "online": true,
    "tags": [
     "PvP",
@@ -1703,7 +1703,7 @@
    "desc": "BoxPvP | POF Java ip: bolt.therealsteve3.com",
    "url": "https://topeaglerservers.com/server/5929b85f/BoltPVP",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.167Z"
+   "versionsAt": "2026-12-31T00:36:13.773Z"
   },
   {
    "rank": 75,
@@ -1729,14 +1729,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:02.227Z"
+   "versionsAt": "2026-12-31T00:36:13.791Z"
   },
   {
    "rank": 76,
    "id": "c30d30e7",
    "name": "UnseenSMP",
    "address": "wss://unseensmp.com",
-   "players": 83,
+   "players": 55,
    "online": true,
    "tags": [
     "PvP",
@@ -1749,7 +1749,7 @@
    "desc": "UnseenSMP is a new survival server boasting custom features and events, server has a shop but aims to be non p2w. all keys can be won from events",
    "url": "https://topeaglerservers.com/server/c30d30e7/UnseenSMP",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.084Z"
+   "versionsAt": "2026-12-31T00:36:13.779Z"
   },
   {
    "rank": 77,
@@ -1770,7 +1770,7 @@
    "desc": "",
    "url": "https://topeaglerservers.com/server/c2fbd947/Thanatos-Network",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.117Z"
+   "versionsAt": "2026-12-31T00:36:13.797Z"
   },
   {
    "rank": 78,
@@ -1789,7 +1789,7 @@
    "desc": "a survival server based on the older version of castlesmp, before _Potion_Master_ Ruined it lol. if you see that player ingame dissing the server, just ignore em",
    "url": "https://topeaglerservers.com/server/854dfe69/DungeonSMP",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.138Z"
+   "versionsAt": "2026-12-31T00:36:13.998Z"
   },
   {
    "rank": 79,
@@ -1797,7 +1797,7 @@
    "name": "Wcraft",
    "address": "wss://Wcraft.eagler.host",
    "players": 0,
-   "online": false,
+   "online": true,
    "tags": [
     "PvP",
     "Economy",
@@ -1816,14 +1816,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:02.191Z"
+   "versionsAt": "2026-12-31T00:36:13.992Z"
   },
   {
    "rank": 80,
    "id": "cadbd897",
    "name": "Duckcraft PvP",
    "address": "wss://PvP.duckcraft.top",
-   "players": 18,
+   "players": 27,
    "online": true,
    "tags": [
     "PvP",
@@ -1835,7 +1835,7 @@
    "desc": "One of the greatest survival/PvP servers on eaglercraft!",
    "url": "https://topeaglerservers.com/server/cadbd897/Duckcraft-PvP",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.295Z"
+   "versionsAt": "2026-12-31T00:36:14.016Z"
   },
   {
    "rank": 81,
@@ -1854,14 +1854,14 @@
    "desc": "This is the Warabi Network.",
    "url": "https://topeaglerservers.com/server/9e2e3563/warabimoti",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.357Z"
+   "versionsAt": "2026-12-31T00:36:14.010Z"
   },
   {
    "rank": 82,
    "id": "c5da0fd1",
    "name": "Clever-Teaching",
    "address": "wss://clever-teaching.com",
-   "players": 94,
+   "players": 79,
    "online": true,
    "tags": [
     "PvP",
@@ -1886,14 +1886,14 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:02.310Z"
+   "versionsAt": "2026-12-31T00:36:14.229Z"
   },
   {
    "rank": 83,
    "id": "aaaa1ec3",
    "name": "Updraft Network",
    "address": "wss://play.updraftnetwork.org",
-   "players": 6,
+   "players": 10,
    "online": true,
    "tags": [
     "PvP",
@@ -1906,7 +1906,7 @@
    "desc": "Updraft network is a upcoming server with crossplay between every platform, there is loads of fun activities to do throughout the server!",
    "url": "https://topeaglerservers.com/server/aaaa1ec3/Updraft-Network",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.336Z"
+   "versionsAt": "2026-12-31T00:36:14.222Z"
   },
   {
    "rank": 84,
@@ -1925,7 +1925,7 @@
    "desc": "Build. Raid, and Create, the only limit is your imagination!",
    "url": "https://topeaglerservers.com/server/81c1837b/SurvivalMasterMC",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.412Z"
+   "versionsAt": "2026-12-31T00:36:14.234Z"
   },
   {
    "rank": 85,
@@ -1933,7 +1933,7 @@
    "name": "0neblock",
    "address": "wss://0neblock.eagler.host",
    "players": 0,
-   "online": false,
+   "online": true,
    "tags": [
     "PvP",
     "Economy",
@@ -1945,7 +1945,7 @@
    "desc": "This server is 0neblock and you can play with friends.",
    "url": "https://topeaglerservers.com/server/7668c193/0neblock",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.433Z"
+   "versionsAt": "2026-12-31T00:36:14.240Z"
   },
   {
    "rank": 86,
@@ -1971,10 +1971,35 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:02.451Z"
+   "versionsAt": "2026-12-31T00:36:14.447Z"
   },
   {
    "rank": 87,
+   "id": "4ca80d7b",
+   "name": "Cinnamon SMP",
+   "address": "wss://play.squincy.dev",
+   "players": 2,
+   "online": true,
+   "tags": [
+    "Survival"
+   ],
+   "icon": "https://storage.topeaglerservers.com/icons/4ca80d7b-f5a139f2.avif?v=1797819845",
+   "banner": "https://storage.topeaglerservers.com/banners/4ca80d7b.avif?v=1797819845",
+   "desc": "A noice little survival server",
+   "url": "https://topeaglerservers.com/server/4ca80d7b/Cinnamon-SMP",
+   "versions": {
+    "text": "26.3",
+    "ranges": [
+     [
+      "26.3",
+      "26.3"
+     ]
+    ]
+   },
+   "versionsAt": "2026-12-31T00:36:14.438Z"
+  },
+  {
+   "rank": 88,
    "id": "0609f8e6",
    "name": "readsmp",
    "address": "wss://readsmp.eagler.host",
@@ -1990,10 +2015,10 @@
    "desc": "Survival and CUSTOM PLUGINS MADE By the admin so u can request some plugins to be made or smth. Also the world Mines coming soon",
    "url": "https://topeaglerservers.com/server/0609f8e6/readsmp",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.473Z"
+   "versionsAt": "2026-12-31T00:36:14.459Z"
   },
   {
-   "rank": 88,
+   "rank": 89,
    "id": "fda64906",
    "name": "gecko SMP",
    "address": "wss://gecko-smp.eagler.host",
@@ -2009,10 +2034,10 @@
    "desc": "",
    "url": "https://topeaglerservers.com/server/fda64906/gecko-SMP",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.516Z"
+   "versionsAt": "2026-12-31T00:36:14.454Z"
   },
   {
-   "rank": 89,
+   "rank": 90,
    "id": "9ef32d0f",
    "name": "survival22",
    "address": "wss://survival22.eagler.host",
@@ -2032,7 +2057,7 @@
    "versionsAt": "2026-12-30T19:06:15.068Z"
   },
   {
-   "rank": 90,
+   "rank": 91,
    "id": "55ef7b6e",
    "name": "Potato survival",
    "address": "wss://Pot8o-Survival.eagler.host",
@@ -2051,17 +2076,17 @@
    "versionsAt": "2026-12-30T11:36:27.217Z"
   },
   {
-   "rank": 91,
+   "rank": 92,
    "id": "4eda9631",
    "name": "Lonely BoxPVP",
    "address": "wss://lonelybox.eagler.host",
-   "players": 0,
-   "online": false,
+   "players": 4,
+   "online": true,
    "tags": [
     "PvP",
     "Creative"
    ],
-   "icon": "https://storage.topeaglerservers.com/icons/4eda9631-3ad15891.avif?v=1798652400",
+   "icon": "https://storage.topeaglerservers.com/icons/4eda9631-39b14234.avif?v=1798659602",
    "banner": "",
    "desc": "",
    "url": "https://topeaglerservers.com/server/4eda9631/Lonely-BoxPVP",
@@ -2074,32 +2099,7 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:02.540Z"
-  },
-  {
-   "rank": 92,
-   "id": "4ca80d7b",
-   "name": "Cinnamon SMP",
-   "address": "wss://play.squincy.dev",
-   "players": 4,
-   "online": true,
-   "tags": [
-    "Survival"
-   ],
-   "icon": "https://storage.topeaglerservers.com/icons/4ca80d7b-f5a139f2.avif?v=1797819845",
-   "banner": "https://storage.topeaglerservers.com/banners/4ca80d7b.avif?v=1797819845",
-   "desc": "A noice little survival server",
-   "url": "https://topeaglerservers.com/server/4ca80d7b/Cinnamon-SMP",
-   "versions": {
-    "text": "26.3",
-    "ranges": [
-     [
-      "26.3",
-      "26.3"
-     ]
-    ]
-   },
-   "versionsAt": "2026-12-29T23:10:02.558Z"
+   "versionsAt": "2026-12-31T00:36:14.659Z"
   },
   {
    "rank": 93,
@@ -2116,14 +2116,14 @@
    "desc": "Fun hacker vs hacker crystal pvp arena 200$ comp coming up so join up!!!",
    "url": "https://topeaglerservers.com/server/43f3a4da/YartHvH",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.584Z"
+   "versionsAt": "2026-12-31T00:36:14.666Z"
   },
   {
    "rank": 94,
    "id": "3b3468bd",
    "name": "VanillaMC",
    "address": "wss://vanillamc.me",
-   "players": 40,
+   "players": 36,
    "online": true,
    "tags": [
     "PvP",
@@ -2149,7 +2149,7 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:02.622Z"
+   "versionsAt": "2026-12-31T00:36:14.679Z"
   },
   {
    "rank": 95,
@@ -2169,7 +2169,7 @@
    "desc": "I need people to join farst one join get free armor",
    "url": "https://topeaglerservers.com/server/3940d98e/lovebyno1smp",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.648Z"
+   "versionsAt": "2026-12-31T00:36:14.688Z"
   },
   {
    "rank": 96,
@@ -2195,7 +2195,7 @@
      ]
     ]
    },
-   "versionsAt": "2026-12-29T23:10:02.663Z"
+   "versionsAt": "2026-12-31T00:36:14.841Z"
   },
   {
    "rank": 97,
@@ -2214,7 +2214,7 @@
    "desc": "This is Korean server. But anyone can play. 커스텀으로 만든 아이템이 있는 SMP서버입니다.",
    "url": "https://topeaglerservers.com/server/335e66f5/SMP-Server",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.691Z"
+   "versionsAt": "2026-12-31T00:36:14.846Z"
   },
   {
    "rank": 98,
@@ -2232,7 +2232,7 @@
    "desc": "",
    "url": "https://topeaglerservers.com/server/3307cae4/semi-anarchy",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.728Z"
+   "versionsAt": "2026-12-31T00:36:14.857Z"
   },
   {
    "rank": 99,
@@ -2252,7 +2252,7 @@
    "desc": "KoneSMP is a survival-based server that everyone is welcomed. There are not only SMP, also PVP, Oneblock, Pillars, and other gamemode too. Run by Fbev and dev by superrayman.",
    "url": "https://topeaglerservers.com/server/28302fa2/KoneSMP",
    "versions": null,
-   "versionsAt": "2026-12-29T23:10:02.753Z"
+   "versionsAt": "2026-12-31T00:36:14.863Z"
   },
   {
    "rank": 100,
