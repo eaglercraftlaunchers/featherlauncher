@@ -55,7 +55,7 @@
 .mempty2 a{color:var(--acc2);text-decoration:underline;text-underline-offset:3px}
 .mempty2 svg{flex:none;width:18px;height:18px;fill:none;stroke:#ffcf4a;stroke-width:2;stroke-linejoin:round}
 
-/* ---------- top bar Search button ---------- */
+
 .xdlg kbd{font:600 11.5px Outfit,system-ui,sans-serif;padding:3px 7px;border-radius:7px;background:#ffffff14;border:1px solid #ffffff1f;border-bottom-width:2px;color:#cfc8dc;white-space:nowrap}
 
 /* ---------- dialogs (search, What's new, report) ---------- */

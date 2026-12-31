@@ -1,5 +1,5 @@
 /* ============================================================
-   Search everywhere (Ctrl K or the Search button in the top bar), the What's new window,
+   Search everywhere (Ctrl K or the Search button in the sidebar), the What's new window,
    Report a problem and Suggestions. Loaded by launcher.js on every launcher page; styles are in css/extras.css.
 
    WHAT'S NEW: add an entry at the TOP of NEWS when you ship something players should notice.
@@ -133,7 +133,7 @@ const NEWS = [
   ]},
   {id: "2026-12-07", title: "Pins, search and Report a problem", items: [
     "Pin your favourite versions and servers to Home with the star, and pick up where you left off under Recently played.",
-    "Search everything: press Ctrl K (or the Search button at the top) to find versions, clients, servers and mods.",
+    "Search everything: press Ctrl K (or the Search button in the sidebar) to find versions, clients, servers and mods.",
     "Report a problem: something broken? Tell us from a client's page or while you play.",
     "This What's new window, so you never miss an update."
   ]},
@@ -290,7 +290,6 @@ function go(i, e){
 }
 function openSearch(){ open(srch); srq.value = ""; run(); srq.focus(); loadData(); }
 window.L_search = openSearch;
-const sb = $("#searchBtn"); if (sb) sb.addEventListener("click", openSearch);
 const rs = $("#railSearch"); if (rs) rs.addEventListener("click", openSearch);
 srq.addEventListener("input", run);
 srq.addEventListener("keydown", e => {
@@ -312,7 +311,7 @@ document.addEventListener("keydown", e => {
   }
 });
 /* Mac keyboards say ⌘ instead of Ctrl */
-if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)){ [sb, $("#railSearch")].forEach(b => { if (b) b.dataset.tip = "Search  ·  ⌘ K"; }); }
+if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)){ const b = $("#railSearch"); if (b) b.dataset.tip = "Search  ·  ⌘ K"; }
 
 /* ---------------- what's new ---------------- */
 const news = $("#news");
