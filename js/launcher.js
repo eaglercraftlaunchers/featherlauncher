@@ -127,9 +127,9 @@ $(".main").insertAdjacentHTML("afterbegin", `
   <header class="top">
     <div class="pill"><img class="pillicon" src="images/pill-icon.png" alt=""><div><small>Eaglercraft clients</small><b>${list.reduce((n, v) => n + v.builds.length, 0)} builds, ${list.length} versions</b></div></div>
     <div class="pill status" id="status"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8"/><path d="M12 12v7m-3-3 3 3 3-3"/></svg><div><b id="stTitle">Ready</b><small id="stSub">eaglercraft.com</small></div><span class="spin"></span></div>
-    <button class="pill sbtn" type="button" id="searchBtn" aria-label="Search versions, clients, servers and mods" aria-keyshortcuts="Control+K /"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><div><small>Versions, servers, mods</small><b>Search</b></div><kbd>Ctrl K</kbd></button>
-    ${APP ? "" : `<button class="inst" type="button" id="instApp" data-tip="Installs FeatherLauncher as an app on this device.&#10;&#10;It opens in its own window, like a normal app. Every version you play is saved, so it works without the internet next time." aria-label="Install app: FeatherLauncher in its own window, and versions you've played work offline">${ICON.app}<div><small>Own window, plays offline</small><b>Install app</b></div></button>`}
-    <button class="inst" type="button" data-suggest data-tip="Ask for a client, a version or a new feature. No account needed." aria-label="Suggestions: ask for a client, a version or a new feature">${ICON.idea}<div><small>Got an idea?</small><b>Suggestions</b></div></button>
+    <button class="inst ico sbtn" type="button" id="searchBtn" data-tip="Search  ·  Ctrl K" aria-label="Search versions, clients, servers and mods" aria-keyshortcuts="Control+K /">${ICON.search}</button>
+    ${APP ? "" : `<button class="inst ico" type="button" id="instApp" data-tip="Install app&#10;&#10;FeatherLauncher opens in its own window, like a normal app. Every version you play is saved, so it works without the internet next time." aria-label="Install app: FeatherLauncher in its own window, and versions you've played work offline">${ICON.app}</button>`}
+    <button class="inst" type="button" data-suggest data-tip="Ask for a client, a version or a new feature. No account needed." aria-label="Suggestions: ask for a client, a version or a new feature">${ICON.idea}<b>Suggestions</b></button>
     <a class="user" href="settings.html#profile" aria-label="Edit profile"><span><b id="uName"></b><small id="uSub"></small></span><span class="avatar"><canvas id="ava" width="8" height="8"></canvas><img id="avaImg" alt="" referrerpolicy="no-referrer" hidden></span></a>
   </header>`);
 document.body.insertAdjacentHTML("beforeend", `
@@ -396,7 +396,7 @@ if ($("#instApp")) $("#instApp").addEventListener("click", async () => {
   else slow("Use the install icon in the address bar, or the browser menu's Install option. If your browser has neither, open the site in Chrome or Edge");
 });
 /* search (Ctrl K), What's new, Report a problem and Suggestions: js/extras.js */
-{ const sc = document.createElement("script"); sc.src = "js/extras.js?v=18"; document.head.appendChild(sc); }
+{ const sc = document.createElement("script"); sc.src = "js/extras.js?v=19"; document.head.appendChild(sc); }
 /* play counter (js/plays.js) */
 if (!window.L_countPlay) { const sc = document.createElement("script"); sc.src = "js/plays.js?v=4"; document.head.appendChild(sc); }
 /* friends and online status (js/friends.js) */

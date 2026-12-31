@@ -312,7 +312,7 @@ document.addEventListener("keydown", e => {
   }
 });
 /* Mac keyboards say ⌘ instead of Ctrl */
-if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)){ const k = sb && sb.querySelector("kbd"); if (k) k.textContent = "⌘ K"; }
+if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)){ [sb, $("#railSearch")].forEach(b => { if (b) b.dataset.tip = "Search  ·  ⌘ K"; }); }
 
 /* ---------------- what's new ---------------- */
 const news = $("#news");
