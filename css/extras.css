@@ -60,8 +60,7 @@
 .sbtn:hover{background:#2a2238cc;border-color:#ffffff24}
 .sbtn kbd,.xdlg kbd{font:600 11.5px Outfit,system-ui,sans-serif;padding:3px 7px;border-radius:7px;background:#ffffff14;border:1px solid #ffffff1f;border-bottom-width:2px;color:#cfc8dc;white-space:nowrap}
 .sbtn:focus-visible{outline:3px solid #6fbf4a;outline-offset:2px}
-/* the top bar Search button only where there is room for it; the sidebar has one everywhere */
-@media (max-width:1399px){.sbtn{display:none}}
+/* where there is no room for it, launcher.css hides the top bar Search button; the sidebar has one everywhere */
 
 /* ---------- dialogs (search, What's new, report) ---------- */
 .xdlg{border:1px solid #ffffff1f;border-radius:22px;padding:0;background:#17131ef7;color:var(--ink);box-shadow:0 30px 80px #000a;max-height:calc(100vh - 40px)}
@@ -143,6 +142,8 @@
 html[data-theme="oled"] .rwarn{color:#ffd58a}
 .rinfo,.rnote{margin:0;color:var(--mute);font-size:13px;line-height:1.45}
 .rnote{margin-top:-4px}
+.rlink{padding:0;border:0;background:none;color:#bfe9a8;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+html[data-theme="oled"] .rlink{color:var(--mint)}
 
 /* player bar Report button sits with the others */
 .player .bar #pReport{margin-left:0}

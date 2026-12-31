@@ -1,6 +1,6 @@
 /* ============================================================
    Search everywhere (Ctrl K or the Search button in the top bar), the What's new window,
-   and Report a problem. Loaded by launcher.js on every launcher page; styles are in css/extras.css.
+   Report a problem and Suggestions. Loaded by launcher.js on every launcher page; styles are in css/extras.css.
 
    WHAT'S NEW: add an entry at the TOP of NEWS when you ship something players should notice.
    id       any new, unique text (the date works). A player sees the window once for each new id.
@@ -14,6 +14,10 @@
    If that fails (no internet, or the rules aren't published yet) the window offers a pre-filled GitHub
    issue on REPORT_REPO and Copy report instead. Nothing here needs a secret in this repo.
    Any element with data-report="<version id>" (or data-report="" for the launcher itself) opens it.
+
+   SUGGESTIONS: the Suggestions button in the top bar (js/launcher.js), or any element with data-suggest. Saved in the
+   same "reports" collection with a kind that starts with "Suggestion: ", which is how admin.html tells them apart, so
+   firestore.rules needs nothing new. Keep that prefix the same in both files.
    ============================================================ */
 (function () {
 if (window.L_extras || !window.L) return;
@@ -21,6 +25,10 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2026-12-31-suggestions", title: "Suggestions button", items: [
+    "Got an idea? Press Suggestions at the top of any page to ask for a client, a version or a new feature.",
+    "No account needed. It goes straight to the FeatherLauncher team."
+  ]},
   {id: "2026-12-30-1.19.4-u1", title: "1.19.4 updated to U1", items: [
     "Eaglercraft 1.19.4 is now the U1 update, in WASM and JS. Your 1.19.4 worlds are still there.",
     "It now plays as your launcher username and Skins page skin."
@@ -162,6 +170,16 @@ document.body.insertAdjacentHTML("beforeend", `
       <p class="rinfo" id="repInfo"></p>
       <div class="xacts"><button class="sdet" type="button" id="repCopy">Copy report</button><button class="sjoin" type="submit" id="repSend">Send report</button></div>
       <p class="rnote" id="repNote">No account needed. Reports go straight to the FeatherLauncher team.</p>
+      <p class="rnote">Not a problem, just an idea? <button class="rlink" type="button" data-suggest>Send a suggestion</button></p>
+    </form>
+  </dialog>
+  <dialog class="xdlg rep" id="sug" aria-labelledby="sugT">
+    <form method="dialog" id="sugForm" novalidate>
+      <div class="xhead"><span class="xkick">Suggestions</span><h2 id="sugT">What should we add?</h2><button class="xclose" type="button" data-xclose aria-label="Close">×</button></div>
+      <div class="xfield"><span id="sugKl">What's it about?</span><div class="rkinds" role="radiogroup" aria-labelledby="sugKl" id="sugK"></div></div>
+      <label class="xfield"><span>Your idea</span><textarea id="sugD" rows="4" maxlength="1200" required aria-describedby="sugDh"></textarea><small class="rhint" id="sugDh" aria-live="polite"></small></label>
+      <div class="xacts"><button class="sdet" type="button" data-xclose>Cancel</button><button class="sjoin" type="submit" id="sugSend">Send suggestion</button></div>
+      <p class="rnote" id="sugNote"></p>
     </form>
   </dialog>`);
 document.addEventListener("click", e => {
@@ -197,7 +215,8 @@ const PAGES = [
   {t: "Play stats", s: "Which clients get played most", h: "stats.html", k: "statistics popular counter"},
   {t: "About and help", s: "Blank screens, offline play, where worlds are saved", h: "about.html", k: "help faq wasm js offline worlds"},
   {t: "What's new", s: "Latest changes to FeatherLauncher", act: "news", k: "changelog updates news"},
-  {t: "Report a problem", s: "Tell us when something's broken", act: "report", k: "bug broken feedback issue help contact"}
+  {t: "Report a problem", s: "Tell us when something's broken", act: "report", k: "bug broken issue help contact"},
+  {t: "Suggestions", s: "Ask for a client, a version or a new feature", act: "suggest", k: "suggest idea feedback request add contact"}
 ];
 const norm = x => String(x || "").toLowerCase().replace(/['’]/g, "");
 /* every word typed has to match somewhere; a match at the start of the name scores highest */
@@ -256,7 +275,7 @@ function mark(){
 /* open result i: from the keyboard (no event), or from a click on its link (the link itself goes there) */
 function go(i, e){
   const r = rows[i]; if (!r) return;
-  if (r.act){ if (e) e.preventDefault(); close(srch); if (r.act === "news") showNews(); else openReport(""); return; }
+  if (r.act){ if (e) e.preventDefault(); close(srch); if (r.act === "news") showNews(); else if (r.act === "suggest") openSuggest(); else openReport(""); return; }
   close(srch);
   if (!e) location.href = r.h;
 }
@@ -376,7 +395,7 @@ async function sendReport(r){
   });
   if (!res.ok) throw new Error("HTTP " + res.status);
 }
-const githubUrl = r => `https://github.com/${REPORT_REPO}/issues/new?labels=bug&title=${encodeURIComponent(r.title)}&body=${encodeURIComponent(r.body)}`;
+const githubUrl = (r, label) => `https://github.com/${REPORT_REPO}/issues/new?labels=${label || "bug"}&title=${encodeURIComponent(r.title)}&body=${encodeURIComponent(r.body)}`;
 function failed(on){
   $("#repSend").textContent = on ? "Report on GitHub" : "Send report"; $("#repSend").dataset.gh = on ? "1" : "";
   $("#repNote").textContent = on ? "Couldn't send it right now. You can report it on GitHub instead (needs a free account), or press Copy report and send it to us another way."
@@ -400,5 +419,51 @@ $("#repCopy").addEventListener("click", () => {
   if (needDesc()) return;
   const r = report(), t = r.title + "\n\n" + r.body;
   Promise.resolve().then(() => navigator.clipboard.writeText(t)).then(() => toast("Report copied"), () => toast("Couldn't copy. Select the text and copy it yourself"));
+});
+
+/* ---------------- suggestions ---------------- */
+const sug = $("#sug"), sugD = $("#sugD"), sugSend = $("#sugSend");
+const IDEAS = [
+  ["New client or version", "Which one, and where can we find it? A link helps a lot."],
+  ["New feature", "What should the launcher be able to do?"],
+  ["Change something", "What should be different, and how?"],
+  ["Something else", "Tell us your idea."]];
+$("#sugK").innerHTML = IDEAS.map(([k], i) => `<button type="button" role="radio" aria-checked="${i === 0}" data-k="${i}">${esc(k)}</button>`).join("");
+function pickIdea(i){ $$("#sugK [data-k]").forEach(x => x.setAttribute("aria-checked", +x.dataset.k === i)); sugD.placeholder = IDEAS[i][1]; }
+$("#sugK").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b) pickIdea(+b.dataset.k); });
+function sugHint(show){
+  const n = sugD.value.trim().length, ok = n >= MIN_D, h = $("#sugDh");
+  h.textContent = ok ? "" : n ? `A little more, please (${MIN_D - n} more character${MIN_D - n === 1 ? "" : "s"})` : show ? "Write your idea first" : "";
+  h.classList.toggle("bad", !ok && show); sugD.setAttribute("aria-invalid", !ok && show);
+  return ok;
+}
+sugD.addEventListener("input", () => sugHint($("#sugDh").classList.contains("bad")));
+function sugFailed(on){
+  sugSend.textContent = on ? "Suggest on GitHub" : "Send suggestion"; sugSend.dataset.gh = on ? "1" : "";
+  $("#sugNote").textContent = on ? "Couldn't send it right now. Your text is still here: try again later, or suggest it on GitHub instead (needs a free account)."
+    : "No account needed. It goes straight to the FeatherLauncher team, with your browser's name and the page you're on.";
+  $("#sugNote").classList.toggle("bad", on);
+}
+/* text that wasn't sent stays in the box, so closing the window by accident loses nothing */
+function openSuggest(){
+  if (rep.open) close(rep);
+  if (!sugD.value) pickIdea(0);
+  sugHint(false); sugFailed(false); open(sug); sugD.focus();
+}
+window.L_suggest = openSuggest;
+document.addEventListener("click", e => { if (e.target.closest("[data-suggest]")){ e.preventDefault(); openSuggest(); } });
+$("#sugForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!sugHint(true)){ sugD.focus(); return; }
+  const kind = "Suggestion: " + $("#sugK [aria-checked=true]").textContent, text = sugD.value.trim(), d = device();
+  if (sugSend.dataset.gh){ window.open(githubUrl({title: kind, body: text}, "enhancement"), "_blank", "noopener"); close(sug); toast("Thanks! Press Submit on GitHub to send it"); return; }
+  /* one suggestion a minute from this browser, counted apart from problem reports */
+  if (Date.now() - (+store.get("featherapp.lastsuggest") || 0) < 60000){ toast("You just sent one. Wait a minute before sending another"); return; }
+  sugSend.disabled = true; sugSend.textContent = "Sending...";
+  try {
+    await sendReport({v: "launcher", b: "", kind, text, info: `Browser: ${d.br} on ${d.os}\nSite: ${location.host || "local file"} · Page: ${page || "?"}`});
+    store.set("featherapp.lastsuggest", Date.now()); sugD.value = ""; close(sug); toast("Thanks! Your suggestion was sent");
+  } catch (err) { console.warn("[suggest]", err); sugFailed(true); }
+  finally { sugSend.disabled = false; if (!sugSend.dataset.gh) sugSend.textContent = "Send suggestion"; }
 });
 })();

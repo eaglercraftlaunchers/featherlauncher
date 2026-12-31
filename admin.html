@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="images/favicon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#17121f">
-<link rel="stylesheet" href="css/launcher.css?v=59">
+<link rel="stylesheet" href="css/launcher.css?v=60">
 <script>document.documentElement.classList.add("boot");setTimeout(function(){document.documentElement.classList.remove("boot")},2500);try{if(localStorage.getItem("eag.theme")==="oled")document.documentElement.setAttribute("data-theme","oled");var b=localStorage.getItem("eag.bg");if(b&&b!=="classic")document.documentElement.setAttribute("data-bg",b)}catch(e){}</script>
 <style>
 .agate{text-align:center;padding:34px 22px}
@@ -109,7 +109,7 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
   <div class="main">
     <section class="page">
       <h1 class="h">Admin</h1>
-      <p class="lead" id="aLead">Reports, bans, accounts, play stats and a log of every admin action. Only the launcher owner can open this.</p>
+      <p class="lead" id="aLead">Reports, suggestions, bans, accounts, play stats and a log of every admin action. Only the launcher owner can open this.</p>
       <div class="panel agate" id="gate">
         <h2 id="gateT">Loading...</h2>
         <div id="gateP"></div>
@@ -120,6 +120,7 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
           <button type="button" data-tab="overview" aria-current="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Overview</button>
           <button type="button" data-tab="chat" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V4h12l-1.5 4L16 12H4"/></svg>Chat reports <span class="bd" id="nChat"></span></button>
           <button type="button" data-tab="problems" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>Problem reports <span class="bd" id="nProb"></span></button>
+          <button type="button" data-tab="ideas" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18h6M10 21.5h4M8.5 15c-.3-1.3-1-2.1-1.7-3A6.5 6.5 0 1 1 17.2 12c-.7.9-1.4 1.7-1.7 3z"/></svg>Suggestions <span class="bd" id="nIdea"></span></button>
           <button type="button" data-tab="bans" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>Chat bans</button>
           <hr>
           <button type="button" data-tab="accounts" aria-current="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6.5 7-6.5s7 2.5 7 6.5M16 4.5a4 4 0 0 1 0 7M18.5 15c2.2.9 3.5 3 3.5 6"/></svg>Accounts</button>
@@ -145,6 +146,7 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
           </div>
           <div class="panel" id="tab-chat" hidden><div id="chatList"><p class="aempty">Loading...</p></div></div>
           <div class="panel" id="tab-problems" hidden><div id="probList"><p class="aempty">Loading...</p></div></div>
+          <div class="panel" id="tab-ideas" hidden><div id="ideaList"><p class="aempty">Loading...</p></div></div>
           <div class="panel" id="tab-bans" hidden><div id="banList"><p class="aempty">Loading...</p></div></div>
           <div id="tab-accounts" hidden>
             <div class="panel tiles" id="accTiles"><p class="aempty" style="padding:16px">Loading...</p></div>
@@ -160,7 +162,7 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
   </div>
 </div>
 <script src="js/clients.js"></script>
-<script src="js/launcher.js?v=52"></script>
+<script src="js/launcher.js?v=53"></script>
 <script src="js/chatfilter.js?v=1"></script>
 <script src="js/chat.js?v=1"></script>
 <script>
@@ -168,7 +170,7 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
    console). firestore.rules decides what this page can read, so anyone else who opens it just sees "not allowed".
    Laid out like eaglercraft.com/admin: a sidebar, and an Overview with the open reports, stat tiles, charts and
    recent admin actions. Only shows things FeatherLauncher really keeps:
-   - chatreports, reports (problem reports), bans: as before
+   - chatreports, reports (problem reports, and suggestions: the ones whose kind starts with "Suggestion: "), bans
    - plays/<build> = {n, v, b}: launch counts (js/plays.js), the same data as stats.html
    - signups/<uid> = {app, via, t}: the launcher each account was made in (js/account.js here and in Nexus)
      and the IDs, dates and launcher marks (app, feather, nexus) and email of users/<uid>, for accounts without that label
@@ -178,7 +180,7 @@ html[data-theme="oled"] .rep .msgs,html[data-theme="oled"] .agate code{backgroun
 const {$, $$, esc, toast, byId} = window.L;
 const F = () => window.EAG_FRIENDS, A = () => F().api, C = () => window.EAG_CHAT;
 const DAY = 864e5;
-let s = null, reports = [], problems = [], bans = [], plays = [], audit = [], accounts;   /* accounts: undefined while loading, null if it couldn't load */
+let s = null, reports = [], problems = [], ideas = [], bans = [], plays = [], audit = [], accounts;   /* accounts: undefined while loading, null if it couldn't load */
 const when = t => t ? new Date(t).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"}) : "";
 const ago = t => {
   const m = Math.round((Date.now() - new Date(t)) / 6e4);
@@ -215,9 +217,12 @@ async function start(){
   $("#gate").hidden = true; $("#aMain").hidden = false;
   load(); loadAccounts();
 }
+const IDEA = /^Suggestion: /, isIdea = p => IDEA.test(p.kind || "");
 async function load(){
   try {
     [reports, problems, bans] = await Promise.all([list("chatreports", "t"), list("reports", "t"), list("bans", "")]);
+    /* suggestions share the reports collection (js/extras.js) */
+    ideas = problems.filter(isIdea).map(p => ({...p, kind: p.kind.replace(IDEA, "")})); problems = problems.filter(p => !isIdea(p));
   } catch (e) { console.warn("[admin]", e); toast(e.code === "permission-denied" ? "Blocked by the rules. Publish the newest firestore.rules." : "Couldn't load. Try again."); return; }
   /* these two are newer, so an old copy of the rules only hides them instead of breaking the page */
   [plays, audit] = await Promise.all([
@@ -355,7 +360,7 @@ async function act(change, act, target, note){
 
 function draw(){
   const open = reports.filter(r => r.status !== "done");
-  $("#nChat").textContent = open.length || ""; $("#nProb").textContent = problems.length || "";
+  $("#nChat").textContent = open.length || ""; $("#nProb").textContent = problems.length || ""; $("#nIdea").textContent = ideas.length || "";
   const banned = new Set(bans.map(b => b.id));
   const sorted = open.concat(reports.filter(r => r.status === "done"));
   $("#chatList").innerHTML = sorted.length ? sorted.map(r => `<div class="rep" data-id="${esc(r.id)}">
@@ -373,6 +378,10 @@ function draw(){
       <h3>${esc(p.kind || "Problem")}</h3><p class="meta">${esc(p.v || "")} ${esc(p.b || "")} · ${esc(when(p.t))}</p>
       ${p.text ? `<p class="note">${esc(p.text)}</p>` : ""}${p.info ? `<p class="meta">${esc(p.info)}</p>` : ""}
       <div class="abtns"><button class="btn ghost sm" type="button" data-del="reports/${esc(p.id)}">Delete</button></div></div>`).join("") : `<p class="aempty">No problem reports.</p>`;
+  $("#ideaList").innerHTML = ideas.length ? ideas.map(p => `<div class="rep">
+      <h3>${esc(p.kind || "Suggestion")}</h3><p class="meta">${esc(when(p.t))}</p>
+      <p class="note">${esc(p.text || "")}</p>${p.info ? `<p class="meta">${esc(p.info)}</p>` : ""}
+      <div class="abtns"><button class="btn ghost sm" type="button" data-del="reports/${esc(p.id)}">Delete</button></div></div>`).join("") : `<p class="aempty">No suggestions yet.</p>`;
   $("#banList").innerHTML = bans.length ? bans.map(b => `<div class="rep"><h3>${esc(b.name || "Player")}</h3>
       <p class="meta">Account <code>${esc(b.id)}</code> · ${esc(when(b.t))}${b.why ? " · " + esc(b.why) : ""}</p>
       <div class="abtns"><button class="btn ghost sm" type="button" data-unban="${esc(b.id)}">Unban</button></div></div>`).join("") : `<p class="aempty">Nobody is banned from chat.</p>`;
@@ -389,7 +398,7 @@ function msgsHtml(list, title){
   if (!list.length) return `<small>${esc(title)}</small><small>No messages.</small>`;
   return `<small>${esc(title)}</small>` + list.map(m => `<div><small>${esc(when(m.t))}</small><b class="${m.them ? "them" : ""}">${esc(m.name || "Player")}:</b> ${esc(m.text)}</div>`).join("");
 }
-const TABS = ["overview", "chat", "problems", "bans", "accounts", "plays", "audit"];
+const TABS = ["overview", "chat", "problems", "ideas", "bans", "accounts", "plays", "audit"];
 function show(tab){
   if (!TABS.includes(tab)) tab = "overview";
   $$(".anav [data-tab]").forEach(x => x.setAttribute("aria-current", x.dataset.tab === tab));
@@ -427,9 +436,9 @@ document.addEventListener("click", async e => {
         "done", "report on " + (r.aboutName || "Player"), r.reason);
       toast("Marked done");
     } else if (b.dataset.del){
-      if (!confirm("Delete this report for good?")) return;
-      const [col, id] = b.dataset.del.split("/");
-      const what = col === "chatreports" ? "chat report on " + ((rep(id) || {}).aboutName || "Player") : "problem report " + ((problems.find(p => p.id === id) || {}).kind || "");
+      const [col, id] = b.dataset.del.split("/"), idea = col === "reports" && ideas.find(p => p.id === id);
+      if (!confirm(`Delete this ${idea ? "suggestion" : "report"} for good?`)) return;
+      const what = col === "chatreports" ? "chat report on " + ((rep(id) || {}).aboutName || "Player") : idea ? "suggestion " + idea.kind : "problem report " + ((problems.find(p => p.id === id) || {}).kind || "");
       await act({delete: A().doc(col, id)}, "delete", what, "");
       toast("Deleted");
     } else return;
