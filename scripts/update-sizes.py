@@ -65,6 +65,9 @@ REMOTE[VERSIONS3 + "1.18.2-js/index.html"] = {"join": True, "size": 3563 + 21823
 REMOTE[VERSIONS3 + "1.19.4-u1-wasm/index.html"] = {"join": True, "size": 83942150}
 REMOTE[VERSIONS3 + "1.19.4-u1-js/index.html"] = {"join": True, "size": 3520 + 60602389, "files": {"parts": [f"game-{k}.bin" for k in range(2)], "gz": True}}
 
+# Eaglercraft 26.4.1 on the versions3 site: scripts/prepare-26-4-1.py. Its sounds.epk isn't listed: the game gets that itself once it's running
+REMOTE[VERSIONS3 + "26.4.1-wasm/index.html"] = {"join": True, "size": 81796 + 50936513, "epw": ["classes.wasm.gz.bin", "mesh-worker.wasm.gz.bin", "server-worker.wasm.gz.bin", "assets.epk", "classes.wasm-runtime.js", "worker-bootstrap.js", "epk-store.js", "epk-index.js", "eagler-account.js", "srv-resolver.js", "zeus-runtime.js"]}
+
 # Wispcraft 1.21.11 on the versions3 site: scripts/prepare-1-21-11-wispcraft.py
 REMOTE[VERSIONS3 + "wispcraft-1.21.11-wasm/index.html"] = {"join": True, "size": 50909179}
 

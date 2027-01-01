@@ -55,15 +55,21 @@ window.MODPACKS = "https://raw.githubusercontent.com/BeaconLauncher/BeaconLaunch
    (keep in step with sw.js and js/gameload.js) */
 window.VERSIONS1 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/";
 window.VERSIONS2 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/";
-/* the fifth site (GitHub repo featherlauncher-versions3): Chromium 26.2 Rust and Live Mods, 1.18.2 and 1.19.4 */
+/* the fifth site (GitHub repo featherlauncher-versions3): Chromium 26.2 Rust and Live Mods, 1.18.2, 1.19.4 and 26.4.1 */
 window.VERSIONS3 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/";
 /* Eaglerfast (eaglerfast.com): a faster remake of 1.8.8, 1.12.2 and 26.4, offered as a third choice next to WASM and JS.
    Its makers only offer it as an embed, so clients/eaglerfast-<version>/index.html is a small page that shows theirs. */
 const EAGLERFAST = {ownProfile:true, noDl:true, credit:"EaglerFast", site:"https://eaglerfast.com/",
   note:"Eaglerfast is a faster version for slower devices. It runs from eaglerfast.com, so set your name and skin inside the game. It keeps its own worlds too."};
 window.VERSIONS = [
-  {id:"26.4", image:"images/26-4.webp?v=2", pop:3, title:"26.4", name:"Eaglercraft 26.4", group:"vanilla", tag:"Newest",
-   desc:"The newest Eaglercraft update, with the latest blocks, mobs and features, right in your browser. WASM only, so use a recent Chrome, Edge or Firefox.",
+  /* prepared with scripts/prepare-26-4-1.py */
+  {id:"26.4.1", image:"images/26-4.webp?v=2", pop:3, title:"26.4.1", name:"Eaglercraft 26.4.1", group:"vanilla", tag:"Newest",
+   desc:"The 26.4.1 update, with singleplayer and multiplayer. It keeps its own worlds, apart from 26.4's. WASM only, so use a recent Chrome, Edge or Firefox.",
+   credit:"q13x", site:"https://eaglercraft.q13x.com/",
+   scene:{sky:"#5a8fe8",sky2:"#1e2e5a",grass:"#6aa83a",dirt:"#7a4a2c",stone:"#6e6478",leaf:"#3f7a2a",sun:"#d0e8ff",seed:12},
+   builds:[{label:"",play:"",local:window.VERSIONS3 + "26.4.1-wasm/index.html",dl:"",noDl:true}]},
+  {id:"26.4", image:"images/26-4.webp?v=2", pop:3, title:"26.4", name:"Eaglercraft 26.4", group:"vanilla", tag:"New",
+   desc:"The 26.4 update from eaglercraft.com, with the latest blocks, mobs and features, right in your browser. WASM only, so use a recent Chrome, Edge or Firefox.",
    scene:{sky:"#e85b8a",sky2:"#3a1e5a",grass:"#6aa83a",dirt:"#7a4a2c",stone:"#6e6478",leaf:"#3f7a2a",sun:"#ffd0a0",seed:11},
    builds:[{label:"",play:"",local:window.VERSIONS1 + "26.4-wasm/index.html",dl:""},
            {label:"Eaglerfast",play:"",local:"clients/eaglerfast-26.4/index.html",dl:"",...EAGLERFAST}]},

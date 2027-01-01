@@ -143,6 +143,7 @@ window.CLIENT_SIZES = {
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.18.2-js/index.html": 218237148,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.19.4-u1-wasm/index.html": 83942150,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.19.4-u1-js/index.html": 60605909,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/26.4.1-wasm/index.html": 51018309,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/wispcraft-1.21.11-wasm/index.html": 50909179,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/oneclient-26.2/index.html": 146402802,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/aero-1.21.1/index.html": 109634440
@@ -311,6 +312,21 @@ window.CLIENT_FILES = {
   ],
   "gz": true
  },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/26.4.1-wasm/index.html": {
+  "epw": [
+   "classes.wasm.gz.bin",
+   "mesh-worker.wasm.gz.bin",
+   "server-worker.wasm.gz.bin",
+   "assets.epk",
+   "classes.wasm-runtime.js",
+   "worker-bootstrap.js",
+   "epk-store.js",
+   "epk-index.js",
+   "eagler-account.js",
+   "srv-resolver.js",
+   "zeus-runtime.js"
+  ]
+ },
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/oneclient-26.2/index.html": {
   "parts": [
    "parts/oneclient-0.txt",
@@ -443,6 +459,7 @@ window.CLIENT_JOIN = [
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.18.2-wasm/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.19.4-u1-js/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.19.4-u1-wasm/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/26.4.1-wasm/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/chromium-26.2-live-mods/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/chromium-26.2-rust/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/wispcraft-1.21.11-wasm/index.html"

@@ -8,7 +8,7 @@
 
 ## Features
 
-- **45 versions, 89 builds.** Includes Eaglercraft 26.4, 26.3, 26.2, 1.21.11, 1.20.6, 1.19.4, 1.18.2, 1.16.5, 1.12.2, EaglercraftX 1.8.8, 1.7.10, 1.5.2, 1.0, every Beta and Alpha from Beta 1.9 down, Indev, Classic, Pre-Classic, Bedrock and modpacks.
+- **46 versions, 90 builds.** Includes Eaglercraft 26.4.1, 26.4, 26.3, 26.2, 1.21.11, 1.20.6, 1.19.4, 1.18.2, 1.16.5, 1.12.2, EaglercraftX 1.8.8, 1.7.10, 1.5.2, 1.0, every Beta and Alpha from Beta 1.9 down, Indev, Classic, Pre-Classic, Bedrock and modpacks.
 - **Clients** like Astra, Chromium, Resent, Tuff, Shadow and EaglerForge.
 - **Modpacks.** The Modpacks list on the Versions page has Official modpacks (the seven Eagler Modpacks for 1.6.4) and Unofficial modpacks, like Aero 1.21.1 with Create Aeronautics.
 - **Runs inside the launcher.** Most versions are hosted right here. The rest open on eaglercraft.com or on the client's own site.

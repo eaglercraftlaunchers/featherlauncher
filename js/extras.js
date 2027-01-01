@@ -25,6 +25,11 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2027-01-01-26.4.1", title: "Eaglercraft 26.4.1", items: [
+    "New version: Eaglercraft 26.4.1, ported by q13x, next to 26.4 on the Versions page. WASM only, so use a recent Chrome, Edge or Firefox.",
+    "It starts with your launcher username and Skins page skin. It keeps its own worlds, so your 26.4 worlds stay in 26.4.",
+    "The game's music is left out because it's a very big download. All the other sounds are there."
+  ]},
   {id: "2026-12-31-wispcraft", title: "Wispcraft 1.21.11", items: [
     "New client: Eaglercraft 1.21.11 with HeroBot (bots you can script, press ] in a world), AppleSkin, zoom (hold C) and Wispcraft. Add it from the Installations page.",
     "Wispcraft lets you join Java servers with a Microsoft account. That's optional: worlds and Eaglercraft servers work without signing in.",
