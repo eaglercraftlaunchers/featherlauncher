@@ -48,7 +48,7 @@
   /* the shared game settings: also on pages that don't load launcher.js (launch.html) */
   if (!window.FGame && document.currentScript) { const sc = document.createElement("script"); sc.src = document.currentScript.src.replace(/gameload\.js.*$/, "gamesettings.js?v=1"); document.head.appendChild(sc); }
   /* the launcher's name and skin (js/skins.js) too: launcher.js adds it on the other pages */
-  if (!window.L && !window.FSkins && document.currentScript) { const sc = document.createElement("script"); sc.src = document.currentScript.src.replace(/gameload\.js.*$/, "skins.js?v=10"); document.head.appendChild(sc); }
+  if (!window.L && !window.FSkins && document.currentScript) { const sc = document.createElement("script"); sc.src = document.currentScript.src.replace(/gameload\.js.*$/, "skins.js?v=11"); document.head.appendChild(sc); }
   async function skinsReady() {
     for (let i = 0; i < 40 && !window.FSkins; i++) await new Promise(ok => setTimeout(ok, 100));
     if (window.FSkins) await FSkins.ready;
