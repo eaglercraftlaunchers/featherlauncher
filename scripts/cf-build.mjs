@@ -14,7 +14,7 @@ const LIMIT = 25 * 1024 * 1024;
 const SKIP = new Set([".git", ".github", "node_modules", OUT, "functions", "worker", "wrangler.jsonc", "api", "scripts", "vercel.json", ".vercel", "firestore.rules"]);
 /* paths the function always handles (sign-in, the servers list, Bedrock's network server, games in the other game repos) */
 const ALWAYS = ["/api/*", "/__/*", "/clients/bedrock/__cronus/*", "/clients/bedrock/cronus-music.zip",
-  "/clients/_extras/*", "/clients/_v1/*", "/clients/_v2/*", "/clients/_v3/*"];
+  "/clients/_extras/*", "/clients/_v1/*", "/clients/_v2/*", "/clients/_v3/*", "/clients/_v4/*"];
 
 rmSync(OUT, { recursive: true, force: true });
 const big = [];

@@ -7,13 +7,13 @@
    - /clients/bedrock/__cronus/*, /clients/bedrock/cronus-music.zip: Bedrock's network server (was a vercel.json rewrite)
    - game files over Cloudflare's 25 MiB limit: streamed from this repo's GitHub Pages copy, so the game still loads
      from this site's own address (same saves, same profile sync). Everything else is plain static files.
-   - /clients/_extras/, _v1/, _v2/, _v3/: the games in the other game repos, also under this site's own address. sw.js normally
+   - /clients/_extras/, _v1/, _v2/, _v3/, _v4/: the games in the other game repos, also under this site's own address. sw.js normally
      answers these; they only get here when it isn't running yet (a very first visit). See viaApp in js/gameload.js. */
 const GH_PAGES = "https://eaglercraftlaunchers.github.io/featherlauncher";
 /* backup if GitHub Pages is down or hasn't published a file yet; it sends everything as plain text, so the type is set below */
 const GH_RAW = "https://raw.githubusercontent.com/eaglercraftlaunchers/featherlauncher/main";
 /* keep in step with sw.js; scripts/cf-build.mjs sends these paths here */
-const REPOS = { _extras: "featherlauncher-clientextras", _v1: "featherlauncher-versions1", _v2: "featherlauncher-versions2", _v3: "featherlauncher-versions3" };
+const REPOS = { _extras: "featherlauncher-clientextras", _v1: "featherlauncher-versions1", _v2: "featherlauncher-versions2", _v3: "featherlauncher-versions3", _v4: "featherlauncher-versions4" };
 const TYPES = { html: "text/html; charset=utf-8", js: "text/javascript; charset=utf-8", wasm: "application/wasm", json: "application/json" };
 const FIREBASE = "https://featherlauncher-30f99.firebaseapp.com";
 const BEDROCK = "https://feather.jonstearns00-3.workers.dev";
@@ -36,7 +36,7 @@ function pass(request, target) {
 async function bigFile(request, path) {
   if (path.endsWith("/")) path += "index.html";
   let site = GH_PAGES, repo = GH_RAW;
-  const other = /^\/clients\/(_extras|_v[123])(\/.+)$/.exec(path);
+  const other = /^\/clients\/(_extras|_v[1234])(\/.+)$/.exec(path);
   if (other) {
     site = site.replace(/featherlauncher$/, REPOS[other[1]]);
     repo = repo.replace(/featherlauncher\/main$/, REPOS[other[1]] + "/main");
