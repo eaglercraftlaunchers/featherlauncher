@@ -166,7 +166,7 @@ window.VERSIONS = [
    scene:{sky:"#3ac0d0",sky2:"#0e3a6a",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:126},
    builds:[{label:"",play:"",local:window.VERSIONS1 + "1.13.2-wasm/index.html",dl:""}]},
   /* scripts/prepare-1-17-1.py */
-  {id:"1.17.1", image:"images/1-17-1.webp", catalog:true, pop:18, title:"1.17.1", name:"Eaglercraft 1.17.1", group:"vanilla", tag:"New", credit:"q13x", site:"https://eaglercraft.q13x.com/",
+  {id:"1.17.1", image:"images/1-17-1.webp", banner:"images/1-17-1-banner.webp", catalog:true, pop:18, title:"1.17.1", name:"Eaglercraft 1.17.1", group:"vanilla", tag:"New", credit:"q13x", site:"https://eaglercraft.q13x.com/",
    desc:"Caves & Cliffs, part one: goats, axolotls, glow squid, copper, amethyst and spyglasses.",
    scene:{sky:"#9ac4e8",sky2:"#3a5a7a",grass:"#5fae3a",dirt:"#7d5233",stone:"#808890",leaf:"#3a8a26",sun:"#ffffff",seed:117},
    builds:[{label:"WASM",play:"",local:window.VERSIONS4 + "1.17.1-wasm/index.html",dl:"",noDl:true}]},
