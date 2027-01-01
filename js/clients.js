@@ -171,7 +171,7 @@ window.VERSIONS = [
    scene:{sky:"#9ac4e8",sky2:"#3a5a7a",grass:"#5fae3a",dirt:"#7d5233",stone:"#808890",leaf:"#3a8a26",sun:"#ffffff",seed:117},
    builds:[{label:"WASM",play:"",local:window.VERSIONS4 + "1.17.1-wasm/index.html",dl:"",noDl:true}]},
   /* scripts/prepare-1-10-2.py, then split-big-client-gz.py */
-  {id:"1.11.2", image:"images/1-11-2.webp", catalog:true, pop:18, title:"1.11.2", name:"Eaglercraft 1.11.2", group:"vanilla", tag:"New", credit:"q13x", site:"https://eaglercraft.q13x.com/",
+  {id:"1.11.2", image:"images/1-11-2.webp", banner:"images/1-11-2-banner.webp", catalog:true, pop:18, title:"1.11.2", name:"Eaglercraft 1.11.2", group:"vanilla", tag:"New", credit:"q13x", site:"https://eaglercraft.q13x.com/",
    desc:"The Exploration Update: woodland mansions, llamas, shulker boxes and the totem of undying.",
    scene:{sky:"#8fb86a",sky2:"#2f4a2a",grass:"#4f8a2e",dirt:"#7d5233",stone:"#808080",leaf:"#2f6a1e",sun:"#fff2c0",seed:111},
    builds:[{label:"WASM",play:"",local:window.VERSIONS3 + "1.11.2-wasm/index.html",dl:""},
