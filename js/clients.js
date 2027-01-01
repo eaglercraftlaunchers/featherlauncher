@@ -55,8 +55,10 @@ window.MODPACKS = "https://raw.githubusercontent.com/BeaconLauncher/BeaconLaunch
    (keep in step with sw.js and js/gameload.js) */
 window.VERSIONS1 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/";
 window.VERSIONS2 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/";
-/* the fifth site (GitHub repo featherlauncher-versions3): Chromium 26.2 Rust and Live Mods, 1.18.2, 1.19.4 and 26.4.1 */
+/* the fifth site (GitHub repo featherlauncher-versions3): Chromium 26.2 Rust and Live Mods, 1.18.2, 1.19.4, 26.4.1, 1.11.2 and 1.10.2 */
 window.VERSIONS3 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/";
+/* the sixth site (GitHub repo featherlauncher-versions4): 1.17.1 */
+window.VERSIONS4 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions4/";
 /* Eaglerfast (eaglerfast.com): a faster remake of 1.8.8, 1.12.2 and 26.4, offered as a third choice next to WASM and JS.
    Its makers only offer it as an embed, so clients/eaglerfast-<version>/index.html is a small page that shows theirs. */
 const EAGLERFAST = {ownProfile:true, noDl:true, credit:"EaglerFast", site:"https://eaglerfast.com/",
@@ -163,6 +165,22 @@ window.VERSIONS = [
    desc:"Update Aquatic: coral reefs, shipwrecks, dolphins, tridents and swimming.",
    scene:{sky:"#3ac0d0",sky2:"#0e3a6a",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:126},
    builds:[{label:"",play:"",local:window.VERSIONS1 + "1.13.2-wasm/index.html",dl:""}]},
+  /* scripts/prepare-1-17-1.py */
+  {id:"1.17.1", image:"images/1-17-1.webp", catalog:true, pop:18, title:"1.17.1", name:"Eaglercraft 1.17.1", group:"vanilla", tag:"New", credit:"q13x", site:"https://eaglercraft.q13x.com/",
+   desc:"Caves & Cliffs, part one: goats, axolotls, glow squid, copper, amethyst and spyglasses.",
+   scene:{sky:"#9ac4e8",sky2:"#3a5a7a",grass:"#5fae3a",dirt:"#7d5233",stone:"#808890",leaf:"#3a8a26",sun:"#ffffff",seed:117},
+   builds:[{label:"WASM",play:"",local:window.VERSIONS4 + "1.17.1-wasm/index.html",dl:"",noDl:true}]},
+  /* scripts/prepare-1-10-2.py, then split-big-client-gz.py */
+  {id:"1.11.2", image:"images/1-11-2.webp", catalog:true, pop:18, title:"1.11.2", name:"Eaglercraft 1.11.2", group:"vanilla", tag:"New", credit:"q13x", site:"https://eaglercraft.q13x.com/",
+   desc:"The Exploration Update: woodland mansions, llamas, shulker boxes and the totem of undying.",
+   scene:{sky:"#8fb86a",sky2:"#2f4a2a",grass:"#4f8a2e",dirt:"#7d5233",stone:"#808080",leaf:"#2f6a1e",sun:"#fff2c0",seed:111},
+   builds:[{label:"WASM",play:"",local:window.VERSIONS3 + "1.11.2-wasm/index.html",dl:""},
+           {label:"JS",play:"",local:window.VERSIONS3 + "1.11.2-js/index.html",dl:""}]},
+  {id:"1.10.2", image:"images/1-10-2.webp", catalog:true, pop:18, title:"1.10.2", name:"Eaglercraft 1.10.2", group:"vanilla", tag:"New", credit:"q13x", site:"https://eaglercraft.q13x.com/",
+   desc:"The Frostburn Update: polar bears, strays, husks and magma blocks.",
+   scene:{sky:"#a8d4f0",sky2:"#3f6f9a",grass:"#e8f2fa",dirt:"#7d5233",stone:"#8a9098",leaf:"#3a6a4a",sun:"#ffffff",seed:110},
+   builds:[{label:"WASM",play:"",local:window.VERSIONS3 + "1.10.2-wasm/index.html",dl:""},
+           {label:"JS",play:"",local:window.VERSIONS3 + "1.10.2-js/index.html",dl:""}]},
   {id:"1.9.4", catalog:true, pop:19, title:"1.9.4", name:"EaglercraftX 1.9.4", group:"vanilla", credit:"Beacon Launcher",
    desc:"The Combat Update: shields, dual wielding, end cities and elytra.",
    scene:{sky:"#b08ad0",sky2:"#3a2a5a",grass:"#5fae3a",dirt:"#7d5233",stone:"#808080",leaf:"#3a8a26",sun:"#ffffff",seed:133},

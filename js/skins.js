@@ -103,8 +103,14 @@
     /* 26.4 has its own name so it doesn't read the 1.8.8 clients' settings (it crashed on them). It plays as the
        name in "<ns>.username" (base64), so the launcher's name is written there and into the profile too. */
     {ns: "_eaglercraft26", gz: false, user: true, label: "Eaglercraft 26.4"},
-    /* 26.4.1 (q13x's port) has its own name too, and works the same way. Checked in the game. */
-    {ns: "_eaglercraftX_26_4", gz: false, user: true, label: "Eaglercraft 26.4.1"},
+    /* 26.4.1 (q13x's port) has its own name too, and works the same way, but shows a random name until it has
+       a profile, so one is always written (name: true). Checked in the game. */
+    {ns: "_eaglercraftX_26_4", gz: false, user: true, name: true, label: "Eaglercraft 26.4.1"},
+    /* 1.17.1 (q13x's port) works the same way as 26.4.1, with a gzipped profile. Checked in the game. */
+    {ns: "_eaglercraftX_1_17_1", gz: true, user: true, name: true, label: "Eaglercraft 1.17.1"},
+    /* 1.10.2 and 1.11.2 (q13x's ports, WASM and JS) keep their own profiles the same way as 1.21.11. Checked in all four. */
+    {ns: "_eaglercraftX_1_10_2", gz: true, name: true, label: "Eaglercraft 1.10.2"},
+    {ns: "_eaglercraftX_1_11_2", gz: true, name: true, label: "Eaglercraft 1.11.2"},
     /* 1.21.11 (WASM and JS) keeps its own profile; it makes up a random name until one is saved, so the
        launcher's name is always written into it (name: true). */
     {ns: "_eaglercraft_1.21", gz: true, name: true, label: "Eaglercraft 1.21.11"},
@@ -209,7 +215,7 @@
         localStorage.setItem("featherapp.session" + t.ns, user);
       }
       if (t.user) {
-        if (localStorage.getItem(t.ns + ".username") === b64) continue;
+        if (localStorage.getItem(t.ns + ".username") === b64 && !(t.name && localStorage.getItem(t.ns + ".p") === null)) continue;
         localStorage.setItem(t.ns + ".username", b64);
       } else {
         /* only when the launcher's name changes, so a name typed in the game stays until then */

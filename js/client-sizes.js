@@ -144,6 +144,11 @@ window.CLIENT_SIZES = {
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.19.4-u1-wasm/index.html": 83942150,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.19.4-u1-js/index.html": 60605909,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/26.4.1-wasm/index.html": 51018309,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.10.2-wasm/index.html": 16132370,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.10.2-js/index.html": 14893373,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.11.2-wasm/index.html": 17407054,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.11.2-js/index.html": 16126931,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions4/1.17.1-wasm/index.html": 99599619,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/wispcraft-1.21.11-wasm/index.html": 50909179,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/oneclient-26.2/index.html": 146402802,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/aero-1.21.1/index.html": 109634440
@@ -327,6 +332,41 @@ window.CLIENT_FILES = {
    "zeus-runtime.js"
   ]
  },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.10.2-wasm/index.html": {
+  "parts": [
+   "game-0.bin"
+  ],
+  "gz": true
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.10.2-js/index.html": {
+  "parts": [
+   "game-0.bin"
+  ],
+  "gz": true
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.11.2-wasm/index.html": {
+  "parts": [
+   "game-0.bin"
+  ],
+  "gz": true
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.11.2-js/index.html": {
+  "parts": [
+   "game-0.bin"
+  ],
+  "gz": true
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions4/1.17.1-wasm/index.html": {
+  "epw": [
+   "classes.js",
+   "classes.wasm",
+   "assets.epk",
+   "data.epk",
+   "eagler-join.js",
+   "eagler-account.js",
+   "srv-resolver.js"
+  ]
+ },
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/oneclient-26.2/index.html": {
   "parts": [
    "parts/oneclient-0.txt",
@@ -455,6 +495,10 @@ window.CLIENT_JOIN = [
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/rd-132328-offline/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/shadownetwork-1.12.2/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/stratus-1.12.2/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.10.2-js/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.10.2-wasm/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.11.2-js/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.11.2-wasm/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.18.2-js/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.18.2-wasm/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.19.4-u1-js/index.html",

@@ -25,6 +25,11 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2027-01-01-1.10-1.11-1.17", title: "Eaglercraft 1.17.1, 1.11.2 and 1.10.2", items: [
+    "Three new versions, ported by q13x: 1.17.1 (goats, axolotls and copper, WASM only), 1.11.2 (woodland mansions and llamas) and 1.10.2 (polar bears and magma blocks), both in WASM and JS. Add them from the Installations page.",
+    "They start with your launcher username and Skins page skin, and each keeps its own worlds.",
+    "Fixed: 26.4.1 shows your launcher username even if you haven't picked a skin."
+  ]},
   {id: "2027-01-01-26.4.1", title: "Eaglercraft 26.4.1", items: [
     "New version: Eaglercraft 26.4.1, ported by q13x, next to 26.4 on the Versions page. WASM only, so use a recent Chrome, Edge or Firefox.",
     "It starts with your launcher username and Skins page skin. It keeps its own worlds, so your 26.4 worlds stay in 26.4.",
