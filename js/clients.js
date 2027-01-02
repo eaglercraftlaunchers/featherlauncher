@@ -39,7 +39,7 @@ window.EDITIONS = [
   {id:"bedrock", name:"Bedrock"},
   {id:"modded", name:"Modded", byVersion:true},
   {id:"hylex", name:"Hylex", byVersion:true, intro:"Clients built with Minecraft mods ported to Eaglercraft, by the Hylex team. More are on the way.", credit:"Hylex Clients", site:"https://st4rf1re.space/"},
-  {id:"ported", name:"Ported Clients", heading:"Ported Minecraft clients", intro:"Minecraft clients ported to run in your browser. Each one is made by its own team, and the 26.2 ones are hosted here with their permission."},
+  {id:"ported", name:"Ported Clients", heading:"Ported Minecraft clients", intro:"Minecraft clients ported to run in your browser. Each one is made by its own team and hosted here with their permission."},
   /* sections: the list is split under these headings, in this order; a client picks one with section (the first when left out) */
   {id:"official", name:"Modpacks", heading:"Modpacks", intro:"Whole modpacks that run in your browser. Official ones come from the Eaglercraft team, unofficial ones are made by the community.",
    sections:[
