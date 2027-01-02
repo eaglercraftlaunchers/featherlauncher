@@ -31,6 +31,7 @@ Put each client in its own folder, then point that build's `local` field in `js/
 | Dylan Client 26.3 WASM | `clients/dylan-26.3/` | `clients/dylan-26.3/index.html` (added) |
 | Resent Client 1.8.8 WASM | `clients/resent-1.8.8-wasm/` | `clients/resent-1.8.8-wasm/index.html` (added) |
 | SolixClient 1.14.4 WASM | on the versions1 site: `solix-1.14.4-wasm/` | `window.VERSIONS1 + "solix-1.14.4-wasm/index.html"` (added) |
+| Lunar 1.8.8 WASM, JS | on the versions4 site: `lunar-1.8.8-wasm/`, `lunar-1.8.8-js/` | `window.VERSIONS4 + "lunar-1.8.8-wasm/index.html"` (added; made with `scripts/prepare-lunar-1-8-8.py`) |
 | Wispcraft 1.21.11 WASM | on the versions3 site: `wispcraft-1.21.11-wasm/` | `window.VERSIONS3 + "wispcraft-1.21.11-wasm/index.html"` (added; made with `scripts/prepare-1-21-11-wispcraft.py`) |
 | Bedrock (Jon's build) | `clients/bedrock/` | `clients/bedrock/index.html` (added; keep `coi-serviceworker.js` next to it, opens in its own tab, game files load from Jon's server) |
 

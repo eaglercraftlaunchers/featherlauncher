@@ -57,7 +57,7 @@ window.VERSIONS1 = "https://eaglercraftlaunchers.github.io/featherlauncher-versi
 window.VERSIONS2 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/";
 /* the fifth site (GitHub repo featherlauncher-versions3): Chromium 26.2 Rust and Live Mods, 1.18.2, 1.19.4, 26.4.1, 1.11.2 and 1.10.2 */
 window.VERSIONS3 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/";
-/* the sixth site (GitHub repo featherlauncher-versions4): 1.17.1 */
+/* the sixth site (GitHub repo featherlauncher-versions4): 1.17.1 and Lunar 1.8.8 */
 window.VERSIONS4 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions4/";
 /* Eaglerfast (eaglerfast.com): a faster remake of 1.8.8, 1.12.2 and 26.4, offered as a third choice next to WASM and JS.
    Its makers only offer it as an embed, so clients/eaglerfast-<version>/index.html is a small page that shows theirs. */
@@ -373,12 +373,19 @@ window.VERSIONS = [
    credit:"Chromium Client", site:"https://chromiumclient.com/",
    scene:{sky:"#8a3dff",sky2:"#1a0b3d",grass:"#4fb34a",dirt:"#7f5236",stone:"#6e6a80",leaf:"#2b7d3a",sun:"#ffd6f5",seed:124},
    builds:[{ver:"26.2",label:"WASM",play:"",local:window.VERSIONS1 + "oneclient-26.2/index.html",dl:""}]},
-  /* Lunar 26.2 (unofficial port) by the Chromium Client team, hosted with their permission on the versions1 site */
-  {id:"lunar", image:"images/lunar.webp", banner:"images/lunar-banner.webp", pop:24, title:"Lunar", name:"Lunar 26.2 (unofficial port)", group:"modded", edition:"ported", tag:"New",
-   desc:"An unofficial port of Lunar Client to Minecraft 26.2, made by the Chromium Client team. WASM only, so use a recent Chrome, Edge or Firefox.",
-   credit:"Chromium Client", site:"https://chromiumclient.com/",
+  /* Lunar 26.2 (unofficial port) by the Chromium Client team, hosted with their permission on the versions1 site.
+     Lunar 1.8.8: an unofficial Lunar-style client for EaglercraftX 1.8.8, on the versions4 site (scripts/prepare-lunar-1-8-8.py).
+     Its main menu says "port by xXJ0NXx", so each build has its own credit */
+  {id:"lunar", image:"images/lunar.webp", banner:"images/lunar-banner.webp", pop:24, title:"Lunar", name:"Lunar (unofficial)", group:"modded", edition:"ported", tag:"New",
+   desc:"Lunar in your browser, in two versions: 26.2, an unofficial port by the Chromium Client team (WASM only), and 1.8.8, an unofficial port by xXJ0NXx (WASM and JS). Not affiliated with Lunar Client.",
+   credit:"Chromium Client (26.2)", site:"https://chromiumclient.com/",
    scene:{sky:"#3d7dff",sky2:"#0b1a3d",grass:"#4fb34a",dirt:"#7f5236",stone:"#6a7080",leaf:"#2b7d3a",sun:"#d6ecff",seed:125},
-   builds:[{ver:"26.2",label:"WASM",play:"",local:window.VERSIONS1 + "lunar-26.2/index.html",dl:""}]},
+   builds:[{ver:"26.2",label:"WASM",play:"",local:window.VERSIONS1 + "lunar-26.2/index.html",dl:"",credit:"Chromium Client",site:"https://chromiumclient.com/",
+             note:"An unofficial port of Lunar Client to Minecraft 26.2, made by the Chromium Client team. WASM only, so use a recent Chrome, Edge or Firefox."},
+           {ver:"1.8.8",label:"WASM",play:"",local:window.VERSIONS4 + "lunar-1.8.8-wasm/index.html",dl:"",credit:"xXJ0NXx",
+             note:"An unofficial port of Lunar to EaglercraftX 1.8.8, with Lunar's menus and mods, made by xXJ0NXx. Not affiliated with Lunar Client."},
+           {ver:"1.8.8",label:"JS",play:"",local:window.VERSIONS4 + "lunar-1.8.8-js/index.html",dl:"",credit:"xXJ0NXx",
+             note:"An unofficial port of Lunar to EaglercraftX 1.8.8, with Lunar's menus and mods, made by xXJ0NXx. Not affiliated with Lunar Client."}]},
   /* Dawn 26.2 (unofficial port) by the Chromium Client team, hosted with their permission on the versions1 site */
   {id:"dawn", image:"images/dawn.webp", banner:"images/dawn-banner.webp", pop:24, title:"Dawn", name:"Dawn 26.2 (unofficial port)", group:"modded", edition:"ported", tag:"New",
    desc:"An unofficial port of Dawn Client to Minecraft 26.2, made by the Chromium Client team. WASM only, so use a recent Chrome, Edge or Firefox.",
