@@ -123,6 +123,8 @@
     {ns: "_net_norshare_eaglercraft_1.19.4_", gz: true, counted: true, name: true, label: "EaglercraftX 1.19.4"},
     /* Opus Client 26.2 has its own name (localStorageNamespace in its page) so it always follows the launcher's name */
     {ns: "_eaglercraftOpus", gz: false, name: true, label: "Opus Client"},
+    /* Lunar 1.8.8 (WASM and JS) has its own name (localStorageNamespace in its page). Checked in both. */
+    {ns: "_eaglercraftX_lunar188", gz: true, name: true, label: "Lunar 1.8.8"},
     /* Chromium's other versions keep their own profiles (26.3 keeps files instead, see syncChromium263) */
     {ns: "_chromium_oneeight", gz: true, name: true, label: "Chromium 1.8.8"},
     {ns: "_chromium_onetwelve", gz: true, name: true, label: "Chromium 1.12.2"},

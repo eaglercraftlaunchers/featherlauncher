@@ -25,6 +25,10 @@ window.L_extras = true;
 const L = window.L, {$, $$, esc, slug, list, byId, state, store, build, bName, toast, favs, recent} = L;
 
 const NEWS = [
+  {id: "2027-01-02-lunar-1.8.8", title: "Lunar 1.8.8", items: [
+    "Lunar now has a 1.8.8 version too, ported by xXJ0NXx, in WASM and JS. Pick 1.8.8 on the Lunar card, under Ported Clients on the Versions page.",
+    "It starts with your launcher username and Skins page skin, and keeps its own worlds and settings."
+  ]},
   {id: "2027-01-01-1.10-1.11-1.17", title: "Eaglercraft 1.17.1, 1.11.2 and 1.10.2", items: [
     "Three new versions, ported by q13x: 1.17.1 (goats, axolotls and copper, WASM only), 1.11.2 (woodland mansions and llamas) and 1.10.2 (polar bears and magma blocks), both in WASM and JS. Add them from the Installations page.",
     "They start with your launcher username and Skins page skin, and each keeps its own worlds.",

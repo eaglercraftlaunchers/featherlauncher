@@ -76,6 +76,10 @@ for _name, _size in {'1.10.2-wasm': 16132370, '1.10.2-js': 14893373, '1.11.2-was
 VERSIONS4 = "https://eaglercraftlaunchers.github.io/featherlauncher-versions4/"
 REMOTE[VERSIONS4 + "1.17.1-wasm/index.html"] = {"size": 50153 + 99549466, "epw": ["classes.js", "classes.wasm", "assets.epk", "data.epk", "eagler-join.js", "eagler-account.js", "srv-resolver.js"]}
 
+# Lunar 1.8.8 on the versions4 site: scripts/prepare-lunar-1-8-8.py, then split-big-client-gz.py
+for _name, _size in {"lunar-1.8.8-wasm": 30368998, "lunar-1.8.8-js": 31339834}.items():
+    REMOTE[VERSIONS4 + _name + "/index.html"] = {"join": True, "size": _size, "files": {"parts": ["game-0.bin"], "gz": True}}
+
 # Wispcraft 1.21.11 on the versions3 site: scripts/prepare-1-21-11-wispcraft.py
 REMOTE[VERSIONS3 + "wispcraft-1.21.11-wasm/index.html"] = {"join": True, "size": 50909179}
 

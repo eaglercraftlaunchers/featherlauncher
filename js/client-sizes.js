@@ -149,6 +149,8 @@ window.CLIENT_SIZES = {
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.11.2-wasm/index.html": 17407054,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/1.11.2-js/index.html": 16126931,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions4/1.17.1-wasm/index.html": 99599619,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions4/lunar-1.8.8-wasm/index.html": 30368998,
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions4/lunar-1.8.8-js/index.html": 31339834,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/wispcraft-1.21.11-wasm/index.html": 50909179,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/oneclient-26.2/index.html": 146402802,
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions2/aero-1.21.1/index.html": 109634440
@@ -367,6 +369,18 @@ window.CLIENT_FILES = {
    "srv-resolver.js"
   ]
  },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions4/lunar-1.8.8-wasm/index.html": {
+  "parts": [
+   "game-0.bin"
+  ],
+  "gz": true
+ },
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions4/lunar-1.8.8-js/index.html": {
+  "parts": [
+   "game-0.bin"
+  ],
+  "gz": true
+ },
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions1/oneclient-26.2/index.html": {
   "parts": [
    "parts/oneclient-0.txt",
@@ -506,5 +520,7 @@ window.CLIENT_JOIN = [
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/26.4.1-wasm/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/chromium-26.2-live-mods/index.html",
  "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/chromium-26.2-rust/index.html",
- "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/wispcraft-1.21.11-wasm/index.html"
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions3/wispcraft-1.21.11-wasm/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions4/lunar-1.8.8-js/index.html",
+ "https://eaglercraftlaunchers.github.io/featherlauncher-versions4/lunar-1.8.8-wasm/index.html"
 ];
